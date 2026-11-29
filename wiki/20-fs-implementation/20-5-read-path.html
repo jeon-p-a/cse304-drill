@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>읽기 경로: open과 read를 disk I/O로 펼친다 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="20-5" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">20-5 읽기 경로</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details open><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class="active"><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림-inode-와-directory-data-를-번갈아-읽는다">핵심 그림</a><a href="#어떻게-동작하나-open-read-close">어떻게 동작하나</a><a href="#손으로-해-보기-메모리-동작과-disk-동작을-나눈다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">20강 File System Implementation</span><a class="dot done" href="../20-fs-implementation/overview.html" title="20강 개요">20-0</a><a class="dot done" href="../20-fs-implementation/20-1-layout.html" title="파일 시스템의 전체 배치">20-1</a><a class="dot done" href="../20-fs-implementation/20-2-inode-address.html" title="inode 와 주소 계산">20-2</a><a class="dot done" href="../20-fs-implementation/20-3-multilevel-index.html" title="multi-level index">20-3</a><a class="dot done" href="../20-fs-implementation/20-4-directory-free.html" title="directory 구조">20-4</a><span class="dot here" title="읽기 경로">20-5</span><a class="dot done" href="../20-fs-implementation/20-6-write-path.html" title="쓰기 경로">20-6</a><a class="dot done" href="../20-fs-implementation/20-7-cache-buffer.html" title="caching 과 buffering">20-7</a><a class="dot done" href="../20-fs-implementation/problems.html" title="20강 문제">20-Q</a><a class="dot done" href="../20-fs-implementation/answers.html" title="20강 해설">20-A</a></div><div class="meta"><span>20강 p.19~21</span><span>OSTEP 40.6절 (한국어판 43.6절)</span><span>약 12분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-4-fd.html">19-4 file descriptor와 open</a> · <a href="../19-file-dir/19-5-offset.html">19-5 read와 current offset</a></div></div>
+<h1>읽기 경로: open과 read를 disk I/O로 펼친다</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><code>open</code> 은 <strong>이름 → inode 번호 → 다음 inode</strong> 순서로 file 을 찾는다. <code>read</code> 는 그 inode 의 pointer 로 내용을 읽는다. 읽은 시각인 atime 을 기록하는 쓰기도 붙을 수 있다.</p>
+</div>
+<h2 id="왜-필요한가">왜 필요한가</h2>
+<p>이름 목록과 inode 의 위치를 알았다.
+이제 <code>open(&quot;/foo/bar&quot;, O_RDONLY)</code> 가 무엇을 읽는지 순서대로 연결한다.
+이 순서가 <span class="term" data-term="access path" tabindex="0">access path</span> 다. 요청 하나가 disk 구조를 따라가는 길이다.
+길을 펼치면 disk I/O 횟수도 셀 수 있다.</p>
+<h2 id="핵심-그림-inode-와-directory-data-를-번갈아-읽는다">핵심 그림: inode 와 directory data 를 번갈아 읽는다</h2>
+<p>그림의 다섯 상자는 <code>open</code> 이 순서대로 읽는 block 이다. root 와 foo 의 data 는 <strong>이름을 찾는 목록</strong>이다. bar 의 data 는 <strong>아직 읽지 않는다</strong>.</p>
+<p>root 는 경로 <code>/</code> 의 시작 directory 다. I/O 는 disk block 을 읽거나 쓰는 작업이다. fd(file descriptor) 는 프로세스가 열린 file 을 가리킬 때 쓰는 번호다.
+current offset 은 다음에 읽을 byte 의 file 내 위치다.</p>
+<table>
+<thead>
+<tr>
+<th>공통 계산 가정</th>
+<th>이 페이지의 약속</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>초기 상태</td>
+<td>mount 완료, superblock 만 메모리에 있음. inode · directory · file data cache 는 비어 있음</td>
+</tr>
+<tr>
+<td>세는 대상</td>
+<td>disk block 하나의 read 또는 write 를 1 I/O 로 센다. 메모리 조회 · fd 할당은 세지 않음</td>
+</tr>
+<tr>
+<td>경로</td>
+<td><code>/foo/bar</code>, root inode 번호 2, foo 는 directory, bar 는 기존 regular file</td>
+</tr>
+<tr>
+<td>block</td>
+<td>4 KB. root 와 foo 의 이름 검색은 각각 data block 하나로 끝남. bar 의 pointer 는 direct</td>
+</tr>
+<tr>
+<td>무캐시 모델</td>
+<td>호출 사이에 block cache 를 이용하지 않고 inode 도 다시 읽음. 각 read 뒤 atime 을 즉시 disk 에 씀</td>
+</tr>
+<tr>
+<td>제외</td>
+<td>권한 오류 · symbolic link · read-ahead · journal · I/O 병합 없음. read 는 매번 새 data block 하나를 읽음</td>
+</tr>
+</tbody>
+</table>
+<p>inode 여러 개가 같은 inode-table block 에 있어도 이 모델에서는 재사용하지 않는다.</p>
+<h2 id="어떻게-동작하나-open-read-close">어떻게 동작하나: open → read → close</h2>
+<div class="step" id="step-1" data-panel-fig="rdp-main" data-panel-scene="1"><div class="num">1</div><div class="st">open은 root부터 이름을 해석한다</div><ul>
+<li>그림에서 root inode → root data 를 읽는다. 미리 아는 root inode 번호는 2 다.</li>
+<li>root data 의 <code>foo</code> 항목에서 번호를 얻어 foo inode 를 읽는다.</li>
+<li>foo data 의 <code>bar</code> 항목에서 번호를 얻어 bar inode 를 읽는다.</li>
+<li>이 open 은 5 reads 다. 권한을 확인하고 fd 를 돌려준다. fd 는 열린 file 을 가리키는 메모리의 번호다.</li>
+<li>bar data 는 아직 읽지 않는다. directory 통과 권한도 모두 허용된다고 가정한다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="rdp-main" data-panel-scene="2"><div class="num">2</div><div class="st">첫 read는 bar data[0]과 atime을 처리한다</div><ul>
+<li>그림에서 bar inode 를 다시 읽고, offset 0 의 <code>data[0]</code> 을 읽는다.</li>
+<li>atime 은 마지막 접근 시각이다. 이 모델에서는 atime 을 바꾼 inode 를 즉시 쓴다.</li>
+<li>4 KB 를 읽으면 메모리의 current offset 은 <code>0 B + 4096 B = 4096 B</code> 가 된다.</li>
+<li>offset 을 옮기는 일은 disk I/O 가 아니다. 이 read 의 비용은 2 reads + 1 write 다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="rdp-main" data-panel-scene="3"><div class="num">3</div><div class="st">다음 read는 경로를 다시 걷지 않는다</div><ul>
+<li>fd 가 이미 bar 를 가리킨다. root 와 foo 를 다시 찾지 않는다.</li>
+<li>둘째 read 는 inode read → data[1] read → inode write 다.</li>
+<li>둘째 read 뒤 offset 은 <code>4096 B + 4096 B = 8192 B</code> 다.</li>
+<li>셋째 read 는 inode read → data[2] read → inode write 다.</li>
+<li>셋째 read 뒤 offset 은 <code>8192 B + 4096 B = 12288 B</code> 다.</li>
+<li>각 read 는 2 reads + 1 write 다. 새 공간을 할당하지 않으므로 bitmap 접근은 없다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="rdp-main" data-panel-scene="4"><div class="num">4</div><div class="st">close는 descriptor를 놓는다</div><ul>
+<li>그림의 close 는 fd 를 해제한다. 이 read-only 모델의 추가 I/O 는 0회다.</li>
+<li>앞선 read 마다 atime 을 이미 기록했다는 조건이다.</li>
+<li>close 는 아직 disk 에 쓰지 않은 변경을 모두 반영한다고 보장하지 않는다. 영속성은 crash 뒤에도 내용이 남는 성질이다.</li>
+</ul>
+</div>
+<h2 id="손으로-해-보기-메모리-동작과-disk-동작을-나눈다">손으로 해 보기: 메모리 동작과 disk 동작을 나눈다</h2>
+<div class="card" id="card-rdp-io"><div class="head">절차 카드 · 읽기 I/O 추적</div><p><strong>먼저 확인</strong> cache 재사용 여부와 atime 기록 여부를 적는다. block 하나의 read/write 를 1 I/O 로 센다.</p>
+<ol>
+<li>절대 경로의 root inode read 부터 쓴다.</li>
+<li>각 directory 에서 <code>data read → 다음 inode read</code> 를 쓴다. 실제 검색한 data block 수만 센다.</li>
+<li>최종 file inode 를 읽었으면 open 을 마친다. fd 할당은 메모리 동작이다.</li>
+<li>각 read 에 필요한 inode · 간접 block · data read 를 적는다. 이 예제는 direct pointer 라 간접 block 이 없다.</li>
+<li>atime 을 즉시 기록하는 모델이면 inode write 를 더한다. offset 이동에는 더하지 않는다.</li>
+<li>read 수와 write 수를 따로 합한 뒤 전체 I/O 수를 구한다.</li>
+</ol>
+<p><strong>함정</strong> 경로를 다시 걷는 것은 매 read 가 아니라 open 때다. 읽기만 하는 경로에는 allocation bitmap 을 넣지 않는다.</p>
+</div>
+<h3 id="풀이-예제-open-뒤-세-block-읽기">풀이 예제: open 뒤 세 block 읽기</h3>
+<p>cache 를 재사용하지 않는다. read 마다 4 KB 를 반환하고 atime 을 즉시 쓴다.
+R 은 disk block read, W 는 disk block write 다.</p>
+<pre><code class="language-text">open = root inode → root data → foo inode → foo data → bar inode; offset 0 B
+첫 read = inode R → data[0] R → inode W; offset 4096 B
+둘째 read = inode R → data[1] R → inode W; offset 8192 B
+셋째 read = inode R → data[2] R → inode W; offset 12288 B
+close = fd 해제; 추가 I/O 0회
+세 read 의 disk read = 3 × 2회 = 6회
+전체 disk read = 5회 + 6회 = 11회
+전체 disk write = 3 × 1회 = 3회
+전체 I/O = 11회 + 3회 = 14회
+읽은 크기 = 3 × 4 KB = 12 KB
+마지막 offset = 12 × 1024 B = 12288 B
+</code></pre>
+<p><strong>답</strong> disk read = 11회, disk write = 3회, 합계 = 14회, offset = 12288 B</p>
+<p>흔한 실수는 read 때마다 경로를 다시 탐색하거나 offset 갱신에 disk write 를 더하는 것이다.</p>
+<div class="predict" data-calc="1" id="predict-rdp-x" data-predict="rdp-x" data-panel-fig="rdp-x" data-panel-scene="q1"><div class="intro"><p>cache 재사용 없이 atime 을 즉시 기록한다. open 의 read 수, read 호출 안의 read/write 수, 전체 I/O 를 차례로 센다. 처음에는 superblock 만 메모리에 있다.</p>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 3쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="rdp-core" data-panel-scene="0"></div>
+<section class="slide" id="p19"><div class="sh"><span class="pg">p.19</span>Access Paths: Reading a File From Disk</div><ul>
+<li>root inode 2 → root data → foo inode → foo data → bar inode 순서로 읽는다.</li>
+<li>권한을 확인하고 fd 를 돌려준다. bar 내용은 뒤의 read 에서 읽는다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L20-19.webp" alt="20강 p.19"></details></section>
+<section class="slide" id="p20"><div class="sh"><span class="pg">p.20</span>read와 close의 동작</div><ul>
+<li>read 는 inode 로 data 위치를 찾는다. atime 은 inode 의 시각 정보다.</li>
+<li>current offset 은 메모리에 있다. 이 read-only 예제의 close 는 추가 disk I/O 가 없다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L20-20.webp" alt="20강 p.20"></details></section>
+<section class="slide" id="p21"><div class="sh"><span class="pg">p.21</span>File Read Timeline</div><ul>
+<li>시간은 아래로 흐른다. open 은 5 reads, 각 read 는 inode read · data read · atime inode write 다.</li>
+<li>bitmap 열은 비어 있다. 기존 file 을 읽을 때 새 공간은 필요 없다.</li>
+<li>호출 사이에 cache 를 재사용하지 않는 비용 모델이다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L20-21.webp" alt="20강 p.21"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li>open 은 이름을 찾는 directory data 를 읽는다. file 내용인 bar data 는 read 때 읽는다.</li>
+<li>atime 쓰기를 포함할지 먼저 확인한다. offset 갱신은 메모리에서 한다.</li>
+<li>이 모델은 inode 도 다시 읽는다. cache 조건이 바뀌면 실제 disk read 수가 달라진다.</li>
+<li>절대 경로는 root 에서 시작한다. 상대 경로는 working directory 에서 시작한다.</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
+<li>ORDER: open 에서 읽는 다섯 block 을 시간순으로 놓는다.</li>
+<li>TRACE: cache · atime 조건을 주고 open 과 여러 read 의 read/write 수를 따로 묻는다.</li>
+<li>MC: bitmap 열이 비어 있는 이유, offset 갱신이 disk I/O 인지 묻는다.</li>
+</ul>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Use the uncached model on p.21. Only the superblock is initially resident. Opening <code>/foo/bar</code> reads one data block per directory and uses direct pointers. Each read call below fetches one new 4-KiB block, rereads the file inode, and immediately writes the updated atime. The process calls open, read, read, and close. Find (a) disk reads, (b) disk writes, and (c) total block I/Os. Count neither fd allocation nor offset updates as disk I/O.</p>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 9회 (b) 2회 (c) 11회</p>
+<pre><code class="language-text">두 read 의 disk read = 2 × 2회 = 4회
+전체 disk read = 5회 + 4회 = 9회
+전체 disk write = 2 × 1회 = 2회
+전체 I/O = 9회 + 2회 = 11회
+close 의 추가 I/O = 0회
+</code></pre>
+<p>흔한 실수는 read 의 atime inode write 를 빠뜨리는 것이다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>ORDER</b>순서 쓰기</div><p><strong>Q2.</strong> Put the blocks in the order read by <code>open(&quot;/foo/bar&quot;, O_RDONLY)</code>. Assume one data block per directory and a cold cache.</p>
+<ul>
+<li>A: foo data</li>
+<li>B: root inode</li>
+<li>C: bar inode</li>
+<li>D: root data</li>
+<li>E: foo inode</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> B → D → E → A → C</p>
+<pre><code class="language-text">B = root inode read; root data pointer 를 얻음
+D = root data read; foo inode 번호를 얻음
+E = foo inode read; foo data pointer 를 얻음
+A = foo data read; bar inode 번호를 얻음
+C = bar inode read; 권한 확인 후 fd 반환
+</code></pre>
+<p>흔한 실수는 inode 를 읽기 전에 그 directory data 를 읽는 것이다.</p>
+</details>
+<h2 id="그런데-남는-문제">그런데 남는 문제</h2>
+<p>새 file 을 만들거나 file 을 늘리면 빈 inode · block 도 할당해야 한다. 읽기에는 없던 bitmap 갱신과 쓰기 비용이 붙는다.</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=20-5" data-tag="20-5">이 주제 문제 풀기<span>5문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="20-5"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../20-fs-implementation/20-4-directory-free.html">← 20-4 directory 구조</a><a data-pager="next" href="../20-fs-implementation/20-6-write-path.html">20-6 쓰기 경로 →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="rdp-main" data-intro-fig="rdp-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/rdp.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

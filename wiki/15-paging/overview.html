@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15강 개요: 같은 크기로 자르고, 변환을 캐시한다 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="15-0" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">15-0 15강 개요</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout nopanel">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details open><summary>15강 Paging</summary><ul><li data-id="15-0" class="active"><a href="../15-paging/overview.html">15강 개요</a><div class="outline"><a href="#앞에서-넘어온-숙제">앞에서 넘어온 숙제</a><a href="#줄거리-한-장으로-보는-15강">줄거리</a><a href="#소주제-한눈에-보기">소주제 한눈에 보기</a><a href="#시험-대비-핵심-요약">시험 대비 핵심 요약</a><a href="#슬라이드-쪽별-커버리지">슬라이드 쪽별 커버리지</a></div></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">15강 Paging</span><span class="dot here" title="15강 개요">15-0</span><a class="dot done" href="../15-paging/15-1-why-paging.html" title="segmentation 의 문제와 paging 의 발상">15-1</a><a class="dot done" href="../15-paging/15-2-vpn-offset.html" title="VA 를 VPN 과 offset 으로 나눈다">15-2</a><a class="dot done" href="../15-paging/15-3-page-table.html" title="page table 은 어디에 두고, 무엇을 담나">15-3</a><a class="dot done" href="../15-paging/15-4-sharing-cow.html" title="page 공유와 copy-on-write">15-4</a><a class="dot done" href="../15-paging/15-5-paging-problems.html" title="paging 의 문제 세 가지">15-5</a><a class="dot done" href="../15-paging/15-6-tlb.html" title="TLB: 변환을 캐시한다">15-6</a><a class="dot done" href="../15-paging/15-7-tlb-miss.html" title="TLB miss 는 누가 처리하나">15-7</a><a class="dot done" href="../15-paging/15-8-context-switch-asid.html" title="context switch 와 TLB: flush 와 ASID">15-8</a><a class="dot done" href="../15-paging/problems.html" title="15강 문제">15-Q</a><a class="dot done" href="../15-paging/answers.html" title="15강 해설">15-A</a></div><div class="meta"><span>15강 p.1~53</span><span>OSTEP 18 · 19장 (한국어판 21 · 22장)</span><span>약 10분</span></div></div>
+<h1>15강 개요: 같은 크기로 자르고, 변환을 캐시한다</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>가상 주소 공간을 같은 크기의 조각인 page 로 자른다. 물리 메모리도 같은 크기의 칸인 frame 으로 자른다.
+이렇게 하면 빈칸이 흩어져 못 쓰는 external fragmentation 이 없어진다.
+page table 은 page 와 frame 을 잇는 표다. TLB 는 자주 쓰는 변환을 담아 주소 변환을 빠르게 한다.</p>
+</div>
+<h2 id="앞에서-넘어온-숙제">앞에서 넘어온 숙제</h2>
+<p>segmentation 은 크기가 다른 segment 를 쓴다. 빈칸이 흩어지면 새 segment 를 넣기 어렵다.
+paging 은 조각을 같은 크기로 만들어 이 문제를 푼다. 대신 page 안의 낭비, 큰 표, 느린 변환을 다뤄야 한다.</p>
+<h2 id="줄거리-한-장으로-보는-15강">줄거리: 한 장으로 보는 15강</h2>
+<div class="chain"><div class="ch-item"><div class="ch-t"><a href="15-1-why-paging.html">15-1 paging 의 발상</a></div><div class="ch-d">주소 공간을 page, 물리 메모리를 page frame 으로 같은 크기로 자른다</div></div><div class="ch-arrow"><span>주소 하나는 어느 page 의 어디인가?</span></div><div class="ch-item"><div class="ch-t"><a href="15-2-vpn-offset.html">15-2 VPN 과 offset</a></div><div class="ch-d">VA 를 위 비트 VPN 과 아래 비트 offset 으로 나눈다. PA = PFN × page 크기 + offset</div></div><div class="ch-arrow"><span>그 page table 은 어디에 두고, 무엇을 담나?</span></div><div class="ch-item"><div class="ch-t"><a href="15-3-page-table.html">15-3 page table 과 PTE</a></div><div class="ch-d">표가 커서 메모리에 둔다. PTE 는 PFN 과 상태 비트를 담는다</div></div><div class="ch-arrow"><span>두 page table 이 같은 PFN 을 적으면?</span></div><div class="ch-item"><div class="ch-t"><a href="15-4-sharing-cow.html">15-4 공유와 copy-on-write</a></div><div class="ch-d">fork 는 page table 만 만들고, 쓸 때 그 page 만 복사한다</div></div><div class="ch-arrow"><span>paging 은 완벽한가?</span></div><div class="ch-item"><div class="ch-t"><a href="15-5-paging-problems.html">15-5 paging 의 문제 세 가지</a></div><div class="ch-d">internal fragmentation, 메모리를 두 번 읽기, 큰 page table</div></div><div class="ch-arrow"><span>두 번 읽는 것을 어떻게 줄이나?</span></div><div class="ch-item"><div class="ch-t"><a href="15-6-tlb.html">15-6 TLB</a></div><div class="ch-d">자주 쓰는 변환을 MMU 안에 담는다. locality 덕분에 miss 가 드물다</div></div><div class="ch-arrow"><span>miss 는 누가 처리하나?</span></div><div class="ch-item"><div class="ch-t"><a href="15-7-tlb-miss.html">15-7 TLB miss 처리</a></div><div class="ch-d">하드웨어가 page table 을 걷거나, OS 가 trap handler 로 처리한다</div></div><div class="ch-arrow"><span>프로세스가 바뀌면 TLB 는?</span></div><div class="ch-item"><div class="ch-t"><a href="15-8-context-switch-asid.html">15-8 flush 와 ASID</a></div><div class="ch-d">context switch 때 비우거나, 칸에 ASID 를 붙인다</div></div><div class="ch-arrow"><span>page table 자체가 너무 크다</span></div><div class="ch-item"><div class="ch-t"><a href="../16-adv-page-table/overview.html">16강 개요</a></div><div class="ch-d">hybrid · multi-level 구조 등으로 page table 을 줄인다</div></div></div>
+<h2 id="소주제-한눈에-보기">소주제 한눈에 보기</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>소주제</th>
+<th>한 줄 요약</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="15-1-why-paging.html">15-1</a></td>
+<td>segmentation 의 문제와 paging 의 발상</td>
+<td>같은 크기의 page · page frame, 프로세스마다 page table</td>
+</tr>
+<tr>
+<td><a href="15-2-vpn-offset.html">15-2</a></td>
+<td>VA 를 VPN 과 offset 으로 나눈다</td>
+<td>VPN 으로 PFN 을 찾고 offset 은 그대로 붙인다</td>
+</tr>
+<tr>
+<td><a href="15-3-page-table.html">15-3</a></td>
+<td>page table 은 어디에 두고, 무엇을 담나</td>
+<td>큰 표는 메모리에 둔다. 상태 비트로 접근을 판정한다</td>
+</tr>
+<tr>
+<td><a href="15-4-sharing-cow.html">15-4</a></td>
+<td>page 공유와 copy-on-write</td>
+<td>같은 PFN 을 적으면 공유. 쓰는 쪽만 복사본을 받는다</td>
+</tr>
+<tr>
+<td><a href="15-5-paging-problems.html">15-5</a></td>
+<td>paging 의 문제 세 가지</td>
+<td>page 안의 낭비, 추가 메모리 접근, 큰 표</td>
+</tr>
+<tr>
+<td><a href="15-6-tlb.html">15-6</a></td>
+<td>TLB: 변환을 캐시한다</td>
+<td>hit 면 메모리 1번. 배열 예에서 20번 → 13번</td>
+</tr>
+<tr>
+<td><a href="15-7-tlb-miss.html">15-7</a></td>
+<td>TLB miss 는 누가 처리하나</td>
+<td>hardware(PTBR 로 walk) vs software(예외 → OS)</td>
+</tr>
+<tr>
+<td><a href="15-8-context-switch-asid.html">15-8</a></td>
+<td>context switch 와 TLB: flush 와 ASID</td>
+<td>valid bit 를 모두 0 으로, 또는 칸에 ASID</td>
+</tr>
+</tbody>
+</table>
+<p>공부를 마쳤으면 <a href="problems.html">15강 문제</a>를 풀고 <a href="answers.html">해설</a>로 맞춰 본다.</p>
+<h2 id="시험-대비-핵심-요약">시험 대비 핵심 요약</h2>
+<ol>
+<li>paging 은 주소 공간을 page 로, 물리 메모리를 같은 크기의 page frame 으로 자른다. 프로세스마다 page table 을 둔다.</li>
+<li>같은 크기의 빈 frame 이면 어디든 쓴다. external fragmentation 이 없고 heap · stack 의 성장을 미리 가정할 필요도 없다.</li>
+<li>VA 는 위 비트 VPN 과 아래 비트 offset 을 이어 붙인다. page 가 2^n B 이면 offset 은 아래 n 비트다.</li>
+<li>PA = PFN × page 크기 + offset 이다. offset 은 그대로다. 16 B page 의 기본 예에서 VA 21 은 PA 117 로 바뀐다.</li>
+<li>linear page table 은 VPN 으로 찾는 배열이다. 한 항목인 PTE 에서 PFN 을 읽는다.</li>
+<li>32비트 주소 · 4 KB page · 4 B PTE 이면 표는 4 MB 다. 메모리에 두고 PTBR 에 시작 위치를 담는다.</li>
+<li>PTE 의 valid 는 유효 여부, protection 은 권한, present 는 메모리 안에 있는지, dirty 는 수정 여부, reference 는 접근 여부다.</li>
+<li>invalid page 에 접근하면 trap 이다. 권한이 없는 접근은 protection fault 다.</li>
+<li>COW fork 는 처음에 frame 을 공유한다. 공유 page 에 쓸 때 그 page 만 복사하고 쓰는 쪽의 PTE 를 바꾼다.</li>
+<li>code page 는 RE 라서 쓰기를 막는다. 복사 없이 계속 공유할 수 있다.</li>
+<li>paging 에는 page 안의 낭비, 추가 메모리 접근, 큰 표라는 문제가 남는다. 각각 작은 page, TLB, hybrid · multi-level 구조로 줄인다.</li>
+<li>page 를 키우면 표는 작아지지만 page 안의 낭비는 커진다. 같은 32비트 · 4 B PTE 조건에서 16 KB page 이면 표는 1 MB 다.</li>
+<li>TLB 는 MMU 안의 작은 cache 다. 자주 쓰는 VPN → PFN 변환을 담는다.</li>
+<li>TLB hit 이면 PTE 를 메모리에서 읽지 않는다. miss 이면 메모리의 PTE 를 읽어 TLB 에 넣는다.</li>
+<li>4 B 정수 배열 a[10] 이 VA 100 에서 시작하고 page 가 16 B 인 예다. TLB 는 처음에 비어 있고 충분히 크다. 배열을 순서대로 읽으면 miss 3번, hit rate 70% 다. 배열과 PTE 만 세면 접근이 20번에서 13번으로 준다.</li>
+<li>같은 것을 곧 다시 쓰는 temporal locality 와 가까운 주소를 이어 쓰는 spatial locality 덕분에 TLB 가 잘 맞는다.</li>
+<li>fully associative TLB 는 모든 칸을 병렬로 비교한다. 보통 32 · 64 · 128칸이다. VPN · PFN · valid · protection · ASID 등을 담는다.</li>
+<li>hardware-managed 는 하드웨어가 PTBR 로 PTE 를 찾고 TLB 를 채운다. 빠르지만 CPU 설계가 복잡하고 표 형식이 고정된다.</li>
+<li>software-managed 는 예외 뒤 OS 가 특권 명령으로 TLB 를 채운다. 단순하고 유연하지만 trap 처리 비용이 든다.</li>
+<li>context switch 때 flush 로 TLB valid bit 를 모두 0 으로 만들거나, ASID 로 칸의 주인을 구별한다.</li>
+</ol>
+<h2 id="슬라이드-쪽별-커버리지">슬라이드 쪽별 커버리지</h2>
+<p>53쪽의 담당 페이지를 접어서 보여 준다.</p>
+<details class="fold"><summary>슬라이드 쪽마다 어느 페이지가 다루는지 보기</summary><div class="fold-in"><table class="cov"><thead><tr><th>쪽</th><th>다루는 페이지</th><th>쪽별 바로가기</th></tr></thead><tbody><tr><td class="pg">p.1</td><td>이 개요 페이지</td><td class="pgs">p.1</td></tr><tr><td class="pg">p.2~12</td><td><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></td><td class="pgs"><a href="../15-paging/15-1-why-paging.html#p2">p.2</a> <a href="../15-paging/15-1-why-paging.html#p3">p.3</a> <a href="../15-paging/15-1-why-paging.html#p4">p.4</a> <a href="../15-paging/15-1-why-paging.html#p5">p.5</a> <a href="../15-paging/15-1-why-paging.html#p6">p.6</a> <a href="../15-paging/15-1-why-paging.html#p7">p.7</a> <a href="../15-paging/15-1-why-paging.html#p8">p.8</a> <a href="../15-paging/15-1-why-paging.html#p9">p.9</a> <a href="../15-paging/15-1-why-paging.html#p10">p.10</a> <a href="../15-paging/15-1-why-paging.html#p11">p.11</a> <a href="../15-paging/15-1-why-paging.html#p12">p.12</a></td></tr><tr><td class="pg">p.13~18</td><td><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></td><td class="pgs"><a href="../15-paging/15-2-vpn-offset.html#p13">p.13</a> <a href="../15-paging/15-2-vpn-offset.html#p14">p.14</a> <a href="../15-paging/15-2-vpn-offset.html#p15">p.15</a> <a href="../15-paging/15-2-vpn-offset.html#p16">p.16</a> <a href="../15-paging/15-2-vpn-offset.html#p17">p.17</a> <a href="../15-paging/15-2-vpn-offset.html#p18">p.18</a></td></tr><tr><td class="pg">p.19~22</td><td><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></td><td class="pgs"><a href="../15-paging/15-3-page-table.html#p19">p.19</a> <a href="../15-paging/15-3-page-table.html#p20">p.20</a> <a href="../15-paging/15-3-page-table.html#p21">p.21</a> <a href="../15-paging/15-3-page-table.html#p22">p.22</a></td></tr><tr><td class="pg">p.23~25</td><td><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></td><td class="pgs"><a href="../15-paging/15-4-sharing-cow.html#p23">p.23</a> <a href="../15-paging/15-4-sharing-cow.html#p24">p.24</a> <a href="../15-paging/15-4-sharing-cow.html#p25">p.25</a></td></tr><tr><td class="pg">p.26~30</td><td><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></td><td class="pgs"><a href="../15-paging/15-5-paging-problems.html#p26">p.26</a> <a href="../15-paging/15-5-paging-problems.html#p27">p.27</a> <a href="../15-paging/15-5-paging-problems.html#p28">p.28</a> <a href="../15-paging/15-5-paging-problems.html#p29">p.29</a> <a href="../15-paging/15-5-paging-problems.html#p30">p.30</a></td></tr><tr><td class="pg">p.31~38</td><td><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></td><td class="pgs"><a href="../15-paging/15-6-tlb.html#p31">p.31</a> <a href="../15-paging/15-6-tlb.html#p32">p.32</a> <a href="../15-paging/15-6-tlb.html#p33">p.33</a> <a href="../15-paging/15-6-tlb.html#p34">p.34</a> <a href="../15-paging/15-6-tlb.html#p35">p.35</a> <a href="../15-paging/15-6-tlb.html#p36">p.36</a> <a href="../15-paging/15-6-tlb.html#p37">p.37</a> <a href="../15-paging/15-6-tlb.html#p38">p.38</a></td></tr><tr><td class="pg">p.39~44</td><td><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></td><td class="pgs"><a href="../15-paging/15-7-tlb-miss.html#p39">p.39</a> <a href="../15-paging/15-7-tlb-miss.html#p40">p.40</a> <a href="../15-paging/15-7-tlb-miss.html#p41">p.41</a> <a href="../15-paging/15-7-tlb-miss.html#p42">p.42</a> <a href="../15-paging/15-7-tlb-miss.html#p43">p.43</a> <a href="../15-paging/15-7-tlb-miss.html#p44">p.44</a></td></tr><tr><td class="pg">p.45~51</td><td><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></td><td class="pgs"><a href="../15-paging/15-8-context-switch-asid.html#p45">p.45</a> <a href="../15-paging/15-8-context-switch-asid.html#p46">p.46</a> <a href="../15-paging/15-8-context-switch-asid.html#p47">p.47</a> <a href="../15-paging/15-8-context-switch-asid.html#p48">p.48</a> <a href="../15-paging/15-8-context-switch-asid.html#p49">p.49</a> <a href="../15-paging/15-8-context-switch-asid.html#p50">p.50</a> <a href="../15-paging/15-8-context-switch-asid.html#p51">p.51</a></td></tr><tr><td class="pg">p.52~53</td><td>이 개요 페이지</td><td class="pgs">p.52 p.53</td></tr></tbody></table></div></details>
+<section class="slide" id="p1"><div class="sh"><span class="pg">p.1</span>15. Paging</div><ul>
+<li>강의 표지다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L15-01.webp" alt="15강 p.1"></details></section>
+<section class="slide" id="p52"><div class="sh"><span class="pg">p.52</span>Reference</div><ul>
+<li>기본 근거는 OSTEP 의 Paging: Introduction 과 Paging: Faster Translations (TLBs)다.</li>
+<li>COW 는 VAX/VMS 장의 설명을 함께 본다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L15-52.webp" alt="15강 p.52"></details></section>
+<section class="slide" id="p53"><div class="sh"><span class="pg">p.53</span>End of Lecture 15</div><ul>
+<li>강의를 마치는 쪽이다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L15-53.webp" alt="15강 p.53"></details></section>
+
+<div class="practice"><a class="pbtn" href="../../index.html#unit=u15" data-unit="u15">15강 레슨으로</a></div>
+<label class="done"><input type="checkbox" data-read="15-0"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../14-segmentation/answers.html">← 14-A 14강 해설</a><a data-pager="next" href="../15-paging/15-1-why-paging.html">15-1 segmentation 의 문제와 paging 의 발상 →</a></div>
+</main>
+
+
+
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

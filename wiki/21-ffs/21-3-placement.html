@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배치 정책: directory 는 나누고 관련 file 은 모은다 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="21-3" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">21-3 배치 정책</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details open><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class="active"><a href="../21-ffs/21-3-placement.html">배치 정책</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림-부모와-같은-group-inode-와-같은-group">핵심 그림</a><a href="#어떻게-동작하나">어떻게 동작하나</a><a href="#손으로-해-보기-directory-결정과-file-결정을-분기한다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">21강 Fast File System</span><a class="dot done" href="../21-ffs/overview.html" title="21강 개요">21-0</a><a class="dot done" href="../21-ffs/21-1-old-fs.html" title="old Unix file system 의 문제">21-1</a><a class="dot done" href="../21-ffs/21-2-cylinder-group.html" title="cylinder group">21-2</a><span class="dot here" title="배치 정책">21-3</span><a class="dot done" href="../21-ffs/21-4-locality.html" title="file locality 측정">21-4</a><a class="dot done" href="../21-ffs/21-5-large-file.html" title="large-file exception">21-5</a><a class="dot done" href="../21-ffs/21-6-ssd-extent.html" title="SSD 와 ext4 extent">21-6</a><a class="dot done" href="../21-ffs/21-7-prealloc-delayed.html" title="preallocation 과 delayed allocation">21-7</a><a class="dot done" href="../21-ffs/problems.html" title="21강 문제">21-Q</a><a class="dot done" href="../21-ffs/answers.html" title="21강 해설">21-A</a></div><div class="meta"><span>21강 p.9~12</span><span>OSTEP 41.4절 (한국어판 44.4절)</span><span>약 13분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-2-path-tree.html">19-2 directory 계층과 경로</a> · <a href="../21-ffs/21-2-cylinder-group.html">21-2 cylinder group 의 구성</a></div></div>
+<h1>배치 정책: directory 는 나누고 관련 file 은 모은다</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>새 directory 는 분산하고, 같은 directory 의 일반 file 은 모은다. 공간이 충분하면 file 의 inode 와 data 를 부모 directory 의 group 에 함께 둔다.</p>
+</div>
+<h2 id="왜-필요한가">왜 필요한가</h2>
+<p><code>/a/c</code>, <code>/a/d</code>, <code>/a/e</code> 를 각각 다른 group 에 두면 연달아 읽을 때 멀리 이동한다.
+<span class="term" data-term="name-based locality" tabindex="0">name-based locality</span> 는 경로 이름이 가까운 file 을 잇달아 접근하는 경향이다.
+같은 directory 라는 관계를 배치의 힌트로 쓴다.
+directory 자체는 분산하고, 그 안의 일반 file 은 모으면 된다.</p>
+<h2 id="핵심-그림-부모와-같은-group-inode-와-같은-group">핵심 그림: 부모와 같은 group, inode 와 같은 group</h2>
+<p>그림은 <code>/a/c</code> 를 만드는 보통 경우다.</p>
+<table>
+<thead>
+<tr>
+<th>관계</th>
+<th>배치 원칙</th>
+<th>줄이려는 비용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>file 의 inode ↔ 그 file 의 data</td>
+<td>같은 group</td>
+<td>inode 에서 data 로 가는 긴 seek</td>
+</tr>
+<tr>
+<td>같은 directory 의 일반 file 들</td>
+<td>부모 directory 의 group</td>
+<td>관련 file 사이의 긴 seek</td>
+</tr>
+<tr>
+<td>서로 다른 directory</td>
+<td>directory 수·빈 inode 를 고려해 group 선택</td>
+<td>directory 가 한 곳에만 몰리는 현상</td>
+</tr>
+</tbody>
+</table>
+<p>같은 group 은 서로 가까운 범위라는 뜻이다. file 의 모든 data block 이 반드시 연속한다는 보장은 아니다.</p>
+<h2 id="어떻게-동작하나">어떻게 동작하나</h2>
+<p>각 group 에 inode 10개와 data 10 blocks 가 있다. <code>/</code> 는 G0 에 이미 있다.
+directory 는 inode 1개 · data 1 block, 일반 file 은 inode 1개 · data 2 blocks 를 쓴다.</p>
+<ul>
+<li>새 directory 는 공간이 충분한 후보에서 <strong>directory 수 최소 → 빈 inode 수 최대 → group 번호 최소</strong> 순서로 고른다.</li>
+<li>이 정확한 우선순위와 낮은 빈 번호부터 쓰는 규칙은 손 추적용 가정이다. 슬라이드는 앞의 두 기준만 제시한다.</li>
+<li>일반 file 은 부모 group 에 공간이 충분하다고 가정한다. 이 추적은 배치와 자원 수만 센다.</li>
+</ul>
+<div class="step" id="step-1" data-panel-fig="cgp-main" data-panel-scene="1"><div class="num">1</div><div class="st">directory 는 한 group 에 몰지 않는다</div><ul>
+<li>그림에서 <code>/</code> 가 있는 G0 의 directory 수는 1 이다. 나머지는 0 이다.</li>
+<li><code>/a</code> 는 동률 후보 중 번호가 작은 G1 에 놓는다.</li>
+<li><code>/b</code> 는 아직 directory 가 없는 G2 에 놓는다.</li>
+<li>새 directory 마다 inode 1개와 data 1 block 을 쓴다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="cgp-main" data-panel-scene="2"><div class="num">2</div><div class="st">file 의 inode 와 data 를 부모 근처에 둔다</div><ul>
+<li><code>/a/c</code> 의 부모 <code>/a</code> 는 G1 에 있다. c 의 inode 와 data 도 G1 에 둔다.</li>
+<li>inode 행은 <code>ac--------</code>, data 행은 <code>acc-------</code> 가 된다.</li>
+<li>data 행의 <code>cc</code> 는 c 가 쓰는 2 blocks 다. inode 는 1개다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="cgp-main" data-panel-scene="3"><div class="num">3</div><div class="st">같은 directory 의 나머지 file 도 모은다</div><ul>
+<li><code>/a/d</code>, <code>/a/e</code> 도 G1 에 둔다. c · d · e 가 모인다.</li>
+<li>G1 은 inode 4개와 data 7 blocks 를 쓴다.</li>
+<li><code>/b/f</code> 는 부모 b 의 G2 에 둔다.</li>
+<li>G2 는 inode 2개와 data 3 blocks 를 쓴다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="cgp-main" data-panel-scene="4"><div class="num">4</div><div class="st">inode 만 고르게 흩으면 name-based locality 를 잃는다</div><ul>
+<li>대조 그림은 <code>/</code>, a, b, c, d, e, f 를 G0~G6 에 하나씩 둔다.</li>
+<li>각 file 의 data 는 자기 inode 근처에 있다.</li>
+<li>하지만 c · d · e 는 G3 · G4 · G5 로 흩어져 3개 group 을 오간다.</li>
+<li>같은 directory 의 file 을 모으는 이점을 잃는다.</li>
+</ul>
+</div>
+<h2 id="손으로-해-보기-directory-결정과-file-결정을-분기한다">손으로 해 보기: directory 결정과 file 결정을 분기한다</h2>
+<div class="card" id="card-cgp-place"><div class="head">절차 카드 · group 선택</div><p><strong>입력</strong> 각 group 의 directory 수 D, 빈 inode 수 I, 빈 data block 수 B, 부모 directory 의 group, 새 대상의 종류와 data 요구량. cache 나 I/O 비용 대신 배치 결과만 센다.</p>
+<ol>
+<li>directory 인가 일반 file 인가를 먼저 가른다. 둘 다 inode 는 하나 필요하다.</li>
+<li>directory 면 요구 공간이 있는 group 들을 후보로 삼는다. 이 연습 규칙은 D 최소 → I 최대 → group 번호 최소 순서다.</li>
+<li>일반 file 이면 부모 directory 의 group 을 고른다. 이 페이지의 일반 file 추적은 거기에 공간이 충분한 입력만 준다.</li>
+<li>선택한 group 의 빈 inode 를 하나 사용한다. I 를 1 줄인다.</li>
+<li>그 group 에 data 요구량만큼을 할당한다. B 를 그 수만큼 줄인다.</li>
+<li>새 directory 면 D 를 1 늘린다. 일반 file 이면 D 는 바뀌지 않는다.</li>
+<li>다음 대상은 <strong>갱신한 상태</strong>에서 처리한다. directory 수를 file 개수와 혼동하지 않는다.</li>
+</ol>
+</div>
+<h3 id="풀이-예제-만들-때마다-남은-자원을-갱신한다">풀이 예제: 만들 때마다 남은 자원을 갱신한다</h3>
+<p>상태는 <code>(directory 수, 빈 inode 수, 빈 data block 수)</code> 순서다.
+<code>/</code> 만 있는 초기 상태에서 시작한다.</p>
+<pre><code class="language-text">초기 G0 = (1, 9, 9), G1 = (0, 10, 10), G2 = (0, 10, 10)
+/a 생성 = G1 선택, G1 이 (1, 9, 9) 로 바뀜
+/b 생성 = G2 선택, G2 가 (1, 9, 9) 로 바뀜
+/a/c 생성 = 부모의 G1 선택, G1 이 (1, 8, 7) 로 바뀜
+/a/d 생성 = 부모의 G1 선택, G1 이 (1, 7, 5) 로 바뀜
+/a/e 생성 = 부모의 G1 선택, G1 이 (1, 6, 3) 로 바뀜
+/b/f 생성 = 부모의 G2 선택, G2 가 (1, 8, 7) 로 바뀜
+</code></pre>
+<p>최종 배치를 문자로 보면 다음과 같다. <code>-</code> 는 빈자리다.</p>
+<table>
+<thead>
+<tr>
+<th>group</th>
+<th>inodes (10 slots)</th>
+<th>data (10 blocks)</th>
+<th>빈 inode</th>
+<th>빈 data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G0</td>
+<td><code>/---------</code></td>
+<td><code>/---------</code></td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr>
+<td>G1</td>
+<td><code>acde------</code></td>
+<td><code>accddee---</code></td>
+<td>6</td>
+<td>3</td>
+</tr>
+<tr>
+<td>G2</td>
+<td><code>bf--------</code></td>
+<td><code>bff-------</code></td>
+<td>8</td>
+<td>7</td>
+</tr>
+<tr>
+<td>G3~</td>
+<td><code>----------</code></td>
+<td><code>----------</code></td>
+<td>10</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>답</strong> (a) /a=G1, /b=G2 (b) c,d,e=G1, f=G2 (c) G1 free inode 6, free data 3 (d) G2 free inode 8, free data 7</p>
+<pre><code class="language-text">G1 file data = 3 files × 2 blocks/file = 6 blocks
+G1 전체 data = 1 + 6 = 7 blocks
+G1 빈 data = 10 − 7 = 3 blocks
+G1 사용 inode = 1 + 3 = 4 inodes
+G1 빈 inode = 10 − 4 = 6 inodes
+G2 전체 data = 1 + 2 = 3 blocks
+G2 빈 data = 10 − 3 = 7 blocks
+G2 빈 inode = 10 − 2 = 8 inodes
+</code></pre>
+<p>c · d · e 는 FFS 배치에서 모두 G1 이다. 대조 배치에서는 G3 · G4 · G5 다.</p>
+<p><strong>답</strong> c · d · e 의 group 수: FFS 1개, 대조 배치 3개</p>
+<p>흔한 실수는 일반 file 을 만들 때 directory 수도 늘리는 것이다. 늘어나는 것은 사용 inode 와 data 다.</p>
+<div class="predict" data-calc="1" id="predict-cgp-x" data-predict="cgp-x" data-panel-fig="cgp-x" data-panel-scene="q1"><div class="intro"><p>위와 같은 초기 상태에서 <code>/a</code>, <code>/b</code>, c, d, e, f 순서로 추적한다. group 답은 <code>G</code> 와 번호를 붙여 적는다. e 를 만들 때는 할당 후 G1 의 빈 data 수를 묻는다.</p>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 4쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="cgp-core" data-panel-scene="0"></div>
+<section class="slide" id="p9"><div class="sh"><span class="pg">p.9</span>How To Allocate Files and Directories?</div><ul>
+<li>directory 는 directory 가 적고 빈 inode 가 많은 group 을 찾는다.</li>
+<li>보통 file 은 부모 directory 의 group 에 inode 와 data 를 둔다.</li>
+<li>이 페이지의 이름과 추적은 p.10 의 구체 배치를 따른다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-09.webp" alt="21강 p.9"></details></section>
+<section class="slide" id="p10"><div class="sh"><span class="pg">p.10</span>Allocation example</div><ul>
+<li>각 group 은 inode 10개 · data 10 blocks 인 작은 교육용 모형이다.</li>
+<li>directory 는 data 1 block, 일반 file 은 data 2 blocks 를 쓴다.</li>
+<li><code>acde</code> 는 inode 4개, <code>accddee</code> 는 data 7 blocks 다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-10.webp" alt="21강 p.10"></details></section>
+<section class="slide" id="p11"><div class="sh"><span class="pg">p.11</span>Two positive things</div><ul>
+<li>file 의 data 가 자기 inode 와 가깝다.</li>
+<li>같은 directory 의 file 들도 서로 가깝다. c · d · e 는 모두 G1 이다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-11.webp" alt="21강 p.11"></details></section>
+<section class="slide" id="p12"><div class="sh"><span class="pg">p.12</span>Contrast: spreading inodes</div><ul>
+<li>inode 를 고르게 흩으면 자기 data 와는 가까워도 같은 directory 의 file 들이 멀어진다.</li>
+<li>c · d · e 가 3개 group 에 걸치므로 name-based locality 를 잃는다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-12.webp" alt="21강 p.12"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li>일반 file 의 규칙을 새 directory 에 그대로 적용하지 않는다.</li>
+<li>directory 수를 셀 때 그 안의 일반 file 수를 더하지 않는다.</li>
+<li>inode 한 개와 data block 두 개는 서로 다른 자원이다.</li>
+<li>같은 group 에 둔다고 연속 block 배치까지 보장하지 않는다.</li>
+<li>큰 file 을 무조건 한 group 에 넣지는 않는다. 지금은 공간이 충분한 보통 file 의 규칙이다.</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">교수 강조</span></div><p>관련 file 을 모으는 이점과 group 의 공간 한계를 함께 설명한다. 큰 file 은 뒤에서 배치 예외를 다룬다.</p>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><p>TRACE 는 D · I · B 를 매번 갱신한다. MC 는 자기 inode 와의 근접성과 형제 file 사이의 근접성을 구별한다.</p>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Use this deterministic exercise policy: a new directory chooses an eligible group with the fewest directories, then the most free inodes, then the lowest group number. A directory needs one inode and one data block. A regular file stays in its parent's group and needs one inode and two data blocks. The table includes all current allocations; <code>/a</code> is already in G1. Create directory <code>/new</code>, then regular file <code>/a/x</code>. Report (a) <code>/new</code>'s group, (b) <code>/a/x</code>'s group, and (c) G1's final <code>(directories, free inodes, free data)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>group</th>
+<th>directories</th>
+<th>free inodes</th>
+<th>free data blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G0</td>
+<td>2</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>G1</td>
+<td>1</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>1</td>
+<td>3</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) G1 (b) G1 (c) 2, 2, 2</p>
+<p>G1 · G2 의 directory 수는 1 로 같다. 빈 inode 가 4개인 G1 이 3개인 G2 보다 우선한다.</p>
+<pre><code class="language-text">/new 선택 = G1, 초기 상태 (1, 4, 5)
+/new 뒤 directory 수 = 1 + 1 = 2개
+/new 뒤 빈 inode = 4 − 1 = 3 inodes
+/new 뒤 빈 data = 5 − 1 = 4 blocks
+/a/x 선택 = 부모 /a 의 G1, 현재 상태 (2, 3, 4)
+/a/x 뒤 빈 inode = 3 − 1 = 2 inodes
+/a/x 뒤 빈 data = 4 − 2 = 2 blocks
+최종 G1 = (2, 2, 2)
+</code></pre>
+<p>흔한 실수는 <code>/a/x</code> 를 새 directory 로 처리하는 것이다. 일반 file 이므로 directory 수는 2개로 유지한다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><p><strong>Q2.</strong> In a contrast layout, <code>/a/c</code>, <code>/a/d</code>, and <code>/a/e</code> occupy G3, G4, and G5, respectively. Each file's data is in the same group as its own inode. Which locality benefit is lost?</p>
+<ul>
+<li>① Proximity between each file's inode and its own data.</li>
+<li>② Proximity among files in the same directory.</li>
+<li>③ The existence of a superblock copy.</li>
+<li>④ The ability to represent directory entries.</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> ②</p>
+<p>각 file 의 inode 와 data 는 가깝다. 하지만 같은 directory 의 c · d · e 는 서로 멀다.
+흔한 실수는 이 두 종류의 근접성을 하나로 보는 것이다.</p>
+</details>
+<h2 id="그런데-남는-문제">그런데 남는 문제</h2>
+<p>이 정책이 효과를 내려면 같은 directory 의 file 을 실제로 잇달아 써야 한다. 다음은 접근 기록에서 그 경향을 확인한다.</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=21-3" data-tag="21-3">이 주제 문제 풀기<span>6문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="21-3"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../21-ffs/21-2-cylinder-group.html">← 21-2 cylinder group</a><a data-pager="next" href="../21-ffs/21-4-locality.html">21-4 file locality 측정 →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="cgp-main" data-intro-fig="cgp-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/cgp.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

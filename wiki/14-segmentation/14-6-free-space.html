@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빈 공간 관리: free list, splitting, coalescing, header · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="14-6" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">14-6 빈 공간 관리</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details open><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class="active"><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나-30바이트-heap-과-4-kb-heap-을-따라간다">어떻게 동작하나</a><a href="#코드로-보면-header-와-free-list-node">코드로 보면</a><a href="#손으로-해-보기-malloc-free-를-추적한다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">14강 Segmentation</span><a class="dot done" href="../14-segmentation/overview.html" title="14강 개요">14-0</a><a class="dot done" href="../14-segmentation/14-1-why-segments.html" title="base and bounds 의 낭비를 segment 로 줄인다">14-1</a><a class="dot done" href="../14-segmentation/14-2-segment-translation.html" title="segment 주소 변환: 위 2비트와 offset">14-2</a><a class="dot done" href="../14-segmentation/14-3-stack-segment.html" title="거꾸로 자라는 stack 을 변환한다">14-3</a><a class="dot done" href="../14-segmentation/14-4-sharing-protection.html" title="나눠 쓰고 지킨다: sharing 과 protection">14-4</a><a class="dot done" href="../14-segmentation/14-5-fragmentation.html" title="빈 틈이 생긴다: external fragmentation">14-5</a><span class="dot here" title="빈 공간 관리: free list 와 header">14-6</span><a class="dot done" href="../14-segmentation/14-7-fit-strategies.html" title="어느 빈칸을 줄까: fit 전략">14-7</a><a class="dot done" href="../14-segmentation/problems.html" title="14강 문제">14-Q</a><a class="dot done" href="../14-segmentation/answers.html" title="14강 해설">14-A</a></div><div class="meta"><span>14강 p.18~36</span><span>OSTEP 17장 (한국어판 20장 「빈 공간 관리」)</span><span>약 30분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../14-segmentation/14-5-fragmentation.html">14-5 external fragmentation</a> · <a href="../13-virtual-memory/13-6-os-issues.html">13-6 free list</a></div></div>
+<h1>빈 공간 관리: free list, splitting, coalescing, header</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="free list" tabindex="0">free list</span> 는 빈칸의 위치와 크기를 기록한 목록이다.
+큰 빈칸은 splitting 으로 나눠 주고, 주소가 붙은 빈칸은 coalescing 으로 합친다.
+할당한 칸의 크기는 앞쪽 header 에 적어 둔다.</p>
+</div>
+<h2 id="왜-필요한가">왜 필요한가</h2>
+<p>빈칸이 흩어져 있으면 각 칸의 위치와 크기를 기록해야 한다.
+free list 는 이 기록들을 연결한 목록이다.
+allocator 는 메모리를 나눠 주고 돌려받는 할당기다.
+malloc(N) 은 N B 를 요청하고, free(ptr) 는 ptr 이 가리키는 칸을 돌려준다.
+여기서는 할당한 칸을 옮기지 않고 빈칸을 나누거나 합쳐 관리한다.</p>
+<h2 id="핵심-그림">핵심 그림</h2>
+<p>그림 앞부분은 30 B heap 으로 나누기와 합치기를 보여 준다.
+뒷부분은 4096 B heap 으로 header 를 포함한 계산을 보여 준다.</p>
+<ul>
+<li>splitting 은 큰 빈칸을 나눠 요청만큼 주는 동작이다.</li>
+<li>coalescing 은 <strong>주소가 붙은</strong> 빈칸들을 합치는 동작이다.</li>
+<li>header 는 할당한 칸 앞에 크기를 적어 두는 공간이다.</li>
+<li>node 는 빈칸의 size 와 다음 빈칸을 가리키는 next 를 담는 기록이다.</li>
+</ul>
+<p>이 페이지의 addr 은 heap 시작점에서 떨어진 위치, len 은 빈칸의 크기다.
+(addr, len) 의 두 값은 B 단위다. 4096 B 예에서는 len 에 node 크기를 포함하지 않는다.</p>
+<p>30 B 예의 앞 네 단계에서는 header 를 세지 않는다.
+4096 B 예에서는 header 와 node 를 각각 8 B 로 센다.
+이 크기는 예제의 조건이므로 계산을 시작할 때 확인한다.</p>
+<h2 id="어떻게-동작하나-30바이트-heap-과-4-kb-heap-을-따라간다">어떻게 동작하나: 30바이트 heap 과 4 KB heap 을 따라간다</h2>
+<p>그림의 번호와 아래 단계 번호를 맞춰 읽는다.</p>
+<div class="step" id="step-1" data-panel-fig="fsm-main" data-panel-scene="1"><div class="num">1</div><div class="st">합이 충분해도 이어진 칸이 없으면 실패한다</div><ul>
+<li>그림의 30 B heap 은 0~10 B 와 20~30 B 가 비어 있다.</li>
+<li>합은 20 B 지만 가장 큰 빈칸은 10 B 다.</li>
+<li>이어진 15 B 가 필요하면 할당에 실패한다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="fsm-main" data-panel-scene="2"><div class="num">2</div><div class="st">splitting: 큰 빈칸을 쪼개 준다</div><ul>
+<li>그림의 free list 는 (0, 10) → (20, 10) 이다. 괄호는 (addr, len) 이다.</li>
+<li>malloc(1) 은 addr 20 인 칸의 앞 1 B 를 준다.</li>
+<li>남은 9 B 는 addr 21 부터다. 리스트는 (0, 10) → (21, 9) 가 된다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="fsm-main" data-panel-scene="3"><div class="num">3</div><div class="st">free 로 돌려받은 칸을 리스트에 넣는다</div><ul>
+<li>이 장면은 ② 의 결과를 잇지 않고 처음 배치로 돌아간다.</li>
+<li>그림에서 addr 10 인 10 B 칸을 free 로 돌려받는다.</li>
+<li>맨 앞에 넣으면 리스트는 (10, 10) → (0, 10) → (20, 10) 이다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="fsm-main" data-panel-scene="4"><div class="num">4</div><div class="st">coalescing: 주소가 붙은 빈칸을 합친다</div><ul>
+<li>그림은 주소가 붙은 세 빈칸을 합친다.</li>
+<li>리스트는 (0, 30) 한 칸이 된다. 이제 30 B 요청도 채울 수 있다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="fsm-main" data-panel-scene="5"><div class="num">5</div><div class="st">header: 할당한 칸 앞에 크기를 적는다</div><ul>
+<li>그림에서 free(ptr) 는 포인터만 받는다. 크기는 받지 않는다.</li>
+<li>할당할 때 칸 앞 header 에 size 를 적고, free 는 ptr 에서 header 크기만큼 뒤로 가서 읽는다.</li>
+<li>header 가 8 B 라면 사용자 요청 100 B 에 필요한 공간은 108 B 다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="fsm-main" data-panel-scene="6"><div class="num">6</div><div class="st">free list 를 빈칸 안에 직접 심는다</div><ul>
+<li>그림의 새 heap 은 4096 B 다. 맨 앞 8 B 에 node 를 적는다.</li>
+<li>size 는 node 뒤의 크기이므로 4088 B 다.</li>
+<li>next 는 다음 빈칸의 가상 주소다. 지금은 다음 칸이 없어 NULL 이다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="fsm-main" data-panel-scene="7"><div class="num">7</div><div class="st">malloc(100) 은 108바이트를 떼어 간다</div><ul>
+<li>그림의 malloc(100) 은 사용자 공간 100 B 와 header 8 B 를 가져간다.</li>
+<li>free size 는 108 B 줄어 3980 B 가 된다.</li>
+<li>남은 빈칸의 addr 은 108 B 다.</li>
+</ul>
+</div>
+<div class="step" id="step-8" data-panel-fig="fsm-main" data-panel-scene="8"><div class="num">8</div><div class="st">다 돌려받아도 리스트는 쪼개져 있다</div><ul>
+<li>그림에서 malloc(100) 을 세 번 하면 빈칸은 (324, 3764) 다.</li>
+<li>두 번째 칸을 free 하면 (108, 100) → (324, 3764) 가 된다.</li>
+<li>그 첫 node 의 next 는 가상 주소 16708 이다.</li>
+<li>나머지도 free 하면 (216, 100) → (0, 100) → (108, 100) → (324, 3764) 다. 합치려면 coalescing 이 필요하다.</li>
+</ul>
+</div>
+<h2 id="코드로-보면-header-와-free-list-node">코드로 보면: header 와 free list node</h2>
+<p>header 를 찾는 뺄셈과 초기 size 를 구하는 뺄셈을 구별한다.</p>
+<pre><code class="language-c">typedef struct __header_t {            // 할당한 칸 앞의 header
+    int size;
+    int magic;
+} header_t;
+
+void free(void *ptr) {
+    header_t *hptr = (void *)ptr - sizeof(header_t);
+    assert(hptr-&gt;magic == 1234567);
+    ...
+}
+
+typedef struct __node_t {              // 빈칸 안의 리스트 node
+    int size;
+    struct __node_t *next;
+} node_t;
+
+node_t *head = mmap(NULL, 4096, PROT_READ|PROT_WRITE,
+                    MAP_ANON|MAP_PRIVATE, -1, 0);
+head-&gt;size = 4096 - sizeof(node_t);    // sizeof(node_t) 는 8 → 4088
+head-&gt;next = NULL;
+</code></pre>
+<ul>
+<li><code>ptr − sizeof(header_t)</code>: header 는 돌려준 칸 <strong>바로 앞</strong>에 있다. 그래서 빼서 찾는다.</li>
+<li>magic 1234567 이 맞지 않으면, 이 포인터가 malloc 이 준 것이 아니라고 보고 멈춘다.</li>
+<li>⚠️ 슬라이드의 사소한 오타: p.30 의 <code>} nodet_t;</code> 는 <code>node_t</code>, &quot;built vi mmap()&quot; 은 via, p.29 의 &quot;Increate&quot; 는 Increase 다.</li>
+</ul>
+<h2 id="손으로-해-보기-malloc-free-를-추적한다">손으로 해 보기: malloc · free 를 추적한다</h2>
+<div class="card" id="card-fsm-trace"><div class="head">절차 카드 · malloc · free 추적 (header 포함)</div><p><strong>입력</strong> heap 크기와 시작 주소, header 와 node 크기 h, malloc · free 순서</p>
+<p>이 예에서는 header 와 node 의 크기가 같다. 계산은 B 로 맞춘다.
+malloc 은 빈칸의 작은 주소 쪽에서 할당하고, 남은 곳에 node 를 둘 공간이 있다고 가정한다.
+free 는 돌려받은 칸을 리스트 맨 앞에 넣는다. 다른 allocator 는 다른 규칙을 쓸 수 있다.</p>
+<ol>
+<li>처음 free addr 은 0, free size 는 heap 크기 − h 다.</li>
+<li>malloc(N) 이 가져갈 전체 크기 N + h 를 구한다.</li>
+<li>free addr 에 N + h 를 더하고 free size 에서 N + h 를 뺀다.</li>
+<li>사용자 ptr 은 할당한 칸의 시작 가상 주소 + h 다.</li>
+<li>free(ptr) 는 그 칸을 리스트 맨 앞에 넣는다. node 의 size 는 사용자 크기 N 이다.</li>
+<li>next 는 heap 시작 주소 + 다음 빈칸의 addr 로 구한다.</li>
+<li>모든 칸을 돌려받고 coalescing 하면 size 는 heap 크기 − h 다.</li>
+</ol>
+<p><strong>출력</strong> 각 시점의 addr · size · 리스트 · 포인터 주소</p>
+<p>addr 은 heap 안의 위치이고 next 는 가상 주소다.</p>
+</div>
+<h3 id="풀이-예제-malloc100-세-번과-free">풀이 예제 · malloc(100) 세 번과 free</h3>
+<p>heap 시작 주소는 16 KB 다. (addr, size) 의 두 값은 B 로 적는다.
+각 malloc 은 남아 있는 빈칸의 앞에서 가져간다.
+1 KB 는 2^10 B 이고 16 은 2^4 이다.
+지수 합은 14 다. 따라서 16 KB = 2^14 B 다.</p>
+<pre><code class="language-text">heap 크기 = 4 KB = 4096 B
+초기 free size = 4096 B − 8 B = 4088 B
+한 번 가져갈 크기 = 100 B + 8 B = 108 B
+첫 malloc 뒤 addr = 0 B + 108 B = 108 B
+첫 malloc 뒤 size = 4088 B − 108 B = 3980 B
+둘째 malloc 뒤 addr = 108 B + 108 B = 216 B
+둘째 malloc 뒤 size = 3980 B − 108 B = 3872 B
+셋째 malloc 뒤 addr = 216 B + 108 B = 324 B
+셋째 malloc 뒤 size = 3872 B − 108 B = 3764 B
+둘째 칸 free 뒤 리스트 = (108, 100) → (324, 3764)
+heap 시작 주소 = 16 KB = 2^14 B = 16384 B
+돌려받은 node 의 next = 16384 B + 324 B = 16708 B
+첫째 칸 free 뒤 리스트 = (0, 100) → (108, 100) → (324, 3764)
+셋째 칸 free 뒤 리스트 = (216, 100) → (0, 100) → (108, 100) → (324, 3764)
+모두 coalescing 한 size = 4096 B − 8 B = 4088 B
+</code></pre>
+<p>흔한 실수는 next 에 addr 324 를 쓰는 것이다. next 에는 heap 시작 주소를 더한 가상 주소를 쓴다.</p>
+<h3 id="예측하며-따라-하기">예측하며 따라 하기</h3>
+<div class="predict" data-calc="1" id="predict-fsm-x" data-predict="fsm-x" data-panel-fig="fsm-x" data-panel-scene="q1"><div class="intro"><ul>
+<li>heap 시작 가상 주소는 16 KB (16384 B) 다. node 와 header 는 각각 8 B 다.</li>
+<li>값은 10진수로 적는다. 그림이 지금 단계를 보여 준다.</li>
+</ul>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 19쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="fsm-core" data-panel-scene="0"></div>
+<section class="slide" id="p18"><div class="sh"><span class="pg">p.18</span>Free-space Management</div><p>빈 공간 관리를 시작하는 표지다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-18.webp" alt="14강 p.18"></details></section>
+<section class="slide" id="p19"><div class="sh"><span class="pg">p.19</span>Free-space Management</div><p>크기가 다른 단위들을 관리하면 빈칸이 작은 조각으로 흩어진다.
+segmentation 을 쓰는 OS 와 malloc · free 라이브러리에서 생기는 문제다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-19.webp" alt="14강 p.19"></details></section>
+<section class="slide" id="p20"><div class="sh"><span class="pg">p.20</span>External Fragmentation</div><p>30 B heap 의 빈칸은 10 B 씩 두 개다.
+합이 20 B 여도 이어진 15 B 가 없어 요청이 실패한다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-20.webp" alt="14강 p.20"></details></section>
+<section class="slide" id="p21"><div class="sh"><span class="pg">p.21</span>Low-level Mechanisms</div><p>이 예는 malloc · free 를 쓰고, 할당한 칸을 옮기지 않으며, 이어진 공간을 준다.
+여기서는 heap 전체 크기가 고정이라고 가정한다.
+실제로는 sbrk 같은 시스템 콜로 heap 을 늘릴 수 있다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-21.webp" alt="14강 p.21"></details></section>
+<section class="slide" id="p22"><div class="sh"><span class="pg">p.22</span>Splitting</div><p>splitting 은 요청보다 큰 빈칸을 둘로 나눈다.
+이 예처럼 header 를 무시할 때 크기가 딱 맞으면 빈칸 전체를 주면 된다.
+처음 리스트는 (addr 0, len 10) → (addr 20, len 10) 이다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-22.webp" alt="14강 p.22"></details></section>
+<section class="slide" id="p23"><div class="sh"><span class="pg">p.23</span>Splitting (Cont.)</div><p>malloc(1) 은 addr 20 의 칸에서 1 B 를 준다.
+리스트에는 (0, 10) → (21, 9) 가 남는다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-23.webp" alt="14강 p.23"></details></section>
+<section class="slide" id="p24"><div class="sh"><span class="pg">p.24</span>Coalescing</div><p>addr 10 인 칸을 돌려받으면 리스트는 (10, 10) → (0, 10) → (20, 10) 이다.
+⚠️ p.24 의 free(10) 은 크기 10 이 아니라 주소 10 을 받는다는 뜻이다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-24.webp" alt="14강 p.24"></details></section>
+<section class="slide" id="p25"><div class="sh"><span class="pg">p.25</span>Coalescing (Cont.)</div><p>coalescing 은 주소가 붙은 빈칸을 합친다.
+세 빈칸을 합치면 (addr 0, len 30) 한 칸이 된다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-25.webp" alt="14강 p.25"></details></section>
+<section class="slide" id="p26"><div class="sh"><span class="pg">p.26</span>Tracking The Size of Allocated Regions</div><p>free(ptr) 는 크기를 받지 않는다.
+allocator 는 칸 앞 header 에 저장한 크기를 읽는다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-26.webp" alt="14강 p.26"></details></section>
+<section class="slide" id="p27"><div class="sh"><span class="pg">p.27</span>Header of Allocated Memory Chunk</div><p>예제의 header 는 size 와 검사용 magic 을 담는다.
+사용자 크기는 20 B, magic 은 1234567 이다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-27.webp" alt="14강 p.27"></details></section>
+<section class="slide" id="p28"><div class="sh"><span class="pg">p.28</span>Header of Allocated Memory Chunk (Cont.)</div><p>N B 요청에는 header 크기까지 더한 빈칸이 필요하다.
+free 는 ptr 에서 sizeof(header_t) 만큼 빼서 header 를 찾는다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-28.webp" alt="14강 p.28"></details></section>
+<section class="slide" id="p29"><div class="sh"><span class="pg">p.29</span>Embedding A Free List</div><p>free list 의 node 는 빈칸 안에 직접 둔다.
+mmap 으로 heap 을 받고, 빈칸 하나로 리스트를 시작한다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-29.webp" alt="14강 p.29"></details></section>
+<section class="slide" id="p30"><div class="sh"><span class="pg">p.30</span>Embedding A Free List (Cont.)</div><p>node 는 size 와 next 를 담으며 이 예에서는 8 B 다.
+4096 B heap 의 초기 size 는 4088 B, next 는 NULL 이다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-30.webp" alt="14강 p.30"></details></section>
+<section class="slide" id="p31"><div class="sh"><span class="pg">p.31</span>A Heap With One Free Chunk</div><p>heap 은 가상 주소 16 KB 에서 시작한다.
+처음 리스트는 (addr 0, len 4088) 한 칸이다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-31.webp" alt="14강 p.31"></details></section>
+<section class="slide" id="p32"><div class="sh"><span class="pg">p.32</span>Embedding A Free List: Allocation</div><p>malloc(100) 이 오면 충분한 빈칸을 찾는다.
+요청과 header 만큼 떼어 주고 나머지는 free list 에 남긴다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-32.webp" alt="14강 p.32"></details></section>
+<section class="slide" id="p33"><div class="sh"><span class="pg">p.33</span>Embedding A Free List: Allocation (Cont.)</div><p>malloc(100) 은 108 B 를 가져간다.
+남은 빈칸은 addr 108, size 3980 B 다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-33.webp" alt="14강 p.33"></details></section>
+<section class="slide" id="p34"><div class="sh"><span class="pg">p.34</span>Free Space With Chunks Allocated</div><p>malloc(100) 을 세 번 한 뒤 빈칸은 addr 324, size 3764 B 다.
+두 번째 칸을 sptr 이 가리킨다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-34.webp" alt="14강 p.34"></details></section>
+<section class="slide" id="p35"><div class="sh"><span class="pg">p.35</span>Free Space with free()</div><p>free(sptr) 뒤 리스트는 (108, 100) → (324, 3764) 다.
+첫 node 의 next 는 다음 칸의 가상 주소 16708 이다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-35.webp" alt="14강 p.35"></details></section>
+<section class="slide" id="p36"><div class="sh"><span class="pg">p.36</span>Free Space With Freed Chunks</div><p>모두 free 한 뒤 리스트는 (216, 100) → (0, 100) → (108, 100) → (324, 3764) 다.
+주소가 이어진 칸을 coalescing 해야 큰 빈칸으로 쓸 수 있다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-36.webp" alt="14강 p.36"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li><strong>header 를 빼먹지 않는다.</strong> malloc(100) 은 108바이트를 가져간다. free size 는 4088 → 3980 → 3872 → 3764 로 108 씩 준다.</li>
+<li><strong>free(10) 의 10 은 주소다.</strong> free 는 크기를 받지 않는다.</li>
+<li><strong>coalescing 의 기준은 주소다.</strong> 리스트 순서가 (216, 0, 108, 324) 로 뒤섞여 있어도, 주소가 이어지면 합친다.</li>
+<li><strong>addr 과 next 를 섞지 않는다.</strong> 리스트의 addr 은 heap 안의 위치(0, 108, …)이고, node 의 next 는 가상 주소(16384 + addr)다.</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
+<li>header 를 포함해 malloc · free 뒤 리스트와 next 를 구한다.</li>
+<li>free 가 크기를 아는 방법과 splitting · coalescing 의 차이를 확인한다.</li>
+</ul>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> A 4096-byte heap starts at virtual address 32KB (32768). Each free-list node and each header is 8 bytes. An allocation is taken from the lower-address end of the free chunk, with no padding. Freed chunks are inserted at the head of the free list.</p>
+<ul>
+<li>(a) What is the size of the initial free chunk?</li>
+<li>(b) After <code>ptr1 = malloc(200)</code>, what is the size of the free chunk?</li>
+<li>(c) What is the value of <code>ptr1</code> (as a virtual address)?</li>
+<li>(d) After <code>ptr2 = malloc(50)</code>, at which offset (addr) from the start of the heap does the free chunk begin?</li>
+<li>(e) After <code>free(ptr1)</code>, write the first entry of the free list as (addr, len).</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 4088 (b) 3880 (c) 32776 (d) 266 (e) (0, 200)</p>
+<p>괄호 안 (addr, len) 은 B 단위다. 포인터에는 heap 시작 주소를 더한다.</p>
+<pre><code class="language-text">(a) 처음 size = 4096 B − 8 B = 4088 B
+첫 할당 전체 크기 = 200 B + 8 B = 208 B
+첫 할당 뒤 addr = 0 B + 208 B = 208 B
+(b) 첫 할당 뒤 size = 4088 B − 208 B = 3880 B
+ptr1 의 heap 안 위치 = 0 B + 8 B = 8 B
+(c) ptr1 = 32768 B + 8 B = 32776 B
+둘째 할당 전체 크기 = 50 B + 8 B = 58 B
+(d) 둘째 할당 뒤 addr = 208 B + 58 B = 266 B
+둘째 할당 뒤 size = 3880 B − 58 B = 3822 B
+(e) free(ptr1) 뒤 첫 node = (0, 200)
+free(ptr1) 뒤 리스트 = (0, 200) → (266, 3822)
+</code></pre>
+<p>흔한 실수는 ptr1 에 칸 시작 주소를 쓰는 것이다. 사용자 포인터는 header 8 B 뒤를 가리킨다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>CODE</b>코드 빈칸</div><p><strong>Q2.</strong> Fill in the blanks in the <code>free()</code> code from the lecture.</p>
+<pre><code class="language-c">void free(void *ptr) {
+    header_t *hptr = (void *)ptr ___(a)___ sizeof(header_t);
+    assert(hptr-&gt;magic == ___(b)___);
+    ...
+}
+</code></pre>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) − (b) 1234567</p>
+<p>header 는 ptr 바로 앞에 있다. ptr 에서 sizeof(header_t) 를 빼서 찾는다.
+magic 값 1234567 과 같은지 확인한다.</p>
+<p>흔한 실수는 ptr 에 header 크기를 더하는 것이다. 앞으로 갈 것이 아니라 앞쪽 기록으로 돌아간다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>VOCAB</b>정의 → full term</div><p><strong>Q3.</strong> Write the full term: &quot;Merge returning a free chunk with existing chunks into a large single free chunk if addresses of them are nearby.&quot; (1 word, c)</p>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> coalescing</p>
+<p>주소가 붙은 빈칸들을 합치는 동작이다. splitting 은 반대로 한 칸을 나눈다.</p>
+<p>흔한 실수는 리스트에서 이웃했다는 이유만으로 합치는 것이다. 주소가 이어지는지 확인한다.</p>
+</details>
+<h2 id="그런데-남는-문제">그런데 남는 문제</h2>
+<p>요청을 채울 빈칸이 여럿이면 어느 칸을 나눠 줄지 골라야 한다. 다음에는 best · worst · first · next fit 을 비교한다.</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=14-6" data-tag="14-6">이 주제 문제 풀기<span>9문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="14-6"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../14-segmentation/14-5-fragmentation.html">← 14-5 빈 틈이 생긴다: external fragmentation</a><a data-pager="next" href="../14-segmentation/14-7-fit-strategies.html">14-7 어느 빈칸을 줄까: fit 전략 →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="fsm-main" data-intro-fig="fsm-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/fsm.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

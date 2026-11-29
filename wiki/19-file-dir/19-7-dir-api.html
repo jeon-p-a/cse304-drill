@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>directory API: unlink · mkdir · readdir · rmdir · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="19-7" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">19-7 directory API</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details open><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class="active"><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a><div class="outline"><a href="#왜-필요한가-directory-는-file-과-다르게-다룬다">왜 필요한가</a><a href="#핵심-그림-file-과-directory-의-api">핵심 그림</a><a href="#어떻게-동작하나-항목을-떼고-만들고-읽고-지운다">어떻게 동작하나</a><a href="#손으로-해-보기-directory-항목을-센다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-이름을-떼는-것이-왜-지우는-것인가">그런데 남는 문제</a></div></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">19강 File and Directory</span><a class="dot done" href="../19-file-dir/overview.html" title="19강 개요">19-0</a><a class="dot done" href="../19-file-dir/19-1-storage-virt.html" title="저장장치의 가상화: file 과 directory">19-1</a><a class="dot done" href="../19-file-dir/19-2-path-tree.html" title="경로와 Unix 의 directory tree">19-2</a><a class="dot done" href="../19-file-dir/19-3-permissions.html" title="소유자와 권한 비트">19-3</a><a class="dot done" href="../19-file-dir/19-4-fd.html" title="file descriptor 와 open · close">19-4</a><a class="dot done" href="../19-file-dir/19-5-offset.html" title="read · write 와 offset, lseek">19-5</a><a class="dot done" href="../19-file-dir/19-6-rename-stat.html" title="rename 의 atomic update 와 stat">19-6</a><span class="dot here" title="directory API: unlink · mkdir · readdir · rmdir">19-7</span><a class="dot done" href="../19-file-dir/19-8-links.html" title="hard link 와 symbolic link">19-8</a><a class="dot done" href="../19-file-dir/problems.html" title="19강 문제">19-Q</a><a class="dot done" href="../19-file-dir/answers.html" title="19강 해설">19-A</a></div><div class="meta"><span>19강 p.27~30</span><span>OSTEP 39장 (한국어판 42.9 ~ 42.12절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-2-path-tree.html">19-2 directory 항목과 . · ..</a> · <a href="../19-file-dir/19-6-rename-stat.html">19-6 stat 과 link 수</a></div></div>
+<h1>directory API: unlink · mkdir · readdir · rmdir</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="unlink" tabindex="0">unlink</span> 는 directory 에서 file 이름 항목을 뗀다.
+directory 는 <code>mkdir</code> 로 만들고 <code>readdir</code> 로 항목을 하나씩 읽는다. <code>rmdir</code> 는 <code>.</code> 과 <code>..</code> 만 남은 directory 를 지운다.</p>
+</div>
+<h2 id="왜-필요한가-directory-는-file-과-다르게-다룬다">왜 필요한가: directory 는 file 과 다르게 다룬다</h2>
+<p>file 이름은 directory 항목에 있으므로 file 을 만들거나 지우면 directory 도 바뀐다.
+사용자가 directory 에 아무 바이트나 쓰면 경로를 찾지 못할 수 있다.
+file system 은 directory 를 전용 API 로 바꾸게 한다.
+여기서는 항목 수를 세고 directory 를 지울 수 있는지 판단한다.</p>
+<h2 id="핵심-그림-file-과-directory-의-api">핵심 그림: file 과 directory 의 API</h2>
+<p>그림은 file 과 directory 에 쓰는 API 를 비교한다.</p>
+<table>
+<thead>
+<tr>
+<th>할 일</th>
+<th>file</th>
+<th>directory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>만들기</td>
+<td><code>open(O_CREAT)</code></td>
+<td><code>mkdir</code></td>
+</tr>
+<tr>
+<td>읽기</td>
+<td><code>read</code></td>
+<td><code>opendir</code> · <code>readdir</code> · <code>closedir</code></td>
+</tr>
+<tr>
+<td>지우기</td>
+<td><code>unlink</code></td>
+<td><code>rmdir</code></td>
+</tr>
+<tr>
+<td>이름 바꾸기</td>
+<td><code>rename</code></td>
+<td><code>rename</code></td>
+</tr>
+</tbody>
+</table>
+<p>사용자는 directory 내용을 직접 <code>write</code> 하지 않는다.
+file 을 만들고 지우는 호출 등이 directory 항목을 바꾼다.</p>
+<h2 id="어떻게-동작하나-항목을-떼고-만들고-읽고-지운다">어떻게 동작하나: 항목을 떼고, 만들고, 읽고, 지운다</h2>
+<p>그림이 단계 번호에 맞춰 바뀐다.</p>
+<div class="step" id="step-1" data-panel-fig="dapi-main" data-panel-scene="1"><div class="num">1</div><div class="st">unlink: directory 에서 이름을 뗀다</div><ul>
+<li>그림의 <code>rm foo</code> 는 <code>unlink(&quot;foo&quot;)</code> 를 부른다. 성공 반환값은 0 이다.</li>
+<li>directory 에서 <code>foo → 11</code> 항목이 사라진다.</li>
+<li><code>unlink</code> 는 이름과 inode 의 연결을 끊는다는 뜻이다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="dapi-main" data-panel-scene="2"><div class="num">2</div><div class="st">mkdir: 빈 directory 에도 항목이 둘</div><ul>
+<li>그림에서 <code>mkdir(&quot;foo&quot;, 0777) = 0</code> 으로 directory 를 만든다.</li>
+<li>처음부터 항목이 2개 있다. <code>.</code> 은 자기, <code>..</code> 은 부모다.</li>
+<li><code>ls -a</code> 로 두 항목을 볼 수 있다.</li>
+<li>0777 은 권한 인자다. 그림의 <code>drwxr-x---</code> 는 750 이다.</li>
+<li>보충: umask 는 새로 만들 때 허용하지 않을 권한 비트를 정한 값이다. 실제 권한은 0777 에서 그 비트를 끈 값이다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="dapi-main" data-panel-scene="3"><div class="num">3</div><div class="st">ls -al 의 2 와 26: link count</div><ul>
+<li>그림의 <code>ls -al</code> 둘째 칸은 link count 다. 해당 inode 를 가리키는 이름 수다.</li>
+<li>새 directory 의 count 는 2 다. 부모의 이름 항목과 자기 <code>.</code> 이 가리킨다.</li>
+<li>바로 아래 directory 가 하나 생길 때마다 그 안의 <code>..</code> 이 부모를 가리킨다.</li>
+<li>보충: 이 문제는 Unix 의 관례인 <code>count = 2 + 바로 아래 directory 수</code> 를 따른다. 슬라이드에 나온 공식은 아니다.</li>
+<li>부모 count 26 에서 기본 2 를 빼면 바로 아래 directory 는 24개다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="dapi-main" data-panel-scene="4"><div class="num">4</div><div class="st">directory 에는 직접 쓸 수 없다</div><ul>
+<li>그림은 directory 가 file system 의 metadata 라는 점을 보여 준다.</li>
+<li>사용자는 내용을 직접 <code>write</code> 하지 않는다. <code>mkdir</code> 같은 호출이 항목을 바꾼다.</li>
+<li>예를 들어 새 directory 에 필요한 <code>.</code> 과 <code>..</code> 2개도 file system 이 만든다.</li>
+<li>이 방식으로 directory 를 정해진 형식으로 유지한다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="dapi-main" data-panel-scene="5"><div class="num">5</div><div class="st">readdir: 항목을 하나씩 읽는다</div><ul>
+<li>그림의 순서는 <code>opendir(&quot;.&quot;) → readdir 반복 → closedir</code> 다.</li>
+<li><code>readdir</code> 는 호출할 때마다 항목 1개를 돌려준다. 끝이면 <code>NULL</code> 이다.</li>
+<li><code>.</code> 과 <code>..</code> 도 함께 돌려준다.</li>
+<li>항목마다 inode 번호와 이름을 출력하면 간단한 <code>ls</code> 가 된다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="dapi-main" data-panel-scene="6"><div class="num">6</div><div class="st">struct dirent: 이름 → inode 번호</div><ul>
+<li>그림의 <span class="term" data-term="dirent" tabindex="0">struct dirent</span> 는 directory 항목 하나의 정보를 담는다.</li>
+<li>핵심 필드 2개는 <code>d_name</code> 과 <code>d_ino</code> 다. 이름과 inode 번호를 뜻한다.</li>
+<li>크기 · 권한 · 소유자는 여기에 없다. <code>ls -l</code> 은 항목마다 <code>stat()</code> 으로 더 읽는다.</li>
+<li>⚠️ p.29 의 &quot;offset to the next direct&quot; 는 dirent 의 오타다. &quot;outthe&quot; 는 out the 의 오타다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="dapi-main" data-panel-scene="7"><div class="num">7</div><div class="st">rmdir: 빈 directory 만 지운다</div><ul>
+<li>그림의 <code>rmdir</code> 는 빈 directory 를 지운다.</li>
+<li>빈 directory 는 <code>.</code> 과 <code>..</code> 2개만 있는 상태다.</li>
+<li>file 이나 하위 directory 가 하나라도 더 있으면 실패한다.</li>
+<li>전부 지우려면 안쪽부터 <code>unlink</code> 와 <code>rmdir</code> 를 부른다.</li>
+</ul>
+</div>
+<h2 id="손으로-해-보기-directory-항목을-센다">손으로 해 보기: directory 항목을 센다</h2>
+<div class="card" id="card-dir-count"><div class="head">절차 카드 · directory 의 link count · readdir · rmdir</div><p><strong>입력</strong> <code>mkdir</code> · <code>creat</code> · <code>unlink</code> · <code>rmdir</code> 순서</p>
+<ol>
+<li>directory 마다 항목 표를 그린다. 새 directory 에는 <code>. → 자기</code>, <code>.. → 부모</code> 를 쓴다.</li>
+<li>부모 표에도 <code>이름 → 새 inode</code> 항목을 더한다.</li>
+<li><code>readdir</code> 항목 수는 현재 표의 줄 수다. <code>.</code> 과 <code>..</code> 을 포함한다.</li>
+<li>link count 는 그 inode 를 가리키는 항목을 모든 표에서 센다. 이 문제의 directory 에서는 <code>2 + 바로 아래 directory 수</code> 다.</li>
+<li><code>rmdir</code> 는 <code>.</code> 과 <code>..</code> 만 있을 때 성공한다. 다른 항목이 있으면 -1 이고 표는 그대로다.</li>
+</ol>
+<p><strong>검산</strong> 일반 file 은 <code>..</code> 이 없다. file 을 만들어도 부모의 link count 는 늘지 않는다.
+directory 삭제는 <code>rmdir</code>, file 이름 삭제는 <code>unlink</code> 다.</p>
+</div>
+<h3 id="풀이-예제-link-count-26-을-읽는다">풀이 예제: link count 26 을 읽는다</h3>
+<p>directory 의 count 는 기본 2개에 바로 아래 directory 의 <code>..</code> 수를 더한 값이다.</p>
+<pre><code class="language-text">전체 link count = 26개
+기본 link 수 = 2개
+바로 아래 directory 수 = 26개 − 2개 = 24개
+</code></pre>
+<p>흔한 실수는 이 24개에 일반 file 도 넣는 것이다. 일반 file 에는 <code>..</code> 이 없다.</p>
+<h3 id="예측하며-따라-하기-항목-세기">예측하며 따라 하기: 항목 세기</h3>
+<div class="predict" data-calc="1" id="predict-dapi-x" data-predict="dapi-x" data-panel-fig="dapi-x" data-panel-scene="q1"><div class="intro"><ul>
+<li>처음 working directory 는 inode 7 이다. 새 inode 는 40 번부터 차례로 받는다.</li>
+<li>그림의 표는 굵은 줄을 실행하기 전의 directory 들이다.</li>
+</ul>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 4쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="dapi-core" data-panel-scene="0"></div>
+<p>&quot;슬라이드 보기&quot;에서 원본을 확인할 수 있다.</p>
+<section class="slide" id="p27"><div class="sh"><span class="pg">p.27</span>Removing Files</div><ul>
+<li><code>rm</code> 은 <code>unlink</code> 를 부른다. <code>unlink(&quot;foo&quot;) = 0</code> 은 성공이다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L19-27.webp" alt="19강 p.27"></details></section>
+<section class="slide" id="p28"><div class="sh"><span class="pg">p.28</span>Making Directories</div><ul>
+<li><code>mkdir</code> 로 만든 빈 directory 에도 <code>.</code> 과 <code>..</code> 이 있다. <code>ls -al</code> 의 2 와 26 은 link count 다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L19-28.webp" alt="19강 p.28"></details></section>
+<section class="slide" id="p29"><div class="sh"><span class="pg">p.29</span>Reading Directories</div><ul>
+<li><code>opendir → readdir 반복 → closedir</code> 순서다. 항목의 이름은 <code>d_name</code>, inode 번호는 <code>d_ino</code> 다.</li>
+<li>나머지 필드는 <code>d_off</code> · <code>d_reclen</code> · <code>d_type</code> 이다.</li>
+<li>⚠️ p.29 의 &quot;next direct&quot; 와 &quot;outthe&quot; 는 각각 dirent 와 out the 의 오타다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L19-29.webp" alt="19강 p.29"></details></section>
+<section class="slide" id="p30"><div class="sh"><span class="pg">p.30</span>Deleting Directories</div><ul>
+<li><code>rmdir</code> 는 <code>.</code> 과 <code>..</code> 만 남은 directory 에서 성공한다. 다른 항목이 있으면 실패한다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L19-30.webp" alt="19강 p.30"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li>빈 directory 에도 <code>.</code> 과 <code>..</code> 2개가 있다. <code>readdir</code> 도 둘을 돌려준다.</li>
+<li><code>rmdir</code> 가 실패하면 directory 는 그대로 남는다.</li>
+<li>directory 의 link count 와 항목 수는 다르다. 일반 file 은 부모 count 를 늘리지 않는다.</li>
+<li>dirent 에는 크기와 권한이 없다. <code>stat</code> 으로 얻는다.</li>
+<li>사용자는 directory 내용을 직접 쓰지 않는다.</li>
+<li>⚠️ p.29 의 &quot;next direct&quot; 는 dirent, &quot;outthe&quot; 는 out the 의 오타다.</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
+<li>TRACE 는 항목 표를 고친 뒤 <code>readdir</code> 수와 <code>rmdir</code> 성공 여부를 따로 판단한다.</li>
+<li>MC 는 빈 directory 의 기본 항목과 dirent 의 필드를 확인한다.</li>
+</ul>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> The current directory is empty except for <code>.</code> and <code>..</code>. A process runs the code below. Write the return value of <code>r1</code>, <code>r2</code>, and <code>r3</code> (0 or -1), and the number of entries that <code>readdir()</code> returns for <code>x</code> at the <code>/* here */</code> line.</p>
+<pre><code class="language-c">mkdir(&quot;x&quot;, 0777);
+mkdir(&quot;x/y&quot;, 0777);
+creat(&quot;x/z&quot;, 0644);
+/* here: read all entries of x with opendir/readdir */
+int r1 = rmdir(&quot;x/y&quot;);
+int r2 = rmdir(&quot;x&quot;);
+unlink(&quot;x/z&quot;);
+int r3 = rmdir(&quot;x&quot;);
+</code></pre>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> r1 = 0, r2 = -1, r3 = 0, readdir 항목 수 = 4</p>
+<p>처음 만드는 순서부터 directory 의 항목을 적는다.</p>
+<pre><code class="language-text">mkdir x = x 의 항목 {., ..}
+mkdir x/y 뒤 x 의 항목 = {., .., y}
+mkdir x/y 뒤 y 의 항목 = {., ..}
+creat x/z = x 의 항목 {., .., y, z}
+readdir 기본 항목 수 = 2개
+readdir 추가 항목 수 = 2개
+readdir 전체 항목 수 = 2개 + 2개 = 4개
+r1 = 0, 빈 y 삭제 → x 의 항목 {., .., z}
+r2 = -1, z 가 남아 실패 → x 의 항목 {., .., z}
+unlink x/z = z 삭제 → x 의 항목 {., ..}
+r3 = 0, 빈 x 삭제
+</code></pre>
+<p>흔한 실수는 r2 가 실패한 뒤 x 가 없어졌다고 보는 것이다. 실패했으므로 항목은 그대로다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><p><strong>Q2.</strong> Which statement is correct?</p>
+<ul>
+<li>① A directory created by <code>mkdir()</code> has no entries until a file is created in it.</li>
+<li>② <code>rm foo</code> calls a system call named <code>delete()</code>.</li>
+<li>③ <code>rmdir()</code> fails if the directory contains any entry other than <code>.</code> and <code>..</code>.</li>
+<li>④ <code>struct dirent</code> contains the size and the permission bits of each file.</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> ③</p>
+<ul>
+<li>③ <code>.</code> 과 <code>..</code> 외의 항목이 하나라도 있으면 <code>rmdir</code> 는 실패한다.</li>
+<li>① 새 directory 에도 <code>.</code> 과 <code>..</code> 이 있다.</li>
+<li>② <code>rm</code> 은 <code>unlink()</code> 를 부른다.</li>
+<li>④ dirent 에 없는 크기와 권한은 <code>stat</code> 으로 얻는다.</li>
+<li>흔한 실수는 빈 directory 의 항목 수를 0 으로 쓰는 것이다. 기본 항목 2개는 남는다.</li>
+</ul>
+</details>
+<h2 id="그런데-남는-문제-이름을-떼는-것이-왜-지우는-것인가">그런데 남는 문제: 이름을 떼는 것이 왜 지우는 것인가</h2>
+<p><code>unlink</code> 는 이름 하나만 뗀다. 같은 inode 에 이름이 둘 있으면 하나를 떼어도 다른 이름으로 읽을 수 있을까?</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=19-7" data-tag="19-7">이 주제 문제 풀기<span>7문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="19-7"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../19-file-dir/19-6-rename-stat.html">← 19-6 rename 의 atomic update 와 stat</a><a data-pager="next" href="../19-file-dir/19-8-links.html">19-8 hard link 와 symbolic link →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="dapi-main" data-intro-fig="dapi-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/dapi.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

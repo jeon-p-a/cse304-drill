@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSD 와 ext4 extent: 연속 block 을 범위로 기록한다 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="21-6" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">21-6 SSD 와 ext4 extent</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details open><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class="active"><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림-pointer-여덟-개를-범위-하나로">핵심 그림</a><a href="#어떻게-동작하나-ssd-extent-tree">어떻게 동작하나</a><a href="#손으로-해-보기-범위와-offset">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">21강 Fast File System</span><a class="dot done" href="../21-ffs/overview.html" title="21강 개요">21-0</a><a class="dot done" href="../21-ffs/21-1-old-fs.html" title="old Unix file system 의 문제">21-1</a><a class="dot done" href="../21-ffs/21-2-cylinder-group.html" title="cylinder group">21-2</a><a class="dot done" href="../21-ffs/21-3-placement.html" title="배치 정책">21-3</a><a class="dot done" href="../21-ffs/21-4-locality.html" title="file locality 측정">21-4</a><a class="dot done" href="../21-ffs/21-5-large-file.html" title="large-file exception">21-5</a><span class="dot here" title="SSD 와 ext4 extent">21-6</span><a class="dot done" href="../21-ffs/21-7-prealloc-delayed.html" title="preallocation 과 delayed allocation">21-7</a><a class="dot done" href="../21-ffs/problems.html" title="21강 문제">21-Q</a><a class="dot done" href="../21-ffs/answers.html" title="21강 해설">21-A</a></div><div class="meta"><span>21강 p.18~21</span><span>해당 없음 · 이 절은 슬라이드 p.18~21 근거</span><span>약 12분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../20-fs-implementation/20-3-multilevel-index.html">20-3 block pointer 와 indirect block</a></div></div>
+<h1>SSD 와 ext4 extent: 연속 block 을 범위로 기록한다</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="extent" tabindex="0">extent</span> 는 연속한 block 매핑을 시작 번호와 길이로 기록한다. <span class="term" data-term="extent tree" tabindex="0">extent tree</span> 는 file 내부의 block 번호를 기준으로 그 범위를 찾는다.</p>
+</div>
+<h2 id="왜-필요한가">왜 필요한가</h2>
+<p>SSD 에는 HDD 의 기계적 seek 가 없다.
+<span class="term" data-term="FTL" tabindex="0">FTL</span> 은 SSD 내부의 주소 매핑을 관리하는 층이다. file system 에서 이웃한 block 이 실제 flash 에서도 이웃이라고 보장하지 않는다.
+readahead cache 는 다음 data 를 미리 읽어 두는 공간이다.
+sequential write 는 연속한 장치 주소에 순서대로 쓰는 것이다. locality 가 있으면 이런 접근을 할 기회가 남는다.
+연속 매핑을 extent 하나로 적으면 주소 기록도 줄일 수 있다.</p>
+<h2 id="핵심-그림-pointer-여덟-개를-범위-하나로">핵심 그림: pointer 여덟 개를 범위 하나로</h2>
+<p>extent 의 세 값을 <code>(L, P, N)</code> 으로 적는다.</p>
+<table>
+<thead>
+<tr>
+<th>값</th>
+<th>뜻</th>
+<th style="text-align:right">그림의 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L</td>
+<td>file logical block 시작 번호</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>P</td>
+<td>device block 시작 번호</td>
+<td style="text-align:right">50</td>
+</tr>
+<tr>
+<td>N</td>
+<td>연속된 block 수</td>
+<td style="text-align:right">8</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>(0, 50, 8)</code> 은 file block 0~7 을 device block 50~57 에 대응시킨다. 이 범위는 양 끝을 포함한다.</li>
+<li>이 페이지의 physical/device block 은 <strong>file system 이 보는 저장장치 block 번호</strong>다. SSD 의 FTL 아래 flash 위치를 보장하는 이름은 아니다.</li>
+<li>file logical block 은 file 내부의 위치다. device block 은 저장장치에서의 위치다.</li>
+</ul>
+<h2 id="어떻게-동작하나-ssd-extent-tree">어떻게 동작하나: SSD · extent · tree</h2>
+<div class="step" id="step-1" data-panel-fig="ext-main" data-panel-scene="1"><div class="num">1</div><div class="st">SSD 에서 locality 의 효과를 구별한다</div><ul>
+<li>그림의 HDD 와 달리 SSD 는 기계적 seek 가 없다.</li>
+<li>FTL 이 매핑을 바꾸므로 이웃 device block 이 이웃 flash 위치라고 단정하지 않는다.</li>
+<li>locality 는 readahead cache 와 sequential write 기회를 통해 여전히 도움이 될 수 있다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="ext-main" data-panel-scene="2"><div class="num">2</div><div class="st">연속 구간을 extent 하나로 기록한다</div><ul>
+<li>그림의 <code>(0, 50, 8)</code> 은 file block 0~7 을 device block 50~57 에 대응시킨다.</li>
+<li>file block 5 는 시작에서 5 blocks 떨어져 있다.</li>
+<li>device 시작 50 에 5 를 더하면 device block 55 다.</li>
+<li>주소 8개를 따로 쓰는 대신 범위 하나로 적는다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="ext-main" data-panel-scene="3"><div class="num">3</div><div class="st">단편화되면 길이 1 인 record 가 많아진다</div><ul>
+<li>그림은 data 가 여러 위치에 흩어진 경우다.</li>
+<li>연속한 block 이 없으면 block 1개마다 extent 1개가 필요하다.</li>
+<li>시작과 길이 등을 담아야 하므로 단순 pointer 보다 비싼 표현이 된다.</li>
+<li>sparse file 은 일부 file 범위에 data block 을 할당하지 않은 file 이다. 그 빈 범위를 hole 이라고 한다.</li>
+<li>할당 구간이 잘게 나뉘면 extent 의 이점이 줄어든다. hole 을 data 로 할당한다는 뜻은 아니다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="ext-main" data-panel-scene="4"><div class="num">4</div><div class="st">logical block 으로 extent tree 를 검색한다</div><ul>
+<li>root 는 tree 의 시작 node 다. leaf 는 더 내려갈 자식이 없는 끝 node 다.</li>
+<li>위키 그림은 index 층을 줄여 inode 의 root 에서 leaf 로 내려간다.</li>
+<li>index 는 하위 node 의 logical 범위를 알려 준다. leaf 는 실제 extent record 를 담는다.</li>
+<li>root key 가 0 · 8 일 때 file block 10 은 key 8 쪽인 leaf B 로 간다.</li>
+<li><code>(8, 200, 4)</code> 에서 offset 은 10 − 8 = 2 blocks 다.</li>
+<li>device block 번호는 200 + 2 = 202 다.</li>
+</ul>
+</div>
+<h2 id="손으로-해-보기-범위와-offset">손으로 해 보기: 범위와 offset</h2>
+<div class="card" id="card-ext-map"><div class="head">절차 카드 · extent 매핑</div><p><strong>입력</strong> extent <code>(L, P, N)</code>, 찾는 file logical block b. 모든 번호는 0 부터 센다. 범위는 양 끝 포함으로 표시하며 길이 N 과 끝 번호를 구별한다. 매핑 계산만 수행하고 cache miss · metadata I/O 수는 세지 않는다.</p>
+<ol>
+<li>끝 다음 번호 E = L + N 을 구한다.</li>
+<li>L ≤ b &lt; E 이면 그 extent 에 포함된다.</li>
+<li>구간 내 offset d = b − L 을 구한다.</li>
+<li>device block p = P + d 를 구한다.</li>
+<li>마지막 file block 은 E − 1 이다. 마지막 device block 은 먼저 P + N 을 구한 뒤 1 을 뺀다.</li>
+<li>logical 과 physical 번호가 <strong>둘 다</strong> 1씩 증가하는 연속 run 을 구한다. 각 run 이 2^15 block 이내이면 최소 extent 수는 run 수다. 더 긴 run 은 길이 제한에 맞춰 나눈다.</li>
+</ol>
+</div>
+<h3 id="풀이-예제-10-100-6-에서-block-14-찾기">풀이 예제: <code>(10, 100, 6)</code> 에서 block 14 찾기</h3>
+<p>L 은 file 시작 번호, P 는 device 시작 번호, N 은 길이다.
+먼저 14 가 이 범위 안인지 확인하고 같은 offset 을 device 시작에 더한다.</p>
+<pre><code class="language-text">끝 다음 file 번호 = 10 + 6 = file block 16
+포함 판정 = 10 ≤ 14 &lt; 16, 범위 안
+구간 내 offset = 14 − 10 = 4 blocks
+device 번호 = 100 + 4 = device block 104
+마지막 file 번호 = 16 − 1 = file block 15
+끝 다음 device 번호 = 100 + 6 = device block 106
+마지막 device 번호 = 106 − 1 = device block 105
+</code></pre>
+<p><strong>답</strong> (a) device block 104 (b) file blocks 10~15 (c) device blocks 100~105</p>
+<p>흔한 실수는 길이 6 을 마지막 번호로 보는 것이다. 시작 번호에 길이를 더한 값도 끝에서 하나 지난 번호다.</p>
+<h3 id="최대-extent-길이-계산">최대 extent 길이 계산</h3>
+<p>최대 길이 2^15 blocks 에 block 크기 4 KB 를 곱한다.</p>
+<pre><code class="language-text">최대 block 수 = 2^15 = 32768 blocks
+block 크기 = 4 KB = 2^2 KB
+최대 KB 크기 = 2^15 blocks × 2^2 KB/block = 2^17 KB
+MB 환산 = 2^17 KB ÷ 2^10 KB/MB = 2^7 MB
+최대 MB 크기 = 2^7 = 128 MB
+</code></pre>
+<p><strong>답</strong> (a) 32768 blocks (b) 128 MB</p>
+<p>흔한 실수는 이 값을 file 전체 크기 제한으로 읽는 것이다. extent 하나의 길이 제한이다.</p>
+<div class="predict" data-calc="1" id="predict-ext-x" data-predict="ext-x" data-panel-fig="ext-x" data-panel-scene="q1"><div class="intro"><p>세 값의 순서는 <code>(logical start, physical start, length)</code> 다. 매핑, 마지막 번호, 최대 크기, 단편화, tree 검색을 차례로 예측한다.</p>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 4쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="ext-core" data-panel-scene="0"></div>
+<section class="slide" id="p18"><div class="sh"><span class="pg">p.18</span>Is this useful for SSDs?</div><ul>
+<li>SSD 에는 기계적 seek 가 없고 FTL 이 내부 매핑을 바꾼다.</li>
+<li>locality 는 readahead cache 와 sequential write 기회 때문에 유용할 수 있다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-18.webp" alt="21강 p.18"></details></section>
+<section class="slide" id="p19"><div class="sh"><span class="pg">p.19</span>Modern File Systems: Ext4</div><ul>
+<li>ext4 의 주제는 journaling · extent · preallocation · delayed block allocation 이다.</li>
+<li>extent 는 연속 매핑을 짧게 적고, 두 할당 정책은 연속 공간을 얻을 기회를 늘린다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-19.webp" alt="21강 p.19"></details></section>
+<section class="slide" id="p20"><div class="sh"><span class="pg">p.20</span>Extent 와 fragmentation</div><ul>
+<li>길이 제한 이내의 연속 run 은 extent 하나로 적는다. 더 긴 run 은 나눠 적는다. block 마다 흩어지면 이점이 줄어든다.</li>
+<li>⚠️ p.20 의 <code>50~300</code>, <code>0~250</code> 은 양 끝 포함이면 각각 251 blocks 라서 “250 slots”와 맞지 않는다. 250개라면 <code>[50,300)</code> → <code>[0,250)</code> 또는 <code>50~299</code> → <code>0~249</code> 다.</li>
+<li>extent 로 매핑 record 를 줄여도 실제 data 공간의 할당 · 반환 관리는 필요하다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-20.webp" alt="21강 p.20"></details></section>
+<section class="slide" id="p21"><div class="sh"><span class="pg">p.21</span>extent 구조와 tree</div><ul>
+<li>record 는 logical 시작 · physical 시작 · length 등을 담는다. header 는 entry 수 · depth, index 는 하위 node 위치, leaf 는 extent 를 담는다.</li>
+<li>inode → index → leaf → disk blocks 순서로 찾는다. key 는 file logical 위치다.</li>
+<li>최대 길이 2^15 blocks 는 4 KB/block 에서 128 MB 다. extent 하나의 제한이다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-21.webp" alt="21강 p.21"></details></section>
+<details class="box note"><summary>💡 보충 · 보충 · 왜 B-tree 처럼 찾는가</summary><ul>
+<li>B-tree 는 node 하나에 여러 key 와 child pointer 를 담는다.</li>
+<li>분기 수가 크면 같은 항목 수를 더 낮은 tree 로 담아 내려가는 node 수를 줄일 수 있다.</li>
+<li>실제 I/O 수는 cache 상태에도 달려 있다. binary tree 처럼 child 가 둘뿐이라고 생각하지 않는다.</li>
+</ul>
+</details>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li>extent 의 length 는 마지막 block 번호가 아니다. <code>(0, 50, 8)</code> 의 마지막 device block 은 58 이 아니라 57 이다.</li>
+<li>tree 검색 key 는 physical 시작 번호가 아니라 file logical 위치다.</li>
+<li>extent 는 모든 큰 file 을 무조건 효율적으로 표현하지 않는다. 연속된 run 이 길어야 이점이 크다.</li>
+<li>SSD 에서 이웃 device block 이 이웃 flash 위치라고 단정하지 않는다.</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">교수 강조</span></div><p>file offset → logical block → leaf extent → device block 순서로 찾는다. B-tree 에서 분기 수가 크면 depth 를 낮출 수 있다는 이유도 설명한다.</p>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Extents are <code>(logical start, physical start, length)</code>: <code>(0,100,4)</code> and <code>(4,300,3)</code>. Find (a) the device block for file block 5, (b) the last file logical block, and (c) the minimum number of extents for this mapping. All endpoints named in your answer are inclusive.</p>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 301 (b) 6 (c) 2</p>
+<pre><code class="language-text">둘째 extent 끝 다음 번호 = 4 + 3 = file block 7
+포함 판정 = 4 ≤ 5 &lt; 7, 둘째 extent
+구간 내 offset = 5 − 4 = 1 block
+device 번호 = 300 + 1 = device block 301
+마지막 file 번호 = 7 − 1 = file block 6
+첫 extent 끝 다음 device 번호 = 100 + 4 = device block 104
+첫 extent 마지막 device 번호 = 104 − 1 = device block 103
+다음 extent 시작 = device block 300, 앞 구간과 떨어짐
+최소 extent 수 = 2개
+</code></pre>
+<p>흔한 실수는 file block 이 이어지면 extent 를 합칠 수 있다고 보는 것이다. device block 도 이어져야 한다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><p><strong>Q2.</strong> Which statement is correct?</p>
+<ul>
+<li>① SSD locality is useless because there is no mechanical seek.</li>
+<li>② Every large file can be represented by a single extent.</li>
+<li>③ An extent tree is searched using the file logical block position.</li>
+<li>④ The 128 MB extent limit is also the maximum ext4 file size.</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> ③</p>
+<ul>
+<li>검색 key 는 file logical 위치다.</li>
+<li>SSD 에도 readahead 와 sequential write 기회는 남는다.</li>
+<li>큰 file 도 단편화되면 extent 가 여러 개 필요하다.</li>
+<li>흔한 실수는 128 MB 를 file 전체의 크기 제한으로 읽는 것이다.</li>
+</ul>
+</details>
+<h2 id="그런데-남는-문제">그런데 남는 문제</h2>
+<p>extent 는 연속 구간이 길어야 기록을 아낀다. 긴 구간을 얻으려면 공간을 언제 할당할지도 정해야 한다.</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=21-6" data-tag="21-6">이 주제 문제 풀기<span>5문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="21-6"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../21-ffs/21-5-large-file.html">← 21-5 large-file exception</a><a data-pager="next" href="../21-ffs/21-7-prealloc-delayed.html">21-7 preallocation 과 delayed allocation →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="ext-main" data-intro-fig="ext-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/ext.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

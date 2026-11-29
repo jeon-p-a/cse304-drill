@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17강 해설: 답과 풀이 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="17-A" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">17-A 17강 해설</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout nopanel">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details open><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class="active"><a href="../17-swapping/answers.html">17강 해설</a><div class="outline"><a href="#p1-multiple-choice">P1. Multiple choice</a><a href="#p2-vocabulary">P2. Vocabulary</a><a href="#p3-ordering">P3. Ordering</a><a href="#p4-effective-access-time">P4. Effective access time</a><a href="#p5-opt-fifo-and-lru">P5. OPT, FIFO, and LRU</a><a href="#p6-beladys-anomaly">P6. Belady's anomaly</a><a href="#p7-clock-algorithm">P7. Clock algorithm</a><a href="#p8-dirty-pages">P8. Dirty pages</a></div></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">17강 Swapping</span><a class="dot done" href="../17-swapping/overview.html" title="17강 개요">17-0</a><a class="dot done" href="../17-swapping/17-1-swap-space.html" title="swap space 와 present bit">17-1</a><a class="dot done" href="../17-swapping/17-2-page-fault.html" title="page fault 한 번의 흐름">17-2</a><a class="dot done" href="../17-swapping/17-3-eat.html" title="page fault 는 얼마나 비싼가: EAT">17-3</a><a class="dot done" href="../17-swapping/17-4-when-replace.html" title="working set, thrashing, watermark">17-4</a><a class="dot done" href="../17-swapping/17-5-opt-fifo-random.html" title="누구를 내보내나 1: OPT · FIFO · Random">17-5</a><a class="dot done" href="../17-swapping/17-6-lru-workload.html" title="누구를 내보내나 2: LRU 와 workload">17-6</a><a class="dot done" href="../17-swapping/17-7-clock.html" title="Clock: LRU 를 싸게 흉내 낸다">17-7</a><a class="dot done" href="../17-swapping/17-8-dirty-prefetch.html" title="dirty page 와 page 를 들이는 시점">17-8</a><a class="dot done" href="../17-swapping/problems.html" title="17강 문제">17-Q</a><span class="dot here" title="17강 해설">17-A</span></div><div class="meta"><span>17강 p.12~54</span><span>OSTEP 21장 · 22장 (한국어판 24장 · 25장)</span><span>약 25분</span></div></div>
+<h1>17강 해설: 답과 풀이</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><a href="problems.html">17강 문제</a>의 답과 풀이다. 먼저 문제를 풀고 와서 맞춰 본다.</p>
+<ul>
+<li>문항마다 답 뒤에 계산과 추적을 한 단계씩 적었다</li>
+<li>틀린 문항은 표의 &quot;다시 볼 곳&quot; 링크로 돌아가 다시 읽는다</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>문항</th>
+<th>유형</th>
+<th>배점</th>
+<th>다시 볼 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>MC</td>
+<td>10</td>
+<td><a href="17-1-swap-space.html">17-1</a>, <a href="17-2-page-fault.html">17-2</a>, <a href="17-4-when-replace.html">17-4</a>, <a href="17-5-opt-fifo-random.html">17-5</a>, <a href="17-6-lru-workload.html">17-6</a></td>
+</tr>
+<tr>
+<td>P2</td>
+<td>VOCAB</td>
+<td>14</td>
+<td>용어 사전과 각 소주제 본문</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>ORDER</td>
+<td>10</td>
+<td><a href="17-2-page-fault.html#card-pf-order">17-2 절차 카드</a></td>
+</tr>
+<tr>
+<td>P4</td>
+<td>TRACE</td>
+<td>14</td>
+<td><a href="17-3-eat.html#card-eat-calc">17-3 절차 카드</a></td>
+</tr>
+<tr>
+<td>P5</td>
+<td>TRACE</td>
+<td>16</td>
+<td><a href="17-5-opt-fifo-random.html#card-rpl-trace">17-5 절차 카드</a>, <a href="17-6-lru-workload.html#card-lru-trace">17-6 절차 카드</a></td>
+</tr>
+<tr>
+<td>P6</td>
+<td>TRACE</td>
+<td>12</td>
+<td><a href="17-5-opt-fifo-random.html">17-5</a>, <a href="17-6-lru-workload.html">17-6</a></td>
+</tr>
+<tr>
+<td>P7</td>
+<td>TRACE</td>
+<td>12</td>
+<td><a href="17-7-clock.html#card-clk-trace">17-7 절차 카드</a></td>
+</tr>
+<tr>
+<td>P8</td>
+<td>TRACE</td>
+<td>12</td>
+<td><a href="17-8-dirty-prefetch.html#card-dty-victim">17-8 절차 카드</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="p1-multiple-choice">P1. Multiple choice</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) ② (b) ④ (c) ③ (d) ① (e) ⑤</p>
+<ul>
+<li>(a) valid 이므로 쓸 수 있는 주소다. present 는 0 이므로 메모리에 없다. OS 가 가져오는 page fault 다.</li>
+<li>(b) disk I/O 를 기다리는 프로세스는 blocked 다. OS 는 다른 프로세스를 실행할 수 있다.</li>
+<li>(c) FIFO 는 frame 이 늘어도 fault 가 늘 수 있다. LRU 와 OPT 는 stack property 가 있어 이런 현상이 없다.</li>
+<li>(d) page 50개를 반복하는데 cache 는 49개만 담는다. LRU 와 FIFO 는 곧 쓸 page 를 계속 내보내 hit 가 0% 다. OPT 와 RAND 는 0% 보다 높다.</li>
+<li>(e) 빈 frame 이 LW 보다 적으면 daemon 이 깨어난다. HW 까지 비운다.</li>
+</ul>
+<p>흔한 실수는 메모리가 완전히 찼을 때만 daemon 이 깨어난다고 생각하는 것이다.</p>
+</details>
+<h2 id="p2-vocabulary">P2. Vocabulary</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) swap space (b) page fault (c) working set (d) thrashing (e) Belady's anomaly (f) dirty bit (g) prefetching</p>
+<ul>
+<li>(a) disk 에 page 를 잠시 두는 공간이 swap space 다. page 크기 block 단위로 관리한다.</li>
+<li>(b) 메모리에 없는 page 를 참조하면 page fault 다. 메모리에 있으면 page hit 다.</li>
+<li>(c) 지금 활발하게 쓰는 page 들이 working set 이다.</li>
+<li>(d) page 를 계속 주고받느라 성능이 무너지는 상태가 thrashing 이다. 일부 프로세스를 멈춰 줄인다.</li>
+<li>(e) frame 이 늘었는데 fault 가 늘면 Belady's anomaly 다.</li>
+<li>(f) 메모리에 올라온 뒤 내용이 바뀌었는지 기록하는 것이 dirty bit 다. modified bit 와 같은 말이다.</li>
+<li>(g) 곧 쓸 page 를 미리 가져오는 방식이 prefetching 이다.</li>
+</ul>
+<p>용어 설명은 각 소주제의 첫 설명과 세부 개념에서 확인할 수 있다.
+흔한 실수는 prefetching 을 demand paging 으로 쓰는 것이다. 후자는 실제로 쓸 때 가져온다.</p>
+</details>
+<h2 id="p3-ordering">P3. Ordering</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) D → B → E → A → C → F (b) C → D → A → B → E</p>
+<p>(a) 한 화살표씩 따라가며 page 의 상태를 적는다.</p>
+<pre><code class="language-text">D Reference = page 를 참조함 → present 0 확인
+B Trap = page fault exception → OS 로 넘어감
+E Check storage = disk 에서 page 의 위치를 찾음
+A Get the page = page 를 빈 frame 으로 읽음
+C Reset page table = PTE 를 present 1 · 새 PFN 으로 고침
+F Reinstruction = 같은 명령을 다시 실행함
+</code></pre>
+<p>(b) 메모리가 찼으므로 frame 을 비우는 단계가 필요하다.</p>
+<pre><code class="language-text">C FindFreePhysicalPage = −1 반환 → 빈 frame 없음
+D EvictPage = victim 을 내보냄 → 쓸 frame 확보
+A DiskRead = 확보한 frame 으로 page 를 읽음
+B PTE 갱신 = present True · 새 PFN 기록
+E RetryInstruction = 같은 명령을 다시 실행함
+</code></pre>
+<p>흔한 실수는 B 를 A 보다 먼저 두는 것이다. 읽기가 끝나기 전에 present 를 1 로 바꾸면 안 된다.</p>
+</details>
+<h2 id="p4-effective-access-time">P4. Effective access time</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 50 + 3,999,950p (b) 80,000 (c) 450 ns, 9배 (d) 800,000번에 한 번</p>
+<p>(a) 먼저 4 ms 를 ns 로 바꾼다. EAT 의 p 계수는 두 시간의 차이다.</p>
+<pre><code class="language-text">fault 시간 = 4 ms × 1000 µs/ms = 4000 µs
+fault 시간 = 4000 µs × 1000 ns/µs = 4000000 ns
+p 의 계수 = 4000000 ns − 50 ns = 3999950 ns
+EAT 식 = 50 ns + 3999950p ns
+</code></pre>
+<p>(b) 두 시간을 같은 단위로 맞춘다. 두 시간 모두 50 으로 나누어도 시간의 비율은 같다. 큰 수는 먼저 100 으로 나눈 뒤 2 를 곱해 50 으로 나눈 값을 구한다.</p>
+<pre><code class="language-text">fault 시간의 100분의 1 = 4000000 ns ÷ 100 = 40000 ns
+fault 시간의 50분의 1 = 40000 ns × 2 = 80000 ns
+정상 접근 시간의 50분의 1 = 50 ns ÷ 50 = 1 ns
+비용 배수 = 80000 ns ÷ 1 ns = 80000배
+</code></pre>
+<p>(c) p = 0.0001 이므로 p 항은 10000 으로 나눈다.</p>
+<pre><code class="language-text">fault 로 늘어난 시간 = 3999950 ns ÷ 10000 = 399.995 ns
+EAT = 50 ns + 399.995 ns = 449.995 ns
+반올림한 EAT = 450 ns
+느려진 배수 = 450 ns ÷ 50 ns = 9배
+</code></pre>
+<p>(d) 문제는 EAT ≤ 55 ns 를 요구한다. 등호를 포함한다.</p>
+<pre><code class="language-text">허용 증가분 = 50 ns × 0.1 = 5 ns
+EAT 상한 = 50 ns + 5 ns = 55 ns
+증가분 조건 = 3999950p ns ≤ 5 ns
+p 상한 = 5 ns ÷ 3999950 ns ≈ 0.00000125
+나누기 5 의 첫 단계 = 3999950 ÷ 10 = 399995
+나누기 5 의 다음 단계 = 399995 × 2 = 799990
+경계의 역수 = 1 ÷ p = 3999950 ÷ 5 = 799990
+경계에서 접근 수 = 799990번/fault
+천 단위로 반올림한 접근 수 = 800000번/fault
+</code></pre>
+<p>흔한 실수는 4 ms 를 4000 ns 로 바꾸거나 p 의 계수를 4000000 으로 쓰는 것이다. 계수에는 정상 접근 시간 50 ns 를 빼야 한다.</p>
+</details>
+<h2 id="p5-opt-fifo-and-lru">P5. OPT, FIFO, and LRU</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 6 (b) 3 (c) 4 (d) 1, 5, 2, 3, 4 (e) 5, 2, 1</p>
+<p>먼저 OPT 를 푼다. 교체할 때 메모리에 있는 page 의 다음 사용을 비교한다.</p>
+<pre><code class="language-text">순서  참조  결과  victim  상태
+ 1     1   Miss    -     1
+ 2     5   Miss    -     1 5
+ 3     2   Miss    -     1 5 2
+ 4     3   Miss    2     1 5 3
+ 5     1   Hit     -     1 5 3
+ 6     4   Miss    3     1 5 4
+ 7     1   Hit     -     1 5 4
+ 8     5   Hit     -     1 5 4
+ 9     2   Miss    4     1 5 2
+10     5   Hit     -     1 5 2
+11     2   Hit     -     1 5 2
+12     1   Hit     -     1 5 2
+</code></pre>
+<p>4번째에 3 을 넣기 전에는 1 · 5 · 2 가 있다. 다음 사용은 각각 5 · 8 · 9번째다. 가장 늦은 2 를 내보낸다. 6번째에는 다시 쓰지 않을 3 을, 9번째에는 다시 쓰지 않을 4 를 내보낸다.</p>
+<pre><code class="language-text">OPT hit 수 = 5 · 7 · 8 · 10 · 11 · 12번째의 6번
+OPT fault 수 = 12번 − 6번 = 6번
+</code></pre>
+<p>FIFO 는 왼쪽을 가장 먼저 들어온 page 로 둔다. hit 에서는 순서가 그대로다.</p>
+<pre><code class="language-text">순서  참조  결과  victim  상태
+ 1     1   Miss    -     1
+ 2     5   Miss    -     1 5
+ 3     2   Miss    -     1 5 2
+ 4     3   Miss    1     5 2 3
+ 5     1   Miss    5     2 3 1
+ 6     4   Miss    2     3 1 4
+ 7     1   Hit     -     3 1 4
+ 8     5   Miss    3     1 4 5
+ 9     2   Miss    1     4 5 2
+10     5   Hit     -     4 5 2
+11     2   Hit     -     4 5 2
+12     1   Miss    4     5 2 1
+</code></pre>
+<p>FIFO 는 1 · 5 · 2 · 3 · 1 · 4 를 차례로 내보낸다.</p>
+<pre><code class="language-text">FIFO hit 수 = 7 · 10 · 11번째의 3번
+FIFO fault 수 = 12번 − 3번 = 9번
+</code></pre>
+<p>LRU 는 왼쪽이 가장 오래전에 쓴 page 다. hit 하면 오른쪽 끝으로 옮긴다.</p>
+<pre><code class="language-text"> #  참조  결과   Evict  상태 (LRU → MRU)
+ 1   1   Miss          1
+ 2   5   Miss          1, 5
+ 3   2   Miss          1, 5, 2
+ 4   3   Miss    1     5, 2, 3
+ 5   1   Miss    5     2, 3, 1
+ 6   4   Miss    2     3, 1, 4
+ 7   1   Hit           3, 4, 1
+ 8   5   Miss    3     4, 1, 5
+ 9   2   Miss    4     1, 5, 2
+10   5   Hit           1, 2, 5
+11   2   Hit           1, 5, 2
+12   1   Hit           5, 2, 1
+</code></pre>
+<pre><code class="language-text">LRU hit 수 = 7 · 10 · 11 · 12번째의 4번
+LRU fault 수 = 12번 − 4번 = 8번
+LRU victim 순서 = 1 5 2 3 4
+LRU 마지막 상태 = 5 2 1 (LRU → MRU)
+</code></pre>
+<p>흔한 실수는 LRU 의 7번째 hit 에서 1 을 오른쪽으로 옮기지 않는 것이다. 이때 FIFO 와 순서가 달라진다.</p>
+</details>
+<h2 id="p6-beladys-anomaly">P6. Belady's anomaly</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 9 (b) 10 (c) 10, 6 (d) stack property</p>
+<p>같은 참조열을 네 번 따로 푼다. 매번 빈 frame 에서 시작한다.
+FIFO 는 들어온 순서로 적고 hit 에서는 순서를 바꾸지 않는다.</p>
+<p>(a) FIFO · frame 3개</p>
+<pre><code class="language-text">순서  참조  결과  victim  상태
+ 1     5   Miss    -     5
+ 2     3   Miss    -     5 3
+ 3     4   Miss    -     5 3 4
+ 4     1   Miss    5     3 4 1
+ 5     4   Hit     -     3 4 1
+ 6     5   Miss    3     4 1 5
+ 7     3   Miss    4     1 5 3
+ 8     2   Miss    1     5 3 2
+ 9     5   Hit     -     5 3 2
+10     3   Hit     -     5 3 2
+11     4   Miss    5     3 2 4
+12     2   Hit     -     3 2 4
+13     1   Miss    3     2 4 1
+14     2   Hit     -     2 4 1
+</code></pre>
+<pre><code class="language-text">FIFO 3 frame 의 hit 수 = 5번
+FIFO 3 frame 의 fault 수 = 14번 − 5번 = 9번
+</code></pre>
+<p>(b) FIFO · frame 4개</p>
+<pre><code class="language-text">순서  참조  결과  victim  상태
+ 1     5   Miss    -     5
+ 2     3   Miss    -     5 3
+ 3     4   Miss    -     5 3 4
+ 4     1   Miss    -     5 3 4 1
+ 5     4   Hit     -     5 3 4 1
+ 6     5   Hit     -     5 3 4 1
+ 7     3   Hit     -     5 3 4 1
+ 8     2   Miss    5     3 4 1 2
+ 9     5   Miss    3     4 1 2 5
+10     3   Miss    4     1 2 5 3
+11     4   Miss    1     2 5 3 4
+12     2   Hit     -     2 5 3 4
+13     1   Miss    2     5 3 4 1
+14     2   Miss    5     3 4 1 2
+</code></pre>
+<pre><code class="language-text">FIFO 4 frame 의 hit 수 = 4번
+FIFO 4 frame 의 fault 수 = 14번 − 4번 = 10번
+fault 증가분 = 10번 − 9번 = 1번
+</code></pre>
+<p>8번째 2 를 넣으며 5 를 내보낸다. 바로 다음 5 를 넣으며 3 을 내보낸다. 그다음 3 을 넣으며 4 를 내보낸다. 곧 쓸 page 를 연달아 밀어낸 것이다.</p>
+<p>(c) LRU 는 상태를 LRU → MRU 순서로 적는다. hit 도 순서를 바꾼다.</p>
+<p>LRU · frame 3개</p>
+<pre><code class="language-text">순서  참조  결과  victim  상태
+ 1     5   Miss    -     5
+ 2     3   Miss    -     5 3
+ 3     4   Miss    -     5 3 4
+ 4     1   Miss    5     3 4 1
+ 5     4   Hit     -     3 1 4
+ 6     5   Miss    3     1 4 5
+ 7     3   Miss    1     4 5 3
+ 8     2   Miss    4     5 3 2
+ 9     5   Hit     -     3 2 5
+10     3   Hit     -     2 5 3
+11     4   Miss    2     5 3 4
+12     2   Miss    5     3 4 2
+13     1   Miss    3     4 2 1
+14     2   Hit     -     4 1 2
+</code></pre>
+<pre><code class="language-text">LRU 3 frame 의 hit 수 = 4번
+LRU 3 frame 의 fault 수 = 14번 − 4번 = 10번
+</code></pre>
+<p>LRU · frame 4개</p>
+<pre><code class="language-text">순서  참조  결과  victim  상태
+ 1     5   Miss    -     5
+ 2     3   Miss    -     5 3
+ 3     4   Miss    -     5 3 4
+ 4     1   Miss    -     5 3 4 1
+ 5     4   Hit     -     5 3 1 4
+ 6     5   Hit     -     3 1 4 5
+ 7     3   Hit     -     1 4 5 3
+ 8     2   Miss    1     4 5 3 2
+ 9     5   Hit     -     4 3 2 5
+10     3   Hit     -     4 2 5 3
+11     4   Hit     -     2 5 3 4
+12     2   Hit     -     5 3 4 2
+13     1   Miss    5     3 4 2 1
+14     2   Hit     -     3 4 1 2
+</code></pre>
+<pre><code class="language-text">LRU 4 frame 의 hit 수 = 8번
+LRU 4 frame 의 fault 수 = 14번 − 8번 = 6번
+</code></pre>
+<p>(d) LRU 의 stack property 는 frame N개에 있는 page 가 frame N + 1개에도 모두 남는 성질이다. frame 을 늘려 hit 가 miss 로 바뀌지 않는다.</p>
+<p>흔한 실수는 frame 3개의 마지막 상태에서 frame 4개 추적을 이어 가는 것이다. 각 경우는 빈 상태에서 시작한다.</p>
+</details>
+<h2 id="p7-clock-algorithm">P7. Clock algorithm</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 1 (b) 2, 6 (c) 4 (d) 1 0 1 1 0, f1</p>
+<p>상태는 f0 ~ f4 순서이며 <code>page(use bit)</code> 로 적는다. hit 에서는 hand 를 옮기지 않는다.</p>
+<pre><code class="language-text">초기 상태 = 4(1) 9(0) 2(1) 6(1) 1(0), hand f2
+6 참조 = Hit → f3 의 bit 는 1 유지, hand f2
+6 뒤 상태 = 4(1) 9(0) 2(1) 6(1) 1(0), hand f2
+3 참조 = Fault → f2 부터 검사
+f2 검사 = page 2 의 bit 1 → 0, hand f3
+f3 검사 = page 6 의 bit 1 → 0, hand f4
+f4 검사 = page 1 의 bit 0 → victim 1
+3 삽입 = 4(1) 9(0) 2(0) 6(0) 3(1), hand f0
+9 참조 = Hit → f1 의 bit 0 → 1, hand f0
+9 뒤 상태 = 4(1) 9(1) 2(0) 6(0) 3(1), hand f0
+8 참조 = Fault → f0 부터 검사
+f0 검사 = page 4 의 bit 1 → 0, hand f1
+f1 검사 = page 9 의 bit 1 → 0, hand f2
+f2 검사 = page 2 의 bit 0 → victim 2
+8 삽입 = 4(0) 9(0) 8(1) 6(0) 3(1), hand f3
+2 참조 = Fault → f3 의 page 6 은 bit 0 → victim 6
+2 삽입 = 4(0) 9(0) 8(1) 2(1) 3(1), hand f4
+5 참조 = Fault → f4 부터 검사
+f4 검사 = page 3 의 bit 1 → 0, hand f0
+f0 검사 = page 4 의 bit 0 → victim 4
+5 삽입 = 5(1) 9(0) 8(1) 2(1) 3(0), hand f1
+끝     f0 5(1)  f1 9(0)  f2 8(1)  f3 2(1)  f4 3(0)   hand f1
+</code></pre>
+<pre><code class="language-text">fault 순서대로 victim = 1 2 6 4
+마지막 use bit (f0 → f4) = 1 0 1 1 0
+마지막 hand = f1
+</code></pre>
+<p>흔한 실수는 2 를 hit 로 세는 것이다. 직전 fault 에서 page 2 를 내보냈으므로 다음 참조 2 는 fault 다.</p>
+</details>
+<h2 id="p8-dirty-pages">P8. Dirty pages</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) Q (b) S (c) 384.0 ns (d) 320.0 ns (e) 25.2 ms, 5.2 ms</p>
+<p>(a) 기본 Clock 은 use bit 만 본다. (b) 는 문제의 초기 상태에서 따로 시작한다.</p>
+<pre><code class="language-text">(a) P 검사 = use 1 → 0 으로 지우고 Q 로 이동
+(a) Q 검사 = use 0 → victim Q, dirty 이므로 먼저 disk 에 씀
+(b) P 검사 = (1,0) → (0,0) 이 아님
+(b) Q 검사 = (0,1) → (0,0) 이 아님
+(b) R 검사 = (1,1) → (0,0) 이 아님
+(b) S 검사 = (0,0) → victim S, disk 쓰기 없이 비움
+</code></pre>
+<p>(c) dirty 가 40% 이므로 clean 은 60% 다. 평균 fault 시간을 먼저 구한다.</p>
+<pre><code class="language-text">clean 비율 = 1 − 0.4 = 0.6
+clean 시간의 평균 기여 = 0.6 × 6 ms = 3.6 ms
+dirty 시간의 평균 기여 = 0.4 × 14 ms = 5.6 ms
+평균 fault 시간 = 3.6 ms + 5.6 ms = 9.2 ms
+평균 fault 시간 = 9.2 ms × 1000 µs/ms = 9200 µs
+평균 fault 시간 = 9200 µs × 1000 ns/µs = 9200000 ns
+정상 접근 확률 = 1 − 0.00002 = 0.99998
+정상 접근 항 = 0.99998 × 200 ns = 199.996 ns
+fault 시간의 100000분의 1 = 9200000 ns ÷ 100000 = 92 ns
+fault 항 = 92 ns × 2 = 184 ns
+EAT = 199.996 ns + 184 ns = 383.996 ns
+반올림한 EAT = 384.0 ns
+</code></pre>
+<p>(d) 항상 clean 을 고르면 fault 시간이 6 ms 다. 정상 접근 항은 같다.</p>
+<pre><code class="language-text">clean fault 시간 = 6 ms × 1000 µs/ms = 6000 µs
+clean fault 시간 = 6000 µs × 1000 ns/µs = 6000000 ns
+clean fault 시간의 100000분의 1 = 6000000 ns ÷ 100000 = 60 ns
+clean fault 항 = 60 ns × 2 = 120 ns
+clean EAT = 199.996 ns + 120 ns = 319.996 ns
+반올림한 clean EAT = 320.0 ns
+줄어든 시간 = 384.0 ns − 320.0 ns = 64.0 ns
+줄어든 비율 = 64.0 ns ÷ 384.0 ns ≈ 17%
+</code></pre>
+<p>clean 만 고른 EAT 는 약 17% 짧다.</p>
+<p>(e) 따로 쓰면 위치 찾기 4 ms 를 page 마다 낸다. 모아 쓰면 한 번만 낸다.</p>
+<pre><code class="language-text">page 하나를 따로 쓰는 시간 = 4 ms + 0.2 ms = 4.2 ms
+6 page 를 따로 쓰는 시간 = 4.2 ms × 6 = 25.2 ms
+6 page 의 전송 시간 = 0.2 ms × 6 = 1.2 ms
+6 page 를 모아 쓰는 시간 = 4 ms + 1.2 ms = 5.2 ms
+</code></pre>
+<p>흔한 실수는 dirty 비율을 clean 시간에 곱하는 것이다. 잘못 짝지으면 다음 값이 나온다.</p>
+<pre><code class="language-text">잘못 짝지은 clean 항 = 0.4 × 6 ms = 2.4 ms
+잘못 짝지은 dirty 항 = 0.6 × 14 ms = 8.4 ms
+잘못된 평균 = 2.4 ms + 8.4 ms = 10.8 ms
+</code></pre>
+</details>
+
+
+<label class="done"><input type="checkbox" data-read="17-A"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../17-swapping/problems.html">← 17-Q 17강 문제</a><a data-pager="next" href="../18-io-hdd/overview.html">18-0 18강 개요 →</a></div>
+</main>
+
+
+
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18강 해설: 답과 풀이 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="18-A" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">18-A 18강 해설</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout nopanel">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details open><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class="active"><a href="../18-io-hdd/answers.html">18강 해설</a><div class="outline"><a href="#p1-multiple-choice">P1. Multiple choice</a><a href="#p2-vocabulary">P2. Vocabulary</a><a href="#p3-ordering">P3. Ordering</a><a href="#p4-disk-access-time">P4. Disk access time</a><a href="#p5-disk-scheduling">P5. Disk scheduling</a><a href="#p6-raid-capacity-and-reliability">P6. RAID capacity and reliability</a><a href="#p7-parity">P7. Parity</a><a href="#p8-polling-interrupts-and-dma">P8. Polling, interrupts, and DMA</a></div></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">18강 I/O Devices and HDD</span><a class="dot done" href="../18-io-hdd/overview.html" title="18강 개요">18-0</a><a class="dot done" href="../18-io-hdd/18-1-io-structure.html" title="I/O 구조와 canonical device">18-1</a><a class="dot done" href="../18-io-hdd/18-2-polling-interrupt.html" title="polling 과 interrupt">18-2</a><a class="dot done" href="../18-io-hdd/18-3-pio-dma.html" title="PIO 와 DMA">18-3</a><a class="dot done" href="../18-io-hdd/18-4-port-mmio.html" title="port-mapped 와 memory-mapped I/O">18-4</a><a class="dot done" href="../18-io-hdd/18-5-hdd.html" title="HDD 의 구조와 접근 시간">18-5</a><a class="dot done" href="../18-io-hdd/18-6-disk-scheduling.html" title="디스크 스케줄링">18-6</a><a class="dot done" href="../18-io-hdd/18-7-raid.html" title="RAID">18-7</a><a class="dot done" href="../18-io-hdd/problems.html" title="18강 문제">18-Q</a><span class="dot here" title="18강 해설">18-A</span></div><div class="meta"><span>18강 p.2~51</span><span>OSTEP 36장 · 37장 · 38장 (한국어판 39장 · 40장 · 41장)</span><span>약 25분</span></div></div>
+<h1>18강 해설: 답과 풀이</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><a href="problems.html">18강 문제</a>의 답과 풀이다. 먼저 문제를 풀고 답을 맞춰 본다.</p>
+<ul>
+<li>틀린 개념은 아래 표의 소주제에서 다시 읽는다.</li>
+<li>계산은 조건 → 중간값 → 답 순서로 따라간다.</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>문항</th>
+<th>유형</th>
+<th>배점</th>
+<th>다시 볼 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>MC</td>
+<td>10</td>
+<td><a href="18-2-polling-interrupt.html">18-2</a>, <a href="18-3-pio-dma.html">18-3</a>, <a href="18-4-port-mmio.html">18-4</a>, <a href="18-5-hdd.html">18-5</a>, <a href="18-6-disk-scheduling.html">18-6</a></td>
+</tr>
+<tr>
+<td>P2</td>
+<td>VOCAB</td>
+<td>14</td>
+<td>용어 사전과 각 소주제 본문</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>ORDER</td>
+<td>10</td>
+<td><a href="18-2-polling-interrupt.html">18-2</a>, <a href="18-3-pio-dma.html">18-3</a></td>
+</tr>
+<tr>
+<td>P4</td>
+<td>TRACE</td>
+<td>14</td>
+<td><a href="18-5-hdd.html#card-hdd-calc">18-5 절차 카드</a></td>
+</tr>
+<tr>
+<td>P5</td>
+<td>TRACE</td>
+<td>16</td>
+<td><a href="18-6-disk-scheduling.html#card-dsch-calc">18-6 절차 카드</a></td>
+</tr>
+<tr>
+<td>P6</td>
+<td>TRACE</td>
+<td>12</td>
+<td><a href="18-7-raid.html#card-raid-calc">18-7 절차 카드</a></td>
+</tr>
+<tr>
+<td>P7</td>
+<td>TRACE</td>
+<td>12</td>
+<td><a href="18-7-raid.html#card-raid-calc">18-7 절차 카드</a></td>
+</tr>
+<tr>
+<td>P8</td>
+<td>OPT</td>
+<td>12</td>
+<td><a href="18-2-polling-interrupt.html#card-intr-cost">18-2 절차 카드</a>, <a href="18-3-pio-dma.html#card-dma-cost">18-3 절차 카드</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="p1-multiple-choice">P1. Multiple choice</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) ② (b) ② (c) ③ (d) ② (e) ③</p>
+<ul>
+<li>(a) 빠른 장치는 잠깐 기다리면 된다. interrupt 를 쓰면 context switch 비용이 더 클 수 있다. ⑤ 는 interrupt 의 흐름이다.</li>
+<li>(b) DMA controller 에는 데이터의 메모리 주소와 크기를 알려 준다. byte 를 하나씩 CPU 가 옮기는 ③ 은 PIO 다.</li>
+<li>(c) memory-mapped I/O 는 장치 주소의 load · store 를 HW 가 장치로 보낸다. ① · ② 는 port-mapped, ④ 는 DMA, ⑤ 는 polling 이다.</li>
+<li>(d) seek 와 회전 대기가 접근 시간의 대부분이다. 예제의 transfer 는 약 0.02 ms 로 짧다.</li>
+<li>(e) 부하가 크면 SCAN · C-SCAN 이 낫다. SSTF 는 가까운 요청만 고르므로 먼 요청이 계속 밀릴 수 있다.</li>
+</ul>
+<p>흔한 실수는 interrupt · DMA · memory-mapped 를 한 묶음으로 외우는 것이다. 완료 확인 · 데이터 이동 · 주소 지정을 따로 판단한다.</p>
+</details>
+<h2 id="p2-vocabulary">P2. Vocabulary</h2>
+<p>용어는 각 소주제의 세부 개념에서 복습한다.</p>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) status register (b) polling (c) programmed I/O (d) memory-mapped I/O (e) rotational latency (f) cylinder (g) mirror</p>
+<ul>
+<li>(a) status register 는 상태를 읽는 곳이다. command register 는 명령, data register 는 데이터를 맡는다.</li>
+<li>(b) polling 은 Status 를 반복해서 읽으며 기다리는 방식이다.</li>
+<li>(c) programmed I/O 는 CPU 가 직접 데이터를 옮기는 방식이다. PIO 만 쓰면 full term 이 아니다.</li>
+<li>(d) memory-mapped I/O 는 레지스터를 메모리 주소처럼 읽고 쓰는 방식이다.</li>
+<li>(e) rotational latency 는 목표 sector 의 첫 bit 를 기다리는 시간이다. head 를 옮기는 시간은 seek time 이다.</li>
+<li>(f) cylinder 는 여러 surface 에서 같은 반지름에 놓인 track 의 모음이다.</li>
+<li>(g) mirror 는 똑같은 복사본이다. RAID 1 은 같은 데이터를 여러 disk 에 둔다. 방식의 이름은 mirroring 이다.</li>
+</ul>
+<p>흔한 실수는 (e) 에 transfer time 을 쓰는 것이다. 첫 bit 를 기다린 뒤 sector 전체를 읽는 시간이 transfer time 이다.</p>
+</details>
+<h2 id="p3-ordering">P3. Ordering</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) B → D → A → C → E (b) D → B → F → A → E → C</p>
+<p>(a) 는 interrupt 로 완료를 알리는 순서다.</p>
+<pre><code class="language-text">1단계 B | 요청을 보내고 재움 | 요청한 프로세스는 잠듦
+2단계 D | 다른 task 로 switch | CPU 는 다른 task 실행
+3단계 A | disk 완료 | CPU 에 interrupt 도착
+4단계 C | handler 실행 | 기다리던 프로세스를 깨움
+5단계 E | 실행 재개 | 깨어난 프로세스가 다시 실행
+</code></pre>
+<p>(b) 는 DMA 로 disk 데이터를 buffer 에 옮기는 순서다.</p>
+<pre><code class="language-text">1단계 D | driver 요청 수신 | 목적지는 buffer X
+2단계 B | disk controller 에 알림 | 주소 X, 크기 C 설정
+3단계 F | DMA 전송 시작 | controller 가 전송 개시
+4단계 A | byte 전송 | disk controller → DMA controller
+5단계 E | buffer 에 쓰기 | 주소 증가, 남은 C 감소
+6단계 C | C = 0 | CPU 에 완료 interrupt
+</code></pre>
+<p>흔한 실수는 (b) 에서 F 와 A 를 바꾸는 것이다. DMA 를 시작해야 byte 를 보낼 수 있다.</p>
+</details>
+<h2 id="p4-disk-access-time">P4. Disk access time</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 6 ms (b) 3 ms (c) 0.012 ms (d) 8.012 ms (e) 9.2 ms</p>
+<p>RPM 은 1분의 회전 수다. 분을 ms 로 바꾸고 한 바퀴 시간을 구한다.</p>
+<pre><code class="language-text">1분의 시간 = 60 × 1000 ms = 60000 ms
+(a) 한 바퀴 시간 = 60000 ms ÷ 10000 = 6 ms
+(b) 평균 회전 대기 = 6 ms ÷ 2 = 3 ms
+(c) sector 1개 transfer = 6 ms ÷ 500 = 0.012 ms
+(d) seek 와 회전 대기 합 = 5 ms + 3 ms = 8 ms
+(d) sector 1개 접근 = 8 ms + 0.012 ms = 8.012 ms
+(e) sector 100개 transfer = 100 × 0.012 ms = 1.2 ms
+(e) sector 100개 접근 = 8 ms + 1.2 ms = 9.2 ms
+</code></pre>
+<p>흔한 실수는 (e) 에서 8.012 ms 에 100 을 곱하는 것이다. 같은 track 의 연속 sector 는 seek 와 회전 대기를 한 번만 센다.</p>
+</details>
+<h2 id="p5-disk-scheduling">P5. Disk scheduling</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 477 (b) 79 → 94 → 101 → 124 → 136 → 183 → 43 → 21, 270 (c) 294 (d) 262 (e) 394 (복귀 포함), 195 (복귀 제외)</p>
+<p>(a) 는 도착 순서를 그대로 따른다. 이동 · 누적의 단위는 모두 cylinders 다.</p>
+<pre><code class="language-text">(a) FCFS
+1단계 head 83 → 79 | 이동 4 | 누적 4 cylinders
+2단계 head 79 → 101 | 이동 22 | 누적 26 cylinders
+3단계 head 101 → 43 | 이동 58 | 누적 84 cylinders
+4단계 head 43 → 94 | 이동 51 | 누적 135 cylinders
+5단계 head 94 → 124 | 이동 30 | 누적 165 cylinders
+6단계 head 124 → 21 | 이동 103 | 누적 268 cylinders
+7단계 head 21 → 183 | 이동 162 | 누적 430 cylinders
+8단계 head 183 → 136 | 이동 47 | 누적 477 cylinders
+</code></pre>
+<p>(b) 는 현재 위치에서 가장 가까운 남은 요청을 고른다.
+처음 83 에서 79 까지는 4, 94 까지는 11 이므로 79 가 먼저다.
+79 에서는 94 까지가 15, 43 까지가 36 이므로 94 가 먼저다.</p>
+<pre><code class="language-text">(b) SSTF
+1단계 head 83 → 79 | 이동 4 | 누적 4 cylinders
+2단계 head 79 → 94 | 이동 15 | 누적 19 cylinders
+3단계 head 94 → 101 | 이동 7 | 누적 26 cylinders
+4단계 head 101 → 124 | 이동 23 | 누적 49 cylinders
+5단계 head 124 → 136 | 이동 12 | 누적 61 cylinders
+6단계 head 136 → 183 | 이동 47 | 누적 108 cylinders
+7단계 head 183 → 43 | 이동 140 | 누적 248 cylinders
+8단계 head 43 → 21 | 이동 22 | 누적 270 cylinders
+</code></pre>
+<p>(c) 는 199 에서, (d) 는 마지막 요청 183 에서 방향을 바꾼다.</p>
+<pre><code class="language-text">(c) SCAN
+1단계 head 83 → 94 | 이동 11 | 누적 11 cylinders
+2단계 head 94 → 101 | 이동 7 | 누적 18 cylinders
+3단계 head 101 → 124 | 이동 23 | 누적 41 cylinders
+4단계 head 124 → 136 | 이동 12 | 누적 53 cylinders
+5단계 head 136 → 183 | 이동 47 | 누적 100 cylinders
+6단계 head 183 → 199 | 이동 16 | 누적 116 cylinders
+7단계 head 199 → 79 | 이동 120 | 누적 236 cylinders
+8단계 head 79 → 43 | 이동 36 | 누적 272 cylinders
+9단계 head 43 → 21 | 이동 22 | 누적 294 cylinders
+(c) 상행 이동 = 199 − 83 = 116 cylinders
+(c) 하행 이동 = 199 − 21 = 178 cylinders
+(c) 총 이동 = 116 + 178 = 294 cylinders
+(d) LOOK
+1단계 head 83 → 94 | 이동 11 | 누적 11 cylinders
+2단계 head 94 → 101 | 이동 7 | 누적 18 cylinders
+3단계 head 101 → 124 | 이동 23 | 누적 41 cylinders
+4단계 head 124 → 136 | 이동 12 | 누적 53 cylinders
+5단계 head 136 → 183 | 이동 47 | 누적 100 cylinders
+6단계 head 183 → 79 | 이동 104 | 누적 204 cylinders
+7단계 head 79 → 43 | 이동 36 | 누적 240 cylinders
+8단계 head 43 → 21 | 이동 22 | 누적 262 cylinders
+(d) 상행 이동 = 183 − 83 = 100 cylinders
+(d) 하행 이동 = 183 − 21 = 162 cylinders
+(d) 총 이동 = 100 + 162 = 262 cylinders
+</code></pre>
+<p>(e) 는 위쪽 요청을 처리한 뒤 199 에서 0 으로 돌아간다. 복귀 중에는 요청을 처리하지 않는다.</p>
+<pre><code class="language-text">(e) C-SCAN
+1단계 head 83 → 94 | 이동 11 | 누적 11 cylinders
+2단계 head 94 → 101 | 이동 7 | 누적 18 cylinders
+3단계 head 101 → 124 | 이동 23 | 누적 41 cylinders
+4단계 head 124 → 136 | 이동 12 | 누적 53 cylinders
+5단계 head 136 → 183 | 이동 47 | 누적 100 cylinders
+6단계 head 183 → 199 | 이동 16 | 누적 116 cylinders
+7단계 head 199 → 0 | 이동 199 | 누적 315 cylinders
+8단계 head 0 → 21 | 이동 21 | 누적 336 cylinders
+9단계 head 21 → 43 | 이동 22 | 누적 358 cylinders
+10단계 head 43 → 79 | 이동 36 | 누적 394 cylinders
+(e) 첫 상행 이동 = 199 − 83 = 116 cylinders
+(e) 복귀 이동 = 199 − 0 = 199 cylinders
+(e) 둘째 상행 이동 = 79 − 0 = 79 cylinders
+(e) 복귀 제외 이동 = 116 + 79 = 195 cylinders
+(e) 복귀 포함 이동 = 195 + 199 = 394 cylinders
+</code></pre>
+<p>흔한 실수는 79 를 첫 상행에 넣는 것이다. 79 는 시작 head 83 보다 아래여서 복귀 뒤에 처리한다.</p>
+</details>
+<h2 id="p6-raid-capacity-and-reliability">P6. RAID capacity and reliability</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) RAID 0: 8 TB, RAID 1: 2 TB, RAID 5: 6 TB, RAID 6: 4 TB (b) 0.3439 (c) 0.0001 (d) 0.0523 (e) 0.0037</p>
+<p>(a) 의 n 은 parity 를 포함한 전체 disk 수 4 다. disk 하나는 2 TB 다.
+RAID 1 은 네 disk 모두 같은 복사본이므로 1개분만 쓴다.</p>
+<pre><code class="language-text">RAID 0 용량 = 4 × 2 TB = 8 TB
+RAID 1 용량 = 2 TB
+RAID 5 data disk 수 = 4 − 1 = 3개
+RAID 5 용량 = 3 × 2 TB = 6 TB
+RAID 6 data disk 수 = 4 − 2 = 2개
+RAID 6 용량 = 2 × 2 TB = 4 TB
+</code></pre>
+<p>(b) ~ (e) 의 확률은 단위가 없다. 같은 중간값을 여러 번 쓰므로 먼저 구해 둔다.</p>
+<pre><code class="language-text">disk 1개가 성할 확률 = 1 − 0.1 = 0.9
+성한 disk 2개 확률 = 0.9 × 0.9 = 0.81
+성한 disk 3개 확률 = 0.81 × 0.9 = 0.729
+성한 disk 4개 확률 = 0.729 × 0.9 = 0.6561
+(b) RAID 0 실패 확률 = 1 − 0.6561 = 0.3439
+고장 난 disk 2개 확률 = 0.1 × 0.1 = 0.01
+(c) RAID 1 실패 확률 = 0.01 × 0.01 = 0.0001
+</code></pre>
+<p>RAID 5 는 고장 1개까지 견딘다. 전체에서 고장 0개와 정확히 1개인 경우를 뺀다.
+고장 날 disk 를 고르는 방법이 4개여서 4 를 곱한다.</p>
+<pre><code class="language-text">고장 1개인 위치 선택 반영 = 4 × 0.1 = 0.4
+고장 정확히 1개 확률 = 0.4 × 0.729 = 0.2916
+고장 0개 또는 1개 확률 = 0.6561 + 0.2916 = 0.9477
+(d) RAID 5 실패 확률 = 1 − 0.9477 = 0.0523
+</code></pre>
+<p>RAID 6 은 고장 2개도 견딘다. RAID 5 의 실패 확률에서 정확히 2개가 고장 날 확률을 더 뺀다.
+고장 날 두 disk 를 고를 때 순서는 세지 않는다.</p>
+<pre><code class="language-text">순서 있게 두 disk 고르기 = 4 × 3 = 12가지
+두 disk 의 조합 수 = 12 ÷ 2 = 6가지
+두 고장 위치 선택 반영 = 6 × 0.01 = 0.06
+고장 정확히 2개 확률 = 0.06 × 0.81 = 0.0486
+(e) RAID 6 실패 확률 = 0.0523 − 0.0486 = 0.0037
+</code></pre>
+<p>흔한 실수는 정확히 1개 고장 확률에서 4 를 빠뜨리는 것이다. 어느 disk 가 고장 나는지도 세어야 한다.</p>
+</details>
+<h2 id="p7-parity">P7. Parity</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 0001 (b) XOR(1011, 1100, 0001) = 0110 (c) 0111 (d) 읽기 2번, 쓰기 2번</p>
+<p>같은 bit 자리끼리 XOR 한다. 두 bit 가 같으면 0, 다르면 1 이다.
+(a) 는 data 3개, (b) 는 살아 있는 data 2개와 parity 를 쓴다.</p>
+<pre><code class="language-text">(a) 앞 두 data 의 XOR = 1011 ⊕ 0110 = 1101
+(a) parity = 1101 ⊕ 1100 = 0001
+(b) 남은 data 의 XOR = 1011 ⊕ 1100 = 0111
+(b) 복구한 data = 0111 ⊕ 0001 = 0110
+</code></pre>
+<p>(c) 의 subtractive 방식은 옛 data 와 새 data 의 차이를 parity 에 반영한다.</p>
+<pre><code class="language-text">(c) data 의 변화 = 1100 ⊕ 1010 = 0110
+(c) 새 parity = 0110 ⊕ 0001 = 0111
+검산의 첫 XOR = 1011 ⊕ 0110 = 1101
+검산 parity = 1101 ⊕ 1010 = 0111
+(d) 읽기 횟수 = 옛 data 1번 + 옛 parity 1번 = 2번
+(d) 쓰기 횟수 = 새 data 1번 + 새 parity 1번 = 2번
+</code></pre>
+<p>흔한 실수는 (b) 에서 parity 를 빼는 것이다. 복구에는 parity 를 넣고, (d) 의 갱신에는 옛 data 와 옛 parity 를 읽는다.</p>
+</details>
+<h2 id="p8-polling-interrupts-and-dma">P8. Polling, interrupts, and DMA</h2>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) X: polling, Y: interrupt (b) 1,992 µs (c) 40,960 ns (d) 2,000 ns, 38,960 ns 절약</p>
+<p>(a) 는 장치 시간과 switch 2번의 비용을 비교한다. Y 의 2 ms 를 먼저 µs 로 바꾼다.</p>
+<pre><code class="language-text">interrupt 비용 = 2 × 4 µs = 8 µs
+X 의 polling 비용 = 3 µs
+Y 의 polling 비용 = 2 × 1000 µs = 2000 µs
+(b) Y 의 절약 시간 = 2000 µs − 8 µs = 1992 µs
+</code></pre>
+<p>X 는 3 µs 가 더 작으므로 polling 이다. Y 는 8 µs 가 더 작으므로 interrupt 다.
+흔한 실수는 2 ms 와 8 µs 를 단위 변환 없이 비교하는 것이다.</p>
+<p>(c) 는 크기 → 횟수 → 시간 순서다. 16 × 1024 를 1000 부분과 24 부분으로 나눈다.</p>
+<pre><code class="language-text">크기 중 1000 부분 = 16 × 1000 B = 16000 B
+크기 중 24 부분 = 16 × 24 B = 384 B
+전체 크기 = 16000 B + 384 B = 16384 B
+16000 B 의 전송 횟수 = 16000 B ÷ 8 B = 2000번
+384 B 의 전송 횟수 = 384 B ÷ 8 B = 48번
+(c) 전송 횟수 = 2000 + 48 = 2048번
+2000번의 시간 = 2000 × 20 ns = 40000 ns
+48번의 시간 = 48 × 20 ns = 960 ns
+(c) PIO CPU 시간 = 40000 ns + 960 ns = 40960 ns
+(d) DMA CPU 시간 = 500 ns + 1500 ns = 2000 ns
+(d) 아낀 시간 = 40960 ns − 2000 ns = 38960 ns
+</code></pre>
+<p>흔한 실수는 (c) · (d) 에 switch 비용을 또 더하는 것이다. 이 부분은 주어진 복사 · 설정 · 완료 처리 비용만 센다.</p>
+</details>
+
+
+<label class="done"><input type="checkbox" data-read="18-A"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../18-io-hdd/problems.html">← 18-Q 18강 문제</a><a data-pager="next" href="../19-file-dir/overview.html">19-0 19강 개요 →</a></div>
+</main>
+
+
+
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전체 지도: 13강 ~ 22강을 한 장으로 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="" data-page="map" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">전체 지도</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout nopanel">
+<nav class="nav" id="nav"><div class="brand"><a href="index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="index.html">대문</a></li><li data-id="map" class="active"><a href="map.html">전체 지도</a><div class="outline"><a href="#이야기-사슬-앞-방식이-남긴-문제를-다음-강의가-푼다">이야기 사슬</a><a href="#15강이-남긴-세-문제와-답">15강이 남긴 세 문제와 답</a><a href="#관통-그림-1-메모리-접근-한-번이-거치는-길">관통 그림 1</a><a href="#관통-그림-2-file-읽기-한-번이-거치는-길">관통 그림 2</a><a href="#관통-원리-8개">관통 원리 8개</a></div></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+
+<h1>전체 지도: 13강 ~ 22강을 한 장으로</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>기말 범위는 두 줄기다. 메모리 가상화(13 ~ 17강)는 프로세스마다 큰 주소 공간을 주고, 저장장치(18 ~ 22강)는 disk 를 이름이 붙은 file 로 보여 주며 그 구현·배치·crash 복구를 다룬다.</p>
+<ul>
+<li>이야기 사슬: 각 강의는 앞 방식이 남긴 문제를 푼다. 화살표에 그 문제를 적었다</li>
+<li>관통 그림: 사슬은 순서일 뿐이다. 실제 메모리 접근 한 번과 file 읽기 한 번은 조건에 따라 여러 강의의 장치를 이어서 지난다</li>
+<li>관통 원리: 같은 생각이 강의마다 모양을 바꿔 다시 나온다</li>
+</ul>
+</div>
+<h2 id="이야기-사슬-앞-방식이-남긴-문제를-다음-강의가-푼다">이야기 사슬: 앞 방식이 남긴 문제를 다음 강의가 푼다</h2>
+<div class="chain"><div class="ch-item"><div class="ch-t">중간 범위: CPU 가상화</div><div class="ch-d">LDE, trap, context switch 로 CPU 를 프로세스마다 나눠 준다</div></div><div class="ch-arrow"><span>메모리도 프로세스마다 따로 가진 것처럼 보이게 하려면?</span></div><div class="ch-item"><div class="ch-t"><a href="13-virtual-memory/overview.html">13강 주소 공간과 주소 변환</a></div><div class="ch-d">주소를 언제 바꿀까: compile · load · execution time. 실행 중에 바꾸려면 하드웨어(MMU)가 필요하다</div></div><div class="ch-arrow"><span>하드웨어로 어떻게 바꾸고 보호하나?</span></div><div class="ch-item"><div class="ch-t"><a href="13-virtual-memory/13-5-base-and-bounds.html">13강 base and bounds</a></div><div class="ch-d">레지스터 두 개로 주소를 바꾸고 보호한다</div></div><div class="ch-arrow"><span>heap 과 stack 사이의 빈 공간까지 통째로 물리 메모리를 차지한다</span></div><div class="ch-item"><div class="ch-t"><a href="14-segmentation/overview.html">14강 segmentation</a></div><div class="ch-d">code · heap · stack 마다 base 와 bounds 를 따로 둔다</div></div><div class="ch-arrow"><span>segment 의 크기가 제각각이라 빈 틈이 생긴다 (external fragmentation)</span></div><div class="ch-item"><div class="ch-t"><a href="14-segmentation/14-6-free-space.html">14강 free-space management</a></div><div class="ch-d">splitting · coalescing · header · fit 전략으로 빈 틈을 관리한다</div></div><div class="ch-arrow"><span>크기가 제각각인 한, 어떤 fit 전략도 external fragmentation 을 없애지 못한다</span></div><div class="ch-item"><div class="ch-t"><a href="15-paging/overview.html">15강 paging</a></div><div class="ch-d">고정 크기 page 와 page table. external fragmentation 이 사라진다</div></div><div class="ch-arrow"><span>남은 문제 세 가지(아래 표). 그중 ② 접근마다 page table 을 한 번 더 읽는다</span></div><div class="ch-item"><div class="ch-t"><a href="15-paging/15-6-tlb.html">15강 TLB</a></div><div class="ch-d">최근 변환을 캐시한다. hit · miss, HW · SW 의 miss 처리, flush 와 ASID</div></div><div class="ch-arrow"><span>③ page table 이 너무 크다</span></div><div class="ch-item"><div class="ch-t"><a href="16-adv-page-table/overview.html">16강 advanced page table</a></div><div class="ch-d">hybrid · multi-level · inverted page table, huge page(THP)</div></div><div class="ch-arrow"><span>물리 메모리보다 큰 주소 공간은 어떻게 주나?</span></div><div class="ch-item"><div class="ch-t"><a href="17-swapping/overview.html">17강 swapping</a></div><div class="ch-d">swap space, present bit, page fault, 교체 정책</div></div><div class="ch-arrow"><span>swap space 는 disk 에 있다. disk 와는 어떻게 주고받나?</span></div><div class="ch-item"><div class="ch-t"><a href="18-io-hdd/overview.html">18강 I/O 장치</a></div><div class="ch-d">완료 감지(polling · interrupt), 데이터 이동(PIO · DMA), 장치 주소(port-mapped · memory-mapped)</div></div><div class="ch-arrow"><span>disk 를 한 번 읽는 데 시간이 얼마나 들고, 요청 순서는 어떻게 정하나?</span></div><div class="ch-item"><div class="ch-t"><a href="18-io-hdd/18-5-hdd.html">18강 HDD 와 RAID</a></div><div class="ch-d">접근 시간 = seek + rotation + transfer. 요청 순서(FCFS · SSTF · SCAN · C-SCAN)와 RAID</div></div><div class="ch-arrow"><span>block 번호만으로는 사람이 저장장치를 쓸 수 없다</span></div><div class="ch-item"><div class="ch-t"><a href="19-file-dir/overview.html">19강 file 과 directory</a></div><div class="ch-d">저장장치의 가상화: inode, directory, fd, offset, link</div></div><div class="ch-arrow"><span>file 과 directory 를 disk 위에 실제로 어떻게 놓나?</span></div><div class="ch-item"><div class="ch-t"><a href="20-fs-implementation/overview.html">20강 File System Implementation</a></div><div class="ch-d">directory 이름 → inode 번호 → metadata 주소 → data block 을 연결한다. 생성·읽기·쓰기의 block I/O 와 cache · buffering 의 비용을 본다</div></div><div class="ch-arrow"><span>cache miss 뒤에 읽을 inode 와 data 가 멀리 떨어져 있으면 어떻게 하나?</span></div><div class="ch-item"><div class="ch-t"><a href="21-ffs/overview.html">21강 Fast File System</a></div><div class="ch-d">관련 inode · data 는 group 안에 모으고 큰 file 은 chunk 로 나눈다. extent 로 연속 매핑을 기록하고 preallocation · delayed allocation 으로 할당 시점을 고른다</div></div><div class="ch-arrow"><span>inode · bitmap · data 중 일부만 저장된 채 crash 가 나면 어떻게 맞추나?</span></div><div class="ch-item"><div class="ch-t"><a href="22-crash-consistency/overview.html">22강 FSCK and Journaling</a></div><div class="ch-d">crash consistency 를 위해 fsck 는 남은 metadata 를 검사하고, journaling 은 미리 남긴 기록으로 복구한다. commit · checkpoint · free 의 완료 경계와 mode 별 비용을 구분한다</div></div><div class="ch-arrow"><span>다음에는 어떤 저장장치·file system 문제로 이어질까?</span></div><div class="ch-item"><div class="ch-t">23강 이후 (예정)</div><div class="ch-d">아직 제공되지 않은 강의의 구체적 주제는 정하지 않는다</div></div></div>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li><strong>사슬은 한 줄로 이어진 역사가 아니다.</strong> <span class="term" data-term="TLB" tabindex="0">TLB</span> 는 <strong>속도</strong>, <span class="term" data-term="multi-level page table" tabindex="0">multi-level page table</span> 은 <strong>크기</strong>, swapping 은 <strong>용량</strong> 문제에 대한 답이다.</li>
+<li>셋은 서로를 대신하지 않고, 접근마다 필요한 것만 지난다. TLB 는 늘 먼저 본다. page table 은 TLB miss 일 때만 걷는다. swapping 은 PTE 가 valid 이고 권한도 통과했는데 present 가 0 일 때만 일어난다 (관통 그림 1).</li>
+<li>그래서 &quot;<span class="term" data-term="TLB miss" tabindex="0">TLB miss</span> 가 나면 <span class="term" data-term="page fault" tabindex="0">page fault</span> 다&quot; 는 틀린다. PTE 가 present 이면 miss 는 page table 을 읽고 끝난다.</li>
+</ul>
+</div>
+<h2 id="15강이-남긴-세-문제와-답">15강이 남긴 세 문제와 답</h2>
+<p>paging 은 external fragmentation 을 없앴지만 문제 세 가지를 남겼다 (15-5). 16강까지가 그 답이다.</p>
+<table>
+<thead>
+<tr>
+<th>15강의 문제</th>
+<th>까닭</th>
+<th>답</th>
+<th>다시 볼 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① internal fragmentation</td>
+<td>할당 단위가 page 로 고정되어 있다</td>
+<td>작은 page</td>
+<td><a href="15-paging/15-5-paging-problems.html">15-5</a></td>
+</tr>
+<tr>
+<td>② 성능 저하</td>
+<td>page table 이 메모리에 있어 접근마다 한 번 더 읽는다</td>
+<td>TLB</td>
+<td><a href="15-paging/15-6-tlb.html">15-6</a> ~ <a href="15-paging/15-8-context-switch-asid.html">15-8</a></td>
+</tr>
+<tr>
+<td>③ 큰 page table</td>
+<td>쓰지 않는 page 에도 PTE 자리가 있다</td>
+<td>hybrid · multi-level paging. 16강은 inverted page table 과 huge page 도 본다</td>
+<td><a href="16-adv-page-table/16-2-hybrid.html">16-2</a> ~ <a href="16-adv-page-table/16-7-huge-page-thp.html">16-7</a></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>page 크기는 ① 과 ③ 을 서로 반대로 움직인다. 작은 page 는 ① 을 줄이지만 ③ 을 키운다 (15-5).</li>
+<li>huge page 는 그 반대쪽이다. page table 과 TLB 부담은 줄지만 page 안의 낭비가 는다 (16-7).</li>
+</ul>
+<h2 id="관통-그림-1-메모리-접근-한-번이-거치는-길">관통 그림 1: 메모리 접근 한 번이 거치는 길</h2>
+<p>15 · 16 · 17 · 18강을 한 장에 묶었다. 번호 ① ~ ⑥ 은 아래 결정표의 번호와 같다.</p>
+<figure class="ifig wide"><svg class="fg" viewBox="0 0 800 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="메모리 접근 한 번이 거치는 길"><defs><marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f4a44"/></marker><marker id="ah-va" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a6fa5"/></marker><marker id="ah-pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b8a63"/></marker><marker id="ah-exc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b9534f"/></marker><marker id="ah-os" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d68a6"/></marker><marker id="ah-disk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b6a45"/></marker></defs><text x="16" y="28" text-anchor="start" class="fg-t fg-t-b">메모리 접근 한 번이 거치는 길</text><rect x="410" y="17" width="14" height="14" rx="2" class="fg-hw"/><text x="430" y="29" text-anchor="start" class="fg-t fg-t-sm">하드웨어(MMU)</text><rect x="530" y="17" width="14" height="14" rx="2" class="fg-os"/><text x="550" y="29" text-anchor="start" class="fg-t fg-t-sm">OS 코드</text><rect x="620" y="17" width="14" height="14" rx="2" class="fg-exc"/><text x="640" y="29" text-anchor="start" class="fg-t fg-t-sm">exception</text><rect x="710" y="17" width="14" height="14" rx="2" class="fg-disk"/><text x="730" y="29" text-anchor="start" class="fg-t fg-t-sm">disk I/O</text><rect x="300" y="46" width="200" height="32" rx="6" class="fg-reg"/><text x="400" y="67" text-anchor="middle" class="fg-t fg-t-b">CPU 가 VA 를 낸다</text><path d="M400,78 L400,100" class="fg-line" marker-end="url(#ah-ink)"/><rect x="290" y="102" width="220" height="34" rx="6" class="fg-hw"/><text x="400" y="124" text-anchor="middle" class="fg-t fg-t-b">① TLB 조회 (15-6)</text><path d="M290,119 L148,119 L148,174" class="fg-line" marker-end="url(#ah-ink)"/><text x="219" y="111" text-anchor="middle" class="fg-t fg-t-sm fg-t-b">hit</text><path d="M510,119 L557,119 L557,174" class="fg-line" marker-end="url(#ah-ink)"/><text x="565" y="111" text-anchor="start" class="fg-t fg-t-sm fg-t-b">miss</text><rect x="16" y="176" width="264" height="36" rx="6" class="fg-hw"/><text x="148" y="199" text-anchor="middle" class="fg-t fg-t-b">② 권한 검사 (protection bit)</text><path d="M82,212 L82,256" class="fg-line" marker-end="url(#ah-ink)"/><text x="90" y="238" text-anchor="start" class="fg-t fg-t-sm fg-t-b">통과</text><path d="M218,212 L218,256" class="fg-line" marker-end="url(#ah-ink)"/><text x="226" y="238" text-anchor="start" class="fg-t fg-t-sm fg-t-b">위반</text><rect x="16" y="258" width="132" height="54" rx="6" class="fg-hw"/><text x="82" y="281" text-anchor="middle" class="fg-t fg-t-sm fg-t-b">③ PFN + offset</text><text x="82" y="299" text-anchor="middle" class="fg-t fg-t-sm">메모리 접근 (15-6)</text><rect x="156" y="258" width="124" height="54" rx="6" class="fg-exc"/><text x="218" y="281" text-anchor="middle" class="fg-t fg-t-sm fg-t-b">protection fault</text><text x="218" y="299" text-anchor="middle" class="fg-t fg-t-sm">보통 종료</text><rect x="330" y="176" width="454" height="72" rx="6" class="fg-hw"/><text x="557" y="199" text-anchor="middle" class="fg-t fg-t-b">④ page table walk: PTE 를 메모리에서 읽는다 (15-7)</text><text x="557" y="217" text-anchor="middle" class="fg-t fg-t-sm">다단계 page table 이면 단계마다 한 번씩 읽는다 (16-4)</text><text x="557" y="235" text-anchor="middle" class="fg-t fg-t-sm">SW-managed TLB 면 trap 이 나고 OS 의 handler 가 한다 (15-7)</text><path d="M557,248 L557,270" class="fg-line" marker-end="url(#ah-ink)"/><rect x="417" y="272" width="280" height="34" rx="6" class="fg-hw"/><text x="557" y="294" text-anchor="middle" class="fg-t fg-t-b">⑤ PTE 검사 (15-7 · 17-2)</text><path d="M557,306 L557,322" class="fg-line"/><path d="M383,322 L731,322" class="fg-line"/><path d="M383,322 L383,346" class="fg-line" marker-end="url(#ah-ink)"/><rect x="330" y="348" width="106" height="84" rx="6" class="fg-exc"/><text x="383" y="368" text-anchor="middle" class="fg-t fg-t-sm fg-t-b">valid = 0</text><text x="383" y="386" text-anchor="middle" class="fg-t fg-t-sm">segmentation</text><text x="383" y="404" text-anchor="middle" class="fg-t fg-t-sm">fault</text><text x="383" y="422" text-anchor="middle" class="fg-t fg-t-sm fg-t-dim">보통 종료</text><path d="M499,322 L499,346" class="fg-line" marker-end="url(#ah-ink)"/><rect x="446" y="348" width="106" height="84" rx="6" class="fg-exc"/><text x="499" y="368" text-anchor="middle" class="fg-t fg-t-sm fg-t-b">권한 위반</text><text x="499" y="386" text-anchor="middle" class="fg-t fg-t-sm">protection</text><text x="499" y="404" text-anchor="middle" class="fg-t fg-t-sm">fault</text><text x="499" y="422" text-anchor="middle" class="fg-t fg-t-sm fg-t-dim">보통 종료</text><path d="M615,322 L615,346" class="fg-line" marker-end="url(#ah-ink)"/><rect x="562" y="348" width="106" height="84" rx="6" class="fg-hw"/><text x="615" y="368" text-anchor="middle" class="fg-t fg-t-sm fg-t-b">present = 1</text><text x="615" y="386" text-anchor="middle" class="fg-t fg-t-sm">TLB 갱신</text><text x="615" y="404" text-anchor="middle" class="fg-t fg-t-sm">같은 명령 재실행</text><text x="615" y="422" text-anchor="middle" class="fg-t fg-t-sm fg-t-dim">→ ① 에서 hit</text><path d="M731,322 L731,346" class="fg-line" marker-end="url(#ah-ink)"/><rect x="678" y="348" width="106" height="84" rx="6" class="fg-exc"/><text x="731" y="368" text-anchor="middle" class="fg-t fg-t-sm fg-t-b">present = 0</text><text x="731" y="386" text-anchor="middle" class="fg-t fg-t-sm">page fault</text><text x="731" y="404" text-anchor="middle" class="fg-t fg-t-sm">(exception)</text><text x="731" y="422" text-anchor="middle" class="fg-t fg-t-sm fg-t-dim">→ ⑥</text><path d="M731,432 L731,452" class="fg-line" marker-end="url(#ah-ink)"/><rect x="330" y="454" width="454" height="30" rx="6" class="fg-os"/><text x="557" y="474" text-anchor="middle" class="fg-t fg-t-b">⑥ page fault handler (OS, 17-2)</text><path d="M557,484 L557,496" class="fg-line" marker-end="url(#ah-ink)"/><rect x="330" y="498" width="454" height="30" rx="6" class="fg-os"/><text x="557" y="518" text-anchor="middle" class="fg-t fg-t-sm">빈 frame 을 찾는다. 없으면 교체 정책으로 victim 을 고른다 (17-4 ~ 17-7)</text><path d="M557,528 L557,540" class="fg-line" marker-end="url(#ah-ink)"/><rect x="330" y="542" width="454" height="30" rx="6" class="fg-os"/><text x="557" y="562" text-anchor="middle" class="fg-t fg-t-sm">victim 이 dirty 면 disk 에 먼저 써 둔다 (17-8)</text><path d="M557,572 L557,584" class="fg-line" marker-end="url(#ah-ink)"/><rect x="330" y="586" width="454" height="48" rx="6" class="fg-disk"/><text x="557" y="606" text-anchor="middle" class="fg-t fg-t-sm">disk 에서 page 를 읽는다: 명령 → DMA → 완료 interrupt (18-2 · 18-3)</text><text x="557" y="624" text-anchor="middle" class="fg-t fg-t-sm">그동안 이 프로세스는 blocked, CPU 는 다른 프로세스를 돌린다 (17-2)</text><path d="M557,634 L557,646" class="fg-line" marker-end="url(#ah-ink)"/><rect x="330" y="648" width="454" height="30" rx="6" class="fg-os"/><text x="557" y="668" text-anchor="middle" class="fg-t fg-t-sm">PTE 를 고친다 (present = 1, PFN) → 같은 명령 재실행 → ① 부터 다시</text><rect x="16" y="348" width="294" height="128" rx="6" class="fg-reg"/><text x="28" y="372" text-anchor="start" class="fg-t fg-t-sm fg-t-b">메모리 접근 횟수 (데이터 포함)</text><text x="28" y="398" text-anchor="start" class="fg-t fg-t-sm">TLB hit: 1번</text><text x="28" y="418" text-anchor="start" class="fg-t fg-t-sm">TLB miss: n + 1번 (n 단계 page table, 16-4)</text><text x="28" y="438" text-anchor="start" class="fg-t fg-t-sm">  1단계(linear)면 2번 (PTE + 데이터)</text><text x="28" y="458" text-anchor="start" class="fg-t fg-t-sm">page fault: + disk 읽기 (수 ms, 17-3)</text><rect x="16" y="496" width="294" height="116" rx="6" class="fg-tag"/><text x="28" y="520" text-anchor="start" class="fg-t fg-t-sm fg-t-b">TLB miss ≠ page fault</text><text x="28" y="544" text-anchor="start" class="fg-t fg-t-sm">miss 는 TLB 에 그 변환이 없다는 뜻이다.</text><text x="28" y="564" text-anchor="start" class="fg-t fg-t-sm">PTE 가 present = 1 이면 disk 를 읽지 않는다.</text><text x="28" y="584" text-anchor="start" class="fg-t fg-t-sm">page fault 는 page 가 메모리에 없을 때만,</text><text x="28" y="604" text-anchor="start" class="fg-t fg-t-sm">④ 를 지난 뒤 ⑤ 에서 난다.</text></svg><figcaption class="cap">메모리 접근 한 번은 TLB(속도)를 먼저 본다. miss 일 때만 page table(크기)을 걷고, present 가 0 일 때만 swapping(용량)으로 간다. ⑤ 의 네 갈래는 왼쪽부터 검사한다 (OSTEP 그림 21.2).</figcaption></figure>
+<ul>
+<li>회색 상자는 하드웨어가 한다. 자주 일어나는 일이라 빨라야 하기 때문이다.</li>
+<li>붉은 상자는 exception 이다. 하드웨어가 멈추고 OS 의 trap handler 로 넘긴다.</li>
+<li>보라색 상자는 OS 코드다. page fault 처리처럼 복잡하거나 정책을 골라야 하는 일을 맡는다. 갈색 상자는 disk I/O 다.</li>
+</ul>
+<p><strong>결정표</strong> · OSTEP 그림 21.2 의 순서다. 의사코드는 <a href="17-swapping/17-2-page-fault.html">17-2</a> 에 있다.</p>
+<table>
+<thead>
+<tr>
+<th>① TLB</th>
+<th>⑤ valid</th>
+<th>권한 (② 또는 ⑤)</th>
+<th>present</th>
+<th>결과</th>
+<th>누가 처리하나</th>
+<th>다시 볼 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hit</td>
+<td>보지 않는다</td>
+<td>통과</td>
+<td>보지 않는다</td>
+<td>③ 메모리 접근. 접근 1번</td>
+<td>하드웨어</td>
+<td><a href="15-paging/15-6-tlb.html">15-6</a></td>
+</tr>
+<tr>
+<td>hit</td>
+<td>보지 않는다</td>
+<td>위반</td>
+<td>보지 않는다</td>
+<td><span class="term" data-term="protection fault" tabindex="0">protection fault</span></td>
+<td>OS (보통 종료)</td>
+<td><a href="15-paging/15-6-tlb.html">15-6</a></td>
+</tr>
+<tr>
+<td>miss</td>
+<td>0</td>
+<td>보지 않는다</td>
+<td>보지 않는다</td>
+<td>segmentation fault</td>
+<td>OS (보통 종료)</td>
+<td><a href="15-paging/15-7-tlb-miss.html">15-7</a></td>
+</tr>
+<tr>
+<td>miss</td>
+<td>1</td>
+<td>위반</td>
+<td>보지 않는다</td>
+<td>protection fault</td>
+<td>OS (보통 종료)</td>
+<td><a href="15-paging/15-7-tlb-miss.html">15-7</a></td>
+</tr>
+<tr>
+<td>miss</td>
+<td>1</td>
+<td>통과</td>
+<td>1</td>
+<td>TLB 갱신 → 재실행 → hit. 접근 2번(1단계 page table)</td>
+<td>하드웨어 (SW-managed TLB 면 OS)</td>
+<td><a href="15-paging/15-7-tlb-miss.html">15-7</a></td>
+</tr>
+<tr>
+<td>miss</td>
+<td>1</td>
+<td>통과</td>
+<td>0</td>
+<td>page fault → disk 에서 읽기 → 재실행</td>
+<td>OS</td>
+<td><a href="17-swapping/17-2-page-fault.html">17-2</a></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>&quot;보지 않는다&quot; 는 앞 칸에서 결과가 이미 정해졌다는 뜻이다.</li>
+<li>TLB hit 에서 present 를 보지 않는 까닭: OS 는 page 를 disk 로 내보낼 때 그 변환을 TLB 에서도 지운다(보충). 그래서 TLB 에 있는 변환은 메모리에 있는 page 의 것뿐이다.</li>
+<li>page fault 뒤의 재실행은 TLB miss 를 한 번 더 겪는다. 이번에는 present 가 1 이라 TLB 를 갱신하고, 그다음 재실행에서 hit 한다 (OSTEP 21.3).</li>
+</ul>
+<h2 id="관통-그림-2-file-읽기-한-번이-거치는-길">관통 그림 2: file 읽기 한 번이 거치는 길</h2>
+<p>18 · 19 · 20강을 한 장에 묶었다. HDD 에서 읽고, DMA 가 data 를 옮기고, 완료를 interrupt 로 알리는 blocking read 를 예로 들었다. <a href="20-fs-implementation/20-3-multilevel-index.html">20-3 multi-level index</a>로 offset 에서 block 을 찾고, <a href="20-fs-implementation/20-5-read-path.html">20-5 읽기 경로</a>를 따라간다. 아래 disk 단계는 읽을 block 이 <a href="20-fs-implementation/20-7-cache-buffer.html">20-7 cache</a>에 없는 경우다.</p>
+<figure class="ifig wide"><svg class="fg" viewBox="0 0 940 688" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="file 읽기 한 번이 거치는 길"><defs><marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f4a44"/></marker><marker id="ah-va" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a6fa5"/></marker><marker id="ah-pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b8a63"/></marker><marker id="ah-exc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b9534f"/></marker><marker id="ah-os" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d68a6"/></marker><marker id="ah-disk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b6a45"/></marker></defs><text x="16" y="28" text-anchor="start" class="fg-t fg-t-b">file 읽기 한 번이 거치는 길</text><rect x="8" y="42" width="216" height="638" rx="8" class="fg-lane"/><text x="116" y="64" text-anchor="middle" class="fg-t fg-t-b">프로그램 (user mode)</text><rect x="236" y="42" width="400" height="638" rx="8" class="fg-lane"/><text x="436" y="64" text-anchor="middle" class="fg-t fg-t-b">OS (kernel)</text><rect x="646" y="42" width="286" height="638" rx="8" class="fg-lane"/><text x="789" y="64" text-anchor="middle" class="fg-t fg-t-b">장치 (disk · DMA)</text><rect x="16" y="80" width="200" height="46" rx="6" class="fg-cell"/><text x="116" y="108" text-anchor="middle" class="fg-t fg-t-mono">open(&quot;/foo/bar.txt&quot;)</text><path d="M216,103 L244,103" class="fg-line" marker-end="url(#ah-ink)"/><rect x="246" y="80" width="380" height="46" rx="6" class="fg-os"/><text x="436" y="99" text-anchor="middle" class="fg-t">경로를 따라 inode 를 찾는다</text><text x="436" y="117" text-anchor="middle" class="fg-t">directory → inode (19-2 · 20-5)</text><path d="M436,126 L436,138" class="fg-line" marker-end="url(#ah-ink)"/><rect x="246" y="140" width="380" height="46" rx="6" class="fg-os"/><text x="436" y="159" text-anchor="middle" class="fg-t">inode 의 권한 검사 (19-3)</text><text x="436" y="177" text-anchor="middle" class="fg-t">실패하면 -1</text><path d="M436,186 L436,198" class="fg-line" marker-end="url(#ah-ink)"/><rect x="246" y="200" width="380" height="46" rx="6" class="fg-os"/><text x="436" y="228" text-anchor="middle" class="fg-t">가장 작은 빈 fd · offset = 0 (19-4)</text><path d="M246,223 L218,223" class="fg-line" marker-end="url(#ah-ink)"/><rect x="16" y="200" width="200" height="46" rx="6" class="fg-cell"/><text x="116" y="228" text-anchor="middle" class="fg-t">fd 를 받는다</text><path d="M116,246 L116,258" class="fg-line" marker-end="url(#ah-ink)"/><rect x="16" y="260" width="200" height="46" rx="6" class="fg-cell"/><text x="116" y="288" text-anchor="middle" class="fg-t fg-t-mono">read(fd, buf, n)</text><path d="M216,283 L244,283" class="fg-line" marker-end="url(#ah-ink)"/><rect x="246" y="260" width="380" height="46" rx="6" class="fg-os"/><text x="436" y="279" text-anchor="middle" class="fg-t">offset → logical block (20-3)</text><text x="436" y="297" text-anchor="middle" class="fg-t">direct · indirect → disk block (20-3 · 20-5)</text><path d="M436,306 L436,318" class="fg-line" marker-end="url(#ah-ink)"/><rect x="246" y="320" width="380" height="46" rx="6" class="fg-os"/><text x="436" y="339" text-anchor="middle" class="fg-t">page cache 확인 (20-7)</text><text x="436" y="357" text-anchor="middle" class="fg-t">miss 일 때만 disk 에 요청</text><path d="M436,366 L436,378" class="fg-line" marker-end="url(#ah-ink)"/><rect x="246" y="380" width="380" height="46" rx="6" class="fg-os"/><text x="436" y="408" text-anchor="middle" class="fg-t">요청 큐 · 처리 순서 (18-6)</text><path d="M626,403 L654,403" class="fg-line" marker-end="url(#ah-ink)"/><text x="116" y="394" text-anchor="middle" class="fg-t fg-t-dim">이 프로세스는 blocked</text><text x="116" y="414" text-anchor="middle" class="fg-t fg-t-dim">CPU 는 다른 프로세스를</text><text x="116" y="434" text-anchor="middle" class="fg-t fg-t-dim">돌린다 (18-2)</text><text x="790" y="336" text-anchor="middle" class="fg-t fg-t-dim">cache hit: 아래 disk 단계 생략</text><text x="790" y="356" text-anchor="middle" class="fg-t fg-t-dim">바로 offset 갱신 (20-7)</text><rect x="656" y="380" width="268" height="46" rx="6" class="fg-disk"/><text x="790" y="399" text-anchor="middle" class="fg-t">seek + rotation + transfer</text><text x="790" y="417" text-anchor="middle" class="fg-t">HDD 읽기 (18-5)</text><path d="M790,426 L790,438" class="fg-line" marker-end="url(#ah-ink)"/><rect x="656" y="440" width="268" height="46" rx="6" class="fg-disk"/><text x="790" y="459" text-anchor="middle" class="fg-t">DMA: data → 메모리</text><text x="790" y="477" text-anchor="middle" class="fg-t">CPU 대신 복사 (18-3)</text><path d="M790,486 L790,498" class="fg-line" marker-end="url(#ah-ink)"/><rect x="656" y="500" width="268" height="46" rx="6" class="fg-disk"/><text x="790" y="528" text-anchor="middle" class="fg-t">완료 interrupt (18-2)</text><path d="M656,523 L628,523" class="fg-line" marker-end="url(#ah-ink)"/><rect x="246" y="500" width="380" height="46" rx="6" class="fg-os"/><text x="436" y="519" text-anchor="middle" class="fg-t">interrupt handler 가 프로세스를 깨운다</text><text x="436" y="537" text-anchor="middle" class="fg-t">완료 처리 (18-2)</text><path d="M436,546 L436,558" class="fg-line" marker-end="url(#ah-ink)"/><rect x="246" y="560" width="380" height="46" rx="6" class="fg-os"/><text x="436" y="579" text-anchor="middle" class="fg-t">offset += 실제로 읽은 바이트 수</text><text x="436" y="597" text-anchor="middle" class="fg-t">메모리의 open file table 갱신 (19-5 · 20-5)</text><path d="M246,583 L218,583" class="fg-line" marker-end="url(#ah-ink)"/><rect x="16" y="560" width="200" height="46" rx="6" class="fg-cell"/><text x="116" y="588" text-anchor="middle" class="fg-t">반환값 = 읽은 바이트 수</text><text x="116" y="634" text-anchor="middle" class="fg-t fg-t-dim">file 끝이면 n 보다 적고,</text><text x="116" y="654" text-anchor="middle" class="fg-t fg-t-dim">끝에서 읽으면 0 (19-5)</text></svg><figcaption class="cap">open 의 inode 탐색은 20-5, read 의 direct · indirect 경로는 20-3 · 20-5, page cache 는 20-7 로 이어진다. HDD · DMA · 완료 interrupt 를 쓰는 cache miss 의 data 읽기 흐름이며, uncached index 읽기와 atime 쓰기는 별도다.</figcaption></figure>
+<ul>
+<li><code>open</code> 은 이름을 따라가 inode 를 찾고, 권한을 본 뒤 fd 를 준다. 그다음부터 프로그램은 이름 대신 fd 를 쓴다 (19-2 ~ 19-4, <a href="20-fs-implementation/20-5-read-path.html">20-5</a>).</li>
+<li>읽을 block 이 cache 에 있으면 큐 ~ interrupt 의 disk 단계를 모두 건너뛰고 바로 offset 을 옮긴다 (<a href="20-fs-implementation/20-7-cache-buffer.html">20-7</a>). 완료를 interrupt 대신 polling 으로 확인할 수도 있다 (18-3).</li>
+<li><code>read</code> 의 반환값은 요청한 n 이 아니라 실제로 읽은 바이트 수다. offset 도 그만큼만 움직인다 (19-5).</li>
+<li>disk 를 기다리는 동안 프로세스는 blocked 다. CPU 는 놀지 않고 다른 프로세스를 돌린다 (18-2). 관통 그림 1 의 ⑥ 에서 page 를 읽을 때도 같은 길을 지난다.</li>
+<li>그림은 data 를 읽는 흐름이다. cache 에 없는 indirect index block 도 추가 읽기가 필요하며, atime 갱신 쓰기는 별도로 센다 (<a href="20-fs-implementation/20-3-multilevel-index.html">20-3</a>, <a href="20-fs-implementation/20-5-read-path.html">20-5</a>).</li>
+</ul>
+<h2 id="관통-원리-8개">관통 원리 8개</h2>
+<p>같은 생각이 강의마다 모양을 바꿔 다시 나온다. 문제에서 낯선 장치를 만나면 이 표에서 비슷한 짝을 찾는다.</p>
+<table>
+<thead>
+<tr>
+<th>관통 원리</th>
+<th>나오는 곳</th>
+<th>한 문장 요약</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이름을 위치로 바꾸는 표 (indirection)</td>
+<td>base · bounds(13), segment table(14), page table(15 · 16), TLB(15), logical block → sector(18), directory: 이름 → inode 번호(19), fd 표(19), <a href="20-fs-implementation/20-3-multilevel-index.html">multi-level index(20)</a>, <a href="21-ffs/21-6-ssd-extent.html">extent(21)</a></td>
+<td>이름이나 번호와 실제 위치 사이에 표를 두면, 실제 위치를 마음대로 옮길 수 있다</td>
+</tr>
+<tr>
+<td>캐싱과 locality</td>
+<td>메모리 계층(13), TLB(15), 교체 정책과 LRU(17), <a href="20-fs-implementation/20-7-cache-buffer.html">page cache(20)</a>, <a href="21-ffs/21-3-placement.html">관련 file 의 근접 배치(21)</a></td>
+<td>최근에 쓴 것과 가까이 있는 것을 빠른 곳에 둔다</td>
+</tr>
+<tr>
+<td>메커니즘과 정책</td>
+<td>메커니즘: MMU · TLB · page fault 처리. 정책: fit 전략(14) · 교체 정책(17) · disk 스케줄링(18)</td>
+<td>&quot;어떻게&quot; 와 &quot;무엇을 고를까&quot; 를 나누면 정책만 바꿔 끼울 수 있다</td>
+</tr>
+<tr>
+<td>하드웨어와 OS 의 분업</td>
+<td>하드웨어: MMU 변환, HW-managed TLB, DMA. OS: page fault, segmentation fault, SW-managed TLB miss, interrupt handler</td>
+<td>자주 지나는 빠른 경로는 주로 하드웨어가 맡고, 정책을 고르거나 복잡하게 처리해야 하는 일은 OS 가 맡는다</td>
+</tr>
+<tr>
+<td>빈 공간 관리와 단편화</td>
+<td>free list(13), splitting · coalescing · fit(14), page(15), hybrid 의 page table(16), swap space(17), <a href="20-fs-implementation/20-1-layout.html">bitmap(20)</a>, <a href="21-ffs/21-2-cylinder-group.html">cylinder group(21)</a></td>
+<td>할당 상태를 추적하고 빈 공간을 고른다. 크기가 제각각이면 external fragmentation, 고정 단위 안에는 internal fragmentation 이 생길 수 있다</td>
+</tr>
+<tr>
+<td>비용과 보장의 trade-off</td>
+<td>multi-level · inverted page table(16), huge page(16), RAID 1 과 RAID 4 · 5(18), <a href="21-ffs/21-7-prealloc-delayed.html">delayed allocation(21)</a>, <a href="22-crash-consistency/22-8-journal-modes.html">journaling mode(22)</a></td>
+<td>시간·공간뿐 아니라 영속화 시점과 복구 후 data 보장도 함께 비교한다</td>
+</tr>
+<tr>
+<td>보호와 일관성</td>
+<td>bounds 검사(13), segment 의 protection bit(14), PTE 의 valid · protection bit(15), file 권한 비트(19), <a href="22-crash-consistency/22-1-crash-problem.html">crash consistency(22)</a></td>
+<td>접근 권한은 매 접근의 검사로 지키고, crash 뒤 구조의 일관성은 갱신·복구 절차로 지킨다. metadata 일관성과 사용자 data 보존은 별개다</td>
+</tr>
+<tr>
+<td>context switch 비용</td>
+<td>base · bounds 저장(13), TLB flush 와 ASID(15), 중간 4강의 context switch</td>
+<td>주소 공간을 바꾸면 변환 정보도 바꿔야 하고, 그 비용을 줄이는 장치가 생긴다</td>
+</tr>
+</tbody>
+</table>
+
+
+
+<div class="pager"><a data-pager="prev" href="index.html">← index 대문</a><a data-pager="next" href="13-virtual-memory/overview.html">13-0 13강 개요 →</a></div>
+</main>
+
+
+
+</div>
+<script src="assets/glossary.js"></script>
+<script src="assets/figures/_lib.js"></script>
+<script src="assets/wiki.js"></script>
+</body>
+</html>

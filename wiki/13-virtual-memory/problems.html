@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13강 문제: 시험지처럼 풀어 본다 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="13-Q" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">13-Q 13강 문제</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout nopanel has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details open><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class="active"><a href="../13-virtual-memory/problems.html">13강 문제</a><div class="outline"><a href="#p1-multiple-choice-10-points-2-each">P1. Multiple choice</a><a href="#p2-vocabulary-14-points-2-each">P2. Vocabulary</a><a href="#p3-ordering-10-points">P3. Ordering</a><a href="#p4-address-translation-12-points-2-each">P4. Address translation</a><a href="#p5-memory-references-12-points">P5. Memory references</a><a href="#p6-when-is-the-address-translated-12-points-3-each">P6. When is the address translated?</a><a href="#p7-the-os-and-base-and-bounds-20-points-4-each">P7. The OS and base and bounds</a><a href="#p8-locality-10-points-2-each">P8. Locality</a></div></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">13강 Virtual Memory</span><a class="dot done" href="../13-virtual-memory/overview.html" title="13강 개요">13-0</a><a class="dot done" href="../13-virtual-memory/13-1-memory-hierarchy.html" title="메모리는 왜 계층으로 나뉘나">13-1</a><a class="dot done" href="../13-virtual-memory/13-2-why-virtualize.html" title="왜 메모리를 가상화해야 하나">13-2</a><a class="dot done" href="../13-virtual-memory/13-3-address-space.html" title="프로세스가 보는 메모리">13-3</a><a class="dot done" href="../13-virtual-memory/13-4-when-translate.html" title="주소는 언제, 누가 바꾸나">13-4</a><a class="dot done" href="../13-virtual-memory/13-5-base-and-bounds.html" title="base and bounds">13-5</a><a class="dot done" href="../13-virtual-memory/13-6-os-issues.html" title="OS 가 할 일과 남는 문제">13-6</a><span class="dot here" title="13강 문제">13-Q</span><a class="dot done" href="../13-virtual-memory/answers.html" title="13강 해설">13-A</a></div><div class="meta"><span>13강 p.2~55</span><span>OSTEP 13 · 15장 (한국어판 16 · 18장)</span><span>약 50분 · 100점</span></div></div>
+<h1>13강 문제: 시험지처럼 풀어 본다</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>2026F 중간고사와 같은 형식이다. 표지 지시문도 그대로 옮겼다.</p>
+<ul>
+<li>&quot;Write only the requested option, term, value, sequence, or code. No written explanations are required.&quot;</li>
+<li>답은 영어와 숫자로 쓴다. 용어는 약어가 아닌 full term 으로 쓴다.</li>
+<li>다 풀면 <a href="answers.html">해설 페이지</a>에서 맞춰 본다. 이 페이지에는 답이 없다.</li>
+</ul>
+</div>
+<h2 id="p1-multiple-choice-10-points-2-each">P1. Multiple choice (10 points, 2 each)</h2>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><p>Choose the one best answer for each question.</p>
+<p><strong>(a)</strong> Which of the following is NOT one of the design goals of address translation in the lecture?</p>
+<p>① Transparency ② Protection ③ Flexibility ④ Efficiency ⑤ Fairness</p>
+<p><strong>(b)</strong> Under base and bounds, which of the following does the hardware (MMU) do on every memory reference?</p>
+<ul>
+<li>① Decide where in physical memory to load a process</li>
+<li>② Save the base and bounds registers to the PCB</li>
+<li>③ Compare the virtual address with the bounds register</li>
+<li>④ Remove a free range from the free list</li>
+<li>⑤ Rewrite the addresses inside the executable</li>
+</ul>
+<p><strong>(c)</strong> Which statement about load-time address translation is TRUE?</p>
+<ul>
+<li>① The MMU translates every memory access at run time</li>
+<li>② The executable is loaded into memory without any modification</li>
+<li>③ Several programs can be loaded together, but one process can still access another process's memory</li>
+<li>④ The virtual address is always equal to the physical address</li>
+<li>⑤ It needs a base register and a bounds register</li>
+</ul>
+<p><strong>(d)</strong> In the 16KB address space of the lecture (program code, heap, free, stack), which part grows toward smaller addresses?</p>
+<p>① Program code ② Heap ③ Stack ④ Free space ⑤ None of them</p>
+<p><strong>(e)</strong> According to the lecture, what is the problem of dynamic relocation when the virtual address space is huge?</p>
+<ul>
+<li>① The MMU cannot add two numbers fast enough</li>
+<li>② The OS cannot save base and bounds during a context switch</li>
+<li>③ The big chunk of &quot;free&quot; space between heap and stack still takes up physical memory</li>
+<li>④ A process can no longer be protected from other processes</li>
+<li>⑤ Virtual addresses become larger than physical addresses</li>
+</ul>
+</div>
+<h2 id="p2-vocabulary-14-points-2-each">P2. Vocabulary (14 points, 2 each)</h2>
+<div class="quiz"><div class="qt"><b>VOCAB</b>정의 → full term</div><p>Write the full term (not an abbreviation) for each definition. The number of words and the first letters are given.</p>
+<ul>
+<li><strong>(a)</strong> &quot;Programs tend to use data and instructions with addresses near or equal to those they have used recently.&quot; (3 words: p, o, l)</li>
+<li><strong>(b)</strong> &quot;Items with nearby addresses tend to be referenced close together in time.&quot; (2 words: s, l)</li>
+<li><strong>(c)</strong> &quot;A process of mapping virtual addresses to physical addresses.&quot; (2 words: a, t)</li>
+<li><strong>(d)</strong> &quot;A hardware device inside the CPU that maps virtual to physical addresses at run time.&quot; (3 words: m, m, u)</li>
+<li><strong>(e)</strong> &quot;Specify the start address of the physical memory in which a program is loaded.&quot; (2 words: b, r)</li>
+<li><strong>(f)</strong> &quot;A list of the range of the physical memory which are not in use.&quot; (2 words: f, l)</li>
+<li><strong>(g)</strong> &quot;The program shouldn't be aware of the fact that memory is virtualized.&quot; (1 word: t)</li>
+</ul>
+</div>
+<h2 id="p3-ordering-10-points">P3. Ordering (10 points)</h2>
+<div class="quiz"><div class="qt"><b>ORDER</b>순서 쓰기</div><p>Process A is running under base and bounds. A timer interrupt occurs, and the OS switches to process B. Then B executes a load from a virtual address that is <strong>not less than</strong> its bounds.</p>
+<p>From the steps below, choose only the steps that happen and write their letters in order. Some steps are not used.</p>
+<ul>
+<li>(A) The OS executes return-from-trap into B.</li>
+<li>(B) The hardware moves to kernel mode and jumps to the interrupt handler.</li>
+<li>(C) The OS adds B's base to the virtual address of the load.</li>
+<li>(D) The OS saves A's registers, including base and bounds, to A's process structure (PCB).</li>
+<li>(E) The hardware finds that the load is out of bounds, moves to kernel mode, and jumps to the trap handler.</li>
+<li>(F) The OS restores B's registers, including base and bounds, from B's process structure (PCB).</li>
+<li>(G) The OS rewrites all addresses in B's executable before resuming B.</li>
+<li>(H) The hardware restores B's registers, moves to user mode, and jumps to B's PC.</li>
+<li>(I) The OS decides to kill B, deallocates B's memory, and frees B's entry in the process table.</li>
+<li>(J) The hardware saves A's base and bounds to A's PCB.</li>
+</ul>
+</div>
+<h2 id="p4-address-translation-12-points-2-each">P4. Address translation (12 points, 2 each)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>A process runs with <strong>base = 20KB</strong> and <strong>bounds = 12KB</strong> (1KB = 1024 bytes). For each virtual address, write the physical address in decimal bytes, or write <em>exception</em>.</p>
+<p>(a) 0   (b) 5000   (c) 12287   (d) 12288   (e) 11KB   (f) 0x2000</p>
+</div>
+<h2 id="p5-memory-references-12-points">P5. Memory references (12 points)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>The process runs with <strong>base = 16KB</strong> and <strong>bounds = 12KB</strong>. The numbers on the left are the virtual addresses of the instructions. Register <code>%ebx</code> holds 8KB (the address of x), and <code>%ecx</code> holds 9KB (the address of y).</p>
+<pre><code class="language-text">1000: movl 0x0(%ebx), %eax    ; load x
+1004: movl 0x0(%ecx), %edx    ; load y
+1008: addl %edx, %eax         ; %eax = %eax + %edx
+1010: movl %eax, 0x0(%ebx)    ; store x
+</code></pre>
+<ul>
+<li><strong>(a)</strong> How many memory references pass through the MMU while these four instructions execute? (2 points)</li>
+<li><strong>(b)</strong> Write the physical addresses of those references in order, in decimal. (7 points)</li>
+<li><strong>(c)</strong> Now suppose <strong>bounds = 9KB</strong> (base unchanged). Which reference raises the first exception? Write its kind (fetch, load, or store) and its virtual address. (3 points)</li>
+</ul>
+</div>
+<h2 id="p6-when-is-the-address-translated-12-points-3-each">P6. When is the address translated? (12 points, 3 each)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>An executable is compiled to start at virtual address 0x100000. Function <code>f</code> is at 0x100250, and <code>main</code> contains the instruction <code>call 100250</code>. The program is placed at physical address 0x400000. Write addresses in hexadecimal.</p>
+<ul>
+<li><strong>(a)</strong> With load-time translation, what address does the <code>call</code> instruction in physical memory contain?</li>
+<li><strong>(b)</strong> With execution-time translation, what address does the <code>call</code> instruction in physical memory contain?</li>
+<li><strong>(c)</strong> With execution-time translation, the CPU jumps to VA 0x100250. Which physical address does the MMU produce?</li>
+<li><strong>(d)</strong> Two programs are both compiled to start at 0x100000. With which translation time can they NOT be in physical memory at the same time? Write <em>compile time</em>, <em>load time</em>, or <em>execution time</em>.</li>
+</ul>
+</div>
+<h2 id="p7-the-os-and-base-and-bounds-20-points-4-each">P7. The OS and base and bounds (20 points, 4 each)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>Physical memory is 64KB and is managed in 16KB slots. The OS uses 0KB~16KB. Each process uses one 16KB slot, so its bounds is always 16KB. <strong>The OS always gives a new process the free slot with the lowest address.</strong> At first, the free list is {16KB, 32KB, 48KB}.</p>
+<p>Events happen in this order.</p>
+<ol>
+<li>t1: The OS starts process A, and A runs.</li>
+<li>t2: A timer interrupt occurs. The OS starts process B and switches to B.</li>
+<li>t3: B accesses virtual address 0x1000.</li>
+<li>t4: A timer interrupt occurs, and the OS switches back to A.</li>
+<li>t5: A exits.</li>
+<li>t6: The OS starts process C, and C runs.</li>
+</ol>
+<ul>
+<li><strong>(a)</strong> Right after t2, what is the value of the base register? (in KB)</li>
+<li><strong>(b)</strong> Right after t2, what base value is stored in A's PCB? (in KB)</li>
+<li><strong>(c)</strong> At t3, which physical address is accessed? (in decimal bytes)</li>
+<li><strong>(d)</strong> Right after t5, what is the free list?</li>
+<li><strong>(e)</strong> At t6, what is the value of the base register? (in KB)</li>
+</ul>
+</div>
+<h2 id="p8-locality-10-points-2-each">P8. Locality (10 points, 2 each)</h2>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><pre><code class="language-c">int sum = 0;
+for (int i = 0; i &lt; n; i++)
+    sum += a[i] * b[0];
+</code></pre>
+<p>For each reference pattern, write <strong>S</strong> if it shows spatial locality, or <strong>T</strong> if it shows temporal locality.</p>
+<ul>
+<li><strong>(a)</strong> a[0], a[1], a[2], … across iterations</li>
+<li><strong>(b)</strong> b[0] in every iteration</li>
+<li><strong>(c)</strong> sum in every iteration</li>
+<li><strong>(d)</strong> the loop's instructions, fetched one after another within one iteration</li>
+<li><strong>(e)</strong> the same loop instructions, fetched again in every iteration</li>
+</ul>
+</div>
+
+
+<label class="done"><input type="checkbox" data-read="13-Q"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../13-virtual-memory/13-6-os-issues.html">← 13-6 OS 가 할 일과 남는 문제</a><a data-pager="next" href="../13-virtual-memory/answers.html">13-A 13강 해설 →</a></div>
+</main>
+<div class="calc-rail">
+
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

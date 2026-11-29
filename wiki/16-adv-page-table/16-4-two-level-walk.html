@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2단계 변환을 손으로 계산한다 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="16-4" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">16-4 2단계 변환을 손으로 계산한다</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details open><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class="active"><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나">어떻게 동작하나</a><a href="#손으로-해-보기">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">16강 Advanced Page Table</span><a class="dot done" href="../16-adv-page-table/overview.html" title="16강 개요">16-0</a><a class="dot done" href="../16-adv-page-table/16-1-linear-too-big.html" title="linear page table 은 왜 너무 큰가">16-1</a><a class="dot done" href="../16-adv-page-table/16-2-hybrid.html" title="hybrid: segment 마다 page table">16-2</a><a class="dot done" href="../16-adv-page-table/16-3-multi-level.html" title="multi-level page table 과 page directory">16-3</a><span class="dot here" title="2단계 변환을 손으로 계산한다">16-4</span><a class="dot done" href="../16-adv-page-table/16-5-more-levels.html" title="3단계 이상으로 늘린다">16-5</a><a class="dot done" href="../16-adv-page-table/16-6-inverted.html" title="inverted page table 과 hash collision">16-6</a><a class="dot done" href="../16-adv-page-table/16-7-huge-page-thp.html" title="huge page 와 THP">16-7</a><a class="dot done" href="../16-adv-page-table/16-8-real-hardware.html" title="실제 하드웨어: x86_64 와 RISC-V">16-8</a><a class="dot done" href="../16-adv-page-table/problems.html" title="16강 문제">16-Q</a><a class="dot done" href="../16-adv-page-table/answers.html" title="16강 해설">16-A</a></div><div class="meta"><span>16강 p.21~24</span><span>OSTEP 20.3절, 그림 20.5 · 20.6 (한국어판 23.3절, 그림 23.5 · 23.6)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../15-paging/15-2-vpn-offset.html">15-2 VPN 과 offset</a> · <a href="../16-adv-page-table/16-3-multi-level.html">16-3 page directory 와 PDE</a></div></div>
+<h1>2단계 변환을 손으로 계산한다</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>VA 를 PD index | PT index | offset 으로 나눈다. PD index 는 page directory 의 칸 번호, PT index 는 조각 안의 칸 번호다. PDE 를 읽고 PTE 를 읽은 뒤 PFN 과 offset 으로 PA 를 만든다.</p>
+</div>
+<h2 id="왜-필요한가">왜 필요한가</h2>
+<p>page directory 는 page table 조각의 위치를 알려 준다.
+VA 하나를 변환하려면 먼저 어느 조각의 어느 칸인지 알아야 한다.
+VA 는 가상 주소, PA 는 물리 주소다. 표의 칸을 entry 라고 부른다.
+VPN 을 PD index 와 PT index 로 나누면 된다.
+작은 주소 공간에서 PDE 주소, PTE 주소, PA 를 차례로 계산해 보자.</p>
+<h2 id="핵심-그림">핵심 그림</h2>
+<p>그림의 VA 는 5844 다. page 는 64 B 이고 entry 는 4 B 다.
+VA 를 나누면 PD index 5, PT index 11, offset 20 이다.</p>
+<ul>
+<li>슬라이드가 준 최종 PFN 은 230 이다.</li>
+<li>PDBR 1024 와 PDE 의 PFN 50 은 주소 계산을 위해 이 위키가 정한 값이다.</li>
+<li>PDBR 은 <strong>주소</strong>다. PFN 은 <strong>frame 번호</strong>라서 page 크기를 곱해야 주소가 된다.</li>
+</ul>
+<h2 id="어떻게-동작하나">어떻게 동작하나</h2>
+<p>그림의 단계 번호를 따라간다.</p>
+<div class="step" id="step-1" data-panel-fig="walk-main" data-panel-scene="1"><div class="num">1</div><div class="st">예제의 설정</div><ul>
+<li>그림의 주소 공간은 16 KB = 2^14 B 다. VA 는 14비트다.</li>
+<li>page 는 64 B = 2^6 B 다. offset 은 6비트, VPN 은 8비트다.</li>
+<li>linear 표라면 PTE 256개가 필요하다. 4 B 씩이므로 표는 1 KB 다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="walk-main" data-panel-scene="2"><div class="num">2</div><div class="st">VPN 을 PD index 와 PT index 로 나눈다</div><ul>
+<li>그림에서 page 64 B 에 entry 4 B 가 16개 들어간다. PT index 는 4비트다.</li>
+<li>VPN 8비트 중 남은 4비트가 PD index 다.</li>
+<li>PDE 도 16개다. directory 는 16 × 4 B = 64 B 로 page 하나다.</li>
+<li>PDE 가 invalid 면 멈춘다. valid 면 가리키는 조각에서 PTE 를 읽는다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="walk-main" data-panel-scene="3"><div class="num">3</div><div class="st">VA 5844 를 5 | 11 | 20 으로 나눈다</div><ul>
+<li>그림의 VA 5844 를 64 로 나누면 몫 91, 나머지 20 이다. offset 은 20 B 다.</li>
+<li>VPN 91 을 조각당 칸 수 16 으로 나누면 몫 5, 나머지 11 이다.</li>
+<li>그래서 PD index 5, PT index 11 이다. 아래 풀이에서 비트로도 확인한다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="walk-main" data-panel-scene="4"><div class="num">4</div><div class="st">PDE 를 읽는다</div><ul>
+<li>그림에서 directory 의 5번 칸을 읽는다. 칸당 4 B 라 거리는 20 B 다.</li>
+<li>위키의 PDBR 1024 B 에 더하면 PDE 주소는 1044 B 다.</li>
+<li>거기서 valid 와 PFN 50 을 읽는다. PFN 50 은 위키가 정한 값이다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="walk-main" data-panel-scene="5"><div class="num">5</div><div class="st">PTE 를 읽는다</div><ul>
+<li>그림의 PDE 는 조각이 있는 frame 번호 50 을 알려 준다.</li>
+<li>page 크기 64 B 를 곱하면 조각의 시작 주소는 3200 B 다.</li>
+<li>그 조각의 11번 칸은 시작에서 44 B 떨어져 있다. PTE 주소는 3244 B 다.</li>
+<li>이 PTE 에서 valid 와 최종 PFN 230 을 읽는다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="walk-main" data-panel-scene="6"><div class="num">6</div><div class="st">PA 를 만든다</div><ul>
+<li>그림의 마지막 230 | 20 은 PFN 과 offset 이다.</li>
+<li>PFN 230 에 page 크기 64 B 를 곱해 데이터 frame 의 시작 주소를 구한다.</li>
+<li>offset 20 B 를 더하면 PA 14740 이다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="walk-main" data-panel-scene="7"><div class="num">7</div><div class="st">메모리를 몇 번 읽나</div><ul>
+<li>그림의 TLB miss 경로는 주소 1044 의 PDE, 3244 의 PTE, 14740 의 데이터 순서다.</li>
+<li>메모리를 총 3번 읽는다.</li>
+<li>TLB hit 면 데이터 1번만 읽는다. linear 표의 miss 는 PTE 와 데이터로 2번이다.</li>
+</ul>
+</div>
+<div class="step" id="step-8" data-panel-fig="walk-main" data-panel-scene="8"><div class="num">8</div><div class="st">OSTEP 의 의사코드로 다시 본다</div><ul>
+<li>그림의 의사코드도 PDE 주소 계산, PDE 읽기, PTE 주소 계산, PTE 읽기 순서다.</li>
+<li>두 entry 중 하나라도 invalid 면 exception 을 낸다.</li>
+<li>두 entry 가 valid 이고 접근 권한도 있으면 변환 1개를 TLB 에 넣고 명령을 다시 실행한다.</li>
+</ul>
+</div>
+<h2 id="손으로-해-보기">손으로 해 보기</h2>
+<div class="card" id="card-walk-calc"><div class="head">절차 카드 · 2단계 page table 변환</div><p><strong>입력</strong> VA 와 주소 비트 수, page 크기 P, PDE · PTE 의 공통 크기 e, PDBR, 필요한 PDE · PTE</p>
+<ol>
+<li>offset 비트 = log₂ P, PT index 비트 = log₂(P ÷ e)다. 나머지 VPN 비트가 PD index 다.</li>
+<li>VA ÷ P 의 몫이 VPN, 나머지가 offset 이다.</li>
+<li>VPN ÷ (P ÷ e)의 몫이 PD index, 나머지가 PT index 다.</li>
+<li>PDE 주소 = PDBR + PD index × e 다. 읽은 PDE 가 invalid 면 멈춘다.</li>
+<li>PTE 주소 = PDE.PFN × P + PT index × e 다. 읽은 PTE 가 invalid 면 멈춘다.</li>
+<li>PA = PTE.PFN × P + offset 이다.</li>
+</ol>
+<p>PFN 에는 page 크기, index 에는 entry 크기를 곱한다.</p>
+</div>
+<h3 id="풀이-예제-va-5844-를-끝까지-변환">풀이 예제: VA 5844 를 끝까지 변환</h3>
+<p>먼저 VA 를 나눈다. page 하나에는 64 B ÷ 4 B = 16칸이 들어간다.</p>
+<pre><code class="language-text">VPN = 5844 B ÷ 64 B/page 의 몫 = 91
+앞선 91 page 의 크기 = 91 × 64 B = 5824 B
+offset = 5844 B − 5824 B = 20 B
+PD index = 91칸 ÷ 16칸/조각 의 몫 = 5
+앞선 조각의 칸 수 = 5 × 16 = 80칸
+PT index = 91 − 80 = 11
+16진수 펼치기 = 0x16D4 = 0001 0110 1101 0100
+</code></pre>
+<p>VA 는 14비트다. 맨 앞의 여분 0 두 개를 빼고 4 | 4 | 6 으로 나눈다.</p>
+<table>
+<thead>
+<tr>
+<th>위치</th>
+<th>13~10</th>
+<th>9~6</th>
+<th>5~0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>역할</td>
+<td>PD index</td>
+<td>PT index</td>
+<td>offset</td>
+</tr>
+<tr>
+<td>비트</td>
+<td>0101</td>
+<td>1011</td>
+<td>010100</td>
+</tr>
+<tr>
+<td>값</td>
+<td>5</td>
+<td>11</td>
+<td>20 B</td>
+</tr>
+</tbody>
+</table>
+<p>이제 PDBR 1024, PDE 의 PFN 50, PTE 의 PFN 230 을 사용한다.</p>
+<pre><code class="language-text">PDE 까지 거리 = 5 × 4 B = 20 B
+PDE 주소 = 1024 B + 20 B = 1044 B
+PDE 읽기 = valid, PFN 50
+조각 시작 주소 = 50 × 64 B = 3200 B
+PTE 까지 거리 = 11 × 4 B = 44 B
+PTE 주소 = 3200 B + 44 B = 3244 B
+PTE 읽기 = valid, PFN 230
+200 frame 의 크기 = 200 × 64 B = 12800 B
+30 frame 의 크기 = 30 × 64 B = 1920 B
+frame 시작 주소 = 12800 B + 1920 B = 14720 B
+PA = 14720 B + 20 B = 14740 B
+16진수 PA = 0x3994 B
+</code></pre>
+<p>흔한 실수는 PDE 주소에 PT index 를 더하는 것이다. PTE 는 PDE 가 가리킨 frame 안에 있다.</p>
+<h3 id="예측하며-따라-하기-va-5844">예측하며 따라 하기: VA 5844</h3>
+<div class="predict" data-calc="1" id="predict-walk-x" data-predict="walk-x" data-panel-fig="walk-x" data-panel-scene="q1"><div class="intro"><ul>
+<li>값은 10진수로 적는다. 16진수(0x…)로 적어도 같은 값이면 맞다.</li>
+<li>PDBR 1024 와 PDE 의 PFN 50 은 이 위키가 정한 값이다. 나머지는 슬라이드의 값이다.</li>
+</ul>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 4쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="walk-core" data-panel-scene="0"></div>
+<section class="slide" id="p21"><div class="sh"><span class="pg">p.21</span>Detailed Example</div><ul>
+<li>주소 공간 16 KB, page 64 B 다. VA 14비트를 VPN 8비트와 offset 6비트로 나눈다.</li>
+<li>linear 표는 256칸 × 4 B = 1 KB 로 16 page 다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L16-21.webp" alt="16강 p.21"></details></section>
+<section class="slide" id="p22"><div class="sh"><span class="pg">p.22</span>Detailed Example (Cont.)</div><ul>
+<li>VA 는 PD index 4 | PT index 4 | offset 6 이다. directory 와 각 조각은 64 B 다.</li>
+<li>PDE 가 invalid 면 exception, valid 면 조각에서 PTE 를 읽는다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L16-22.webp" alt="16강 p.22"></details></section>
+<section class="slide" id="p23"><div class="sh"><span class="pg">p.23</span>Detailed Example (Cont.)</div><ul>
+<li>directory 와 각 조각은 16칸 × 4 B 로 page 하나에 들어간다.</li>
+<li>⚠️ p.23 의 &quot;Page dictionary entry&quot; 는 &quot;page directory entry&quot; 의 오타다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L16-23.webp" alt="16강 p.23"></details></section>
+<section class="slide" id="p24"><div class="sh"><span class="pg">p.24</span>Detailed Example (Cont.)</div><ul>
+<li>VA 5844 는 5 | 11 | 20 이다. 최종 PFN 230 으로 PA 14740 을 만든다.</li>
+<li>슬라이드에는 PDBR 값과 PDE 의 PFN 값이 없다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L16-24.webp" alt="16강 p.24"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li>PDBR 은 시작 주소다. PDE · PTE 에서 읽은 PFN 에만 page 크기를 곱한다.</li>
+<li>index 에는 entry 크기를 곱한다. PFN 에 곱하는 값과 다르다.</li>
+<li>PDE 가 invalid 면 PTE 를 읽지 않는다.</li>
+<li>이 2단계 변환이 성공하면 TLB miss 는 PDE · PTE · 데이터로 3번, hit 는 데이터 1번이다.</li>
+<li>⚠️ p.19 그림은 PDBR 의 위치를 PFN 200 으로 표시한다. 문제에서 주소를 준 것인지 번호를 준 것인지 확인한다.</li>
+<li>⚠️ p.23 의 &quot;Page dictionary entry&quot; 는 &quot;page directory entry&quot; 의 오타다.</li>
+</ul>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<p>답은 값이나 용어로 쓴 뒤 해설과 맞춰 본다.</p>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> The system of p.21~24 (16 KB address space, 64-byte pages, 4-byte PDEs and PTEs) uses a two-level page table. The page directory starts at physical address 0x400. PDE 0 → PFN 100 and PDE 15 → PFN 101 are valid; all other PDEs are invalid. In the page of the page table at PFN 101, entry 14 → PFN 55 and entry 15 → PFN 45 are valid. (The PFNs are from OSTEP Figure 20.5.)</p>
+<ul>
+<li>(a) For VA 0x3FC4, write the PD index, the PT index, and the offset.</li>
+<li>(b) What is the physical address of the PDE for (a)? (hex)</li>
+<li>(c) What is the physical address of the PTE for (a)? (hex)</li>
+<li>(d) What is the physical address for VA 0x3FC4? (hex)</li>
+<li>(e) What happens for VA 0x1000?</li>
+<li>(f) Right after (d), VA 0x3FC4 is accessed again and hits in the TLB. How many memory accesses does it need?</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) PD index 15, PT index 15, offset 4 (b) 0x43C (c) 0x197C (d) 0xB44 (e) exception (f) 1</p>
+<pre><code class="language-text">(a) VA 펼치기 = 0x3FC4 = 0011 1111 1100 0100
+</code></pre>
+<p>앞의 여분 0 두 개를 빼면 다음과 같다.</p>
+<table>
+<thead>
+<tr>
+<th>위치</th>
+<th>13~10</th>
+<th>9~6</th>
+<th>5~0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>역할</td>
+<td>PD index</td>
+<td>PT index</td>
+<td>offset</td>
+</tr>
+<tr>
+<td>비트</td>
+<td>1111</td>
+<td>1111</td>
+<td>000100</td>
+</tr>
+<tr>
+<td>값</td>
+<td>15</td>
+<td>15</td>
+<td>4 B</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">(b) PDE 까지 거리 = 15 × 4 B = 60 B
+거리의 16진수 = 0x3C B
+PDE 주소 = 0x400 B + 0x3C B = 0x43C B
+PDE 읽기 = valid, PFN 101
+(c) 100 frame 의 크기 = 100 × 64 B = 6400 B
+1 frame 의 크기 = 1 × 64 B = 64 B
+조각 시작 주소 = 6400 B + 64 B = 6464 B
+16진수 시작 주소 = 0x1940 B
+PTE 까지 거리 = 15 × 4 B = 0x3C B
+PTE 주소 = 0x1940 B + 0x3C B = 0x197C B
+PTE 읽기 = valid, PFN 45
+(d) 40 frame 의 크기 = 40 × 64 B = 2560 B
+5 frame 의 크기 = 5 × 64 B = 320 B
+frame 시작 주소 = 2560 B + 320 B = 2880 B
+16진수 시작 주소 = 0xB40 B
+PA = 0xB40 B + 0x4 B = 0xB44 B
+(e) VA 펼치기 = 0x1000 = 0001 0000 0000 0000
+14비트 분할 = 0100 | 0000 | 000000
+PD index = 4
+PDE 4 읽기 = invalid → exception, 여기서 중단
+(f) TLB hit 접근 수 = 데이터만 1번
+</code></pre>
+<p>흔한 실수는 (e) 에서 PTE 까지 읽는 것이다. PDE 가 invalid 면 거기서 끝난다.</p>
+</details>
+<div class="quiz" data-calc="1"><div class="qt"><b>CODE</b>코드 빈칸</div><p><strong>Q2.</strong> Fill in the blanks of the TLB-miss part of OSTEP Figure 20.6 for the system of p.21~24. The VPN has 8 bits, and its top 4 bits are the PD index.</p>
+<pre><code class="language-text">PDIndex = (VPN &amp; PD_MASK) &gt;&gt; PD_SHIFT
+PDEAddr = PDBR + (PDIndex * ___(a)___)
+PDE     = AccessMemory(PDEAddr)
+if (PDE.Valid == False)
+    RaiseException(SEGMENTATION_FAULT)
+else
+    PTIndex = (VPN &amp; PT_MASK) &gt;&gt; PT_SHIFT
+    PTEAddr = (___(b)___ &lt;&lt; SHIFT) + (PTIndex * sizeof(PTE))
+</code></pre>
+<ul>
+<li>(c) What are PD_MASK and PD_SHIFT for this system?</li>
+<li>(d) What is SHIFT for this system?</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) sizeof(PDE) (b) PDE.PFN (c) PD_MASK = 0xF0, PD_SHIFT = 4 (d) 6</p>
+<ul>
+<li>(a) 칸 번호에 칸 크기 <code>sizeof(PDE)</code> 를 곱한다.</li>
+<li>(b) PFN 은 번호다. <code>PDE.PFN &lt;&lt; SHIFT</code> 로 조각의 시작 주소를 만든다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>VPN 위치</th>
+<th>7~4</th>
+<th>3~0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>역할</td>
+<td>PD index</td>
+<td>PT index</td>
+</tr>
+<tr>
+<td>PD 마스크</td>
+<td>1111</td>
+<td>0000</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">(c) 마스크의 16진수 = 1111 0000 = 0xF0
+PD_SHIFT = 아래 PT index 의 폭 = 4비트
+(d) page 크기 = 64 B = 2^6 B
+SHIFT = offset 의 폭 = 6비트
+</code></pre>
+<p>흔한 실수는 PD_SHIFT 4 와 page 크기용 SHIFT 6 을 바꿔 쓰는 것이다.</p>
+</details>
+<h2 id="그런데-남는-문제">그런데 남는 문제</h2>
+<p>이 예에서는 directory 도 page 하나에 들어간다. 주소 공간이 커져 directory 가 넘치면 directory 도 잘라 단계를 늘린다.</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=16-4" data-tag="16-4">이 주제 문제 풀기<span>10문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="16-4"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../16-adv-page-table/16-3-multi-level.html">← 16-3 multi-level page table 과 page directory</a><a data-pager="next" href="../16-adv-page-table/16-5-more-levels.html">16-5 3단계 이상으로 늘린다 →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="walk-main" data-intro-fig="walk-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/walk.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

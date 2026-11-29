@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22강 문제: 시험지처럼 풀어 본다 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="22-Q" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">22-Q 22강 문제</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout nopanel has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details open><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class="active"><a href="../22-crash-consistency/problems.html">22강 문제</a><div class="outline"><a href="#p1-multiple-choice-10-points-2-each">P1. Multiple choice</a><a href="#p2-vocabulary-14-points-2-each">P2. Vocabulary</a><a href="#p3-ordering-10-points-5-each">P3. Ordering</a><a href="#p4-a-two-block-append-and-crash-subsets-14-points-2-each">P4. A two-block append and crash subsets</a><a href="#p5-offline-repair-and-scan-cost-16-points">P5. Offline repair and scan cost</a><a href="#p6-two-committed-transactions-and-a-recovery-crash-14-points">P6. Two committed transactions and a recovery crash</a><a href="#p7-wraparound-checkpoint-and-a-full-log-12-points-2-each">P7. Wraparound, checkpoint, and a full log</a><a href="#p8-mode-selection-write-budget-and-commit-time-10-points">P8. Mode selection, write budget, and commit time</a></div></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">22강 FSCK and Journaling</span><a class="dot done" href="../22-crash-consistency/overview.html" title="22강 개요">22-0</a><a class="dot done" href="../22-crash-consistency/22-1-crash-problem.html" title="crash consistency 문제">22-1</a><a class="dot done" href="../22-crash-consistency/22-2-crash-cases.html" title="crash 시나리오 여섯 가지">22-2</a><a class="dot done" href="../22-crash-consistency/22-3-fsck.html" title="fsck">22-3</a><a class="dot done" href="../22-crash-consistency/22-4-journaling.html" title="journaling 과 WAL">22-4</a><a class="dot done" href="../22-crash-consistency/22-5-data-journal.html" title="data journaling">22-5</a><a class="dot done" href="../22-crash-consistency/22-6-recovery.html" title="journal commit 과 recovery">22-6</a><a class="dot done" href="../22-crash-consistency/22-7-circular-log.html" title="log 를 유한하게">22-7</a><a class="dot done" href="../22-crash-consistency/22-8-journal-modes.html" title="ext3/4 journaling mode">22-8</a><span class="dot here" title="22강 문제">22-Q</span><a class="dot done" href="../22-crash-consistency/answers.html" title="22강 해설">22-A</a></div><div class="meta"><span>22강 p.2~35</span><span>OSTEP 42장 (한국어판 45장)</span><span>약 60분 · 100점</span></div></div>
+<h1>22강 문제: 시험지처럼 풀어 본다</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>2026F 중간고사의 P1~P8 형식을 따른 연습 세트다. 기말의 실제 형식이 확정되었다는 뜻은 아니다.</p>
+<ul>
+<li>&quot;Write only the requested option, term, value, sequence, or code. No written explanations are required.&quot;</li>
+<li>답은 영어와 숫자로 쓴다. VOCAB 은 약어 대신 full term 을 쓴다.</li>
+<li>P1 MC 10점 · P2 VOCAB 14점 · P3 ORDER 10점 · P4~P7 TRACE 56점 · P8 OPT 10점, 합계 100점이다.</li>
+<li>각 문제의 초기 상태·비용 단위·완료 조건을 따른다. block write 수는 I/O 요청 수가 아니다.</li>
+<li>다 풀고 <a href="answers.html">해설</a>을 연다.</li>
+</ul>
+</div>
+<h2 id="p1-multiple-choice-10-points-2-each">P1. Multiple choice (10 points, 2 each)</h2>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><p>Choose the one best answer for each question. A durable write survives a crash; a submitted write need not be durable.</p>
+<p><strong>(a)</strong> After an allocating append crashes, the inode references the new block, the new data is durable, but the data bitmap still marks that block free. What is the remaining danger?</p>
+<ul>
+<li>① The inode has disappeared.</li>
+<li>② The block is allocated but unreachable, so it is a space leak.</li>
+<li>③ Another file may be allocated the same block and overwrite it.</li>
+<li>④ The data must already be garbage because the bitmap is old.</li>
+<li>⑤ There is no metadata inconsistency because the data is durable.</li>
+</ul>
+<p><strong>(b)</strong> fsck repairs all allocation bits and link counts, but has no journal, backup, or other copy of lost user data. Which claim is justified?</p>
+<ul>
+<li>① Every byte from the last successful <code>write()</code> is now restored.</li>
+<li>② fsck has made the interrupted multi-block write atomic.</li>
+<li>③ fsck must reject all directories because it cannot understand their contents.</li>
+<li>④ Every inode type must be preserved even if the type field is invalid.</li>
+<li>⑤ Internal metadata consistency can be restored without recovering the intended user bytes.</li>
+</ul>
+<p><strong>(c)</strong> The ext3 diagram places Journal between Super and Group 0. Which interpretation is correct?</p>
+<ul>
+<li>① The journal exists only in volatile memory.</li>
+<li>② The diagram shows an added persistent recovery structure, without specifying a mandatory physical address for it.</li>
+<li>③ Adding the journal removes the block groups.</li>
+<li>④ Every ext2 volume already contains the journal shown in the ext3 diagram.</li>
+<li>⑤ An external journal is forbidden.</li>
+</ul>
+<p><strong>(d)</strong> A safe redo protocol has made TxB and every payload block durable. TxE has been submitted but has not completed. What may the implementation do next while waiting?</p>
+<ul>
+<li>① Start overwriting home locations because the payload is already durable.</li>
+<li>② Free the journal space because TxE has been submitted.</li>
+<li>③ Treat the transaction as committed regardless of the result of the TxE write.</li>
+<li>④ Keep home locations unchanged until TxE becomes durably valid.</li>
+<li>⑤ Discard the payload and reconstruct it from the TID alone.</li>
+</ul>
+<p><strong>(e)</strong> Checkpointing has completed. A durable journal-superblock update then removes the transaction from the active log range. Old bytes remain in its log slots. Which statement is correct?</p>
+<ul>
+<li>① The slots may be reused; freeing them need not overwrite the old bytes with zeros.</li>
+<li>② All of the file's home data blocks have been deleted.</li>
+<li>③ The transaction must still be replayed solely because its bytes remain in those slots.</li>
+<li>④ The transaction was never committed.</li>
+<li>⑤ The superblock update must precede checkpoint completion to be safe.</li>
+</ul>
+</div>
+<h2 id="p2-vocabulary-14-points-2-each">P2. Vocabulary (14 points, 2 each)</h2>
+<div class="quiz"><div class="qt"><b>VOCAB</b>정의 → full term</div><p>Write the full term, not an abbreviation. The number of words and first letters are given. Count a hyphenated word as one word; write “superblock” as one word.</p>
+<ul>
+<li><strong>(a)</strong> The first block of a journal transaction, which marks its beginning and carries its TID. (3 words: t, b, b)</li>
+<li><strong>(b)</strong> The Unix tool for finding file-system inconsistencies and repairing them. (3 words: f, s, c)</li>
+<li><strong>(c)</strong> The principle of recording the intended change in a durable log before overwriting structures in place. (2 words: w, l)</li>
+<li><strong>(d)</strong> The form of logging in which payload blocks contain the exact contents of the updated blocks themselves. (2 words: p, l)</li>
+<li><strong>(e)</strong> The process of writing safely logged updates to their final file-system locations. (1 word: c)</li>
+<li><strong>(f)</strong> The full term for the TID carried by matching TxB and TxE blocks. (2 words: t, i)</li>
+<li><strong>(g)</strong> The journal control structure that marks the oldest and newest transactions and tracks the active log range. (2 words: j, s)</li>
+</ul>
+</div>
+<h2 id="p3-ordering-10-points-5-each">P3. Ordering (10 points, 5 each)</h2>
+<div class="quiz"><div class="qt"><b>ORDER</b>순서 쓰기</div><p>Write the letters in the unique required order.</p>
+<p><strong>(a)</strong> A toy offline checker runs the following five passes without overlap. Its dependencies are part of this problem, not a claim about every fsck implementation. Pass D requires validated bounds from B; E requires D; A requires the set from E; C starts only after A has completed.</p>
+<ul>
+<li>(A) Rewrite the data bitmap from the collected valid reference set.</li>
+<li>(B) Validate the superblock's file-system size and address bounds.</li>
+<li>(C) Check directory entries and link counts using the repaired allocation tables.</li>
+<li>(D) Clear suspect inodes and remove invalid pointers using those bounds.</li>
+<li>(E) Traverse the remaining valid inodes and indirect blocks to collect the used-block set.</li>
+</ul>
+<p><strong>(b)</strong> A data-journaling transaction uses a finite log. Its first journal batch has already been submitted. All subsequent events are listed below. Writes survive a crash only when their completion event occurs. TxE is atomic. Follow the safe protocol, including both issue and completion events. No new step may bypass a required durable completion.</p>
+<ul>
+<li>(A) The TxE write completes durably.</li>
+<li>(B) Issue all home-location checkpoint writes for this transaction.</li>
+<li>(C) The journal-superblock free update completes durably.</li>
+<li>(D) All writes of TxB and payload in the first journal batch complete durably.</li>
+<li>(E) Reuse one of this transaction's freed log slots for a later transaction.</li>
+<li>(F) Issue the TxE write.</li>
+<li>(G) Issue the journal-superblock update that frees this transaction.</li>
+<li>(H) All home-location checkpoint writes complete durably.</li>
+</ul>
+</div>
+<h2 id="p4-a-two-block-append-and-crash-subsets-14-points-2-each">P4. A two-block append and crash subsets (14 points, 2 each)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>A file initially has one 4-KiB data block at number 2. Its already allocated inode has size 1 block and direct pointers <code>[2, null, null, null]</code>. The data-block pool is 0 through 7. Only block 2 is initially allocated, so its bitmap, written left to right as b0..b7, is <code>00100000</code>.</p>
+<p>One operation appends two full blocks at free block numbers 6 and 7. There are four distinct dirty blocks: <code>I</code> (the single inode block), <code>B</code> (the single data-bitmap block), <code>D6</code>, and <code>D7</code>. I contains both new pointers and the new size; B contains both new allocation bits. No indirect block, inode-bitmap change, timestamp update, or other write is involved. Old contents of blocks 6 and 7 differ from the intended new data.</p>
+<p>Each block write is all-or-nothing. There is no journal or recovery in this problem. Every crash row starts independently from the initial state. A write not in the surviving set leaves the corresponding old contents on disk.</p>
+<p>For (c) through (f), give a tuple <code>(M,G,R,L)</code>:</p>
+<ul>
+<li>M is <code>C</code> if inode references and allocation bits agree for both new blocks, otherwise <code>INC</code>.</li>
+<li>G is the number of new blocks referenced by the inode but still holding old data.</li>
+<li>R is the number of new blocks referenced by the inode but marked free in the bitmap.</li>
+<li>L is the number of new blocks marked allocated but not referenced by any inode.</li>
+</ul>
+<p>Only this file can reference blocks 6 and 7. Ignore existing block 2 in these counts.</p>
+<ul>
+<li>(a) Give the completed file size in KiB and its three non-null direct pointers, in order.</li>
+<li>(b) Give the completed data bitmap and the number of distinct block writes needed for the operation. Exclude reads.</li>
+<li>(c) Classify surviving writes <code>{D6,D7}</code>.</li>
+<li>(d) Classify surviving writes <code>{I,D6}</code>.</li>
+<li>(e) Classify surviving writes <code>{B,D7}</code>.</li>
+<li>(f) Classify surviving writes <code>{I,B,D6}</code>.</li>
+<li>(g) Across all possible crashes, how many nonempty proper subsets of the four writes exist? Count surviving sets, not write orders.</li>
+</ul>
+</div>
+<h2 id="p5-offline-repair-and-scan-cost-16-points">P5. Offline repair and scan cost (16 points)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>An offline fsck runs with no concurrent activity. All inode fields, pointer ranges, and directory formats have already been validated. There are no duplicate block references or orphan inodes. The user-data pool is blocks 0 through 11; metadata lives outside this pool. The table lists all allocated regular-file inodes and all of their data-block references after any indirect traversal.</p>
+<table>
+<thead>
+<tr>
+<th>Inode</th>
+<th>Referenced data blocks</th>
+<th>Stored link count</th>
+<th>Inode-table block containing its link-count field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td><code>{1,4}</code></td>
+<td>1</td>
+<td>H</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>{6}</code></td>
+<td>4</td>
+<td>H</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>{8,10}</code></td>
+<td>1</td>
+<td>K</td>
+</tr>
+</tbody>
+</table>
+<p>The current data bitmap marks exactly <code>{1,3,6,8,9}</code> allocated. Directory entries naming these regular files are exactly <code>(alpha,10)</code>, <code>(beta,10)</code>, <code>(gamma,10)</code>, <code>(delta,11)</code>, <code>(epsilon,12)</code>, and <code>(zeta,12)</code>. All other directory references and link counts are correct. The inode bitmap is already correct.</p>
+<p>For cost accounting, start with an empty cache. Read exactly 1 superblock, 9 inode-table blocks (including distinct blocks H and K), 5 indirect blocks, 4 directory blocks, and 2 allocation-bitmap blocks (one inode bitmap and one data bitmap). All listed blocks are distinct 4-KiB blocks, read once and retained in memory. Count only these reads. After computing all corrections, write each modified metadata block once; do not write unchanged blocks. The entire data bitmap fits in its one block. Ignore user-data reads/writes, barriers, and any other I/O.</p>
+<ul>
+<li>(a) Give the corrected data bitmap as b0..b11, left to right. (2 points)</li>
+<li>(b) Give the set of block numbers whose bits change from 0 to 1. (2 points)</li>
+<li>(c) Give the set whose bits change from 1 to 0. (2 points)</li>
+<li>(d) Give the corrected link counts of inodes 10, 11, and 12, in that order. (3 points)</li>
+<li>(e) Give the number of read I/Os and the KiB read. (3 points)</li>
+<li>(f) Give the number of distinct metadata-block correction writes. (2 points)</li>
+<li>(g) Block 10 contains old user bytes; the intended new bytes were lost. There is no log, backup, or surviving copy of those new bytes. Can this fsck recover the intended bytes? Write YES or NO. (2 points)</li>
+</ul>
+</div>
+<h2 id="p6-two-committed-transactions-and-a-recovery-crash-14-points">P6. Two committed transactions and a recovery crash (14 points)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>A physical redo log has the following records in commit order. I is the same inode block in every record; its displayed integer is a file size in blocks. B is the same bitmap block, with complete images B1, B2, and B3. X, Y, and Z are distinct user-data blocks. All displayed versions and data strings differ. Each payload entry is a complete block image, not an increment command.</p>
+<table>
+<thead>
+<tr>
+<th>Transaction</th>
+<th>Complete durable journal payload</th>
+<th>Durable TxB / valid TxE</th>
+<th>Replay order within that record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T31</td>
+<td><code>I:=5, B:=B1, X:=x1</code></td>
+<td>YES / YES</td>
+<td>I → B → X</td>
+</tr>
+<tr>
+<td>T32</td>
+<td><code>I:=6, B:=B2, Y:=y1</code></td>
+<td>YES / YES</td>
+<td>Y → I → B</td>
+</tr>
+<tr>
+<td>T33</td>
+<td><code>I:=7, B:=B3, Z:=z1</code></td>
+<td>YES / NO</td>
+<td>I → B → Z, if eligible</td>
+</tr>
+</tbody>
+</table>
+<p>The safe journal-write/commit protocol was followed. TxE writes are atomic. No record has been freed, and the active log survives every crash. Before the first recovery, home locations are exactly <code>I=6, B=B1, X=x1, Y=y0, Z=z0</code>: T31 was fully checkpointed and only I from T32 was checkpointed. T33 has never modified a home location.</p>
+<p>Every boot scans the full active log, skips uncommitted records, and replays every committed record in increasing commit order. It rewrites every payload block, even if that block already has the same image. On the first recovery, T31 is fully replayed; then T32 writes Y and I, and a second crash occurs immediately before T32 writes B. On the next boot, full recovery restarts from T31 and finishes without another crash. Count only completed replay block writes, excluding scan reads, barriers, normal checkpoint writes, and free updates.</p>
+<ul>
+<li>(a) Give the action (<code>replay</code> or <code>skip</code>) for T31, T32, and T33. (3 points)</li>
+<li>(b) How many replay block writes completed in the first recovery before the second crash? (2 points)</li>
+<li>(c) Give the home values of I and B immediately after the second crash. (2 points)</li>
+<li>(d) How many replay block writes occur on the next boot? (2 points)</li>
+<li>(e) Give the final home values of I, B, and Z. (3 points)</li>
+<li>(f) If the same active log is fully replayed once more, what is the final value of I? (2 points)</li>
+</ul>
+</div>
+<h2 id="p7-wraparound-checkpoint-and-a-full-log-12-points-2-each">P7. Wraparound, checkpoint, and a full log (12 points, 2 each)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>A circular log has 9 equal transaction slots, numbered 0 through 8. Its superblock is outside these slots. One transaction occupies one slot. Initially, committed T1 through T6 occupy slots <code>7,8,0,1,2,3</code>, respectively: <code>oldest=7, next=4, used=6</code>. There are no incomplete reservations. An append immediately commits in the current next slot and advances next by one modulo 9. A failed append changes nothing.</p>
+<p>Checkpointing alone does not change the active range. A free operation completes its durable superblock update and removes only a checkpointed oldest prefix. Unfreed slots cannot be overwritten, even after checkpointing. Apply the following operations in order; no unspecified checkpoint or free occurs.</p>
+<ol>
+<li>Completely checkpoint T1 and T2, without freeing them.</li>
+<li>Append and commit T7.</li>
+<li>Free T1 and T2.</li>
+<li>Append and commit T8, T9, and T10, in order.</li>
+<li>Completely checkpoint T3, without freeing it.</li>
+<li>Append and commit T11; then attempt to append T12.</li>
+</ol>
+<ul>
+<li>(a) How many reusable slots exist just after step 1?</li>
+<li>(b) Give <code>(oldest,next,used)</code> just after step 3.</li>
+<li>(c) Give the slot numbers used by T8, T9, and T10, in order.</li>
+<li>(d) Give <code>(oldest,next,used)</code> just after T11 commits in step 6.</li>
+<li>(e) Does the T12 append attempt succeed? Write YES or NO.</li>
+<li>(f) After that attempt, what is the minimum number of oldest transactions that must be freed to admit T12, and in which slot will T12 then be written? Use only already completed checkpoints and give <code>(number,slot)</code>.</li>
+</ul>
+</div>
+<h2 id="p8-mode-selection-write-budget-and-commit-time-10-points">P8. Mode selection, write budget, and commit time (10 points)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>OPT</b>최적화 · 비용 비교</div><p>One allocating-write transaction updates 4 distinct metadata blocks and 6 distinct new user-data blocks. Each new data block's old contents differ from its intended new data. All updates initially exist only in memory. TxB and TxE each occupy one block. In journal mode, both metadata and data go to the journal and are later checkpointed. In ordered and writeback modes, only metadata goes to the journal; user data is written directly to its final locations.</p>
+<p>Count one logical block write for writing one block to one location. Include TxB and TxE, all logged payload blocks, and all final-location writes through completion of this transaction. Exclude reads, flush commands, journal-superblock writes, seeks, batching, and repeated updates. Do not equate these counts with elapsed time.</p>
+<p>The selected mode must satisfy both requirements:</p>
+<ul>
+<li>At most 16 logical block writes under this cost model.</li>
+<li>After any valid durable commit, recovery must not expose old contents in any of these newly allocated blocks, even if metadata checkpointing was interrupted.</li>
+</ul>
+<p>For timing, use a separate deterministic model for the selected mode. Request the metadata journal batch and all direct data writes at t=0. The metadata journal batch completes durably at t=2 ms; all direct data writes complete durably at t=5 ms. Use OSTEP's minimum ordered-mode constraints: both sets must be durable before issuing TxE. TxE takes exactly 1 ms from issue to durable completion. Metadata checkpointing takes 2 ms after it is issued, and the free update takes 1 ms after it is issued. Issue each phase as soon as its prerequisites are complete, with no other delay or contention. All completion times are measured from t=0, and all durability assumptions hold.</p>
+<ul>
+<li>(a) Give total logical block writes for journal, ordered, and writeback modes, in that order. (3 points)</li>
+<li>(b) Give the percentage reduction in writes from journal to ordered, relative to journal. Round to one decimal place. (2 points)</li>
+<li>(c) Which one of the three modes satisfies both requirements? (2 points)</li>
+<li>(d) Give the earliest durable commit time and durable free-completion time in ms for that mode. (2 points)</li>
+<li>(e) In an independent timing run, direct data becomes durable only at t=8 ms; all other conditions stay the same. Can the selected mode safely complete its commit by t=7 ms? Write YES or NO. (1 point)</li>
+</ul>
+</div>
+
+
+<label class="done"><input type="checkbox" data-read="22-Q"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../22-crash-consistency/22-8-journal-modes.html">← 22-8 ext3/4 journaling mode</a><a data-pager="next" href="../22-crash-consistency/answers.html">22-A 22강 해설 →</a></div>
+</main>
+<div class="calc-rail">
+
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

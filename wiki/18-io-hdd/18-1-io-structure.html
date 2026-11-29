@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I/O 구조와 canonical device: 장치를 쓰는 4단계 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="18-1" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">18-1 I/O 구조와 canonical device</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details open><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class="active"><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a><div class="outline"><a href="#왜-필요한가-입출력이-없는-프로그램은-없다">왜 필요한가</a><a href="#핵심-그림-레지스터-3개와-4단계">핵심 그림</a><a href="#어떻게-동작하나-버스-계층에서-4단계까지">어떻게 동작하나</a><a href="#손으로-해-보기-4단계를-코드로-쓴다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-기다리는-동안-cpu-는-놀아야-하나">그런데 남는 문제</a></div></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">18강 I/O Devices and HDD</span><a class="dot done" href="../18-io-hdd/overview.html" title="18강 개요">18-0</a><span class="dot here" title="I/O 구조와 canonical device">18-1</span><a class="dot done" href="../18-io-hdd/18-2-polling-interrupt.html" title="polling 과 interrupt">18-2</a><a class="dot done" href="../18-io-hdd/18-3-pio-dma.html" title="PIO 와 DMA">18-3</a><a class="dot done" href="../18-io-hdd/18-4-port-mmio.html" title="port-mapped 와 memory-mapped I/O">18-4</a><a class="dot done" href="../18-io-hdd/18-5-hdd.html" title="HDD 의 구조와 접근 시간">18-5</a><a class="dot done" href="../18-io-hdd/18-6-disk-scheduling.html" title="디스크 스케줄링">18-6</a><a class="dot done" href="../18-io-hdd/18-7-raid.html" title="RAID">18-7</a><a class="dot done" href="../18-io-hdd/problems.html" title="18강 문제">18-Q</a><a class="dot done" href="../18-io-hdd/answers.html" title="18강 해설">18-A</a></div><div class="meta"><span>18강 p.2~9</span><span>OSTEP 36.1~36.3절 (한국어판 39.1~39.3절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../17-swapping/17-3-eat.html">17-3 page fault 는 얼마나 비싼가: EAT</a></div></div>
+<h1>I/O 구조와 canonical device: 장치를 쓰는 4단계</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>이 모형에서 OS 는 장치의 레지스터 3개를 읽고 쓴다. <span class="term" data-term="status register" tabindex="0">Status</span> 로 상태를 보고, <span class="term" data-term="data register" tabindex="0">Data</span> 로 데이터를 주고받고, <span class="term" data-term="command register" tabindex="0">Command</span> 로 일을 시킨다.</p>
+</div>
+<h2 id="왜-필요한가-입출력이-없는-프로그램은-없다">왜 필요한가: 입출력이 없는 프로그램은 없다</h2>
+<p>17강처럼 필요한 page 가 disk 에 있으면, page fault 를 처리할 때 disk 에 읽기 요청을 보낸다.
+키보드 · 화면 · 네트워크에도 일을 시킬 방법이 필요하다.
+장치마다 속도와 내부 구조가 다르다.
+OS 는 공통 창구인 레지스터를 읽고 써서 장치를 다룬다.</p>
+<h2 id="핵심-그림-레지스터-3개와-4단계">핵심 그림: 레지스터 3개와 4단계</h2>
+<p>그림은 <span class="term" data-term="canonical device" tabindex="0">canonical device</span> 다. 장치를 단순하게 그린 모형이다.
+I/O 는 입출력이다. 레지스터는 상태 · 명령 · 데이터를 담는 작은 저장 공간이다.</p>
+<ul>
+<li>interface 는 OS 가 쓰는 창구다. Status · Command · Data 레지스터가 있다.</li>
+<li>internals 는 장치 안에서 실제로 일하는 부분이다. OS 에는 보이지 않는다.</li>
+<li><span class="term" data-term="firmware" tabindex="0">firmware</span> 는 장치 안의 작은 CPU 가 실행하는 프로그램이다.</li>
+</ul>
+<div class="box analogy"><div class="lab">🎭 비유</div><p>식당 창구의 표시등이 Status 다.
+주문서를 놓는 받침이 Data 다.
+주문 벨이 Command 다.
+손님이 주방에 들어가지 않듯, OS 도 내부 대신 창구를 쓴다.</p>
+</div>
+<h2 id="어떻게-동작하나-버스-계층에서-4단계까지">어떻게 동작하나: 버스 계층에서 4단계까지</h2>
+<p>그림이 아래 단계 번호에 맞춰 바뀐다.</p>
+<div class="step" id="step-1" data-panel-fig="io-main" data-panel-scene="1"><div class="num">1</div><div class="st">버스는 빠른 것부터 계층으로 나뉜다</div><ul>
+<li>그림에서 CPU 와 메모리를 잇는 길이 <span class="term" data-term="memory bus" tabindex="0">memory bus</span> 다. bus 는 데이터가 오가는 길이다.</li>
+<li>장치는 <span class="term" data-term="I/O bus" tabindex="0">I/O bus</span> 로 연결한다. 빠른 GPU 는 CPU 가까이, 느린 disk 는 더 멀리 둔다.</li>
+<li>그림에는 memory · general I/O · peripheral I/O 의 3종류 bus 가 있다.</li>
+<li>빠른 bus 는 짧아야 하고 비싸다. 느린 장치를 많이 붙일 길을 따로 둔다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="io-main" data-panel-scene="2"><div class="num">2</div><div class="st">장치 = interface + internals</div><ul>
+<li>그림의 interface 는 OS 가 쓰는 창구이고, internals 는 실제로 일하는 내부다.</li>
+<li>OS 가 쓰는 레지스터는 3개다. Status 는 상태, Data 는 데이터, Command 는 명령을 맡는다.</li>
+<li>내부 구조는 장치마다 다르다. 단순한 장치는 칩 몇 개로 동작한다. 복잡한 장치는 작은 CPU 와 메모리를 두고 firmware 를 실행한다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="io-main" data-panel-scene="3"><div class="num">3</div><div class="st">1단계: Status 가 BUSY 인 동안 기다린다</div><ul>
+<li>그림의 첫 번째 기다림은 새 명령을 보내기 전이다.</li>
+<li><code>while (STATUS == BUSY) ;</code> 로 Status 를 반복해서 읽는다.</li>
+<li>이렇게 CPU 가 직접 확인하며 기다리는 방식을 <span class="term" data-term="polling" tabindex="0">polling</span> 이라 한다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="io-main" data-panel-scene="4"><div class="num">4</div><div class="st">2단계: Data 레지스터에 쓴다</div><ul>
+<li>그림의 2단계에서는 보낼 데이터를 Data 에 쓴다.</li>
+<li>CPU 가 직접 옮기는 방식을 <span class="term" data-term="programmed I/O" tabindex="0">PIO</span> 라 한다.</li>
+<li>데이터가 크면 CPU 가 복사에 오래 묶인다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="io-main" data-panel-scene="5"><div class="num">5</div><div class="st">3단계: Command 레지스터에 쓴다</div><ul>
+<li>그림의 3단계에서는 Command 에 명령을 쓴다. 이때 장치가 출발한다.</li>
+<li>Data 쓰기가 먼저다. 장치가 출발할 때 쓸 데이터가 있어야 한다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="io-main" data-panel-scene="6"><div class="num">6</div><div class="st">4단계: 끝날 때까지 다시 기다린다</div><ul>
+<li>그림의 4단계에서는 내 요청이 끝났는지 기다린다.</li>
+<li>다시 <code>while (STATUS == BUSY) ;</code> 로 Status 를 읽는다.</li>
+<li>첫 번째 기다림은 명령을 보내기 전이고, 이번 기다림은 보낸 뒤다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="io-main" data-panel-scene="7"><div class="num">7</div><div class="st">정할 것은 세 가지다</div><ul>
+<li>그림은 장치를 쓰는 방법을 3개 질문으로 나눈다.</li>
+<li>완료를 누가 확인하나. CPU 가 확인하면 polling, 장치가 알리면 interrupt 다.</li>
+<li>데이터를 누가 옮기나. CPU 가 옮기면 PIO, 장치가 직접 옮기면 DMA 다.</li>
+<li>레지스터를 어떻게 부르나. port 번호로 부르거나 메모리 주소처럼 부른다.</li>
+<li>세 질문은 따로 답한다. 한 답만 보고 나머지를 정할 수 없다.</li>
+</ul>
+</div>
+<h2 id="손으로-해-보기-4단계를-코드로-쓴다">손으로 해 보기: 4단계를 코드로 쓴다</h2>
+<div class="card" id="card-io-proto"><div class="head">절차 카드 · canonical protocol 4단계</div><p><strong>입력</strong> 장치에 보낼 데이터와 명령</p>
+<ol>
+<li><strong>기다린다.</strong> <code>while (STATUS == BUSY) ;</code> 장치가 새 명령을 받을 수 있을 때까지 Status 를 읽는다.</li>
+<li><strong>데이터를 쓴다.</strong> Data 레지스터에 쓴다. CPU 가 옮기므로 PIO 다.</li>
+<li><strong>명령을 쓴다.</strong> Command 레지스터에 쓴다. 이 순간 장치가 출발한다.</li>
+<li><strong>다시 기다린다.</strong> <code>while (STATUS == BUSY) ;</code> 요청이 끝날 때까지 Status 를 읽는다.</li>
+</ol>
+<p><strong>이름 붙이기</strong></p>
+<ul>
+<li>1 · 4단계(Status 를 되풀이해 읽기) → polling</li>
+<li>2단계(CPU 가 데이터를 옮기기) → programmed I/O (PIO)</li>
+</ul>
+<p><strong>함정</strong></p>
+<ul>
+<li>2 와 3 의 순서를 바꾸면 안 된다. 명령이 먼저 가면 장치가 데이터 없이 출발한다.</li>
+<li>1단계는 &quot;앞의 요청이 끝났나&quot;, 4단계는 &quot;내 요청이 끝났나&quot; 를 기다린다. 같은 코드지만 기다리는 대상이 다르다.</li>
+<li>&quot;Status 에 쓴다&quot; 는 틀린 표현이다. Status 는 읽기만 한다.</li>
+</ul>
+</div>
+<h3 id="예측하며-따라-하기-4단계의-빈칸">예측하며 따라 하기: 4단계의 빈칸</h3>
+<div class="predict" id="predict-io-x" data-predict="io-x" data-panel-fig="io-x" data-panel-scene="q1"><div class="intro"><ul>
+<li>4단계 코드의 빈칸에 들어갈 레지스터와 방식의 이름을 예측한다.</li>
+<li>그림이 지금 단계를 보여 준다.</li>
+</ul>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 8쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="io-core" data-panel-scene="0"></div>
+<p>필요하면 &quot;슬라이드 보기&quot;를 눌러 그림을 확인한다.</p>
+<section class="slide" id="p2"><div class="sh"><span class="pg">p.2</span>I/O Devices</div><ul>
+<li>키보드 · 화면 · disk 에 요청을 보내려면 I/O 가 필요하다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-02.webp" alt="18강 p.2"></details></section>
+<section class="slide" id="p3"><div class="sh"><span class="pg">p.3</span>I/O System Architecture</div><ul>
+<li>CPU 와 메모리는 memory bus 로 잇는다. 빠른 장치와 느린 장치는 서로 다른 I/O bus 에 붙는다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-03.webp" alt="18강 p.3"></details></section>
+<section class="slide" id="p4"><div class="sh"><span class="pg">p.4</span>I/O System Architecture (Example)</div><ul>
+<li>메인보드 사진이다. DIMM 은 메모리 모듈이다. CPU 가까이에 있고, PCIe · SATA · USB 포트는 더 멀리 있다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-04.webp" alt="18강 p.4"></details></section>
+<section class="slide" id="p5"><div class="sh"><span class="pg">p.5</span>I/O System Architecture (Cont.)</div><ul>
+<li>계층의 이유는 물리와 비용이다. 빠른 버스는 짧아야 하고 비싸다.</li>
+<li>빠른 장치(GPU)는 CPU 가까이, 느린 장치(HDD)는 멀리 많이 둔다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-05.webp" alt="18강 p.5"></details></section>
+<section class="slide" id="p6"><div class="sh"><span class="pg">p.6</span>Hardware Interface</div><ul>
+<li>최소 레지스터 3개: Status(상태 보기) · Command(일 시키기) · Data(데이터 주고받기).</li>
+<li>OS 는 이 셋을 읽고 써서 장치를 제어한다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-06.webp" alt="18강 p.6"></details></section>
+<section class="slide" id="p7"><div class="sh"><span class="pg">p.7</span>Canonical Device</div><ul>
+<li>interface 는 OS 가 쓰는 레지스터다. 그림의 internals 에는 firmware 를 돌리는 작은 CPU · 메모리 · 전용 칩이 있다. 실제 내부 구조는 장치마다 다르다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-07.webp" alt="18강 p.7"></details></section>
+<section class="slide" id="p8"><div class="sh"><span class="pg">p.8</span>Hardware Interaction (Cont.)</div><ul>
+<li>완료 확인은 polling · interrupt, 데이터 이동은 PIO · DMA, 주소 지정은 port-mapped · memory-mapped 로 나눈다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-08.webp" alt="18강 p.8"></details></section>
+<section class="slide" id="p9"><div class="sh"><span class="pg">p.9</span>Hardware Interaction (Cont.)</div><ul>
+<li>기다림 → Data 쓰기 → Command 쓰기 → 기다림 순서다. 기다림은 polling, 데이터 쓰기는 PIO 다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-09.webp" alt="18강 p.9"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li><strong>레지스터의 역할을 바꿔 쓰지 않는다.</strong> 상태는 Status 로 읽고, 일은 Command 로 시키고, 데이터는 Data 로 주고받는다.</li>
+<li><strong>장치를 출발시키는 것은 Command 쓰기다.</strong> Data 에 쓰는 것만으로는 장치가 움직이지 않는다.</li>
+<li><strong>버스 계층의 이유는 &quot;물리와 비용&quot; 이다.</strong> 빠른 버스는 짧아야 하고 비싸다. &quot;보안&quot; 이나 &quot;호환성&quot; 이 아니다.</li>
+<li><strong>GPU 는 CPU 가까이, HDD 는 멀리다.</strong> 빠른 장치일수록 CPU 가까이 둔다.</li>
+<li><strong>internals 는 OS 에 보이지 않는다.</strong> OS 가 firmware 를 직접 실행하는 것이 아니다.</li>
+<li><strong>기다림은 polling, 데이터 쓰기는 PIO 다.</strong> 이름과 줄을 짝짓는 문제가 나올 수 있다.</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><table>
+<thead>
+<tr>
+<th>유형</th>
+<th>나올 만한 문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VOCAB</td>
+<td>정의 문장을 주고 Status · Command · Data 레지스터를 쓰게 한다</td>
+</tr>
+<tr>
+<td>ORDER</td>
+<td>4단계를 섞어 놓고 순서대로 늘어놓게 한다</td>
+</tr>
+<tr>
+<td>MC</td>
+<td>버스를 계층으로 나누는 까닭, interface 와 internals 의 구분을 고르게 한다</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
+<div class="quiz"><div class="qt"><b>ORDER</b>순서 쓰기</div><p><strong>Q1.</strong> Arrange the steps of the canonical protocol in order.</p>
+<ul>
+<li>(A) Write the command to the command register.</li>
+<li>(B) Wait while the status register shows BUSY (the device is finishing your request).</li>
+<li>(C) Write data to the data register.</li>
+<li>(D) Wait while the status register shows BUSY (the device is not yet ready).</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> D → C → A → B</p>
+<pre><code class="language-text">1단계 D | Status 확인 | 새 명령을 받을 때까지 기다림
+2단계 C | Data 쓰기   | 보낼 데이터 준비
+3단계 A | Command 쓰기 | 장치 출발
+4단계 B | Status 확인 | 내 요청의 완료를 기다림
+</code></pre>
+<p>D 와 B 는 polling 이고, C 는 PIO 다.
+흔한 실수는 C 와 A 를 바꾸는 것이다. 장치를 출발시키기 전에 데이터를 준비한다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><p><strong>Q2.</strong> Which statement about the I/O system architecture is correct?</p>
+<ul>
+<li>① A faster bus can be longer, so more devices are attached to the memory bus.</li>
+<li>② High-performance devices such as GPUs are placed farther from the CPU than HDDs.</li>
+<li>③ A hierarchical bus structure exists because of physics and cost.</li>
+<li>④ The OS controls a device by running the device's firmware directly.</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> ③</p>
+<ul>
+<li>③ &quot;physics and cost&quot; 다.</li>
+<li>① 빠른 버스일수록 짧아야 하고, 그래서 장치를 꽂을 자리가 적다.</li>
+<li>② GPU 같은 빠른 장치가 CPU 가까이 있다.</li>
+<li>④ firmware 는 장치 안의 micro-controller 가 돌린다. OS 는 interface 레지스터만 읽고 쓴다.</li>
+</ul>
+</details>
+<h2 id="그런데-남는-문제-기다리는-동안-cpu-는-놀아야-하나">그런데 남는 문제: 기다리는 동안 CPU 는 놀아야 하나</h2>
+<p>기본 4단계 중 두 단계가 Status 를 읽으며 기다리는 일이다. 장치가 일하는 동안 CPU 가 다른 프로세스를 돌리게 하려면 어떻게 해야 할까?</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=18-1" data-tag="18-1">이 주제 문제 풀기<span>10문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="18-1"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../18-io-hdd/overview.html">← 18-0 18강 개요</a><a data-pager="next" href="../18-io-hdd/18-2-polling-interrupt.html">18-2 polling 과 interrupt →</a></div>
+</main>
+
+<aside class="panel" id="panel" data-default-fig="io-main" data-intro-fig="io-core"></aside>
+
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/io.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

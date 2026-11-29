@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>preallocation 과 delayed allocation: 연속 공간을 언제 고르는가 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="21-7" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">21-7 preallocation 과 delayed allocation</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details open><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class="active"><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나-공간-확보-모으기-crash">어떻게 동작하나</a><a href="#손으로-해-보기-할당과-data-기록을-따로-센다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">21강 Fast File System</span><a class="dot done" href="../21-ffs/overview.html" title="21강 개요">21-0</a><a class="dot done" href="../21-ffs/21-1-old-fs.html" title="old Unix file system 의 문제">21-1</a><a class="dot done" href="../21-ffs/21-2-cylinder-group.html" title="cylinder group">21-2</a><a class="dot done" href="../21-ffs/21-3-placement.html" title="배치 정책">21-3</a><a class="dot done" href="../21-ffs/21-4-locality.html" title="file locality 측정">21-4</a><a class="dot done" href="../21-ffs/21-5-large-file.html" title="large-file exception">21-5</a><a class="dot done" href="../21-ffs/21-6-ssd-extent.html" title="SSD 와 ext4 extent">21-6</a><span class="dot here" title="preallocation 과 delayed allocation">21-7</span><a class="dot done" href="../21-ffs/problems.html" title="21강 문제">21-Q</a><a class="dot done" href="../21-ffs/answers.html" title="21강 해설">21-A</a></div><div class="meta"><span>21강 p.22~23</span><span>해당 없음 · 이 절은 슬라이드 p.22~23 근거</span><span>약 11분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-6-rename-stat.html">19-6 write 반환과 fsync</a> · <a href="../20-fs-implementation/20-7-cache-buffer.html">20-7 caching 과 write buffering</a></div></div>
+<h1>preallocation 과 delayed allocation: 연속 공간을 언제 고르는가</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="preallocation" tabindex="0">preallocation</span> 은 필요한 공간을 미리 확보한다. <span class="term" data-term="delayed allocation" tabindex="0">delayed allocation</span> 은 여러 write 를 모아 page flush 때 block 을 고른다. 공간 선택과 data 저장 완료는 따로 판단한다.</p>
+</div>
+<h2 id="왜-필요한가">왜 필요한가</h2>
+<p>extent 는 연속 구간이 길수록 기록할 항목이 적다.
+write 마다 조금씩 공간을 고르면 다른 file 의 할당과 섞일 수 있다.
+필요량을 미리 알면 공간을 먼저 확보한다.
+미리 모르면 여러 write 를 기다렸다가 모인 양을 보고 할당한다.</p>
+<h2 id="핵심-그림">핵심 그림</h2>
+<p>두 정책은 block 을 고르는 시점을 바꾼다.
+preallocation 은 <code>fallocate()</code> 등으로 쓰기 전에 공간을 잡는다.
+delayed allocation 은 page flush 때까지 기다린다.
+dirty data 는 메모리에서 바뀌었지만 저장장치에는 아직 쓰지 않은 내용이다.
+page flush 는 이 내용을 저장장치로 내리는 writeback 이다.
+영속화는 crash 뒤에도 내용을 다시 읽을 수 있도록 저장을 마치는 것이다.</p>
+<h2 id="어떻게-동작하나-공간-확보-모으기-crash">어떻게 동작하나: 공간 확보 · 모으기 · crash</h2>
+<div class="step" id="step-1" data-panel-fig="dal-main" data-panel-scene="1"><div class="num">1</div><div class="st">preallocation 은 공간을 먼저 잡는다</div><ul>
+<li>그림은 필요한 block 을 쓰기 전에 확보한다.</li>
+<li>DB · streaming media server 처럼 필요량을 예상할 수 있는 응용이 <code>fallocate()</code> 를 쓴다.</li>
+<li>가능한 한 연속 공간을 고른다. 빈 공간이 흩어져 있으면 extent 1개를 보장하지는 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="dal-main" data-panel-scene="2"><div class="num">2</div><div class="st">delayed allocation 은 flush 까지 기다린다</div><ul>
+<li>그림은 write 의 data 를 dirty memory 에 모은다.</li>
+<li>data 가 들어갈 구체적인 block 은 page flush 때 고른다.</li>
+<li>인접한 file offset 의 write 가 모이면 더 큰 단위로 할당할 기회가 생긴다.</li>
+<li>write buffering 은 기록을 미룬다. delayed allocation 은 block 선택까지 미룬다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="dal-main" data-panel-scene="3"><div class="num">3</div><div class="st">요청을 합쳐 fragmentation 과 CPU 비용을 줄인다</div><ul>
+<li>비교 모형에서는 block 1개씩 쓰는 write 3번이 할당 요청 3번을 낸다.</li>
+<li>지연 모형은 flush 때 모인 3 blocks 를 요청 1번으로 할당한다.</li>
+<li>요청 수가 줄어도 data 양은 3 blocks 그대로다.</li>
+<li>flush 전에 file 을 닫고 지워 열린 참조도 없어지면 불필요한 data 할당을 피할 수 있다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="dal-main" data-panel-scene="4"><div class="num">4</div><div class="st">performance 와 reliability 를 함께 본다</div><ul>
+<li>그림은 아직 메모리에만 있는 data 를 crash 로 잃을 수 있음을 보여 준다.</li>
+<li>즉시 할당도 data 의 영속화를 보장하지 않는다. block 선택과 data 기록은 별개다.</li>
+<li>preallocation 도 공간 확보다. 내용을 미리 저장했다는 뜻은 아니다.</li>
+</ul>
+</div>
+<h2 id="손으로-해-보기-할당과-data-기록을-따로-센다">손으로 해 보기: 할당과 data 기록을 따로 센다</h2>
+<div class="card" id="card-dal-timing"><div class="head">절차 카드 · 할당 시점 추적</div><p><strong>입력</strong> 할당된 data block 이 없는 새 file 에서 시작한다. 각 write 는 새 data block 하나를 추가한다. 빈 공간과 메모리는 충분하다. 따로 주지 않으면 사전 예약 · 자동 writeback · fsync 는 없다.
+allocator 는 빈 block 을 골라 주는 할당 담당 코드다. 이 코드에 보내는 할당 요청 수를 센다.</p>
+<ol>
+<li>preallocation 이 주어지면 먼저 확보한 block 수를 적는다.</li>
+<li>즉시 할당은 새 block 을 쓰는 write 마다 요청 수를 1 늘린다.</li>
+<li>지연 할당은 write 때 dirty data 만 늘린다.</li>
+<li>지연 할당에서는 flush 때 남아 있는 dirty data 를 한 요청으로 할당한다고 가정한다. 실제로 합칠 수 있는 양은 구현과 빈 공간에 달려 있다.</li>
+<li>flush 전에 닫고 지워 모든 참조가 없어지면 data 할당을 생략한다.</li>
+<li>crash 는 별도로 판단한다. dirty memory 에만 있는 내용은 저장을 보장하지 못한다.</li>
+</ol>
+<p>요청 수와 data block 수는 다르다. 실제 device I/O 수와도 구별한다.</p>
+</div>
+<p><strong>풀이 예제.</strong> 같은 새 file 에 <code>write A</code> → <code>write B</code> → <code>write C</code> → <code>flush</code> 순서로 처리한다. 각 write 는 새 block 하나이고, 지연 모델은 flush 때 세 block 을 한 요청으로 합친다.</p>
+<table>
+<thead>
+<tr>
+<th>사건 뒤</th>
+<th style="text-align:right">즉시 할당 요청 누계</th>
+<th style="text-align:right">지연 할당 요청 누계</th>
+<th style="text-align:right">지연 모델의 할당 data block 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>write A</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>write B</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>write C</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>flush</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">write A 뒤 즉시 요청 = 0 + 1 = 1회
+write B 뒤 즉시 요청 = 1 + 1 = 2회
+write C 뒤 즉시 요청 = 2 + 1 = 3회
+flush 뒤 지연 요청 = 0 + 1 = 1회
+flush 뒤 지연 할당량 = 3 blocks
+</code></pre>
+<p><strong>답</strong> (a) 즉시 할당 3 requests (b) 지연 할당 1 request (c) 양쪽 모두 3 data blocks</p>
+<p>흔한 실수는 요청 1회를 data 1 block 으로 읽는 것이다.</p>
+<p><strong>preallocation 예제.</strong> 새 file 에 <code>fallocate()</code> 로 8 data block 을 성공적으로 확보한 뒤, 그 안의 2 block 에만 내용을 쓴다. 범위 밖으로 확장하지 않는다.</p>
+<pre><code class="language-text">확보한 전체 공간 = 8 blocks
+내용을 쓴 공간 = 2 blocks
+아직 쓰지 않은 확보 공간 = 8 − 2 = 6 blocks
+</code></pre>
+<p><strong>답</strong> (a) 8 reserved blocks (b) 6 not-yet-written blocks</p>
+<p>흔한 실수는 실제 쓴 2 blocks 만 확보 공간으로 세는 것이다.</p>
+<div class="predict" data-calc="1" id="predict-dal-x" data-predict="dal-x" data-panel-fig="dal-x" data-panel-scene="q1"><div class="intro"><p>각 단계는 별도의 초기 상태를 준다. data block 수, allocator 요청 횟수, crash 뒤 내구성을 섞지 않고 답한다. 마지막은 슬라이드의 성능 비율을 적용하는 가정 문제다.</p>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 2쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="dal-core" data-panel-scene="0"></div>
+<section class="slide" id="p22"><div class="sh"><span class="pg">p.22</span>Preallocation</div><ul>
+<li><code>fallocate()</code> 로 file 공간을 미리 확보한다. DB · streaming media server 가 사용 예다.</li>
+<li>가능한 한 연속 할당을 얻어 extent 수를 줄이려는 방법이다. 항상 연속한다는 보장은 없다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-22.webp" alt="21강 p.22"></details></section>
+<section class="slide" id="p23"><div class="sh"><span class="pg">p.23</span>Delayed block allocation</div><ul>
+<li>block 선택을 write 때가 아니라 page flush 때 한다. 여러 요청을 합쳐 fragmentation 과 CPU 비용을 줄인다.</li>
+<li>short-lived file 의 불필요한 할당을 피할 수 있지만, 메모리에만 있는 data 는 crash 로 잃을 수 있다.</li>
+<li>제시된 throughput 30% 개선 · CPU 50% 감소는 모든 workload 의 보장값이 아니다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-23.webp" alt="21강 p.23"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li>preallocation 은 실제 data 내용을 저장하는 연산과 다르다.</li>
+<li>delayed allocation 은 파일을 닫을 때까지 무조건 기다리는 정책이 아니다. 슬라이드의 시점은 page flush 다.</li>
+<li>allocator 요청 한 번으로 합쳐도 data block 수나 실제 device I/O 수가 한 개라는 뜻은 아니다.</li>
+<li><code>write()</code> 성공만으로 crash 뒤의 최신 data 를 보장할 수 없다. 즉시 할당에서도 마찬가지다.</li>
+<li>30% 개선은 30 을 빼는 계산이 아니다. 새 throughput 은 기준값의 130%다. CPU 50% 감소는 기준 사용량의 절반이다.</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">교수 강조</span></div><p>할당 시점, 요청을 모아 아끼는 비용, crash 로 잃을 수 있는 data 를 구별한다. 성능과 reliability 를 함께 판단한다.</p>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Start with a new file and no allocated data blocks. Three writes add one new block each; then one flush occurs. In the immediate model, each write makes one allocation request. In the delayed model, the flush combines all three blocks into one request. Find (a) immediate allocation requests, (b) delayed allocation requests, and (c) delayed requests if instead the file is closed and unlinked before any flush, leaving no references.</p>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 3 requests (b) 1 request (c) 0 requests</p>
+<pre><code class="language-text">첫 write 뒤 즉시 요청 = 1회
+둘째 write 뒤 즉시 요청 = 1 + 1 = 2회
+셋째 write 뒤 즉시 요청 = 2 + 1 = 3회
+세 write 뒤 지연 요청 = 0회
+세 write 뒤 dirty data = 3 blocks
+flush 뒤 지연 요청 = 0 + 1 = 1회
+flush 뒤 할당 data = 3 blocks
+대신 flush 전 삭제 = dirty data 를 버림, 지연 요청 0회
+</code></pre>
+<p>흔한 실수는 file 을 닫았다는 이유만으로 할당을 생략하는 것이다. 이 문제는 unlink 후 열린 참조도 없다는 조건이다.</p>
+</details>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q2.</strong> For a hypothetical workload, apply exactly the slide's ratios to a baseline throughput of 100 MB/s and CPU time of 200 ms for the same work. Give (a) throughput after a 30% improvement and (b) CPU time after a 50% reduction. Separately, (c) does a successful buffered write guarantee persistence if data remains only in dirty memory when a crash occurs?</p>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 130 MB/s (b) 100 ms (c) No</p>
+<pre><code class="language-text">throughput 증가량 = 100 MB/s × 0.30 = 30 MB/s
+새 throughput = 100 MB/s + 30 MB/s = 130 MB/s
+CPU 감소량 = 200 ms × 0.50 = 100 ms
+새 CPU time = 200 ms − 100 ms = 100 ms
+</code></pre>
+<p>(c)는 data 가 메모리에만 있으므로 persistence 를 보장할 수 없다.
+흔한 실수는 block 선택 완료를 flush 완료로 보는 것이다.</p>
+</details>
+<h2 id="그런데-남는-문제">그런데 남는 문제</h2>
+<p>inode · bitmap · data 중 일부만 저장된 채 crash 가 나면 내용이 서로 맞지 않을 수 있다. 다음 강의에서는 이 불일치를 복구하는 방법을 다룬다.</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=21-7" data-tag="21-7">이 주제 문제 풀기<span>6문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="21-7"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../21-ffs/21-6-ssd-extent.html">← 21-6 SSD 와 ext4 extent</a><a data-pager="next" href="../21-ffs/problems.html">21-Q 21강 문제 →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="dal-main" data-intro-fig="dal-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/dal.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

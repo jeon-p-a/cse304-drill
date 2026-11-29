@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14강 문제: 시험지처럼 풀어 본다 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="14-Q" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">14-Q 14강 문제</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout nopanel has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details open><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class="active"><a href="../14-segmentation/problems.html">14강 문제</a><div class="outline"><a href="#p1-multiple-choice-10-points-2-each">P1. Multiple choice</a><a href="#p2-vocabulary-14-points-2-each">P2. Vocabulary</a><a href="#p3-ordering-10-points">P3. Ordering</a><a href="#p4-segment-address-translation-14-points-2-each">P4. Segment address translation</a><a href="#p5-protection-12-points-2-each">P5. Protection</a><a href="#p6-fragmentation-and-compaction-12-points-2-each">P6. Fragmentation and compaction</a><a href="#p7-free-list-tracing-16-points-4-each">P7. Free-list tracing</a><a href="#p8-fit-strategies-12-points-3-each">P8. Fit strategies</a></div></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">14강 Segmentation</span><a class="dot done" href="../14-segmentation/overview.html" title="14강 개요">14-0</a><a class="dot done" href="../14-segmentation/14-1-why-segments.html" title="base and bounds 의 낭비를 segment 로 줄인다">14-1</a><a class="dot done" href="../14-segmentation/14-2-segment-translation.html" title="segment 주소 변환: 위 2비트와 offset">14-2</a><a class="dot done" href="../14-segmentation/14-3-stack-segment.html" title="거꾸로 자라는 stack 을 변환한다">14-3</a><a class="dot done" href="../14-segmentation/14-4-sharing-protection.html" title="나눠 쓰고 지킨다: sharing 과 protection">14-4</a><a class="dot done" href="../14-segmentation/14-5-fragmentation.html" title="빈 틈이 생긴다: external fragmentation">14-5</a><a class="dot done" href="../14-segmentation/14-6-free-space.html" title="빈 공간 관리: free list 와 header">14-6</a><a class="dot done" href="../14-segmentation/14-7-fit-strategies.html" title="어느 빈칸을 줄까: fit 전략">14-7</a><span class="dot here" title="14강 문제">14-Q</span><a class="dot done" href="../14-segmentation/answers.html" title="14강 해설">14-A</a></div><div class="meta"><span>14강 p.2~39</span><span>OSTEP 16 · 17장 (한국어판 19 · 20장)</span><span>약 60분 · 100점</span></div></div>
+<h1>14강 문제: 시험지처럼 풀어 본다</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>2026F 중간고사와 같은 형식이다. 표지 지시문도 그대로 옮겼다.</p>
+<ul>
+<li>&quot;Write only the requested option, term, value, sequence, or code. No written explanations are required.&quot;</li>
+<li>답은 영어와 숫자로 쓴다. 용어는 약어가 아닌 full term 으로 쓴다.</li>
+<li>다 풀면 <a href="answers.html">해설 페이지</a>에서 맞춰 본다. 이 페이지에는 답이 없다.</li>
+</ul>
+</div>
+<h2 id="p1-multiple-choice-10-points-2-each">P1. Multiple choice (10 points, 2 each)</h2>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><p>Choose the one best answer for each question.</p>
+<p><strong>(a)</strong> Which of the following describes internal fragmentation?</p>
+<ul>
+<li>① Little holes of free space between allocated units</li>
+<li>② The space inside the allocated unit is not all used and thus wasted</li>
+<li>③ Rearranging the existing segments in physical memory</li>
+<li>④ Merging adjacent free chunks into a single chunk</li>
+<li>⑤ A fault caused by an out-of-bounds offset</li>
+</ul>
+<p><strong>(b)</strong> In the explicit approach with a 14-bit virtual address, what do the top 2 bits indicate?</p>
+<p>① The offset ② The segment ③ The protection bits ④ The direction bit ⑤ The page number</p>
+<p><strong>(c)</strong> Which extra hardware support is needed so that a segment can grow backward?</p>
+<ul>
+<li>① A magic number in the header</li>
+<li>② A bit indicating which way the segment grows</li>
+<li>③ A free list</li>
+<li>④ A larger offset field</li>
+<li>⑤ Compaction</li>
+</ul>
+<p><strong>(d)</strong> Which of the following is a cost of compaction listed in the lecture?</p>
+<ul>
+<li>① Changing segment register values</li>
+<li>② Adding protection bits to each segment</li>
+<li>③ Splitting free chunks</li>
+<li>④ Searching the entire free list</li>
+<li>⑤ Storing a header before each chunk</li>
+</ul>
+<p><strong>(e)</strong> Which strategy starts searching from where the previous search left off?</p>
+<p>① Best fit ② Worst fit ③ First fit ④ Next fit ⑤ None of them</p>
+</div>
+<h2 id="p2-vocabulary-14-points-2-each">P2. Vocabulary (14 points, 2 each)</h2>
+<div class="quiz"><div class="qt"><b>VOCAB</b>정의 → full term</div><p>Write the full term (not an abbreviation) for each definition. The number of words and the first letters are given.</p>
+<ul>
+<li><strong>(a)</strong> &quot;______ is just a contiguous portion of the address space of a particular length.&quot; (1 word: s)</li>
+<li><strong>(b)</strong> &quot;The space inside the allocated unit is not all used (i.e., is fragmented) and thus wasted.&quot; (2 words: i, f)</li>
+<li><strong>(c)</strong> &quot;Little holes of free space in physical memory that make difficulty to allocate new segments.&quot; (2 words: e, f)</li>
+<li><strong>(d)</strong> &quot;Rearranging the existing segments in physical memory.&quot; (1 word: c)</li>
+<li><strong>(e)</strong> &quot;Finding a free chunk of memory that can satisfy the request and splitting it into two.&quot; (1 word: s)</li>
+<li><strong>(f)</strong> &quot;Merge returning a free chunk with existing chunks into a large single free chunk if addresses of them are nearby.&quot; (1 word: c)</li>
+<li><strong>(g)</strong> &quot;Finding free chunks that are big or bigger than the request; returning the one of smallest in the chunks in the group of candidates.&quot; (2 words: b, f)</li>
+</ul>
+</div>
+<h2 id="p3-ordering-10-points">P3. Ordering (10 points)</h2>
+<div class="quiz"><div class="qt"><b>ORDER</b>순서 쓰기</div><p>A process executes a <strong>store</strong> to virtual address X in its <strong>heap</strong> segment (which grows in the positive direction) under segmentation with protection bits, and the store <strong>succeeds</strong>. From the steps below, choose only the steps that the hardware performs and write their letters in order. Some steps are not used.</p>
+<ul>
+<li>(A) Check that the offset is less than the segment's size.</li>
+<li>(B) Select the segment using the top 2 bits of X.</li>
+<li>(C) Check that the segment's protection allows write.</li>
+<li>(D) Add the segment's base to the offset.</li>
+<li>(E) Access the physical address.</li>
+<li>(F) Rewrite all addresses of the executable.</li>
+<li>(G) Run compaction to find a contiguous space.</li>
+<li>(H) Add the segment's base to the whole virtual address X.</li>
+</ul>
+</div>
+<h2 id="p4-segment-address-translation-14-points-2-each">P4. Segment address translation (14 points, 2 each)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>A 14-bit virtual address uses its top 2 bits as the segment. The maximum segment size is 4KB.</p>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>Bits</th>
+<th>Base</th>
+<th>Size</th>
+<th>Grows positive?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td>00</td>
+<td>32K</td>
+<td>2K</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Heap</td>
+<td>01</td>
+<td>34K</td>
+<td>2K</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>11</td>
+<td>28K</td>
+<td>2K</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Bits 10 are not used. For each virtual address, write the physical address in decimal, or write <em>segmentation fault</em>.</p>
+<p>(a) 0x0200   (b) 0x1100   (c) 0x1900   (d) 0x3C00   (e) 0x3900   (f) 0x3500   (g) 0x2100</p>
+</div>
+<h2 id="p5-protection-12-points-2-each">P5. Protection (12 points, 2 each)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>Use the segment table of P4 with these protections: Code = Read-Execute, Heap = Read-Write, Stack = Read-Write. For each access, write <em>OK</em>, <em>segmentation fault</em>, or <em>protection fault</em>.</p>
+<ul>
+<li>(a) store to heap, offset 1000</li>
+<li>(b) instruction fetch from code, offset 1500</li>
+<li>(c) store to code, offset 1500</li>
+<li>(d) load from virtual address 0x3C00 (stack)</li>
+<li>(e) instruction fetch from stack, offset 3500</li>
+<li>(f) store to code, offset 2500</li>
+</ul>
+</div>
+<h2 id="p6-fragmentation-and-compaction-12-points-2-each">P6. Fragmentation and compaction (12 points, 2 each)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>Physical memory is 64KB: OS at 0KB~16KB, segment A at 16KB~24KB, free at 24KB~28KB, segment B at 28KB~40KB, free at 40KB~48KB, segment C at 48KB~52KB, and free at 52KB~64KB.</p>
+<ul>
+<li>(a) How much free space is there in total?</li>
+<li>(b) What is the size of the largest free hole?</li>
+<li>(c) Can a new 14KB segment be allocated without compaction? (Yes / No)</li>
+<li>(d) Compaction places A, B, and C right after the OS in this order. What is C's new base?</li>
+<li>(e) After that compaction, what is the size of the single free hole?</li>
+<li>(f) Which segments' base registers must the OS change during that compaction? Write their names.</li>
+</ul>
+</div>
+<h2 id="p7-free-list-tracing-16-points-4-each">P7. Free-list tracing (16 points, 4 each)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>A 4096-byte heap starts at virtual address 64KB (65536). Each free-list node and each header is 8 bytes. Allocation uses first fit, and an allocation is taken from the lower-address end of the chosen free chunk, with no padding. Freed chunks are inserted at the head of the free list. There is no coalescing.</p>
+<pre><code class="language-c">p1 = malloc(300);
+p2 = malloc(500);
+free(p1);
+</code></pre>
+<ul>
+<li>(a) Right after <code>p1 = malloc(300)</code>, what is the size of the free chunk?</li>
+<li>(b) What is the value of <code>p2</code> (as a virtual address)?</li>
+<li>(c) Right after <code>free(p1)</code>, write the free list as (addr, len) entries from the head. addr is the offset from the start of the heap.</li>
+<li>(d) Right after <code>free(p1)</code>, what value is stored in the <code>next</code> field of the node at addr 0?</li>
+</ul>
+</div>
+<h2 id="p8-fit-strategies-12-points-3-each">P8. Fit strategies (12 points, 3 each)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>The free list is 15 → 40 → 25 → 10 (in this order). Three requests arrive in order: 20, 10, 5. Ignore headers; each request consumes exactly its stated size. A chunk keeps its position in the list when it is split, and a chunk whose size becomes 0 is removed. Write the final free list for each strategy.</p>
+<ul>
+<li>(a) best fit</li>
+<li>(b) worst fit</li>
+<li>(c) first fit</li>
+<li>(d) next fit (the cursor starts at the first chunk; after each allocation, the next search starts from the chunk that was just used)</li>
+</ul>
+</div>
+
+
+<label class="done"><input type="checkbox" data-read="14-Q"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../14-segmentation/14-7-fit-strategies.html">← 14-7 어느 빈칸을 줄까: fit 전략</a><a data-pager="next" href="../14-segmentation/answers.html">14-A 14강 해설 →</a></div>
+</main>
+<div class="calc-rail">
+
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

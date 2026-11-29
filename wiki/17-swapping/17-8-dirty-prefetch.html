@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dirty page 와 가져오는 시점: write back, prefetching, clustering · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="17-8" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">17-8 dirty page 와 가져오는 시점</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details open><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class="active"><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a><div class="outline"><a href="#왜-필요한가-내보내는-데도-비용이-다르다">왜 필요한가</a><a href="#핵심-그림은-dirty-victim-은-disk-쓰기가-하나-더-든다">핵심 그림은 dirty victim 은 disk 쓰기가 하나 더 든다</a><a href="#어떻게-동작하나-dirty-bit-부터-clustering-까지">어떻게 동작하나</a><a href="#손으로-해-보기-수정된-clock-과-비용-계산">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#17강을-마치며-다음은-실제-disk">17강을 마치며</a></div></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">17강 Swapping</span><a class="dot done" href="../17-swapping/overview.html" title="17강 개요">17-0</a><a class="dot done" href="../17-swapping/17-1-swap-space.html" title="swap space 와 present bit">17-1</a><a class="dot done" href="../17-swapping/17-2-page-fault.html" title="page fault 한 번의 흐름">17-2</a><a class="dot done" href="../17-swapping/17-3-eat.html" title="page fault 는 얼마나 비싼가: EAT">17-3</a><a class="dot done" href="../17-swapping/17-4-when-replace.html" title="working set, thrashing, watermark">17-4</a><a class="dot done" href="../17-swapping/17-5-opt-fifo-random.html" title="누구를 내보내나 1: OPT · FIFO · Random">17-5</a><a class="dot done" href="../17-swapping/17-6-lru-workload.html" title="누구를 내보내나 2: LRU 와 workload">17-6</a><a class="dot done" href="../17-swapping/17-7-clock.html" title="Clock: LRU 를 싸게 흉내 낸다">17-7</a><span class="dot here" title="dirty page 와 page 를 들이는 시점">17-8</span><a class="dot done" href="../17-swapping/problems.html" title="17강 문제">17-Q</a><a class="dot done" href="../17-swapping/answers.html" title="17강 해설">17-A</a></div><div class="meta"><span>17강 p.50~53, p.55~56</span><span>OSTEP 22.9~22.10절 (한국어판 25.9~25.10절)</span><span>약 12분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../17-swapping/17-7-clock.html">17-7 Clock</a> · <a href="../17-swapping/17-3-eat.html">17-3 EAT</a></div></div>
+<h1>dirty page 와 가져오는 시점: write back, prefetching, clustering</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="dirty bit" tabindex="0">dirty bit</span> 는 메모리에 올라온 뒤 내용이 바뀌었는지 기록한다.
+쓰기를 하면 하드웨어가 1 로 켠다.</p>
+<ul>
+<li>dirty page 는 disk 에 쓴 뒤 내보낸다. clean page 는 바로 비운다.</li>
+<li>demand paging 은 쓸 때 가져오고, prefetching 은 곧 쓸 page 를 미리 가져온다.</li>
+<li>clustering 은 여러 page 의 쓰기를 모아 한 번에 처리한다.</li>
+</ul>
+</div>
+<h2 id="왜-필요한가-내보내는-데도-비용이-다르다">왜 필요한가: 내보내는 데도 비용이 다르다</h2>
+<p>page 를 읽기만 했다면 disk 에 같은 내용이 남아 있다.
+그 page 는 바로 내보낼 수 있다.
+내용을 바꿨다면 메모리에만 최신 내용이 있다.
+이 page 는 disk 에 쓴 뒤 내보내야 하므로 비용이 더 든다.</p>
+<h2 id="핵심-그림은-dirty-victim-은-disk-쓰기가-하나-더-든다">핵심 그림은 dirty victim 은 disk 쓰기가 하나 더 든다</h2>
+<table>
+<thead>
+<tr>
+<th>victim</th>
+<th>내보낼 때 할 일</th>
+<th>이 fault 의 disk I/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clean (dirty bit 0)</td>
+<td>frame 을 비운다</td>
+<td>1번 (새 page 읽기)</td>
+</tr>
+<tr>
+<td>dirty (dirty bit 1)</td>
+<td>swap space 에 쓴 뒤(write back) frame 을 비운다</td>
+<td>2번 (쓰기 + 읽기)</td>
+</tr>
+</tbody>
+</table>
+<p>이 강의의 마지막 부분은 &quot;언제, 몇 개씩&quot; 의 문제다.</p>
+<table>
+<thead>
+<tr>
+<th>정책</th>
+<th>질문</th>
+<th>답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>demand paging</td>
+<td>언제 가져오나</td>
+<td>접근할 때</td>
+</tr>
+<tr>
+<td>prefetching</td>
+<td>미리 가져와도 되나</td>
+<td>곧 쓰일 가능성이 충분히 높으면</td>
+</tr>
+<tr>
+<td>clustering</td>
+<td>어떻게 내보내나</td>
+<td>밀린 쓰기를 모아 한 번에</td>
+</tr>
+</tbody>
+</table>
+<h2 id="어떻게-동작하나-dirty-bit-부터-clustering-까지">어떻게 동작하나: dirty bit 부터 clustering 까지</h2>
+<p>그림이 아래 단계 번호에 맞춰 바뀐다.</p>
+<div class="step" id="step-1" data-panel-fig="dty-main" data-panel-scene="1"><div class="num">1</div><div class="st">dirty bit: 쓰면 하드웨어가 켠다</div><ul>
+<li>그림에서 disk 에서 막 읽은 page 의 dirty bit 는 0 이다. 내용이 바뀌었는지 기록하는 bit 다.</li>
+<li>읽기만 하면 0 이다.</li>
+<li>쓰기를 하면 하드웨어가 1 로 켠다. 메모리와 disk 의 내용이 달라졌다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="dty-main" data-panel-scene="2"><div class="num">2</div><div class="st">내보내는 비용이 다르다</div><ul>
+<li>그림의 dirty page 는 disk 에 쓰고 나서 비운다.</li>
+<li>새 page 를 읽는 I/O 까지 더하면 쓰기 1번과 읽기 1번, 모두 2번이다.</li>
+<li>clean page 는 쓰지 않고 비운다. 새 page 읽기 1번만 든다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="dty-main" data-panel-scene="3"><div class="num">3</div><div class="st">수정된 Clock: clean 을 먼저 찾는다</div><ul>
+<li>그림에서 hand 는 A 를 가리킨다. 두 bit 를 (use, dirty) 순서로 적는다.</li>
+<li>A (1, 1), B (0, 1), C (1, 0), D (0, 0) 이다.</li>
+<li>수정된 Clock 은 최근에 쓰지 않았고 clean 인 (0, 0) 을 먼저 찾는다. D 가 victim 이다.</li>
+<li>이 예제의 class 우선순위는 (0, 0) → (0, 1) → (1, 0) → (1, 1) 이다.</li>
+<li>기본 Clock 은 use bit 만 보므로 B 를 내보낸다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="dty-main" data-panel-scene="4"><div class="num">4</div><div class="st">PTE 의 공통 flag 다시 보기</div><ul>
+<li>그림에는 Valid · Protection · Present · Dirty · Reference 의 flag 가 있다.</li>
+<li>valid 인 page 에서 present 가 0 이면 page fault 다.</li>
+<li>참조하면 Reference 가 1 이 된다. 쓰기를 하면 Dirty 도 1 이 된다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="dty-main" data-panel-scene="5"><div class="num">5</div><div class="st">demand paging: 접근할 때 가져온다</div><ul>
+<li><span class="term" data-term="demand paging" tabindex="0">demand paging</span> 은 page 를 실제로 쓸 때 가져오는 방식이다.</li>
+<li>그림에서 page 1 을 쓰면 fault 가 나고 1 을 가져온다.</li>
+<li>나중에 page 2 를 쓰면 그때 또 fault 가 난다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="dty-main" data-panel-scene="6"><div class="num">6</div><div class="st">prefetching: 곧 쓰일 page 를 미리</div><ul>
+<li><span class="term" data-term="prefetching" tabindex="0">prefetching</span> 은 곧 쓸 page 를 미리 가져오는 방식이다.</li>
+<li>그림에서 page 1 을 가져올 때 곧 쓸 page 2 도 함께 가져온다.</li>
+<li>예상이 틀리면 쓰지 않을 page 가 frame 을 차지하고 다른 page 를 밀어낸다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="dty-main" data-panel-scene="7"><div class="num">7</div><div class="st">clustering: 밀린 쓰기를 모아 한 번에</div><ul>
+<li>그림은 page 1 ~ 4 의 밀린 쓰기를 모아 한 번에 disk 에 쓰는 모습이다. <span class="term" data-term="clustering" tabindex="0">clustering</span> 또는 grouping 이라고 한다.</li>
+<li>작은 쓰기를 여러 번 하면 위치를 찾는 시간도 매번 든다.</li>
+<li>큰 쓰기 한 번으로 모으면 그 비용을 줄인다.</li>
+</ul>
+</div>
+<h2 id="손으로-해-보기-수정된-clock-과-비용-계산">손으로 해 보기: 수정된 Clock 과 비용 계산</h2>
+<div class="card" id="card-dty-victim"><div class="head">절차 카드 · dirty 를 고려해 victim 고르기</div><p><strong>입력</strong> page 마다의 (use, dirty), hand 위치, 문제의 검사 규칙</p>
+<ol>
+<li>hand 부터 한 바퀴 돌며 (0, 0) 을 찾는다. 처음 만난 page 가 victim 이다.</li>
+<li>없으면 (0, 1) 을 찾는다. 이 page 는 disk 에 쓴 뒤 내보낸다.</li>
+<li>이 예제의 나머지 class 순서는 (1, 0), (1, 1) 이다.</li>
+</ol>
+<p>class 는 (use, dirty) 값으로 나눈 묶음이다. OSTEP 은 앞의 두 class 를 우선 찾는다고 설명한다.
+네 class 의 순서는 이 위키 예제에서 쓰는 enhanced second-chance 규칙이다.
+문제가 지나가며 use bit 를 지우는 규칙을 주면 그 규칙대로 추적한다.</p>
+<p><strong>비용 계산</strong></p>
+<ol>
+<li>clean 시간에 clean 비율을 곱한다.</li>
+<li>dirty 시간에 dirty 비율을 곱한다.</li>
+<li>두 항을 더해 평균 fault 시간을 구한다.</li>
+<li>ns 로 바꿔 EAT 식의 fault 시간에 넣는다.</li>
+</ol>
+<p><strong>함정</strong> clean page 를 내보낼 때 disk 쓰기는 없다. dirty bit 는 하드웨어가 켜고, OS 가 write back 뒤 지운다.</p>
+</div>
+<h3 id="예측하며-따라-하기-dirty-bit-에서-clustering-까지">예측하며 따라 하기: dirty bit 에서 clustering 까지</h3>
+<div class="predict" data-calc="1" id="predict-dty-x" data-predict="dty-x" data-panel-fig="dty-x" data-panel-scene="q1"><div class="intro"><ul>
+<li>dirty bit 와 내보내는 비용을 확인하고, 보통 Clock 과 수정된 Clock 의 victim 을 비교한다.</li>
+<li>이어서 prefetching 으로 줄어드는 fault 와 clustering 으로 줄어드는 쓰기 시간을 계산한다. 시간 값은 계산 연습용 가정이다.</li>
+</ul>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 6쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="dty-core" data-panel-scene="0"></div>
+<p>dirty bit 와 page 를 가져오고 내보내는 시점을 확인한다.</p>
+<section class="slide" id="p50"><div class="sh"><span class="pg">p.50</span>Considering Dirty Pages</div><ul>
+<li>dirty 인 page 는 내보낼 때 disk 에 다시 써야 한다. clean 이면 공짜다. 보통 clean page 를 victim 으로 고른다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-50.webp" alt="17강 p.50"></details></section>
+<section class="slide" id="p51"><div class="sh"><span class="pg">p.51</span>Revisiting: Common Flags Of Page Table Entry</div><ul>
+<li>Valid · Protection · Present · Dirty · Reference(Accessed) bit 의 뜻을 다시 정리한 쪽이다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-51.webp" alt="17강 p.51"></details></section>
+<section class="slide" id="p52"><div class="sh"><span class="pg">p.52</span>When to Bring a Page into Memory?</div><ul>
+<li>demand paging 은 접근할 때, prefetching 은 곧 쓰일 page 를 미리 가져온다.</li>
+<li>그림은 page 1 을 가져올 때 곧 쓸 것으로 예상한 page 2 도 함께 가져오는 예다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-52.webp" alt="17강 p.52"></details></section>
+<section class="slide" id="p53"><div class="sh"><span class="pg">p.53</span>How to evict dirty pages: Clustering, Grouping</div><ul>
+<li>밀린 쓰기를 메모리에 모았다가 한 번의 큰 쓰기로 disk 에 쓴다.</li>
+<li>그림은 Pending writes(page 1 ~ 4)를 &quot;write in one write&quot; 로 secondary storage 에 쓴다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-53.webp" alt="17강 p.53"></details></section>
+<section class="slide" id="p55"><div class="sh"><span class="pg">p.55</span>Reference</div><ul>
+<li>참고 자료는 OSTEP 의 swapping mechanism 과 policy 장이다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-55.webp" alt="17강 p.55"></details></section>
+<section class="slide" id="p56"><div class="sh"><span class="pg">p.56</span>End of Lecture 17</div><ul>
+<li>17강의 끝이다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-56.webp" alt="17강 p.56"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li><strong>dirty bit 를 켜는 것은 하드웨어, 지우는 것은 OS 다.</strong> reference bit 와 같다.</li>
+<li><strong>clean page 를 내보낼 때는 disk 에 쓰지 않는다.</strong> &quot;the eviction is free&quot;.</li>
+<li><strong>dirty victim 의 fault 는 disk I/O 가 2번이다.</strong> 쓰기(write back) 와 읽기다.</li>
+<li><strong>수정된 Clock 은 (0, 0) 을 먼저 찾는다.</strong> use bit 가 0 이어도 dirty 이면 뒤로 미룬다.</li>
+<li><strong>prefetching 은 맞을 때만 이득이다.</strong> 틀리면 쓸모없는 page 가 자리를 차지한다.</li>
+<li><strong>clustering 은 쓰기를 모으는 것이다.</strong> 읽기를 미리 하는 prefetching 과 헷갈리지 않는다.</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
+<li>dirty 비율로 평균 fault 시간과 EAT 를 계산한다.</li>
+<li>기본 Clock 과 수정된 Clock 의 victim 을 비교한다.</li>
+<li>prefetching 과 clustering 의 역할을 구별한다.</li>
+</ul>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Memory access time is <strong>100 ns</strong>. Servicing a page fault takes <strong>8 ms</strong> if the victim page is clean and <strong>20 ms</strong> if it is dirty. <strong>70%</strong> of victims are dirty, and the page-fault rate is <strong>p = 0.00001</strong>.</p>
+<ul>
+<li>(a) What is the average page-fault service time (ms)?</li>
+<li>(b) What is the effective access time (ns)? Round to one decimal place.</li>
+<li>(c) If the OS could always choose a clean victim, what would the effective access time (ns) be? Round to one decimal place.</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 16.4 ms (b) 264.0 ns (c) 180.0 ns</p>
+<p>(a) dirty 비율이 70% 이므로 clean 비율은 30% 다. 각 시간에 알맞은 비율을 곱한다.</p>
+<pre><code class="language-text">clean 비율 = 1 − 0.7 = 0.3
+clean 시간의 평균 기여 = 0.3 × 8 ms = 2.4 ms
+dirty 시간의 평균 기여 = 0.7 × 20 ms = 14 ms
+평균 fault 시간 = 2.4 ms + 14 ms = 16.4 ms
+</code></pre>
+<p>(b) 평균 fault 시간을 ns 로 바꾼 뒤 EAT 를 구한다. p = 0.00001 은 100000분의 1 이다.</p>
+<pre><code class="language-text">평균 fault 시간 = 16.4 ms × 1000 µs/ms = 16400 µs
+평균 fault 시간 = 16400 µs × 1000 ns/µs = 16400000 ns
+정상 접근 확률 = 1 − 0.00001 = 0.99999
+정상 접근 항 = 0.99999 × 100 ns = 99.999 ns
+fault 항 = 16400000 ns ÷ 100000 = 164 ns
+EAT = 99.999 ns + 164 ns = 263.999 ns
+반올림한 EAT = 264.0 ns
+</code></pre>
+<p>(c) 항상 clean 을 고르면 fault 시간만 8 ms 로 바뀐다.</p>
+<pre><code class="language-text">clean fault 시간 = 8 ms × 1000 µs/ms = 8000 µs
+clean fault 시간 = 8000 µs × 1000 ns/µs = 8000000 ns
+clean fault 항 = 8000000 ns ÷ 100000 = 80 ns
+clean EAT = 99.999 ns + 80 ns = 179.999 ns
+반올림한 clean EAT = 180.0 ns
+줄어든 시간 = 264.0 ns − 180.0 ns = 84.0 ns
+줄어든 비율 = 84.0 ns ÷ 264.0 ns ≈ 32%
+</code></pre>
+<p>흔한 실수는 dirty 비율 0.7 을 clean 시간 8 ms 에 곱하는 것이다. 비율과 시간을 짝지어 적는다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q2.</strong> Four pages are arranged for the clock algorithm with (use bit, dirty bit) as follows: <strong>A (1, 0), B (0, 1), C (0, 0), D (1, 1)</strong>, in clockwise order. The hand points to <strong>A</strong>.</p>
+<ul>
+<li>(a) Which page does the basic clock algorithm (use bit only) evict?</li>
+<li>(b) Which page does the modified clock algorithm, which prefers pages that are both unused and clean, evict?</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) B (b) C</p>
+<p>두 정책을 각각 문제의 초기 상태에서 시작한다.</p>
+<pre><code class="language-text">기본 Clock 시작 = A(1,0) B(0,1) C(0,0) D(1,1), hand A
+A 검사 = use 1 → 0 으로 지우고 B 로 이동
+B 검사 = use 0 → victim B, dirty 1 이므로 먼저 disk 에 씀
+</code></pre>
+<p>수정된 Clock 은 먼저 (0, 0) 인 page 를 찾는다.</p>
+<pre><code class="language-text">수정된 Clock 시작 = A(1,0) B(0,1) C(0,0) D(1,1), hand A
+A 검사 = (1,0) → (0,0) 이 아니므로 지나감
+B 검사 = (0,1) → dirty 이므로 지나감
+C 검사 = (0,0) → victim C, disk 쓰기 없이 비움
+</code></pre>
+<p>흔한 실수는 (a) 에서 지운 bit 를 (b) 의 초기 상태에 반영하는 것이다. 두 물음은 각각 처음 상태에서 푼다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>VOCAB</b>정의 → full term</div><p><strong>Q3.</strong> Fill in the blanks with the terms used in the lecture slides.</p>
+<ul>
+<li>(a) If a page has been modified and is thus ______, it must be written back to disk to evict it.</li>
+<li>(b) ______ brings the page into memory when it is accessed.</li>
+<li>(c) Collecting a number of pending writes together in memory and writing them to disk in one write is called ______ (or grouping).</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) dirty (b) Demand paging (c) clustering</p>
+<ul>
+<li>(a) 내용이 바뀐 page 는 dirty 다. dirty bit 는 1 이다.</li>
+<li>(b) 쓸 때 가져오는 방식은 Demand paging 이다. 미리 가져오는 방식은 prefetching 이다.</li>
+<li>(c) 쓰기를 모아 처리하는 방식은 clustering 이다.</li>
+</ul>
+<p>흔한 실수는 미리 읽는 prefetching 과 모아 쓰는 clustering 을 섞는 것이다.</p>
+</details>
+<h2 id="17강을-마치며-다음은-실제-disk">17강을 마치며: 다음은 실제 disk</h2>
+<p>page 를 disk 로 내보내고 다시 가져오는 흐름을 익혔다. 이제 <a href="problems.html">17강 문제</a>를 풀고 <a href="answers.html">해설</a>로 확인하자.</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=17-8" data-tag="17-8">이 주제 문제 풀기<span>11문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="17-8"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../17-swapping/17-7-clock.html">← 17-7 Clock: LRU 를 싸게 흉내 낸다</a><a data-pager="next" href="../17-swapping/problems.html">17-Q 17강 문제 →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="dty-main" data-intro-fig="dty-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/dty.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

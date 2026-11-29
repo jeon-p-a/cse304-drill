@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swap space 와 present bit: 메모리보다 큰 주소 공간 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="17-1" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">17-1 swap space 와 present bit</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details open><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class="active"><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a><div class="outline"><a href="#왜-필요한가-page-는-11개인데-frame-은-4개다">왜 필요한가</a><a href="#핵심-그림은-present-bit-가-page-의-자리를-알려-준다">핵심 그림은 present bit 가 page 의 자리를 알려 준다</a><a href="#어떻게-동작하나-모자란-메모리에서-page-hit-까지">어떻게 동작하나</a><a href="#손으로-해-보기-page-의-자리를-판정한다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-present-0-인-page-를-건드리면">그런데 남는 문제</a></div></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">17강 Swapping</span><a class="dot done" href="../17-swapping/overview.html" title="17강 개요">17-0</a><span class="dot here" title="swap space 와 present bit">17-1</span><a class="dot done" href="../17-swapping/17-2-page-fault.html" title="page fault 한 번의 흐름">17-2</a><a class="dot done" href="../17-swapping/17-3-eat.html" title="page fault 는 얼마나 비싼가: EAT">17-3</a><a class="dot done" href="../17-swapping/17-4-when-replace.html" title="working set, thrashing, watermark">17-4</a><a class="dot done" href="../17-swapping/17-5-opt-fifo-random.html" title="누구를 내보내나 1: OPT · FIFO · Random">17-5</a><a class="dot done" href="../17-swapping/17-6-lru-workload.html" title="누구를 내보내나 2: LRU 와 workload">17-6</a><a class="dot done" href="../17-swapping/17-7-clock.html" title="Clock: LRU 를 싸게 흉내 낸다">17-7</a><a class="dot done" href="../17-swapping/17-8-dirty-prefetch.html" title="dirty page 와 page 를 들이는 시점">17-8</a><a class="dot done" href="../17-swapping/problems.html" title="17강 문제">17-Q</a><a class="dot done" href="../17-swapping/answers.html" title="17강 해설">17-A</a></div><div class="meta"><span>17강 p.2~17</span><span>OSTEP 21.1~21.2절 (한국어판 24.1~24.2절)</span><span>약 12분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../15-paging/15-3-page-table.html">15-3 page table 과 PTE 의 비트</a> · <a href="../15-paging/15-6-tlb.html">15-6 TLB 와 hit · miss</a></div></div>
+<h1>swap space 와 present bit: 메모리보다 큰 주소 공간</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="swap space" tabindex="0">swap space</span> 는 메모리에 다 넣지 못한 page 를 잠시 두는 disk 공간이다.
+<span class="term" data-term="present bit" tabindex="0">present bit</span> 는 page 가 지금 메모리에 있는지 표시한다.</p>
+<ul>
+<li>present 1 이면 메모리에서 읽는다. 이것이 <span class="term" data-term="page hit" tabindex="0">page hit</span> 다.</li>
+<li>valid 인 page 의 present 가 0 이면 <span class="term" data-term="page fault" tabindex="0">page fault</span> 가 난다. OS 가 page 를 가져온다.</li>
+<li>valid 는 쓸 수 있는 주소인지, present 는 메모리에 있는지를 뜻한다.</li>
+</ul>
+</div>
+<h2 id="왜-필요한가-page-는-11개인데-frame-은-4개다">왜 필요한가: page 는 11개인데 frame 은 4개다</h2>
+<p>page 는 가상 메모리를 나눈 고정 크기 조각이다. frame 은 page 하나가 들어갈 물리 메모리 자리다.
+page 가 11개인데 frame 은 4개라면 모두 메모리에 둘 수 없다.
+프로그램마다 넉넉한 가상 주소 공간을 주면 이런 일이 생긴다.
+지금 덜 쓰는 page 7개를 잠시 다른 곳에 둬야 한다.
+OS 는 disk 의 일부인 swap space 를 그 자리로 쓴다.</p>
+<h2 id="핵심-그림은-present-bit-가-page-의-자리를-알려-준다">핵심 그림은 present bit 가 page 의 자리를 알려 준다</h2>
+<p>PTE 는 page table 의 항목 하나다. 그림의 PTE 마다 bit 하나와 주소 칸이 있다.
+VP 는 가상 page, PP 는 물리 page 를 뜻한다. PP 번호를 PFN 이라고도 한다.
+주소 칸에는 메모리의 PP 번호나 disk 주소를 적는다.</p>
+<table>
+<thead>
+<tr>
+<th>PTE 의 bit</th>
+<th>주소 칸</th>
+<th>뜻</th>
+<th>접근하면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PP 번호</td>
+<td>물리 메모리에 있다</td>
+<td>page hit</td>
+</tr>
+<tr>
+<td>0</td>
+<td>disk 주소</td>
+<td>disk(swap space) 에 있다</td>
+<td>page fault</td>
+</tr>
+<tr>
+<td>0</td>
+<td>null</td>
+<td>아직 할당되지 않았다</td>
+<td>잘못된 접근</td>
+</tr>
+</tbody>
+</table>
+<div class="box analogy"><div class="lab">🎭 비유</div><p>열람실 서가는 메모리, 보존 서고는 disk 라고 생각하자.
+자주 보지 않는 책은 보존 서고에 둔다.
+목록 카드인 PTE 에 책이 있는 자리를 적는다.
+서고의 책을 요청하면 사서인 OS 가 가져온다.</p>
+</div>
+<h2 id="어떻게-동작하나-모자란-메모리에서-page-hit-까지">어떻게 동작하나: 모자란 메모리에서 page hit 까지</h2>
+<p>그림은 메모리와 disk 의 배치에서 시작해 PTE 와 page hit 로 이어진다.</p>
+<div class="step" id="step-1" data-panel-fig="swp-main" data-panel-scene="1"><div class="num">1</div><div class="st">주소 공간의 합이 물리 메모리보다 크다</div><ul>
+<li>그림에는 프로세스 넷의 page 11개와 물리 frame 4개가 있다.</li>
+<li>모두 메모리에 넣을 수 없다. 나머지 7개를 둘 자리가 필요하다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="swp-main" data-panel-scene="2"><div class="num">2</div><div class="st">메모리 계층에 한 층을 더한다</div><ul>
+<li>그림은 Registers → Cache → Main Memory → Mass Storage 의 4층이다.</li>
+<li>main memory 보다 한 층 아래인 disk 에 덜 쓰는 page 를 둔다.</li>
+<li>아래로 갈수록 공간은 크고 접근은 느리다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="swp-main" data-panel-scene="3"><div class="num">3</div><div class="st">swap space: page 크기 블록</div><ul>
+<li>그림의 disk 는 page 크기 block 8개로 나뉜다. 이것이 <span class="term" data-term="swap space" tabindex="0">swap space</span> 다.</li>
+<li>block 하나에 page 하나를 둔다. OS 는 어느 block 에 뒀는지 기억한다.</li>
+<li>Proc 3 의 page 는 모두 disk 에 있다. Block 2 는 비어 있다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="swp-main" data-panel-scene="4"><div class="num">4</div><div class="st">PTE 에 present bit 를 더한다</div><ul>
+<li>그림의 PTE 에는 <span class="term" data-term="present bit" tabindex="0">present bit</span> 와 주소 칸이 있다. 메모리에 있는지 표시하는 bit 다.</li>
+<li>present 가 1 이면 주소 칸에 PP 번호가 있다.</li>
+<li>present 가 0 이고 disk 주소가 있으면 disk 에 있는 page 다. VP 3 · 6 이 그렇다.</li>
+<li>present 가 0 이고 null 이면 아직 할당하지 않은 page 다. VP 0 · 5 가 그렇다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="swp-main" data-panel-scene="5"><div class="num">5</div><div class="st">valid 와 present 를 나눈다</div><ul>
+<li>그림은 비트 1개를 &quot;present or valid&quot; 라고 부른다.</li>
+<li>OSTEP 처럼 valid 와 present 를 나눈다. valid 는 프로세스가 쓰기로 한 주소인지, present 는 지금 메모리에 있는지를 뜻한다.</li>
+<li>읽기·쓰기·실행 권한은 별도의 protection bit 로 확인한다. 여기서는 접근 권한이 있다고 가정한다.</li>
+<li>valid 가 0 이면 segmentation fault 다. valid 가 1 이고 present 가 0 이면 page fault 다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="swp-main" data-panel-scene="6"><div class="num">6</div><div class="st">page hit: 메모리에 있는 page</div><ul>
+<li>그림에서 VP 2 의 present 는 1 이다. 주소 칸은 PP 1 을 가리킨다.</li>
+<li>PP 1 에서 바로 읽는다. 메모리에 있는 page 를 읽는 것이 <span class="term" data-term="page hit" tabindex="0">page hit</span> 다.</li>
+</ul>
+</div>
+<details class="box note"><summary>💡 보충 · swap 하는 대상은 heap · stack 만이 아니다</summary><p>code page 도 내보낼 수 있다. 바뀌지 않은 code 는 swap space 에 쓰지 않아도 된다. 다시 필요하면 실행 파일에서 읽는다.</p>
+</details>
+<h2 id="손으로-해-보기-page-의-자리를-판정한다">손으로 해 보기: page 의 자리를 판정한다</h2>
+<div class="card" id="card-swp-judge"><div class="head">절차 카드 · 접근 결과 판정 (valid · present)</div><p><strong>입력</strong> PTE 의 valid bit, present bit, 주소 칸</p>
+<ol>
+<li>valid 가 0 이면 segmentation fault 다. 프로세스가 쓰기로 한 주소가 아니다. 여기서 멈춘다.</li>
+<li>present 가 1 이면 page hit 다. 주소 칸의 PFN 으로 PA 를 만든다.</li>
+<li>present 가 0 이면 page fault 다. 주소 칸의 disk 주소에서 OS 가 page 를 가져온다.</li>
+</ol>
+<p><strong>그림처럼 bit 가 하나뿐일 때</strong></p>
+<ul>
+<li>1 이면 hit 다.</li>
+<li>0 이고 주소 칸에 disk 주소가 있으면 page fault 다.</li>
+<li>0 이고 null 이면 할당되지 않은 page 다. invalid 이므로 segmentation fault 다.</li>
+</ul>
+<p><strong>함정</strong></p>
+<ul>
+<li>page fault 는 오류가 아니다. 프로세스가 쓸 수 있는 page 인데 지금 메모리에 없을 뿐이다. OS 가 가져오면 프로그램은 이어서 돈다.</li>
+<li>valid 0 은 page fault 가 아니다. 문제에 valid 와 present 가 따로 주어지면 valid 부터 본다.</li>
+</ul>
+</div>
+<h3 id="풀이-예제-page-11개와-frame-4개">풀이 예제: page 11개와 frame 4개</h3>
+<pre><code class="language-text">앞의 두 프로세스 page 수 = 3 page + 4 page = 7 page
+뒤의 두 프로세스 page 수 = 2 page + 2 page = 4 page
+전체 page 수 = 7 page + 4 page = 11 page
+메모리에 놓을 page 수 = 4 page
+disk 에 둘 page 수 = 11 page − 4 page = 7 page
+</code></pre>
+<p>흔한 실수는 page 수와 byte 크기를 섞는 것이다. 여기서는 page 개수만 센다.</p>
+<h3 id="예측하며-따라-하기-page-의-위치와-접근-결과">예측하며 따라 하기: page 의 위치와 접근 결과</h3>
+<div class="predict" data-calc="1" id="predict-swp-x" data-predict="swp-x" data-panel-fig="swp-x" data-panel-scene="q1"><div class="intro"><ul>
+<li>앞의 셋은 메모리와 swap space 의 배치, 뒤의 셋은 page table 을 본다.</li>
+<li>그림이 지금 단계를 보여 준다. 개수는 숫자로 적고, 고르는 문제는 버튼을 누른다.</li>
+</ul>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 16쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="swp-core" data-panel-scene="0"></div>
+<p>앞부분은 page table 구조의 복습이다. 각 요점 아래에서 원본 슬라이드를 펼칠 수 있다.</p>
+<section class="slide" id="p2"><div class="sh"><span class="pg">p.2</span>Hybrid Approach</div><ul>
+<li>segment 마다 page table 을 둔다. base 는 그 표의 물리 주소, bound 는 표의 끝을 가리킨다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-02.webp" alt="17강 p.2"></details></section>
+<section class="slide" id="p3"><div class="sh"><span class="pg">p.3</span>Problem of Hybrid Approach</div><ul>
+<li>page table 이 이어진 공간을 차지하고 크기가 제각각이다. external fragmentation 이 생긴다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-03.webp" alt="17강 p.3"></details></section>
+<section class="slide" id="p4"><div class="sh"><span class="pg">p.4</span>Multi-level Page Tables</div><ul>
+<li>page table 을 page 크기로 자른다. 모두 invalid 인 조각은 만들지 않고 page directory 로 추적한다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-04.webp" alt="17강 p.4"></details></section>
+<section class="slide" id="p5"><div class="sh"><span class="pg">p.5</span>Multi-level Paging: Advantage/Disadvantage</div><ul>
+<li>쓰는 만큼 표를 할당하고 조각을 아무 곳에나 둘 수 있다.</li>
+<li>TLB miss 때는 PDE · PTE · 데이터를 차례로 읽는다. 공간을 아끼는 대신 접근과 관리가 복잡해진다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-05.webp" alt="17강 p.5"></details></section>
+<section class="slide" id="p6"><div class="sh"><span class="pg">p.6</span>Inverted Page Table</div><ul>
+<li>시스템 전체에 표 하나를 둔다. 물리 page 마다 항목 하나가 있고, VA 를 hash 해 찾는다. 항목의 index 가 PFN 이다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-06.webp" alt="17강 p.6"></details></section>
+<section class="slide" id="p7"><div class="sh"><span class="pg">p.7</span>Advantage</div><ul>
+<li>표의 크기가 물리 메모리 크기에 비례한다. TLB miss 를 처리할 때 메모리 참조도 적다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-07.webp" alt="17강 p.7"></details></section>
+<section class="slide" id="p8"><div class="sh"><span class="pg">p.8</span>Disadvantage</div><ul>
+<li>hash collision 이 생길 수 있고 page 공유가 어렵다.</li>
+<li>메모리에 있는 page 만 표에 있으므로 disk 로 나간 page 의 위치를 따로 기록해야 한다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-08.webp" alt="17강 p.8"></details></section>
+<section class="slide" id="p9"><div class="sh"><span class="pg">p.9</span>Huge Page</div><ul>
+<li>page 가 많아지면 TLB 부담과 page table 크기가 커진다. 4 KB · 2 MB · 1 GB 등 여러 크기를 쓴다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-09.webp" alt="17강 p.9"></details></section>
+<section class="slide" id="p10"><div class="sh"><span class="pg">p.10</span>Page Size Management</div><ul>
+<li>사용자가 관리하면 explicit huge page 다. 시스템이 관리하면 transparent huge page(THP)다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-10.webp" alt="17강 p.10"></details></section>
+<section class="slide" id="p11"><div class="sh"><span class="pg">p.11</span>Swapping</div><ul>
+<li>여기부터 swapping 을 다룬다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-11.webp" alt="17강 p.11"></details></section>
+<section class="slide" id="p12"><div class="sh"><span class="pg">p.12</span>Beyond Physical Memory</div><ul>
+<li>OS 는 큰 가상 주소 공간을 준다. 여러 프로세스의 page 를 합하면 물리 메모리를 넘을 수 있다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-12.webp" alt="17강 p.12"></details></section>
+<section class="slide" id="p13"><div class="sh"><span class="pg">p.13</span>Beyond Physical Memory (Cont.)</div><ul>
+<li>지금 덜 쓰는 page 를 둘 곳으로 메모리 계층 아래의 HDD · SSD 를 쓴다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-13.webp" alt="17강 p.13"></details></section>
+<section class="slide" id="p14"><div class="sh"><span class="pg">p.14</span>Swap Space</div><ul>
+<li>disk 의 일부를 swap space 로 쓴다. OS 는 page 크기 block 별로 위치를 기억한다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-14.webp" alt="17강 p.14"></details></section>
+<section class="slide" id="p15"><div class="sh"><span class="pg">p.15</span>Swap Space (Cont.)</div><ul>
+<li>메모리에는 frame 4개, swap space 에는 block 8개가 있다.</li>
+<li>Proc 0 · 1 · 2 는 일부 page 만 메모리에 있다. Proc 3 은 모두 disk 에 있고 Block 2 는 비었다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-15.webp" alt="17강 p.15"></details></section>
+<section class="slide" id="p16"><div class="sh"><span class="pg">p.16</span>Page Table with Swapping</div><ul>
+<li>present 1 은 메모리에 있음이다. 0 이고 disk 주소가 있으면 disk 에, 0 이고 null 이면 아직 할당되지 않았다.</li>
+<li>슬라이드의 &quot;present or valid&quot; 는 한 비트로 두 뜻을 그렸다. 이 위키는 valid 와 present 를 나눠 읽는다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-16.webp" alt="17강 p.16"></details></section>
+<section class="slide" id="p17"><div class="sh"><span class="pg">p.17</span>Page Hit</div><ul>
+<li>VP 2 의 present 는 1 이다. PTE 가 가리키는 PP 1 에서 읽으므로 page hit 다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-17.webp" alt="17강 p.17"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li><strong>valid 부터 본다.</strong> valid 가 0 이면 segmentation fault 다. present 만 보고 page fault 로 쓰지 않는다.</li>
+<li><strong>swap space 는 page 크기 단위다.</strong> 바이트 단위나 프로세스 단위로 관리하지 않는다.</li>
+<li><strong>disk 주소는 PTE 의 PFN 자리에 둔다.</strong> present 가 0 이면 PFN 칸이 필요 없으므로 그 자리를 disk 주소로 쓴다.</li>
+<li><strong>page hit 는 DRAM 의 hit 다.</strong> TLB hit 와 다르다. TLB miss 여도 page hit 일 수 있다.</li>
+<li><strong>inverted page table 은 disk 로 나간 page 의 위치를 따로 기록해야 한다.</strong> 메모리에 있는 page 의 항목만 있기 때문이다.</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
+<li>valid · present 를 보고 page hit · page fault · segmentation fault 를 구별한다.</li>
+<li>swap space 가 disk 에 있고 page 단위라는 점을 묻는다.</li>
+</ul>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
+<div class="quiz"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> A PTE has a valid bit (V), a present bit (P), and a PFN-or-disk-address field. Assume every access is permitted by the protection bits.</p>
+<table>
+<thead>
+<tr>
+<th>VPN</th>
+<th>V</th>
+<th>P</th>
+<th>PFN / disk address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>PFN 6</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>disk block 17</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>PFN 2</td>
+</tr>
+</tbody>
+</table>
+<p>For each access, write <em>page hit</em>, <em>page fault</em>, or <em>segmentation fault</em>.</p>
+<ul>
+<li>(a) VPN 0</li>
+<li>(b) VPN 1</li>
+<li>(c) VPN 2</li>
+<li>(d) VPN 3</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) page hit (b) segmentation fault (c) page fault (d) page hit</p>
+<pre><code class="language-text">(a) VPN 0 확인 = V 1, P 1 → PFN 6 에 있음 → page hit
+(b) VPN 1 확인 = V 0 → 쓸 수 없는 주소 → segmentation fault
+(c) VPN 2 확인 = V 1, P 0 → disk block 17 에 있음 → page fault
+(d) VPN 3 확인 = V 1, P 1 → PFN 2 에 있음 → page hit
+</code></pre>
+<p>흔한 실수는 P 만 먼저 보는 것이다. V 가 0 이면 present 를 보기 전에 판정을 끝낸다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><p><strong>Q2.</strong> Which statement about swap space is correct?</p>
+<ul>
+<li>① It is a region of physical memory reserved for the kernel</li>
+<li>② The OS keeps track of it in page-sized units</li>
+<li>③ A page that is in swap space has its present bit set to 1</li>
+<li>④ Accessing a page in swap space causes a segmentation fault</li>
+<li>⑤ Only heap pages can be moved to swap space</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> ②</p>
+<p>swap space 는 disk 에 있고 page 크기 단위로 관리하므로 ② 다.</p>
+<ul>
+<li>① 물리 메모리에 있는 공간이 아니다.</li>
+<li>③ disk 에 있는 page 의 present 는 0 이다.</li>
+<li>④ valid 인 page 라면 page fault 가 난다.</li>
+<li>⑤ heap · stack 외에 code 도 내보낼 수 있다. 바뀌지 않은 code 는 실행 파일에서 다시 읽는다.</li>
+</ul>
+<p>흔한 실수는 disk 에 있다는 이유만으로 segmentation fault 라고 쓰는 것이다.</p>
+</details>
+<h2 id="그런데-남는-문제-present-0-인-page-를-건드리면">그런데 남는 문제: present 0 인 page 를 건드리면?</h2>
+<p>valid 이고 접근 권한이 있는 page 가 disk 에 있다면, OS 가 메모리로 가져와야 읽을 수 있다. 다음에는 그 처리 순서를 본다.</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=17-1" data-tag="17-1">이 주제 문제 풀기<span>4문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="17-1"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../17-swapping/overview.html">← 17-0 17강 개요</a><a data-pager="next" href="../17-swapping/17-2-page-fault.html">17-2 page fault 한 번의 흐름 →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="swp-main" data-intro-fig="swp-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/swap.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

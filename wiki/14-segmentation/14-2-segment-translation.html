@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>segment 주소 변환: 위 2비트와 offset · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="14-2" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">14-2 segment 주소 변환</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details open><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class="active"><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나-va-100-4200-7-kb-를-차례로-바꿔-본다">어떻게 동작하나</a><a href="#코드로-보면-ostep-의-변환-의사코드">코드로 보면</a><a href="#손으로-해-보기-va-를-pa-로-바꾸는-절차">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">14강 Segmentation</span><a class="dot done" href="../14-segmentation/overview.html" title="14강 개요">14-0</a><a class="dot done" href="../14-segmentation/14-1-why-segments.html" title="base and bounds 의 낭비를 segment 로 줄인다">14-1</a><span class="dot here" title="segment 주소 변환: 위 2비트와 offset">14-2</span><a class="dot done" href="../14-segmentation/14-3-stack-segment.html" title="거꾸로 자라는 stack 을 변환한다">14-3</a><a class="dot done" href="../14-segmentation/14-4-sharing-protection.html" title="나눠 쓰고 지킨다: sharing 과 protection">14-4</a><a class="dot done" href="../14-segmentation/14-5-fragmentation.html" title="빈 틈이 생긴다: external fragmentation">14-5</a><a class="dot done" href="../14-segmentation/14-6-free-space.html" title="빈 공간 관리: free list 와 header">14-6</a><a class="dot done" href="../14-segmentation/14-7-fit-strategies.html" title="어느 빈칸을 줄까: fit 전략">14-7</a><a class="dot done" href="../14-segmentation/problems.html" title="14강 문제">14-Q</a><a class="dot done" href="../14-segmentation/answers.html" title="14강 해설">14-A</a></div><div class="meta"><span>14강 p.7~11</span><span>OSTEP 16장 (한국어판 19장 「세그멘테이션」)</span><span>약 20분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../14-segmentation/14-1-why-segments.html">14-1 segment 마다 base 와 size</a> · <span title="준비 중">2진수와 16진수</span></div></div>
+<h1>segment 주소 변환: 위 2비트와 offset</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>가상 주소(VA) 의 위 2비트로 segment 를 고르고, 아래 12비트를 <span class="term" data-term="offset" tabindex="0">offset</span> 으로 읽는다.
+offset 은 고른 segment 안의 위치다.
+code · heap 은 offset &lt; size 를 확인한 뒤 물리 주소(PA) 를 구한다.
+계산식은 PA = base + offset 이다.</p>
+</div>
+<h2 id="왜-필요한가">왜 필요한가</h2>
+<p>segment 마다 base 가 다르므로 먼저 어느 segment 의 주소인지 알아야 한다.
+예를 들어 VA 4200 은 heap 의 주소다.
+VA 는 프로그램이 쓰는 가상 주소이고, PA 는 변환한 물리 주소다.
+explicit approach 는 VA 안에 segment 번호를 비트로 적어 두는 방법이다.</p>
+<h2 id="핵심-그림">핵심 그림</h2>
+<p>VA 4200 을 보면 위 2비트는 heap 을 고르고, 아래 12비트는 heap 안의 위치를 가리킨다.
+offset 은 segment 안에서 얼마나 떨어진 곳인지를 나타낸다.</p>
+<table>
+<thead>
+<tr>
+<th>비트 위치</th>
+<th>13~12번</th>
+<th>11~0번</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>역할</td>
+<td>segment 번호</td>
+<td>offset</td>
+</tr>
+<tr>
+<td>VA 4200</td>
+<td>01</td>
+<td>0000 0110 1000</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>위 2비트</th>
+<th>고르는 segment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>code</td>
+</tr>
+<tr>
+<td>01</td>
+<td>heap</td>
+</tr>
+<tr>
+<td>10</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>11</td>
+<td>stack</td>
+</tr>
+</tbody>
+</table>
+<p>아래 12비트로 나타내는 offset 은 0~4095 다.
+이 범위 전체를 실제로 쓸 수 있는지는 표의 size 로 따로 검사한다.</p>
+<h2 id="어떻게-동작하나-va-100-4200-7-kb-를-차례로-바꿔-본다">어떻게 동작하나: VA 100, 4200, 7 KB 를 차례로 바꿔 본다</h2>
+<p>그림의 번호와 아래 단계 번호를 맞춰 읽는다.</p>
+<div class="step" id="step-1" data-panel-fig="str-main" data-panel-scene="1"><div class="num">1</div><div class="st">위 2비트로 segment 를 고른다</div><ul>
+<li>그림의 VA 100 은 2진수로 00 0000 0110 0100 이다.</li>
+<li>위 2비트가 00 이므로 code 행을 고른다.</li>
+<li>이 행의 base 는 32 KB, size 는 2 KB 다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="str-main" data-panel-scene="2"><div class="num">2</div><div class="st">아래 12비트가 offset 이다</div><ul>
+<li>그림의 아래 12비트는 0000 0110 0100 이다.</li>
+<li>이 값은 100 B 이므로 offset 은 100 B 다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="str-main" data-panel-scene="3"><div class="num">3</div><div class="st">offset 을 size 와 비교하고 base 를 더한다</div><ul>
+<li>그림은 offset 100 B 와 size 2048 B 를 비교한다.</li>
+<li>100 B 가 더 작으므로 통과한다.</li>
+<li>base 32768 B 에 offset 100 B 를 더한 PA 는 32868 B 다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="str-main" data-panel-scene="4"><div class="num">4</div><div class="st">VA 4200 은 heap 의 104번째 바이트다</div><ul>
+<li>그림의 VA 4200 은 01 0000 0110 1000 이다.</li>
+<li>위 2비트 01 이 heap 을 고른다.</li>
+<li>아래 12비트의 값은 104 B 다. VA 에서 heap 시작 주소 4096 B 를 빼도 같다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="str-main" data-panel-scene="5"><div class="num">5</div><div class="st">base 에는 VA 가 아니라 offset 을 더한다</div><ul>
+<li>그림은 heap base 34816 B 에 offset 104 B 를 더한다.</li>
+<li>PA 는 34920 B 다.</li>
+<li>VA 전체인 4200 B 를 더하면 잘못된 주소 39016 B 가 나온다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="str-main" data-panel-scene="6"><div class="num">6</div><div class="st">offset 이 size 이상이면 segmentation fault 다</div><ul>
+<li>그림의 VA 7 KB 는 heap 을 고르고 offset 은 3072 B 다.</li>
+<li>size 2048 B 보다 크므로 segmentation fault 가 난다.</li>
+<li>PA 를 계산하지 않고 끝낸다. 하드웨어가 OS 로 트랩을 건다.</li>
+</ul>
+</div>
+<h2 id="코드로-보면-ostep-의-변환-의사코드">코드로 보면: OSTEP 의 변환 의사코드</h2>
+<p>code · heap 의 변환 의사코드다. segment 와 offset 을 구한 뒤 범위를 검사한다.</p>
+<pre><code class="language-c">// 14비트 VA: 위 2비트 = segment, 아래 12비트 = offset
+Segment = (VirtualAddress &amp; SEG_MASK) &gt;&gt; SEG_SHIFT
+Offset  = VirtualAddress &amp; OFFSET_MASK
+if (Offset &gt;= Bounds[Segment])
+    RaiseException(PROTECTION_FAULT)
+else
+    PhysAddr = Base[Segment] + Offset
+    Register = AccessMemory(PhysAddr)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>상수</th>
+<th>값</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SEG_MASK</td>
+<td>0x3000 (= 11 0000 0000 0000)</td>
+<td>위 2비트만 남긴다</td>
+</tr>
+<tr>
+<td>SEG_SHIFT</td>
+<td>12</td>
+<td>남긴 2비트를 오른쪽 끝으로 내려 0~3 으로 만든다</td>
+</tr>
+<tr>
+<td>OFFSET_MASK</td>
+<td>0xFFF (= 1111 1111 1111)</td>
+<td>아래 12비트만 남긴다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>조건은 <code>Offset &gt;= Bounds[Segment]</code> 일 때 예외다. 바꿔 말하면 offset &lt; size 여야 통과한다.</li>
+<li>의사코드의 PROTECTION_FAULT 는 범위를 벗어난 경우다. 이 페이지의 답에는 segmentation fault 를 쓴다.</li>
+</ul>
+<h2 id="손으로-해-보기-va-를-pa-로-바꾸는-절차">손으로 해 보기: VA 를 PA 로 바꾸는 절차</h2>
+<div class="card" id="card-str-translate"><div class="head">절차 카드 · VA → segment · offset → PA</div><p><strong>입력</strong> 14비트 VA, segment 별 base 와 size. 주소 계산은 B 로 맞춘다.</p>
+<ol>
+<li>VA 를 4096 으로 나눈 정수 몫을 구한다. 이것이 segment 번호다.</li>
+<li>나머지를 구한다. 이것이 offset 이다.</li>
+<li>번호 0 은 code, 1 은 heap, 3 은 stack 을 고른다. 2 는 쓰지 않는다.</li>
+<li>code · heap 은 offset &lt; size 인지 본다. 거짓이면 segmentation fault 로 끝낸다.</li>
+<li>통과하면 PA = base + offset 을 구한다.</li>
+</ol>
+<p><strong>출력</strong> PA (B) 또는 segmentation fault</p>
+<p>stack 은 음수 offset = offset − 4096 을 쓴다.
+|음수 offset| ≤ size 를 검사한 뒤 base 에 더한다.</p>
+</div>
+<h3 id="풀이-예제-va-4200-을-바꾼다">풀이 예제 · VA 4200 을 바꾼다</h3>
+<p>heap 은 가상 주소 4096 에서 시작한다. 주소 계산은 바이트(B) 단위로 맞춘다.
+1 KB = 1024 B = 2^10 B 다.
+32 KB 는 2^5 KB 이므로 B 로 바꿀 때 지수 5 와 10 을 더한다.
+지수 합은 15 다. 따라서 32 KB = 2^15 B 다.
+heap base 34 KB 는 32 KB 와 2 KB 로 나눠 계산한다.</p>
+<pre><code class="language-text">최대 segment 크기 = 4 KB = 2^12 B = 4096 B
+segment 나누기 = 4200 B ÷ 4096 B → 몫 1 (heap), 나머지 104 B
+offset = 4200 B − 4096 B = 104 B
+size = 2 KB = 2^11 B = 2048 B
+크기 검사 = 104 B &lt; 2048 B 이므로 통과
+32 KB 의 바이트 값 = 2^15 B = 32768 B
+heap base = 32768 B + 2048 B = 34816 B
+PA = 34816 B + 104 B = 34920 B
+</code></pre>
+<p>흔한 실수는 base 에 VA 4200 전체를 더하는 것이다. 더할 값은 offset 104 B 다.</p>
+<h3 id="예측하며-따라-하기">예측하며 따라 하기</h3>
+<div class="predict" data-calc="1" id="predict-str-x" data-predict="str-x" data-panel-fig="str-x" data-panel-scene="q1"><div class="intro"><ul>
+<li>segment 표는 code (base 32 KB, size 2 KB), heap (base 34 KB, size 2 KB) 다. 주소는 10진수로 적는다.</li>
+<li>고르는 문제는 버튼을 누른다. 그림이 지금 단계를 보여 준다.</li>
+</ul>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 5쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="str-core" data-panel-scene="0"></div>
+<section class="slide" id="p7"><div class="sh"><span class="pg">p.7</span>Address Translation on Segmentation</div><p>14비트 VA 에서 13~12번 비트는 segment, 11~0번 비트는 offset 이다.
+00 은 code, 01 은 heap, 11 은 stack 이고 10 은 쓰지 않는다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-07.webp" alt="14강 p.7"></details></section>
+<section class="slide" id="p8"><div class="sh"><span class="pg">p.8</span>Address Translation on Segmentation</div><p>VA 4200 의 위 2비트는 01 이라 heap 이다.
+아래 12비트의 값은 104 B 다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-08.webp" alt="14강 p.8"></details></section>
+<section class="slide" id="p9"><div class="sh"><span class="pg">p.9</span>Address Translation on Segmentation (Cont.)</div><p>segment 를 고른 뒤 offset 과 size 를 비교한다.
+범위 안이면 base 로 PA 를 구하고, 범위 밖이면 segmentation fault 로 끝난다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-09.webp" alt="14강 p.9"></details></section>
+<section class="slide" id="p10"><div class="sh"><span class="pg">p.10</span>Referring to Code Segment</div><p>code 는 가상 주소 0 부터라 VA 100 의 offset 도 100 B 다.
+base 32768 B 를 더하면 PA 는 32868 B 다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-10.webp" alt="14강 p.10"></details></section>
+<section class="slide" id="p11"><div class="sh"><span class="pg">p.11</span>Referring to Heap Segment</div><p>heap 은 가상 주소 4096 부터라 VA 4200 의 offset 은 104 B 다.
+base 에 VA 전체가 아닌 offset 을 더한다. PA 는 34920 B 다.</p>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-11.webp" alt="14강 p.11"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li><strong>VA + base 는 틀린 답이다.</strong> offset 만 더한다. heap 의 VA 4200 에 34 KB 를 더하면 39016 이 되어 heap 밖이다.</li>
+<li><strong>offset 은 아래 12비트다.</strong> 10진수 VA 라면 4096 으로 나눈 나머지다. &quot;VA − base&quot; 가 아니다.</li>
+<li><strong>segment 비트 10 은 비어 있다.</strong> 위 2비트가 10 인 주소에는 segment 가 없다. 그래서 OSTEP 은 주소 공간의 1/4 을 쓰지 못한다고 지적한다(OSTEP 16장).</li>
+<li><strong>비교는 덧셈보다 먼저다.</strong> 범위 밖 offset 은 base 를 더하기 전에 막힌다.</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
+<li>VA 를 나눈 뒤 size 경계와 PA 를 구한다.</li>
+<li>코드 문제에서는 mask · shift · <code>&gt;=</code> 조건을 확인한다.</li>
+</ul>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> A 14-bit virtual address uses its top 2 bits as the segment (00: code, 01: heap). The segment table is code (base 32K, size 2K) and heap (base 34K, size 2K). For each virtual address, write the physical address in decimal, or write <em>segmentation fault</em>.</p>
+<p>(a) 1000   (b) 4500   (c) 2100   (d) 6000</p>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 33768 (b) 35220 (c) segmentation fault (d) 36720</p>
+<p>먼저 base 와 size 를 B 로 맞춘다.</p>
+<pre><code class="language-text">size = 2 KB = 2^11 B = 2048 B
+code base = 32 KB = 2^15 B = 32768 B
+heap base = 32768 B + 2048 B = 34816 B
+
+(a) segment 나누기 = 1000 B ÷ 4096 B → 몫 0 (code), 나머지 1000 B
+(a) offset = 1000 B
+(a) 크기 검사 = 1000 B &lt; 2048 B 이므로 통과
+(a) PA = 32768 B + 1000 B = 33768 B
+
+(b) segment 나누기 = 4500 B ÷ 4096 B → 몫 1 (heap), 나머지 404 B
+(b) offset = 4500 B − 4096 B = 404 B
+(b) 크기 검사 = 404 B &lt; 2048 B 이므로 통과
+(b) PA = 34816 B + 404 B = 35220 B
+
+(c) segment 나누기 = 2100 B ÷ 4096 B → 몫 0 (code), 나머지 2100 B
+(c) offset = 2100 B
+(c) 크기 검사 = 2100 B ≥ 2048 B 이므로 segmentation fault
+
+(d) segment 나누기 = 6000 B ÷ 4096 B → 몫 1 (heap), 나머지 1904 B
+(d) offset = 6000 B − 4096 B = 1904 B
+(d) 크기 검사 = 1904 B &lt; 2048 B 이므로 통과
+(d) PA = 34816 B + 1904 B = 36720 B
+</code></pre>
+<p>흔한 실수는 VA 가 4096 미만이면 모두 유효하다고 보는 것이다. 실제 size 는 2048 B 다.</p>
+</details>
+<div class="quiz" data-calc="1"><div class="qt"><b>CODE</b>코드 빈칸</div><p><strong>Q2.</strong> Fill in the blanks for a 14-bit virtual address whose top 2 bits select the segment.</p>
+<pre><code class="language-c">Segment = (VirtualAddress &amp; SEG_MASK) &gt;&gt; SEG_SHIFT
+Offset  = VirtualAddress &amp; OFFSET_MASK
+if (Offset ___(d)___ Bounds[Segment])
+    RaiseException(PROTECTION_FAULT)
+</code></pre>
+<p>(a) SEG_MASK = ?   (b) SEG_SHIFT = ?   (c) OFFSET_MASK = ?   (d) the comparison operator</p>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 0x3000 (b) 12 (c) 0xFFF (d) &gt;=</p>
+<p>16진수 한 자리마다 4비트씩 펼친다.</p>
+<pre><code class="language-text">segment mask = 0x3000 = 0011 0000 0000 0000
+offset mask = 0x0FFF = 0000 1111 1111 1111
+shift 거리 = offset 의 폭 = 12비트
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>비트 위치</th>
+<th>13~12번</th>
+<th>11~0번</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SEG_MASK</td>
+<td>11</td>
+<td>0000 0000 0000</td>
+</tr>
+<tr>
+<td>OFFSET_MASK</td>
+<td>00</td>
+<td>1111 1111 1111</td>
+</tr>
+</tbody>
+</table>
+<p>위 2비트만 남긴 뒤 12비트 오른쪽으로 밀면 segment 번호가 된다.
+아래 12비트만 남기면 offset 이다.</p>
+<p>흔한 실수는 예외 조건을 <code>&gt;</code> 로 쓰는 것이다. offset = size 도 막아야 하므로 <code>&gt;=</code> 다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><p><strong>Q3.</strong> A student computes the physical address of virtual address 4200 as 4200 + 34K. Why is this wrong?</p>
+<ul>
+<li>① The heap must be accessed with virtual address − base</li>
+<li>② The heap segment starts at virtual address 4096, so only the offset 104 should be added to the base</li>
+<li>③ The heap's size is 2K, so every heap access raises a fault</li>
+<li>④ The base must be multiplied by 1024 once more</li>
+<li>⑤ The stack's base should be used instead</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> ②</p>
+<pre><code class="language-text">heap 의 가상 시작 주소 = 4096 B
+offset = 4200 B − 4096 B = 104 B
+size = 2 KB = 2048 B
+크기 검사 = 104 B &lt; 2048 B 이므로 통과
+32 KB 의 바이트 값 = 2^15 B = 32768 B
+heap base = 32768 B + 2048 B = 34816 B
+PA = 34816 B + 104 B = 34920 B
+</code></pre>
+<p>흔한 실수는 offset 을 VA − 물리 base 로 구하는 것이다. 뺄 값은 heap 의 가상 시작 주소다.</p>
+</details>
+<h2 id="그런데-남는-문제">그런데 남는 문제</h2>
+<p>stack 은 base 에서 작은 주소 쪽으로 자란다. 다음에는 offset 을 음수로 바꿔 stack 의 PA 를 구한다.</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=14-2" data-tag="14-2">이 주제 문제 풀기<span>8문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="14-2"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../14-segmentation/14-1-why-segments.html">← 14-1 base and bounds 의 낭비를 segment 로 줄인다</a><a data-pager="next" href="../14-segmentation/14-3-stack-segment.html">14-3 거꾸로 자라는 stack 을 변환한다 →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="str-main" data-intro-fig="str-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/segtr.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

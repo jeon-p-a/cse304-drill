@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20강 문제: 구조 · 주소 · I/O를 추적한다 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="20-Q" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">20-Q 20강 문제</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout nopanel has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details open><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class="active"><a href="../20-fs-implementation/problems.html">20강 문제</a><div class="outline"><a href="#p1-multiple-choice-10-points-2-each">P1. Multiple choice</a><a href="#p2-vocabulary-14-points-2-each">P2. Vocabulary</a><a href="#p3-ordering-10-points-5-each">P3. Ordering</a><a href="#p4-layout-bitmap-allocation-and-inode-address-14-points-2-each">P4. Layout, bitmap allocation, and inode address</a><a href="#p5-multi-level-index-and-shared-cached-index-blocks-16-points">P5. Multi-level index and shared cached index blocks</a><a href="#p6-path-lookup-indirect-reads-and-atime-14-points">P6. Path lookup, indirect reads, and atime</a><a href="#p7-creation-overwrite-and-append-12-points">P7. Creation, overwrite, and append</a><a href="#p8-buffering-synchronization-and-durability-10-points-2-each">P8. Buffering, synchronization, and durability</a></div></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">20강 File System Implementation</span><a class="dot done" href="../20-fs-implementation/overview.html" title="20강 개요">20-0</a><a class="dot done" href="../20-fs-implementation/20-1-layout.html" title="파일 시스템의 전체 배치">20-1</a><a class="dot done" href="../20-fs-implementation/20-2-inode-address.html" title="inode 와 주소 계산">20-2</a><a class="dot done" href="../20-fs-implementation/20-3-multilevel-index.html" title="multi-level index">20-3</a><a class="dot done" href="../20-fs-implementation/20-4-directory-free.html" title="directory 구조">20-4</a><a class="dot done" href="../20-fs-implementation/20-5-read-path.html" title="읽기 경로">20-5</a><a class="dot done" href="../20-fs-implementation/20-6-write-path.html" title="쓰기 경로">20-6</a><a class="dot done" href="../20-fs-implementation/20-7-cache-buffer.html" title="caching 과 buffering">20-7</a><span class="dot here" title="20강 문제">20-Q</span><a class="dot done" href="../20-fs-implementation/answers.html" title="20강 해설">20-A</a></div><div class="meta"><span>20강 p.2~25</span><span>OSTEP 40장 (한국어판 43장)</span><span>약 60분 · 100점</span></div></div>
+<h1>20강 문제: 구조 · 주소 · I/O를 추적한다</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>2026F 중간고사의 유형과 배점 관례를 따른 연습 세트다. 기말고사의 확정 형식을 뜻하지 않는다.</p>
+<ul>
+<li>Write only the requested option, full term, value, or sequence. No written explanations are required.</li>
+<li>Use full terms rather than abbreviations for P2. All indices and addresses start at zero unless stated otherwise.</li>
+<li>Use 1 KiB = 1024 bytes. One disk-block read or write counts as one I/O. Count reads and writes separately when requested.</li>
+<li>Each problem has its own initial state. Apply only the cache, allocation, timestamp, and flush rules stated in that problem.</li>
+<li>다 풀면 <a href="answers.html">해설</a>에서 맞춰 본다.</li>
+</ul>
+</div>
+<h2 id="p1-multiple-choice-10-points-2-each">P1. Multiple choice (10 points, 2 each)</h2>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><p>Choose the one best answer for each question.</p>
+<p><strong>(a)</strong> All valid inode-bitmap bits are 1, but many data-bitmap bits are 0. What happens when creating a new empty regular file that requires a new inode? No inode is freed, and the table cannot grow.</p>
+<ul>
+<li>① The data bitmap supplies an inode instead.</li>
+<li>② An empty file never needs an inode.</li>
+<li>③ Creation fails because there is no free inode.</li>
+<li>④ An inode is stored inside the new directory entry.</li>
+<li>⑤ The superblock becomes the new file's inode.</li>
+</ul>
+<p><strong>(b)</strong> In the EXT2 inode fields on p.11, which description of <code>ctime</code> is correct?</p>
+<ul>
+<li>① It always records the file's creation time.</li>
+<li>② It records the time of the last inode status change.</li>
+<li>③ It stores the current offset of every open descriptor.</li>
+<li>④ It stores the number of allocated data blocks.</li>
+<li>⑤ It is the time when the superblock was mounted.</li>
+</ul>
+<p><strong>(c)</strong> Block 72 is a single-indirect index block in p.14 and a double-indirect index block in p.15. Which interpretation is correct?</p>
+<ul>
+<li>① Block number 72 permanently means single indirect.</li>
+<li>② Both figures must represent the same file at the same instant.</li>
+<li>③ Block 72 is the 72nd logical data block in both figures.</li>
+<li>④ Every index block stores user data as well as pointers.</li>
+<li>⑤ These are separate examples; the pointer path determines the block's role.</li>
+</ul>
+<p><strong>(d)</strong> A successful read advances the current offset stored in the in-memory open-file state. Ignore atime updates. Which action itself requires no disk-block write?</p>
+<ul>
+<li>① Advancing this current offset</li>
+<li>② Persisting a modified inode block</li>
+<li>③ Persisting a modified data bitmap</li>
+<li>④ Persisting a new directory entry</li>
+<li>⑤ Persisting a modified file-data block</li>
+</ul>
+<p><strong>(e)</strong> An allocating write persists its bitmap change and new data before persisting the inode's new pointer. Each completed write is stable; no journal or atomic multi-block transaction exists. Which statement is correct?</p>
+<ul>
+<li>① A crash cannot leave any unused allocated space.</li>
+<li>② The inode bitmap must be changed for every appended block.</li>
+<li>③ The three block writes become one atomic transaction.</li>
+<li>④ A crash before the inode update may leave an allocated block unreachable from the file.</li>
+<li>⑤ Existing direct data blocks must be copied into a new inode.</li>
+</ul>
+</div>
+<h2 id="p2-vocabulary-14-points-2-each">P2. Vocabulary (14 points, 2 each)</h2>
+<div class="quiz"><div class="qt"><b>VOCAB</b>정의 → full term</div><p>Write the full term for each definition. The number of words and first letters are given. For (a) and (b), name the two implementation aspects introduced on p.2.</p>
+<ul>
+<li><strong>(a)</strong> The implementation aspect concerned with the types of on-disk structures that organize data and metadata. (2 words: d, s)</li>
+<li><strong>(b)</strong> The implementation aspect concerned with mapping process calls such as open, read, and write to operations on those structures. (2 words: a, m)</li>
+<li><strong>(c)</strong> A reserved area that holds an array of on-disk inodes. (2 words: i, t)</li>
+<li><strong>(d)</strong> The structure containing file-system-wide information, such as the number of inodes and the beginning of the inode table, read first during mounting. (1 word: s)</li>
+<li><strong>(e)</strong> A pointer that points to a block containing more pointers. (2 words: i, p)</li>
+<li><strong>(f)</strong> A pointer that points to a block of indirect-block pointers. (3 words: d, i, p)</li>
+<li><strong>(g)</strong> The modern dynamic memory-partitioning approach that integrates file caching with virtual-memory page management. (3 words: u, p, c)</li>
+</ul>
+</div>
+<h2 id="p3-ordering-10-points-5-each">P3. Ordering (10 points, 5 each)</h2>
+<div class="quiz"><div class="qt"><b>ORDER</b>순서 쓰기</div><p><strong>(a)</strong> Locate inode <code>n</code> in a fixed-size table of <code>N</code> inodes. The table starts at partition-relative byte <code>T</code>, each inode occupies <code>I</code> bytes, each disk block contains <code>B</code> bytes, and the table is block-aligned. Inodes do not cross block boundaries. Validate the inode number before doing any address arithmetic. Order these dependent steps; use each letter once.</p>
+<ul>
+<li>(A) Add <code>T</code> to the table-relative byte offset to obtain address <code>A</code>.</li>
+<li>(B) Read the identified disk block and extract the inode at its within-block offset.</li>
+<li>(C) Multiply <code>n</code> by <code>I</code> to obtain the table-relative byte offset.</li>
+<li>(D) Divide <code>A</code> by <code>B</code> to obtain the absolute block number and the within-block remainder.</li>
+<li>(E) Validate <code>0 &lt;= n &lt; N</code>.</li>
+</ul>
+<p><strong>(b)</strong> A file is already open. Append one full new direct data block using this specified serialization: read the inode first, then read and persist the data bitmap, then persist the supplied data, and finally persist the inode's new pointer and size. Each write completes before the next step. Order the following I/Os; use each letter once.</p>
+<ul>
+<li>(A) Write the new file-data block.</li>
+<li>(B) Read the file-inode block.</li>
+<li>(C) Write the updated file-inode block.</li>
+<li>(D) Write the updated data-bitmap block.</li>
+<li>(E) Read the data-bitmap block to select a free block.</li>
+</ul>
+</div>
+<h2 id="p4-layout-bitmap-allocation-and-inode-address-14-points-2-each">P4. Layout, bitmap allocation, and inode address (14 points, 2 each)</h2>
+<p><strong>보충(OSTEP 40.4)</strong> (b)의 예약 이름 공간·NUL 포함 길이·재사용 계산은 p.18의 세 열에 없는 교재 내용이다.</p>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>A toy file system has <strong>128 blocks of 4096 bytes</strong>. Block 0 is the superblock, blocks 1 and 2 are the inode and data bitmaps, and blocks <strong>3 through 10 inclusive</strong> contain 256-byte inodes. All remaining blocks form the data region. Sectors contain 512 bytes. All addresses are relative to the partition start.</p>
+<ul>
+<li>The low nine inode-bitmap bits, in index order 0 through 8, are <code>111101101</code>. Every higher valid bit is initially 0.</li>
+<li>The low eight data-bitmap bits, in index order 0 through 7, are <code>11100101</code>. Every higher valid bit is initially 0. Data-bitmap bit 0 represents the first data-region block.</li>
+<li>Allocation always chooses the lowest-index free bit and changes it from 0 to 1.</li>
+<li>Create two new empty regular files, <code>logger</code> (file a) and then <code>tmp</code> (file b), without allocating any file-data blocks.</li>
+<li>The parent directory has unused name slots 0, 1, and 2 with reserved name spaces of <strong>4, 8, and 4 bytes</strong>, respectively. Use the simplified OSTEP name-storage convention: names are ASCII and include one NUL byte; fixed metadata fields are excluded. Choose the lowest-numbered unused slot large enough for each name. Do not split, merge, or resize slots. These slots provide all needed entry space.</li>
+<li>Then append one full direct data block to <code>a</code>. No other allocation or deallocation occurs. Ignore I/O costs in this problem.</li>
+</ul>
+<p>Find:</p>
+<ul>
+<li>(a) The total number of inode slots and the total number of data-region blocks.</li>
+<li>(b) The parent-directory name-slot numbers chosen for a and b, in that order.</li>
+<li>(c) The inode numbers assigned to <code>a</code> and <code>b</code>, in that order.</li>
+<li>(d) The absolute disk-block number allocated to <code>a</code>.</li>
+<li>(e) The low eight data-bitmap bits after the append, in index order.</li>
+<li>(f) The partition-relative byte address of <code>b</code>'s inode.</li>
+<li>(g) The sector containing the first byte of <code>b</code>'s inode, its byte offset within that sector, and the starting sector for reading its entire inode-table block, in that order.</li>
+</ul>
+</div>
+<h2 id="p5-multi-level-index-and-shared-cached-index-blocks-16-points">P5. Multi-level index and shared cached index blocks (16 points)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>Use <strong>4096-byte blocks</strong>, <strong>4-byte disk pointers</strong>, <strong>12 direct pointers</strong>, one single-indirect pointer, and one double-indirect pointer. There is no triple-indirect pointer. Each index block is filled only with pointers. A dense file contains exactly <strong>2062 full data blocks</strong>, with no holes and no unused preallocated blocks. Allocate index blocks only when needed. Ignore physical disk-capacity and file-size-field limits.</p>
+<ul>
+<li>(a) How many index blocks does this file allocate in total? Exclude its inode-table block. (3 points)</li>
+<li>(b) How many bytes are allocated to its data blocks plus index blocks? Exclude its inode-table block. (3 points)</li>
+<li>(c) For byte offsets <strong>49161</strong>, <strong>8437759</strong>, and <strong>8437777</strong>, give the pointer path and within-data-block byte offset for each. Use <code>single[i]</code> or <code>double[o][i]</code> with entry indices starting at 0. (6 points, 2 each)</li>
+<li>(d) Read one byte at each of the three offsets in the listed order. Initially the inode is cached, but no index or data block is cached. Keep all fetched blocks cached, with no eviction. How many additional disk-block reads does each access cause, and what is their sum? Disable atime, read-ahead, and all writes; exclude pathname lookup and seeking. (4 points)</li>
+</ul>
+</div>
+<h2 id="p6-path-lookup-indirect-reads-and-atime-14-points">P6. Path lookup, indirect reads, and atime (14 points)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>Open the existing file <code>/lab/team/report</code>, read three consecutive full blocks starting at byte offset <strong>49152</strong>, and close it. Use 4096-byte blocks, 4-byte pointers, 12 direct pointers, and one single-indirect pointer. The file contains at least 15 full data blocks. All accesses succeed.</p>
+<ul>
+<li>Mounting is complete, and only the superblock is resident initially. Every inode, directory-data, index, or file-data read request causes one disk read; never reuse a previously fetched block, even if inodes share an inode-table block.</li>
+<li>Finding <code>lab</code> requires reading <strong>two</strong> root-directory data blocks. Finding <code>team</code> requires <strong>one</strong> lab-directory data block. Finding <code>report</code> requires <strong>three</strong> team-directory data blocks. Directory pointers are direct, and these are the exact search lengths.</li>
+<li>Read each directory inode once during open, and read the final file inode once. Open fetches no report data or indirect index blocks. Ignore directory timestamp updates.</li>
+<li>Each of the three read calls rereads the report inode, fetches the required index block and one data block, and immediately writes the updated report-inode atime once.</li>
+<li>Seeking, descriptor allocation, current-offset changes, and close add no disk I/O. Exclude permission errors, symlinks, journaling, and background I/O.</li>
+</ul>
+<p>Find:</p>
+<ul>
+<li>(a) Disk reads during open. (3 points)</li>
+<li>(b) Disk reads and disk writes during the three read calls combined. (3 points)</li>
+<li>(c) Disk reads for the complete open–read–close sequence. (2 points)</li>
+<li>(d) Total block I/Os for the complete sequence. (2 points)</li>
+<li>(e) The final current offset in bytes. (2 points)</li>
+<li>(f) Total block I/Os for the complete sequence if all atime updates are disabled and everything else is unchanged. (2 points)</li>
+</ul>
+</div>
+<h2 id="p7-creation-overwrite-and-append-12-points">P7. Creation, overwrite, and append (12 points)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p>Create the empty file <code>/lab/new</code>, then perform these <strong>four full-block write calls in order</strong>: append logical block 0, append logical block 1, overwrite logical block 0, append logical block 2. Blocks contain 4096 bytes, all pointers are direct, and the overwrite changes no file size.</p>
+<ul>
+<li><code>/lab</code> already exists and has room for the new entry. Follow the uncached p.23 creation model: read root inode, root data, lab inode, lab data, inode bitmap, and the block containing the new inode; write inode bitmap, lab data, the initialized new inode, and lab inode. Do not allocate a data block to an empty regular file.</li>
+<li>Reuse no cached blocks across calls. Each append reads the file inode and data bitmap, writes the updated data bitmap and full supplied data block, then writes the file inode.</li>
+<li>The full-block overwrite reads only the file inode, writes the supplied data block, and writes the file inode for its updated metadata. It reads no old data and accesses no bitmap.</li>
+<li>All calls succeed. Exclude directory growth, indirect blocks, preallocation, read-ahead, journaling, and background I/O. Count no additional I/O for close.</li>
+</ul>
+<p>Find:</p>
+<ul>
+<li>(a) Disk reads and disk writes for the overwrite call alone. (2 points)</li>
+<li>(b) Disk reads, disk writes, and total block I/Os for creation plus all four write calls. (4 points)</li>
+<li>(c) Inode-bitmap writes and data-bitmap writes for the complete sequence. (2 points)</li>
+<li>(d) The final file size in bytes. (2 points)</li>
+<li>(e) Writes to the parent directory's data block for the complete sequence. (2 points)</li>
+</ul>
+</div>
+<h2 id="p8-buffering-synchronization-and-durability-10-points-2-each">P8. Buffering, synchronization, and durability (10 points, 2 each)</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>OPT</b>최적화 · 비용 비교</div><p>An existing file has two allocated data blocks, <code>A</code> and <code>B</code>, already cached and initially stable as versions <code>A0</code> and <code>B0</code>. No file size, block allocation, or directory entry changes occur. Count <strong>only file-data block writes</strong>, excluding metadata, journals, and device flush commands.</p>
+<p>Version X performs the following operations:</p>
+<pre><code class="language-text">overwrite A with A1
+overwrite B with B1
+overwrite A with A2
+fsync the file successfully
+overwrite B with B2
+overwrite A with A3
+close the file
+</code></pre>
+<p>Version Y performs the same sequence but adds a second successful <code>fsync</code> immediately before <code>close</code>. Each fsync writes each currently dirty data block exactly once, waits for that version to become stable, and leaves that block clean. No concurrent writer, background flush, eviction, or other storage write exists. Close releases the descriptor without flushing. A crash loses all dirty cached updates and leaves the stable storage unchanged.</p>
+<ul>
+<li>(a) How many file-data block writes does X perform?</li>
+<li>(b) How many file-data block writes does Y perform?</li>
+<li>(c) Which stable versions of <code>(A, B)</code> remain after X closes and an immediate crash occurs?</li>
+<li>(d) If every overwrite were written to stable storage immediately, how many file-data writes would occur? How many does Y save relative to that policy?</li>
+<li>(e) Which version guarantees that both final versions <code>A3</code> and <code>B2</code> survive a crash immediately after close? Choose one: <strong>X only / Y only / both / neither</strong>.</li>
+</ul>
+</div>
+
+
+<label class="done"><input type="checkbox" data-read="20-Q"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../20-fs-implementation/20-7-cache-buffer.html">← 20-7 caching 과 buffering</a><a data-pager="next" href="../20-fs-implementation/answers.html">20-A 20강 해설 →</a></div>
+</main>
+<div class="calc-rail">
+
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

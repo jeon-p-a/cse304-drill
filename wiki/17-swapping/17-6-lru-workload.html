@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>누구를 내보내나 2: LRU 와 workload · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="17-6" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">17-6 누구를 내보내나 2</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details open><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class="active"><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a><div class="outline"><a href="#왜-필요한가-미래-대신-과거를-본다">왜 필요한가</a><a href="#핵심-그림은-workload-에-따라-순위가-바뀐다">핵심 그림은 workload 에 따라 순위가 바뀐다</a><a href="#어떻게-동작하나-lru-표-세-workload-두-구현">어떻게 동작하나</a><a href="#손으로-해-보기-lru-표와-두-구현">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-lru-를-싸게-할-수-없을까">그런데 남는 문제</a></div></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">17강 Swapping</span><a class="dot done" href="../17-swapping/overview.html" title="17강 개요">17-0</a><a class="dot done" href="../17-swapping/17-1-swap-space.html" title="swap space 와 present bit">17-1</a><a class="dot done" href="../17-swapping/17-2-page-fault.html" title="page fault 한 번의 흐름">17-2</a><a class="dot done" href="../17-swapping/17-3-eat.html" title="page fault 는 얼마나 비싼가: EAT">17-3</a><a class="dot done" href="../17-swapping/17-4-when-replace.html" title="working set, thrashing, watermark">17-4</a><a class="dot done" href="../17-swapping/17-5-opt-fifo-random.html" title="누구를 내보내나 1: OPT · FIFO · Random">17-5</a><span class="dot here" title="누구를 내보내나 2: LRU 와 workload">17-6</span><a class="dot done" href="../17-swapping/17-7-clock.html" title="Clock: LRU 를 싸게 흉내 낸다">17-7</a><a class="dot done" href="../17-swapping/17-8-dirty-prefetch.html" title="dirty page 와 page 를 들이는 시점">17-8</a><a class="dot done" href="../17-swapping/problems.html" title="17강 문제">17-Q</a><a class="dot done" href="../17-swapping/answers.html" title="17강 해설">17-A</a></div><div class="meta"><span>17강 p.38~45</span><span>OSTEP 22.5~22.7절 (한국어판 25.5~25.7절)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../17-swapping/17-5-opt-fifo-random.html">17-5 OPT · FIFO · Random</a> · <a href="../13-virtual-memory/13-1-memory-hierarchy.html">13-1 메모리 계층과 locality</a></div></div>
+<h1>누구를 내보내나 2: LRU 와 workload</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="LRU" tabindex="0">LRU</span> 는 가장 오래전에 쓴 page 를 내보낸다.
+마지막 사용 순서를 기억하는 규칙이다.</p>
+<ul>
+<li>hit 한 page 도 가장 최근에 쓴 위치로 옮긴다.</li>
+<li>좋은 결과를 내는지는 workload, 즉 page 를 쓰는 방식에 달렸다.</li>
+<li>정확한 LRU 는 참조할 때마다 기록을 고쳐야 한다.</li>
+</ul>
+</div>
+<h2 id="왜-필요한가-미래-대신-과거를-본다">왜 필요한가: 미래 대신 과거를 본다</h2>
+<p>OPT 는 미래를 알아야 하므로 실제로 쓰기 어렵다.
+FIFO 는 방금 쓴 page 도 먼저 들어왔으면 내보낸다.
+최근에 쓴 page 는 곧 다시 쓸 가능성이 크다.
+LRU 는 이 과거 기록으로 내보낼 page 를 고른다.</p>
+<h2 id="핵심-그림은-workload-에-따라-순위가-바뀐다">핵심 그림은 workload 에 따라 순위가 바뀐다</h2>
+<p>그림은 80-20 workload 에서 네 정책의 hit rate 다. 세 workload 의 결과를 정리하면 다음과 같다.</p>
+<table>
+<thead>
+<tr>
+<th>workload</th>
+<th>참조 방식</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no-locality</td>
+<td>page 100개 중 무작위</td>
+<td>LRU · FIFO · RAND 는 거의 같다. hit rate 는 cache 크기에 대략 비례한다</td>
+</tr>
+<tr>
+<td>80-20</td>
+<td>참조의 80% 가 page 20% 에 몰린다</td>
+<td>LRU 가 FIFO · RAND 보다 높다</td>
+</tr>
+<tr>
+<td>looping sequential</td>
+<td>page 0 ~ 49 를 차례로 반복한다</td>
+<td>cache 가 50 보다 작으면 LRU · FIFO 는 0%. RAND 가 낫다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>곡선은 OSTEP 22.6 과 같은 조건(접근 10000번)으로 직접 시뮬레이션한 값이다. 무작위 참조를 쓰므로 슬라이드의 그래프와 소수점 아래 값은 조금 다를 수 있다.</li>
+</ul>
+<div class="box analogy"><div class="lab">🎭 비유</div><p>LRU 는 가장 오랫동안 펼쳐 보지 않은 책을 돌려보낸다.
+LFU 는 지금까지 가장 적게 펼쳐 본 책을 돌려보낸다.
+최근에 본 시점과 본 횟수를 구별하자.</p>
+</div>
+<h2 id="어떻게-동작하나-lru-표-세-workload-두-구현">어떻게 동작하나: LRU 표, 세 workload, 두 구현</h2>
+<p>그림이 아래 단계 번호에 맞춰 바뀐다.</p>
+<div class="step" id="step-1" data-panel-fig="lru-main" data-panel-scene="1"><div class="num">1</div><div class="st">과거로 미래를 예측한다</div><ul>
+<li>그림은 page 의 과거 사용 기록을 본다.</li>
+<li><span class="term" data-term="recency" tabindex="0">recency</span> 는 얼마나 최근에 썼는지다. LRU 는 가장 오래전에 쓴 page 를 고른다.</li>
+<li><span class="term" data-term="frequency" tabindex="0">frequency</span> 는 지금까지 쓴 횟수다. <span class="term" data-term="LFU" tabindex="0">LFU</span> 는 가장 적게 쓴 page 를 고른다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="lru-main" data-panel-scene="2"><div class="num">2</div><div class="st">LRU: 마지막 사용이 가장 오래된 page 를 내보낸다</div><ul>
+<li>6번째 page 3 을 넣기 전 메모리에는 0 · 1 · 2 가 있다.</li>
+<li>마지막 참조는 1 이 1칸 전, 0 이 2칸 전, 2 가 3칸 전이다.</li>
+<li><span class="term" data-term="LRU" tabindex="0">LRU</span> 는 가장 오래전에 쓴 2 를 내보낸다. OPT 와 달리 뒤를 본다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="lru-main" data-panel-scene="3"><div class="num">3</div><div class="st">LRU 의 표: hit 6번</div><ul>
+<li>그림의 상태는 왼쪽이 LRU, 오른쪽이 MRU 다. MRU 는 가장 최근에 쓴 page 다.</li>
+<li>hit 한 page 도 오른쪽 끝으로 옮긴다. FIFO 와 다른 점이다.</li>
+<li>교체할 때 왼쪽 끝을 내보낸다. 이 예의 victim 은 2 · 0 이다.</li>
+<li>hit 는 6번이다. OPT 와 같고 FIFO 의 4번보다 많다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="lru-main" data-panel-scene="4"><div class="num">4</div><div class="st">no-locality: 정책이 상관없다</div><ul>
+<li>그림은 page 100개를 무작위로 참조한다. 과거 기록으로 다음 page 를 짐작하기 어렵다.</li>
+<li>cache 50 에서 LRU · FIFO · RAND 는 모두 약 50% 다.</li>
+<li>OPT 만 미래를 보므로 더 높다. cache 50 에서 79% 다.</li>
+<li>cache 100 이면 처음 miss 100번만 남고 hit rate 는 99% 다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="lru-main" data-panel-scene="5"><div class="num">5</div><div class="st">80-20: LRU 가 hot page 를 지킨다</div><ul>
+<li>그림은 참조 80% 가 page 20% 에 몰리는 80-20 workload 다. 자주 쓰는 page 를 hot page 라고 한다.</li>
+<li>나머지 참조 20% 는 cold page 80% 에 흩어진다.</li>
+<li>cache 20 에서 LRU 57.6%, FIFO 51.9%, RAND 52.2% 다.</li>
+<li>LRU 는 hot page 를 지키는 데 도움이 되지만 OPT 의 80.0% 에는 못 미친다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="lru-main" data-panel-scene="6"><div class="num">6</div><div class="st">looping sequential: LRU 와 FIFO 의 최악</div><ul>
+<li>그림은 page 0 ~ 49 를 차례로 반복해 10000번 참조한다.</li>
+<li>cache 가 49 이하면 LRU · FIFO 는 곧 다시 쓸 page 를 내보낸다. hit rate 는 0% 다.</li>
+<li>RAND 는 이 상황을 피한다. cache 49 에서 95.7% 다.</li>
+<li>cache 가 50 이상이면 처음 50번만 miss 다. hit rate 는 99.5% 다. ⚠️ p.42 의 &quot;more than 50&quot; 은 50 이상이고, &quot;100%&quot; 는 첫 miss 를 뺀 값이다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="lru-main" data-panel-scene="7"><div class="num">7</div><div class="st">구현 1: counter</div><ul>
+<li>그림의 counter 는 page 를 마지막으로 쓴 시각이다. 참조할 때 현재 clock 값을 복사한다.</li>
+<li>page 0 · 1 · 2 의 counter 는 각각 4 · 5 · 3 이다.</li>
+<li>가장 작은 3 을 가진 page 2 가 victim 이다.</li>
+<li>교체할 때마다 counter 전체를 검색해야 한다.</li>
+</ul>
+</div>
+<div class="step" id="step-8" data-panel-fig="lru-main" data-panel-scene="8"><div class="num">8</div><div class="st">구현 2: stack</div><ul>
+<li>그림의 stack 은 위부터 2 1 0 7 4 다. page 번호를 linked list 로 이어 둔다.</li>
+<li>7 을 참조하면 맨 위로 옮겨 7 2 1 0 4 가 된다.</li>
+<li>맨 아래가 victim 이므로 교체 때 검색하지 않는다.</li>
+<li>대신 참조할 때 pointer 여러 개를 고친다.</li>
+</ul>
+</div>
+<details class="box note"><summary>💡 보충 · 정확한 LRU 는 왜 비싼가 (OSTEP 22.7)</summary><p>counter 는 교체할 때 모든 page 의 마지막 사용 시각을 비교해야 한다.
+page 수가 많으면 검색 부담도 커진다. Clock 은 이 비용을 줄이는 방법이다.</p>
+</details>
+<details class="box note"><summary>💡 보충 · LRU 에는 Belady's anomaly 가 없다</summary><p>참조열 1 2 3 4 1 2 5 1 2 3 4 5 의 LRU fault 수는 frame 1 ~ 7 에서 12 · 12 · 10 · 8 · 5 · 5 · 5 다.
+FIFO 는 12 · 12 · 9 · 10 · 5 · 5 · 5 다.
+LRU 에는 <span class="term" data-term="stack property" tabindex="0">stack property</span> 가 있다. frame N개에 있던 page 는 frame N + 1개에서도 모두 남는다. frame 을 늘려 hit 가 miss 로 바뀌지 않는다.</p>
+</details>
+<h2 id="손으로-해-보기-lru-표와-두-구현">손으로 해 보기: LRU 표와 두 구현</h2>
+<div class="card" id="card-lru-trace"><div class="head">절차 카드 · LRU 표 채우기</div><p><strong>입력</strong> 참조열, frame 수</p>
+<ol>
+<li>표의 열은 Access · Hit/Miss · Evict · Resulting Cache State 다. 상태는 왼쪽을 LRU, 오른쪽을 MRU 로 적는다.</li>
+<li>접근한 page 가 상태에 있으면 Hit 다. 그 page 를 빼서 오른쪽 끝에 붙인다.</li>
+<li>없으면 Miss 다. 빈 frame 이 있으면 오른쪽 끝에 붙인다.</li>
+<li>빈 frame 이 없으면 왼쪽 끝을 내보내고(Evict), 새 page 를 오른쪽 끝에 붙인다.</li>
+<li>hit rate = hit ÷ 접근 수다.</li>
+</ol>
+<p><strong>counter 로 풀 때</strong> 접근마다 시각을 1, 2, 3, … 으로 매기고, page 마다 마지막 시각을 적는다. 교체할 때 가장 작은 시각의 page 가 victim 이다.</p>
+<p><strong>stack 으로 풀 때</strong></p>
+<ul>
+<li>참조한 page 를 맨 위로 옮긴다. 나머지의 순서는 그대로다.</li>
+<li>메모리에 있는 page 만 적는다. 맨 아래가 victim 이다.</li>
+<li>fault 가 나면 새 page 를 맨 위에 넣는다. 빈 frame 이 없을 때만 기존 맨 아래 page 를 먼저 내보낸다.</li>
+<li>위에서 아래로 읽으면 MRU → LRU 순서다. 표의 상태와 방향이 반대다.</li>
+</ul>
+<p><strong>함정</strong></p>
+<ul>
+<li>hit 도 순서를 바꾼다. FIFO 와 가장 많이 헷갈리는 곳이다.</li>
+<li>문제가 상태를 MRU → LRU 순서로 적으라고 하면 거꾸로 적는다. 순서를 먼저 확인한다.</li>
+</ul>
+</div>
+<h3 id="풀이-예제-page-50개가-모두-들어갈-때">풀이 예제: page 50개가 모두 들어갈 때</h3>
+<p>총 10000번 참조한다. 처음 page 50개를 가져온 뒤에는 모두 hit 다.</p>
+<pre><code class="language-text">hit 수 = 10000번 − 50번 = 9950번
+hit 비율 = 9950번 ÷ 10000번 = 0.995
+hit rate = 0.995 × 100% = 99.5%
+</code></pre>
+<p>흔한 실수는 첫 miss 50번을 빼지 않고 전체 hit rate 를 100% 로 쓰는 것이다.</p>
+<h3 id="예측하며-따라-하기-참조열-1-2-3-1-4-1-5-4-2-4">예측하며 따라 하기: 참조열 1 2 3 1 4 1 5 4 2 4</h3>
+<div class="predict" data-calc="1" id="predict-lru-x" data-predict="lru-x" data-panel-fig="lru-x" data-panel-scene="q1"><div class="intro"><ul>
+<li>같은 참조열을 LRU 로 따라간다. OPT 5 hit · FIFO 2 hit 와 비교한다.</li>
+<li>이어서 counter 와 stack 에서 victim 을 찾고, looping workload 를 판단한다.</li>
+</ul>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 8쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="lru-core" data-panel-scene="0"></div>
+<p>쪽마다 요점만 짚는다. &quot;슬라이드 보기&quot;를 누르면 원래 쪽이 펼쳐진다.</p>
+<section class="slide" id="p38"><div class="sh"><span class="pg">p.38</span>Using History</div><ul>
+<li>과거로 미래를 예측한다. 과거 정보는 recency(→ LRU) 와 frequency(→ LFU) 두 가지다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-38.webp" alt="17강 p.38"></details></section>
+<section class="slide" id="p39"><div class="sh"><span class="pg">p.39</span>Using History : LRU</div><ul>
+<li>참조열 0 1 2 0 1 3 0 3 1 2 1, frame 3개. victim 은 2, 0 이고 hit 6번이다.</li>
+<li>Resulting Cache State 는 왼쪽이 LRU, 오른쪽이 MRU 다. hit 한 page 가 오른쪽 끝으로 간다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-39.webp" alt="17강 p.39"></details></section>
+<section class="slide" id="p40"><div class="sh"><span class="pg">p.40</span>Workload Example: The No-Locality Workload</div><ul>
+<li>page 100개를 무작위로 참조한다. LRU · FIFO · RAND 의 곡선은 거의 겹치고, OPT 만 더 높다.</li>
+<li>cache 가 workload 전체를 담으면 정책이 상관없다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-40.webp" alt="17강 p.40"></details></section>
+<section class="slide" id="p41"><div class="sh"><span class="pg">p.41</span>Workload Example: The 80-20 Workload</div><ul>
+<li>참조의 80% 가 page 20% 에 몰린다. LRU 가 hot page 를 붙잡아 FIFO · RAND 보다 낫다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-41.webp" alt="17강 p.41"></details></section>
+<section class="slide" id="p42"><div class="sh"><span class="pg">p.42</span>Workload Example: The Looping Sequential</div><ul>
+<li>page 0 ~ 49 를 반복한다. cache 가 50 보다 작으면 LRU · FIFO 는 hit 가 0 이고 RAND 가 낫다.</li>
+<li>⚠️ &quot;more than 50 … 100% hit ratio&quot; 는 정확히는 50 이상이고, compulsory miss 50번을 빼면 100% 다. 빼지 않으면 99.5% 다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-42.webp" alt="17강 p.42"></details></section>
+<section class="slide" id="p43"><div class="sh"><span class="pg">p.43</span>Implementing Historical Algorithms</div><ul>
+<li>LRU 류의 정책은 참조마다 기록 작업이 필요하다. 하드웨어의 도움을 조금 받는다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-43.webp" alt="17강 p.43"></details></section>
+<section class="slide" id="p44"><div class="sh"><span class="pg">p.44</span>LRU Implementation with Counter</div><ul>
+<li>참조할 때 clock 을 counter 에 복사하고, 교체할 때 가장 작은 counter 를 찾는다. 단점은 표 검색이다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-44.webp" alt="17강 p.44"></details></section>
+<section class="slide" id="p45"><div class="sh"><span class="pg">p.45</span>LRU Implementation with Stack</div><ul>
+<li>참조된 page 를 stack 의 맨 위로 옮긴다. pointer 갱신이 비싸지만 교체 때 검색이 없다.</li>
+<li>그림은 참조열 4 7 0 7 1 0 1 2 1 2 7 1 2. a 시점 2 1 0 7 4 → 7 을 참조한 b 시점 7 2 1 0 4.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-45.webp" alt="17강 p.45"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li><strong>LRU 는 &quot;가장 오래전에 쓰인&quot; page, FIFO 는 &quot;가장 먼저 들어온&quot; page 를 내보낸다.</strong> LRU 에서는 hit 가 순서를 바꾸고, FIFO 에서는 바꾸지 않는다.</li>
+<li><strong>OPT 는 &quot;가장 늦게 쓰일&quot; page 를 내보낸다.</strong> LRU 와 방향이 반대다. 미래 대 과거다.</li>
+<li><strong>LRU 가 늘 FIFO 보다 낫지는 않다.</strong> looping 에서 cache 가 모자라면 둘 다 0% 이고 RAND 가 낫다. 참조열 1 3 2 1 4 3 1 2 5 1 3 2 (frame 3개)에서는 LRU 3 hit, FIFO 4 hit 다.</li>
+<li><strong>no-locality 에서는 LRU · FIFO · RAND 가 거의 같다.</strong> 과거가 미래를 알려 주지 않는다. 유한한 무작위 참조열에서는 hit 수가 조금 다를 수 있다.</li>
+<li><strong>counter 와 stack 의 비용 위치가 반대다.</strong> counter 는 교체 때 검색, stack 은 참조 때 pointer 갱신이다.</li>
+<li><strong>p.42 의 100% ⚠️.</strong> compulsory miss 를 빼고 센 값이다. 직접 계산하면 99.5% 다.</li>
+<li><strong>LRU 와 OPT 에는 Belady's anomaly 가 없다.</strong> stack property 가 있기 때문이다.</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
+<li>LRU 의 hit 수 · victim · 마지막 상태를 구한다.</li>
+<li>counter 의 최솟값과 stack 의 맨 아래를 찾는다. workload 별 차이도 묻는다.</li>
+</ul>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> A system has <strong>3 page frames</strong>, initially empty, and uses <strong>LRU</strong>. The reference string is <strong>2 1 3 2 4 1 2 5 1 2 3 1</strong>.</p>
+<ul>
+<li>(a) How many hits does LRU get?</li>
+<li>(b) Which page is evicted when page 5 is referenced?</li>
+<li>(c) LRU is implemented with a stack that holds the pages in memory. What does the stack look like (top → bottom) after the last reference?</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 5 (b) 4 (c) 1 3 2</p>
+<p>상태는 왼쪽이 LRU, 오른쪽이 MRU 다. hit 도 그 page 를 오른쪽 끝으로 옮긴다.</p>
+<pre><code class="language-text">순서  참조  결과  victim  상태 (LRU → MRU)
+ 1     2   Miss    -     2
+ 2     1   Miss    -     2 1
+ 3     3   Miss    -     2 1 3
+ 4     2   Hit     -     1 3 2
+ 5     4   Miss    1     3 2 4
+ 6     1   Miss    3     2 4 1
+ 7     2   Hit     -     4 1 2
+ 8     5   Miss    4     1 2 5
+ 9     1   Hit     -     2 5 1
+10     2   Hit     -     5 1 2
+11     3   Miss    5     1 2 3
+12     1   Hit     -     2 3 1
+hit 수 = 5번
+</code></pre>
+<p>(b) 8번째 참조 직전에는 4 · 1 · 2 가 있다. 왼쪽 끝인 4 가 victim 이다.</p>
+<pre><code class="language-text">page 4 의 마지막 사용 = 5번째
+page 1 의 마지막 사용 = 6번째
+page 2 의 마지막 사용 = 7번째
+victim = 마지막 사용이 가장 오래된 page 4
+</code></pre>
+<p>(c) stack 의 맨 위는 가장 최근에 쓴 page 다. 마지막 상태를 거꾸로 읽는다.</p>
+<pre><code class="language-text">마지막 표 상태 (LRU → MRU) = 2 3 1
+마지막 stack (위 → 아래) = 1 3 2
+</code></pre>
+<p>같은 참조열의 FIFO 는 4 hit 다. FIFO 라면 8번째 직전 상태가 3 · 4 · 2 라서 가장 먼저 들어온 3 을 내보낸다.</p>
+<p>흔한 실수는 내보낸 4 나 5 를 stack 에 남기는 것이다. stack 에는 메모리에 있는 page 만 적는다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><p><strong>Q2.</strong> Which statement about LRU is correct?</p>
+<ul>
+<li>① In the no-locality workload, LRU gives a much higher hit rate than FIFO.</li>
+<li>② In the looping-sequential workload, when the cache cannot hold all 50 pages, LRU evicts the page that will be accessed soonest.</li>
+<li>③ The counter implementation of LRU needs no search when a page must be replaced.</li>
+<li>④ The stack implementation of LRU updates fewer pointers on each reference than the counter implementation.</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> ②</p>
+<p>② 는 page 0 ~ 49 를 순서대로 반복하는 경우다. cache 가 모자라면 오래된 page 가 곧 다시 쓸 page 다. LRU 가 그것을 내보내므로 hit rate 는 0% 다.</p>
+<ul>
+<li>① locality 가 없으면 LRU · FIFO · RAND 는 거의 같다.</li>
+<li>③ counter 는 교체할 때 가장 작은 값을 검색한다.</li>
+<li>④ stack 은 참조마다 pointer 여러 개를 고친다. counter 보다 갱신이 비싸다.</li>
+</ul>
+<p>흔한 실수는 LRU 가 모든 workload 에서 가장 좋다고 생각하는 것이다.</p>
+</details>
+<h2 id="그런데-남는-문제-lru-를-싸게-할-수-없을까">그런데 남는 문제: LRU 를 싸게 할 수 없을까?</h2>
+<p>정확한 LRU 는 참조마다 기록을 고쳐야 한다. 다음에는 use bit 하나로 LRU 를 흉내 내는 Clock 을 본다.</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=17-6" data-tag="17-6">이 주제 문제 풀기<span>8문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="17-6"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../17-swapping/17-5-opt-fifo-random.html">← 17-5 누구를 내보내나 1: OPT · FIFO · Random</a><a data-pager="next" href="../17-swapping/17-7-clock.html">17-7 Clock: LRU 를 싸게 흉내 낸다 →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="lru-main" data-intro-fig="lru-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/lru.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

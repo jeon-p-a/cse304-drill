@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>page fault 는 얼마나 비싼가: EAT · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="17-3" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">17-3 page fault 는 얼마나 비싼가</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details open><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class="active"><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a><div class="outline"><a href="#왜-필요한가-가끔-의-비용을-숫자로-본다">왜 필요한가</a><a href="#핵심-그림은-두-갈래의-평균">핵심 그림은 두 갈래의 평균</a><a href="#어떻게-동작하나-평균-시간에서-허용-비율까지">어떻게 동작하나</a><a href="#손으로-해-보기-eat-와-허용-fault-비율">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-p-를-어떻게-작게-만드나">그런데 남는 문제</a></div></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">17강 Swapping</span><a class="dot done" href="../17-swapping/overview.html" title="17강 개요">17-0</a><a class="dot done" href="../17-swapping/17-1-swap-space.html" title="swap space 와 present bit">17-1</a><a class="dot done" href="../17-swapping/17-2-page-fault.html" title="page fault 한 번의 흐름">17-2</a><span class="dot here" title="page fault 는 얼마나 비싼가: EAT">17-3</span><a class="dot done" href="../17-swapping/17-4-when-replace.html" title="working set, thrashing, watermark">17-4</a><a class="dot done" href="../17-swapping/17-5-opt-fifo-random.html" title="누구를 내보내나 1: OPT · FIFO · Random">17-5</a><a class="dot done" href="../17-swapping/17-6-lru-workload.html" title="누구를 내보내나 2: LRU 와 workload">17-6</a><a class="dot done" href="../17-swapping/17-7-clock.html" title="Clock: LRU 를 싸게 흉내 낸다">17-7</a><a class="dot done" href="../17-swapping/17-8-dirty-prefetch.html" title="dirty page 와 page 를 들이는 시점">17-8</a><a class="dot done" href="../17-swapping/problems.html" title="17강 문제">17-Q</a><a class="dot done" href="../17-swapping/answers.html" title="17강 해설">17-A</a></div><div class="meta"><span>17강 p.24~26</span><span>OSTEP 22.1절 (한국어판 25.1절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../17-swapping/17-2-page-fault.html">17-2 page fault 한 번의 흐름</a></div></div>
+<h1>page fault 는 얼마나 비싼가: EAT</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="EAT" tabindex="0">EAT</span>(Effective Access Time) 는 fault 까지 포함한 평균 메모리 접근 시간이다.</p>
+<ul>
+<li>메모리 접근 200 ns, fault 처리 8 ms 라면 EAT = 200 + 7999800p (ns)다.</li>
+<li>p 는 fault 비율이다. p = 0.001 이면 1000번에 한 번이다.</li>
+<li>이때 평균은 약 41배로 늘어난다. 작은 p 도 큰 비용을 만든다.</li>
+</ul>
+</div>
+<h2 id="왜-필요한가-가끔-의-비용을-숫자로-본다">왜 필요한가: &quot;가끔&quot; 의 비용을 숫자로 본다</h2>
+<p>page fault 한 번에는 느린 disk I/O 가 들어간다.
+1000번에 한 번만 일어나도 괜찮을까?
+평균 접근 시간인 EAT 를 구하면 얼마나 느려지는지 알 수 있다.
+메모리 접근 시간과 fault 처리 시간에 각각의 확률을 곱해 더한다.</p>
+<h2 id="핵심-그림은-두-갈래의-평균">핵심 그림은 두 갈래의 평균</h2>
+<p>그림이 EAT 식이다. 메모리 접근 한 번은 두 갈래 중 하나로 간다.</p>
+<table>
+<thead>
+<tr>
+<th>갈래</th>
+<th>확률</th>
+<th>걸리는 시간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>page 가 메모리에 있다</td>
+<td>1 − p</td>
+<td>200 ns</td>
+</tr>
+<tr>
+<td>page fault 가 난다</td>
+<td>p</td>
+<td>8 ms = 8000000 ns</td>
+</tr>
+</tbody>
+</table>
+<p>EAT 는 두 시간을 확률로 곱해 더한 값이다. 전개하면 200 + (8000000 − 200) × p 가 된다. p 앞의 계수는 두 시간의 <strong>차</strong> 다.</p>
+<h2 id="어떻게-동작하나-평균-시간에서-허용-비율까지">어떻게 동작하나: 평균 시간에서 허용 비율까지</h2>
+<p>그림이 아래 단계 번호에 맞춰 바뀐다.</p>
+<div class="step" id="step-1" data-panel-fig="eat-main" data-panel-scene="1"><div class="num">1</div><div class="st">40,000배: page fault 는 아주 비싸다</div><ul>
+<li>그림의 가정은 메모리 접근 200 ns, fault 처리 8 ms 다.</li>
+<li>8 ms 를 ns 로 바꾸면 8000000 ns 다.</li>
+<li>8000000 ns ÷ 200 ns = 40000배다. fault 한 번의 비용이 크다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="eat-main" data-panel-scene="2"><div class="num">2</div><div class="st">EAT 식을 세운다</div><ul>
+<li>그림의 두 갈래는 정상 접근과 fault 다.</li>
+<li>정상 접근의 확률은 1 − p 이고 시간은 200 ns 다.</li>
+<li>fault 확률은 p 이고 시간은 8000000 ns 다.</li>
+<li>각 시간에 확률을 곱해 더한다. p = 0 이면 EAT 는 200 ns 다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="eat-main" data-panel-scene="3"><div class="num">3</div><div class="st">전개: 200 + 7,999,800p</div><ul>
+<li>정상 접근 항을 풀면 200 ns − 200p ns 다.</li>
+<li>fault 항 8000000p ns 를 합치면 EAT 는 200 ns + 7999800p ns 다.</li>
+<li>⚠️ p.25 의 799800 은 7999800 의 오타다. p.26 은 바르게 쓴다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="eat-main" data-panel-scene="4"><div class="num">4</div><div class="st">1,000번에 한 번 fault 가 나면</div><ul>
+<li>그림은 p = 0.001 을 넣은 경우다. 1000번에 한 번 fault 가 난다.</li>
+<li>정상 접근 항은 199.8 ns, fault 항은 8000 ns 다.</li>
+<li>합은 8199.8 ns 다. 200 ns 로 나누면 약 41배다.</li>
+<li>평균의 대부분이 fault 항에서 나온다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="eat-main" data-panel-scene="5"><div class="num">5</div><div class="st">10% 까지만 느려지려면</div><ul>
+<li>그림은 느려지는 정도를 10% 미만으로 제한한다.</li>
+<li>200 ns 의 10% 는 20 ns 다. EAT 는 220 ns 미만이어야 한다.</li>
+<li>늘어난 시간 7999800p ns 가 20 ns 보다 작도록 p 를 구한다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="eat-main" data-panel-scene="6"><div class="num">6</div><div class="st">약 400,000번에 한 번</div><ul>
+<li>경계의 역수는 7999800 ÷ 20 = 399990 이다.</li>
+<li>약 400000번에 한 번보다 fault 가 드물어야 한다.</li>
+<li>이렇게 p 를 작게 유지하려면 내보낼 page 를 잘 골라야 한다.</li>
+</ul>
+</div>
+<h2 id="손으로-해-보기-eat-와-허용-fault-비율">손으로 해 보기: EAT 와 허용 fault 비율</h2>
+<div class="card" id="card-eat-calc"><div class="head">절차 카드 · EAT 와 허용 fault 비율</div><p><strong>입력</strong> 정상 메모리 접근 시간 m, fault 가 난 접근의 총시간 f, fault 비율 p 또는 허용 저하율 r</p>
+<p>f 는 fault 처리와 접근을 모두 마칠 때까지 걸린 시간이다. 이 식에서는 f 에 m 을 다시 더하지 않는다.</p>
+<ol>
+<li>단위를 ns 로 맞춘다. 1 ms = 1000000 ns, 1 µs = 1000 ns 다.</li>
+<li>EAT = (1 − p) × m + p × f = m + (f − m) × p 로 쓴다.</li>
+<li>p 가 주어지면 대입한다. 몇 배 느려졌는지는 EAT ÷ m 이다.</li>
+<li>저하율이 r 미만이면 EAT &lt; m × (1 + r) 로 둔다. 그러면 p &lt; m × r ÷ (f − m) 이다. r 이하라면 두 부등호를 모두 ≤ 로 바꾼다.</li>
+<li>1 ÷ p 가 &quot;접근 몇 번에 fault 한 번&quot; 이다.</li>
+</ol>
+<p><strong>함정</strong></p>
+<ul>
+<li>p 앞의 계수는 f − m 이다. ⚠️ p.25 의 799800 은 오타이고 7999800 이 맞다.</li>
+<li>8 ms 를 8000 ns 로 바꾸는 실수가 잦다. 8 ms = 8000000 ns 다.</li>
+<li>이 예제의 10% 미만 조건은 EAT &lt; 220 ns 다. 20 ns 는 허용 증가분이다.</li>
+<li>빠르게 어림할 때는 계수를 f 로 둬도 답은 거의 같다. 정확한 값은 f − m 으로 구한다.</li>
+</ul>
+</div>
+<h3 id="풀이-예제-200-ns-8-ms-에서-10-미만으로-느려지기">풀이 예제: 200 ns · 8 ms 에서 10% 미만으로 느려지기</h3>
+<p>먼저 단위를 맞추고 두 시간의 차이를 구한다.</p>
+<pre><code class="language-text">fault 시간 = 8 ms × 1000 µs/ms = 8000 µs
+fault 시간 = 8000 µs × 1000 ns/µs = 8000000 ns
+시간 차이 = 8000000 ns − 200 ns = 7999800 ns
+EAT 식 = 200 ns + 7999800p ns
+</code></pre>
+<p>p = 0.001 일 때를 먼저 계산한다. 0.001 을 곱하는 것은 1000 으로 나누는 것이다.</p>
+<pre><code class="language-text">늘어난 시간 = 7999800 ns ÷ 1000 = 7999.8 ns
+EAT = 200 ns + 7999.8 ns = 8199.8 ns
+느려진 배수 = 8199.8 ns ÷ 200 ns = 40.999배
+</code></pre>
+<p>10% 미만 조건에서는 허용 증가분부터 구한다.</p>
+<pre><code class="language-text">허용 증가분 = 200 ns × 0.1 = 20 ns
+EAT 상한 = 200 ns + 20 ns = 220 ns
+증가분 조건 = 7999800p ns &lt; 20 ns
+p 상한 = 20 ns ÷ 7999800 ns ≈ 0.0000025
+나누기 20 의 첫 단계 = 7999800 ÷ 10 = 799980
+나누기 20 의 다음 단계 = 799980 ÷ 2 = 399990
+경계에서 접근 수 = 399990번/fault
+어림한 접근 수 ≈ 400000번/fault
+</code></pre>
+<p>흔한 실수는 8 ms 를 8000 ns 로 바꾸는 것이다. ms 에서 ns 까지는 1000 을 두 번 곱한다.</p>
+<h3 id="예측하며-따라-하기-eat-와-허용-비율">예측하며 따라 하기: EAT 와 허용 비율</h3>
+<div class="predict" data-calc="1" id="predict-eat-x" data-predict="eat-x" data-panel-fig="eat-x" data-panel-scene="q1"><div class="intro"><ul>
+<li>단위 변환부터 허용 비율까지 숫자를 한 단계씩 구한다.</li>
+<li>그림이 지금 단계를 보여 준다.</li>
+</ul>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 3쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="eat-core" data-panel-scene="0"></div>
+<p>쪽마다 요점만 짚는다. &quot;슬라이드 보기&quot;를 누르면 원래 쪽이 펼쳐진다.</p>
+<section class="slide" id="p24"><div class="sh"><span class="pg">p.24</span>Page Replacement</div><ul>
+<li>내보낼 page 를 고르는 규칙이 page-replacement policy 다. 느린 disk 접근을 줄이는 것이 목표다.</li>
+<li>슬라이드의 10000배는 어림값이다. 200 ns · 8 ms 가정에서는 40000배다. 복잡한 정책은 OS 가 맡는다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-24.webp" alt="17강 p.24"></details></section>
+<section class="slide" id="p25"><div class="sh"><span class="pg">p.25</span>Page Replacement (Cont.)</div><ul>
+<li>EAT = (1 − p) × 200 ns + p × 8000000 ns 다. p 는 0 이상 1 이하의 fault 비율이다.</li>
+<li>⚠️ p.25 의 799800 은 오타다. 전개하면 200 + 7999800p (ns)다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-25.webp" alt="17강 p.25"></details></section>
+<section class="slide" id="p26"><div class="sh"><span class="pg">p.26</span>Page Replacement (Cont.)</div><ul>
+<li>p = 0.001 이면 EAT 는 약 8.2 µs 다. 메모리 접근의 약 41배다.</li>
+<li>10% 미만으로 느려지려면 fault 가 약 400000번에 한 번보다 드물어야 한다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-26.webp" alt="17강 p.26"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li><strong>계수는 두 시간의 차다.</strong> ⚠️ p.25 의 799800 은 오타다. 8000000 − 200 = 7999800 이 맞다.</li>
+<li><strong>단위.</strong> 8 ms = 8000000 ns, 8.2 µs = 8200 ns 다.</li>
+<li><strong>배수는 문제의 수치로 계산한다.</strong> 슬라이드의 10000배는 어림값이다. 200 ns · 8 ms 가정으로는 40000배다.</li>
+<li><strong>&quot;40배&quot; 는 어림이다.</strong> 8199.8 ÷ 200 = 40.999 다. 정수로 답하면 41 이다.</li>
+<li><strong>10% 저하의 기준은 220 ns 다.</strong> 저하율 r 이면 기준은 m × (1 + r) 이다.</li>
+<li><strong>p = 1 이면 EAT 는 8 ms 다.</strong> 모든 접근이 fault 라 메모리 접근 시간은 더해지지 않는다(이 식에서).</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
+<li>EAT · 느려진 배수 · 허용 fault 비율을 계산한다.</li>
+<li>p = 0 과 p = 1 의 뜻을 묻는다.</li>
+</ul>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Assume a memory access takes <strong>100 ns</strong> and an access that causes a page fault takes <strong>10 ms</strong> in total. Let p be the page-fault rate.</p>
+<ul>
+<li>(a) Write EAT in the form EAT = 100 + k × p (ns). What is k?</li>
+<li>(b) What is EAT (in ns) when p = 0.0001?</li>
+<li>(c) To keep the slowdown <strong>under 20%</strong>, p must be less than what value?</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 9,999,900 (b) 1,099.99 ns (약 1.1 µs, 약 11배) (c) 약 0.000002 (약 500,000번에 한 번)</p>
+<p>(a) 먼저 fault 처리 시간을 ns 로 바꾼다. p 의 계수는 fault 시간에서 정상 접근 시간을 뺀 값이다.</p>
+<pre><code class="language-text">fault 시간 = 10 ms × 1000 µs/ms = 10000 µs
+fault 시간 = 10000 µs × 1000 ns/µs = 10000000 ns
+시간 차이 k = 10000000 ns − 100 ns = 9999900 ns
+EAT 식 = 100 ns + 9999900p ns
+</code></pre>
+<p>(b) p = 0.0001 은 10000분의 1 이다. 소수 곱셈 대신 나눗셈으로 계산한다.</p>
+<pre><code class="language-text">fault 로 늘어난 평균 시간 = 9999900 ns ÷ 10000 = 999.99 ns
+EAT = 100 ns + 999.99 ns = 1099.99 ns
+EAT 단위 변환 = 1099.99 ns ÷ 1000 ns/µs = 1.09999 µs
+느려진 배수 = 1099.99 ns ÷ 100 ns = 10.9999배
+</code></pre>
+<p>(c) 20% 는 정상 접근 시간에 대한 증가율이다. 허용 증가분은 100 ns 의 20% 다.</p>
+<pre><code class="language-text">허용 증가분 = 100 ns × 0.2 = 20 ns
+EAT 상한 = 100 ns + 20 ns = 120 ns
+증가분 조건 = 9999900p ns &lt; 20 ns
+p 상한 = 20 ns ÷ 9999900 ns ≈ 0.0000020000
+나누기 20 의 첫 단계 = 9999900 ÷ 10 = 999990
+나누기 20 의 다음 단계 = 999990 ÷ 2 = 499995
+경계에서 접근 수 = 499995번/fault
+어림한 접근 수 ≈ 500000번/fault
+</code></pre>
+<p>흔한 실수는 EAT 를 20 ns 미만으로 두는 것이다. 기준은 120 ns 미만이다.</p>
+</details>
+<div class="quiz" data-calc="1"><div class="qt"><b>MC</b>객관식</div><p><strong>Q2.</strong> With EAT = 200 + 7,999,800 × p (ns), which statement is correct?</p>
+<ul>
+<li>① If p = 1, EAT equals the memory access time.</li>
+<li>② When p = 0.001, most of EAT comes from the page-fault term.</li>
+<li>③ When p = 0.001, halving the memory access time (200 → 100 ns) roughly halves EAT.</li>
+<li>④ To keep the slowdown under 10%, about one fault per 4,000 accesses is acceptable.</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> ②</p>
+<p>② 를 계산으로 확인한다. p = 0.001 은 1000분의 1 이다.</p>
+<pre><code class="language-text">정상 접근 확률 = 1 − 0.001 = 0.999
+정상 접근 항 = 0.999 × 200 ns = 199.8 ns
+fault 항 = 8000000 ns ÷ 1000 = 8000 ns
+EAT = 199.8 ns + 8000 ns = 8199.8 ns
+</code></pre>
+<p>8000 ns 가 대부분을 차지하므로 ② 다. ③ 처럼 메모리만 빨라져도 fault 항은 그대로다.</p>
+<pre><code class="language-text">줄인 정상 접근 항 = 0.999 × 100 ns = 99.9 ns
+줄인 EAT = 99.9 ns + 8000 ns = 8099.9 ns
+줄어든 시간 = 8199.8 ns − 8099.9 ns = 99.9 ns
+줄어든 비율 = 99.9 ns ÷ 8199.8 ns ≈ 1.2%
+</code></pre>
+<p>① 은 p = 1 이므로 EAT 가 8 ms 다. ④ 의 4000번에 한 번도 계산해 보자.</p>
+<pre><code class="language-text">④ 의 p = 1 ÷ 4000 = 0.00025
+④ 의 증가분 = 7999800 ns ÷ 4000 = 1999.95 ns
+④ 의 EAT = 200 ns + 1999.95 ns = 2199.95 ns
+10% 허용 증가분 = 200 ns × 0.1 = 20 ns
+시간 비율의 첫 단계 = 7999800 ns ÷ 10 ns = 799980
+시간 비율의 다음 단계 = 799980 ÷ 2 = 399990
+경계에서 접근 수 = 399990번/fault
+어림한 접근 수 ≈ 400000번/fault
+</code></pre>
+<p>흔한 실수는 4000 과 400000 을 혼동하는 것이다. 0 의 개수를 확인한다.</p>
+</details>
+<h2 id="그런데-남는-문제-p-를-어떻게-작게-만드나">그런데 남는 문제: p 를 어떻게 작게 만드나</h2>
+<p>fault 비율 p 를 낮추려면 지금 쓰는 page 들이 메모리에 있어야 한다. 그 page 들이 메모리에 들어가지 않으면 어떤 일이 생길까?</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=17-3" data-tag="17-3">이 주제 문제 풀기<span>4문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="17-3"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../17-swapping/17-2-page-fault.html">← 17-2 page fault 한 번의 흐름</a><a data-pager="next" href="../17-swapping/17-4-when-replace.html">17-4 working set, thrashing, watermark →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="eat-main" data-intro-fig="eat-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/eat.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

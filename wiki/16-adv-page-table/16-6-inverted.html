@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>표 하나로 끝낸다: inverted page table 과 hash collision · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="16-6" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">16-6 표 하나로 끝낸다</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details open><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class="active"><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나">어떻게 동작하나</a><a href="#손으로-해-보기">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">16강 Advanced Page Table</span><a class="dot done" href="../16-adv-page-table/overview.html" title="16강 개요">16-0</a><a class="dot done" href="../16-adv-page-table/16-1-linear-too-big.html" title="linear page table 은 왜 너무 큰가">16-1</a><a class="dot done" href="../16-adv-page-table/16-2-hybrid.html" title="hybrid: segment 마다 page table">16-2</a><a class="dot done" href="../16-adv-page-table/16-3-multi-level.html" title="multi-level page table 과 page directory">16-3</a><a class="dot done" href="../16-adv-page-table/16-4-two-level-walk.html" title="2단계 변환을 손으로 계산한다">16-4</a><a class="dot done" href="../16-adv-page-table/16-5-more-levels.html" title="3단계 이상으로 늘린다">16-5</a><span class="dot here" title="inverted page table 과 hash collision">16-6</span><a class="dot done" href="../16-adv-page-table/16-7-huge-page-thp.html" title="huge page 와 THP">16-7</a><a class="dot done" href="../16-adv-page-table/16-8-real-hardware.html" title="실제 하드웨어: x86_64 와 RISC-V">16-8</a><a class="dot done" href="../16-adv-page-table/problems.html" title="16강 문제">16-Q</a><a class="dot done" href="../16-adv-page-table/answers.html" title="16강 해설">16-A</a></div><div class="meta"><span>16강 p.30~36</span><span>OSTEP 20.4절 (한국어판 23.4절)</span><span>약 12분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../16-adv-page-table/16-1-linear-too-big.html">16-1 linear page table 의 크기</a> · <a href="../16-adv-page-table/16-5-more-levels.html">16-5 단계와 TLB miss 비용</a></div></div>
+<h1>표 하나로 끝낸다: inverted page table 과 hash collision</h1>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="inverted page table" tabindex="0">inverted page table</span> 은 물리 frame 마다 칸 하나를 두는 표다. 시스템 전체가 표 하나를 쓴다. (PID, VPN) 으로 검색한 뒤 찾은 칸의 번호를 PFN 으로 쓴다.</p>
+</div>
+<h2 id="왜-필요한가">왜 필요한가</h2>
+<p>앞의 방식들은 프로세스마다 page table 이 필요했다.
+이번에는 물리 frame 을 기준으로 표를 만든다.
+PID 는 프로세스 번호다. 칸마다 PID 와 VPN 을 함께 적는다.
+frame 하나를 누가 쓰는지 기록하면 시스템 전체에 표 하나만 두면 된다.
+표의 크기는 프로세스 수 대신 물리 메모리 크기에 비례한다.</p>
+<h2 id="핵심-그림">핵심 그림</h2>
+<p>찾는 값은 (PID 2, VPN 100) 이다. hash 는 검색을 시작할 칸 번호를 계산한다.
+여기서는 500 이다. 같은 칸에서 검색을 시작하는 값이 겹치는 일이 <span class="term" data-term="hash collision" tabindex="0">hash collision</span> 이다.</p>
+<table>
+<thead>
+<tr>
+<th>읽은 칸</th>
+<th>저장된 값</th>
+<th>다음 행동</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500</td>
+<td>(1, 200)</td>
+<td>다르므로 next 502</td>
+</tr>
+<tr>
+<td>502</td>
+<td>(3, 400)</td>
+<td>다르므로 next 505</td>
+</tr>
+<tr>
+<td>505</td>
+<td>(2, 100)</td>
+<td>찾았으므로 PFN 505</td>
+</tr>
+</tbody>
+</table>
+<p>이렇게 next 를 따라 잇는 경로를 chain 이라고 한다.
+칸 번호 502 · 505 와 PID 는 슬라이드에 없어 이 위키가 정한 값이다.</p>
+<h2 id="어떻게-동작하나">어떻게 동작하나</h2>
+<p>그림의 단계 번호를 따라간다.</p>
+<div class="step" id="step-1" data-panel-fig="ipt-main" data-panel-scene="1"><div class="num">1</div><div class="st">프로세스마다 page table 이 있다</div><ul>
+<li>그림의 프로세스 3개는 각각 자기 표를 가진다.</li>
+<li>valid PTE 는 2 + 3 + 3 = 8개이며 물리 frame 도 8개다.</li>
+<li>슬라이드는 전체 valid PTE 수가 보통 물리 frame 수와 같다는 점에서 출발한다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="ipt-main" data-panel-scene="2"><div class="num">2</div><div class="st">frame 마다 칸 하나인 표 하나</div><ul>
+<li>그림은 frame 1개에 칸 1개인 표를 시스템에 하나만 둔다.</li>
+<li>칸에는 그 frame 을 쓰는 PID 와 VPN 을 적는다.</li>
+<li>칸 번호가 PFN 이므로 기본 구조에서는 PFN 을 따로 적지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="ipt-main" data-panel-scene="3"><div class="num">3</div><div class="st">hash 로 칸을 찾는다</div><ul>
+<li>그림에서 (PID 2, VPN 100) 을 찾는 시작 칸은 hash 값 500 이다.</li>
+<li>값이 다르면 next 로 간다. 500 → 502 → 505 순서다.</li>
+<li>505 에서 두 값이 모두 맞는다. 최종 PFN 은 500 이 아니라 505 다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="ipt-main" data-panel-scene="4"><div class="num">4</div><div class="st">장점: 작고, miss 처리가 짧다</div><ul>
+<li>그림의 linear 표는 4 MB 씩 100개라 총 400 MB 다.</li>
+<li>위키의 inverted 예는 물리 1 GB, page 4 KB, 칸 8 B 다. 표는 2 MB 하나다.</li>
+<li>hash 로 바로 맞는 칸을 찾으면 표를 1번 읽는다. collision 이면 더 읽는다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="ipt-main" data-panel-scene="5"><div class="num">5</div><div class="st">단점 세 가지</div><ul>
+<li>그림은 collision · 공유 · swapping 의 3가지 약점을 보여 준다.</li>
+<li>collision 이 나면 chain 을 따라 더 읽어야 한다.</li>
+<li>칸 하나에 (PID, VPN) 하나만 적으면 여러 page 가 frame 하나를 공유하기 어렵다.</li>
+<li>메모리에 있는 frame 기준의 표라 disk 로 나간 page 를 찾기에도 비효율적이다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="ipt-main" data-panel-scene="6"><div class="num">6</div><div class="st">collision 을 줄이려면 칸을 늘린다</div><ul>
+<li>그림은 collision 을 줄이려고 칸 수를 늘린다.</li>
+<li>frame 1개당 칸 1개였던 관계가 깨진다. 칸의 위치만으로 PFN 을 알 수 없다.</li>
+<li>collision 은 줄지만 표가 메모리를 더 쓴다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="ipt-main" data-panel-scene="7"><div class="num">7</div><div class="st">PFN 칸을 더하면 공유가 풀린다</div><ul>
+<li>그림의 큰 표에는 PFN 을 따로 적는 칸이 생겼다.</li>
+<li>(PID 3, VPN 200) 과 (PID 2, VPN 100) 이 모두 PFN 500 을 적는다.</li>
+<li>서로 다른 두 칸이 같은 frame 을 가리킬 수 있어 공유 문제를 푼다.</li>
+</ul>
+</div>
+<h2 id="손으로-해-보기">손으로 해 보기</h2>
+<div class="card" id="card-ipt-find"><div class="head">절차 카드 · inverted page table 에서 PFN 찾기</div><p><strong>입력</strong> (PID, VPN), hash 함수, 표의 PID · VPN · next, page 크기, offset</p>
+<p>next 는 다음에 읽을 칸 번호다. PFN 필드가 따로 있으면 그 값도 읽는다.</p>
+<ol>
+<li>hash 값으로 첫 칸을 고른다.</li>
+<li>PID 와 VPN 이 <strong>모두</strong> 같은지 본다.</li>
+<li>다르면 next 를 따라간다. next 가 없으면 그 page 는 메모리에 없다.</li>
+<li>같으면 찾은 칸 번호가 PFN 이다. PFN 필드가 따로 있는 표에서는 그 값을 쓴다.</li>
+<li>PFN × page 크기에 offset 을 더한다.</li>
+<li>읽은 칸마다 1번씩 표 접근을 센다.</li>
+</ol>
+</div>
+<h3 id="풀이-예제-표-크기-비교">풀이 예제: 표 크기 비교</h3>
+<p>물리 메모리 1 GB, page 4 KB, 칸 8 B 는 위키가 정한 조건이다.</p>
+<pre><code class="language-text">물리 메모리 = 1 GB = 2^30 B
+page 크기 = 4 KB = 2^12 B
+frame 수 = 2^30 B ÷ 2^12 B/frame = 2^18 frame
+표의 칸 수 = 2^18 칸
+표 크기 = 2^18 × 2^3 B = 2^21 B
+MB 환산 = 2^21 B ÷ 2^20 B/MB = 2 MB
+linear 표 100개의 크기 = 4 MB × 100 = 400 MB
+</code></pre>
+<p>흔한 실수는 inverted 표도 프로세스 수만큼 곱하는 것이다. 시스템 전체에 하나다.</p>
+<h3 id="예측하며-따라-하기-표-크기와-hash-chain">예측하며 따라 하기: 표 크기와 hash chain</h3>
+<div class="predict" data-calc="1" id="predict-ipt-x" data-predict="ipt-x" data-panel-fig="ipt-x" data-panel-scene="q1"><div class="intro"><ul>
+<li>값은 10진수로 적는다. 고르는 문제는 버튼을 누른다.</li>
+<li>칸 8 B, 물리 1 GB, chain 의 칸 번호 502 · 505 는 이 위키가 정한 값이다.</li>
+</ul>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 7쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="ipt-core" data-panel-scene="0"></div>
+<section class="slide" id="p30"><div class="sh"><span class="pg">p.30</span>Inverted Page Table</div><ul>
+<li>inverted page table 을 소개하는 제목 쪽이다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L16-30.webp" alt="16강 p.30"></details></section>
+<section class="slide" id="p31"><div class="sh"><span class="pg">p.31</span>Is It Necessary to Use Many Page Tables?</div><ul>
+<li>프로세스 3개의 valid PTE 는 2 · 3 · 3개다. 물리 frame 8개에 대응한다.</li>
+<li>슬라이드는 전체 valid PTE 수가 &quot;보통&quot; frame 수와 같다고 설명한다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L16-31.webp" alt="16강 p.31"></details></section>
+<section class="slide" id="p32"><div class="sh"><span class="pg">p.32</span>Inverted Page Table</div><ul>
+<li>물리 frame 마다 칸을 하나 둔다. hash 로 검색하고 찾은 칸 번호를 PFN 으로 쓴다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L16-32.webp" alt="16강 p.32"></details></section>
+<section class="slide" id="p33"><div class="sh"><span class="pg">p.33</span>Advantage</div><ul>
+<li>프로세스마다 표를 두지 않아 공간을 줄인다. TLB miss 를 처리할 때 메모리 참조도 적다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L16-33.webp" alt="16강 p.33"></details></section>
+<section class="slide" id="p34"><div class="sh"><span class="pg">p.34</span>Disadvantage</div><ul>
+<li>약점은 hash collision, page 공유, swapping 이다. collision 은 최악의 검색 시간을 늘린다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L16-34.webp" alt="16강 p.34"></details></section>
+<section class="slide" id="p35"><div class="sh"><span class="pg">p.35</span>Hash Collision</div><ul>
+<li>collision 이 나면 PTE 를 찾는 참조 수가 일정하지 않다. 칸을 늘리면 collision 은 줄고 메모리는 더 쓴다.</li>
+<li>&quot;a hash lower collision rate&quot; 는 &quot;a lower hash collision rate&quot; 의 어순 실수로 보인다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L16-35.webp" alt="16강 p.35"></details></section>
+<section class="slide" id="p36"><div class="sh"><span class="pg">p.36</span>Hash Collision (Cont.)</div><ul>
+<li>frame 수보다 칸이 많으면 PFN 필드가 필요하다.</li>
+<li>두 칸이 같은 PFN 500 을 적을 수 있어 page 를 공유할 수 있다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L16-36.webp" alt="16강 p.36"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li><strong>칸 수 = 물리 page(frame) 수다.</strong> 가상 page 수가 아니다. 그래서 표의 크기는 물리 메모리로 정해진다.</li>
+<li><strong>PFN 은 찾은 칸의 index 다.</strong> hash 값도, VPN 도 아니다. chain 을 따라갔다면 hash 값과 다르다.</li>
+<li><strong>칸에는 PID 도 적는다.</strong> 표가 시스템에 하나라서, VPN 만으로는 어느 프로세스의 page 인지 모른다.</li>
+<li><strong>장점 둘, 단점 셋을 짝으로 외운다.</strong> 장점: 메모리 효율, TLB miss 때 참조가 적다. 단점: collision, 공유, swapping.</li>
+<li><strong>칸을 늘리면 PFN 칸이 필요하다.</strong> 대신 공유가 풀린다. &quot;PFN 칸 = 공유 해결&quot; 을 묶어서 기억한다.</li>
+</ul>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<p>답은 값이나 용어로 쓴 뒤 해설과 맞춰 본다.</p>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> A machine has 4 GB of physical memory and 4 KB pages. It uses an inverted page table whose entries are 8 bytes (one entry per physical page).</p>
+<ul>
+<li>(a) How many entries does the inverted page table have? Write it as a power of 2.</li>
+<li>(b) How large is the inverted page table (in MB)?</li>
+<li>(c) If 200 processes each used a linear page table instead (32-bit virtual addresses, 4 KB pages, 4-byte PTEs), how much memory would the page tables use in total (in MB)?</li>
+<li>(d) If the number of processes doubles to 400, how large is the inverted page table (in MB)?</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 2²⁰ (b) 8 (c) 800 (d) 8</p>
+<pre><code class="language-text">(a) 물리 메모리 = 4 GB = 2^32 B
+page 크기 = 4 KB = 2^12 B
+frame 수 = 2^32 B ÷ 2^12 B/frame = 2^20 frame
+칸 수 = 2^20 칸
+(b) 표 크기 = 2^20 × 2^3 B = 2^23 B
+MB 환산 = 2^23 B ÷ 2^20 B/MB = 8 MB
+(c) linear 의 VPN 폭 = 32 − 12 = 20비트
+linear 표 하나 = 2^20 × 2^2 B = 2^22 B
+MB 환산 = 2^22 B ÷ 2^20 B/MB = 4 MB
+linear 표 전체 = 4 MB × 200 = 800 MB
+(d) inverted 표 = 물리 frame 수가 같으므로 8 MB
+</code></pre>
+<p>흔한 실수는 (d) 에서 프로세스 수에 맞춰 표도 두 배로 늘리는 것이다.</p>
+</details>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q2.</strong> An inverted page table has 8 entries (index 0~7 = PFN), and the hash function is h(PID, VPN) = (PID + VPN) mod 8. Each entry holds (PID, VPN, next). Pages are 4 KB.</p>
+<table>
+<thead>
+<tr>
+<th>index</th>
+<th>PID</th>
+<th>VPN</th>
+<th>next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>7</td>
+<td>-</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>15</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>7</td>
+<td>-</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>-</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2</td>
+<td>3</td>
+<td>-</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3</td>
+<td>6</td>
+<td>-</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2</td>
+<td>5</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>(a) For (PID 3, VPN 6), what is the hash value?</li>
+<li>(b) Which entries are read, in order, to find (PID 3, VPN 6)?</li>
+<li>(c) What is its PFN?</li>
+<li>(d) What is the physical address for offset 0x0A4 of that page? (hex)</li>
+<li>(e) For (PID 2, VPN 3), what is the PFN, and how many entries are read?</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 1 (b) 1 → 4 → 6 (c) 6 (d) 0x60A4 (e) PFN 5, 1</p>
+<pre><code class="language-text">(a) hash 의 합 = 3 + 6 = 9
+hash 값 = 9 mod 8 = 1
+(b) 칸 1 읽기 = (2, 15) 불일치 → 다음 칸 4, 누적 1번
+칸 4 읽기 = (1, 8) 불일치 → 다음 칸 6, 누적 2번
+칸 6 읽기 = (3, 6) 일치 → 종료, 누적 3번
+(c) PFN = 찾은 칸 번호 6
+(d) frame 시작 주소 = 6 × 0x1000 B = 0x6000 B
+PA = 0x6000 B + 0x0A4 B = 0x60A4 B
+(e) hash 의 합 = 2 + 3 = 5
+hash 값 = 5 mod 8 = 5
+칸 5 읽기 = (2, 3) 일치 → PFN 5, 누적 1번
+</code></pre>
+<p>흔한 실수는 PFN 을 hash 값 1 로 쓰는 것이다. 두 값이 일치한 칸은 6 이다. 일치하면 next 가 남아 있어도 검색을 끝낸다.</p>
+</details>
+<div class="quiz"><div class="qt"><b>MC</b>객관식</div><p><strong>Q3.</strong> Which statement about the inverted page table is correct?</p>
+<ul>
+<li>① It has one entry per virtual page of each process</li>
+<li>② When the number of entries equals the number of physical pages, the index of an entry is the PFN of the page it maps</li>
+<li>③ Its size grows with the number of running processes</li>
+<li>④ With a good hash function, the worst-case lookup always needs one memory reference</li>
+<li>⑤ If it has more entries than physical pages, the PFN field can be removed</li>
+</ul>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> ②</p>
+<ul>
+<li>기본 구조에서는 칸 수와 frame 수가 같아서 칸 번호를 PFN 으로 쓴다.</li>
+<li>표 크기는 물리 메모리에 비례한다. collision 이 나면 여러 칸을 읽는다.</li>
+<li>흔한 실수는 칸을 더 늘렸을 때도 위치가 곧 PFN 이라고 생각하는 것이다. 이때는 PFN 필드가 필요하다.</li>
+</ul>
+</details>
+<h2 id="그런데-남는-문제">그런데 남는 문제</h2>
+<p>표의 구조를 바꾸는 방법들을 보았다. page 자체를 크게 쓰면 표 크기와 TLB miss 를 함께 줄일 수 있다.</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=16-6" data-tag="16-6">이 주제 문제 풀기<span>4문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="16-6"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../16-adv-page-table/16-5-more-levels.html">← 16-5 3단계 이상으로 늘린다</a><a data-pager="next" href="../16-adv-page-table/16-7-huge-page-thp.html">16-7 huge page 와 THP →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="ipt-main" data-intro-fig="ipt-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/ipt.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>
