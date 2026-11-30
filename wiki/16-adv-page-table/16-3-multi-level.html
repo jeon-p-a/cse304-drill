@@ -13,61 +13,79 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details open><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class="active"><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나">어떻게 동작하나</a><a href="#손으로-해-보기">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">16강 Advanced Page Table</span><a class="dot done" href="../16-adv-page-table/overview.html" title="16강 개요">16-0</a><a class="dot done" href="../16-adv-page-table/16-1-linear-too-big.html" title="linear page table 은 왜 너무 큰가">16-1</a><a class="dot done" href="../16-adv-page-table/16-2-hybrid.html" title="hybrid: segment 마다 page table">16-2</a><span class="dot here" title="multi-level page table 과 page directory">16-3</span><a class="dot done" href="../16-adv-page-table/16-4-two-level-walk.html" title="2단계 변환을 손으로 계산한다">16-4</a><a class="dot done" href="../16-adv-page-table/16-5-more-levels.html" title="3단계 이상으로 늘린다">16-5</a><a class="dot done" href="../16-adv-page-table/16-6-inverted.html" title="inverted page table 과 hash collision">16-6</a><a class="dot done" href="../16-adv-page-table/16-7-huge-page-thp.html" title="huge page 와 THP">16-7</a><a class="dot done" href="../16-adv-page-table/16-8-real-hardware.html" title="실제 하드웨어: x86_64 와 RISC-V">16-8</a><a class="dot done" href="../16-adv-page-table/problems.html" title="16강 문제">16-Q</a><a class="dot done" href="../16-adv-page-table/answers.html" title="16강 해설">16-A</a></div><div class="meta"><span>16강 p.17~20</span><span>OSTEP 20.3절 (한국어판 23.3절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../16-adv-page-table/16-1-linear-too-big.html">16-1 linear page table 의 낭비</a> · <a href="../15-paging/15-6-tlb.html">15-6 TLB hit 와 miss</a></div></div>
+<div class="band"><div class="where"><span class="g">16강 Advanced Page Table</span><a class="dot done" href="../16-adv-page-table/overview.html" title="16강 개요">16-0</a><a class="dot done" href="../16-adv-page-table/16-1-linear-too-big.html" title="linear page table 은 왜 너무 큰가">16-1</a><a class="dot done" href="../16-adv-page-table/16-2-hybrid.html" title="hybrid: segment 마다 page table">16-2</a><span class="dot here" title="multi-level page table 과 page directory">16-3</span><a class="dot done" href="../16-adv-page-table/16-4-two-level-walk.html" title="2단계 변환을 손으로 계산한다">16-4</a><a class="dot done" href="../16-adv-page-table/16-5-more-levels.html" title="3단계 이상으로 늘린다">16-5</a><a class="dot done" href="../16-adv-page-table/16-6-inverted.html" title="inverted page table 과 hash collision">16-6</a><a class="dot done" href="../16-adv-page-table/16-7-huge-page-thp.html" title="huge page 와 THP">16-7</a><a class="dot done" href="../16-adv-page-table/16-8-real-hardware.html" title="실제 하드웨어: x86_64 와 RISC-V">16-8</a><a class="dot done" href="../16-adv-page-table/problems.html" title="16강 문제">16-Q</a><a class="dot done" href="../16-adv-page-table/answers.html" title="16강 해설">16-A</a></div><div class="meta"><span>16강 p.17~20</span><span>OSTEP 20.3절 (한국어판 23.3절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../16-adv-page-table/16-1-linear-too-big.html">16-1 linear page table 의 낭비</a> · <a href="../15-paging/15-6-tlb.html">15-6 TLB hit 와 miss</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">16강 2 「multi-level 구조」 <span class="n">12문항</span></span><span class="al">16강 3 「2단계 walk 손 계산」 <span class="n">1문항</span></span></div></div>
 <h1>page table 을 나무로 바꾼다: multi-level 과 page directory</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="multi-level page table" tabindex="0">multi-level page table</span> 은 page table 을 page 크기로 자른다. 조각 안의 PTE 가 모두 invalid 면 그 조각은 두지 않는다. <span class="term" data-term="page directory" tabindex="0">page directory</span> 는 조각의 유무와 위치를 적는 표다.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="multi-level page table" tabindex="0">multi-level page table</span> 은 page table 을 page 크기 조각으로 나누는 방법이다. 조각 안의 PTE 가 모두 invalid 면 그 조각은 두지 않는다. <span class="term" data-term="page directory" tabindex="0">page directory</span> 는 각 조각의 유무와 위치를 적는 표다. directory 를 거쳐 필요한 조각만 찾아간다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p>hybrid 는 segment 사이의 빈칸을 줄였다.
-segment 안을 드문드문 쓰면 그 표에는 invalid 칸이 남는다.
-표마다 크기가 달라 이어진 빈 공간을 찾기도 어렵다.
-multi-level 은 표를 page 크기로 잘라 필요한 조각만 따로 둔다.</p>
+<p>PTE 16개를 page 하나에 4개씩 담는 표를 생각하자.
+표 전체는 4 page 를 차지한다.
+가운데 2 page 의 PTE 가 모두 invalid 여도 linear 표는 네 조각을 전부 남긴다.
+hybrid 도 segment 내부의 빈 구간까지 없애지는 못한다.
+표를 page 크기로 자르면 통째로 비어 있는 조각을 두지 않을 수 있다.
+남긴 조각은 크기가 모두 같으므로 빈 frame 에 하나씩 놓을 수 있다.
+다만 조각이 흩어지면 표의 첫 주소만으로는 각 조각을 찾을 수 없다.
+multi-level 은 page directory 에 각 조각의 위치를 기록해 이 문제를 푼다.
+이 예에서는 조각 2 page 를 빼고 directory 1 page 를 더해 총 3 page 를 쓴다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
-<p>그림의 linear 표는 PTE 16개를 4 page 에 나눠 담는다.
-가운데 2 page 는 모두 invalid 다.
-이 두 조각을 없애고 page directory 1 page 를 더하면 총 3 page 가 된다.</p>
-<div class="box analogy"><div class="lab">🎭 비유</div><p>층마다 우편함 판을 하나씩 둔다고 생각하자.
-빈 층에는 판을 달지 않는다.
-대신 입구 안내판에 우편함 판이 있는 층과 위치를 적는다.
-page directory 가 이 안내판이다.</p>
-</div>
+<p>그림의 linear 표에서 PTE 를 4개씩 묶어 조각 0 · 1 · 2 · 3 으로 읽는다.
+초록 칸은 valid PTE 다. 가운데 두 조각에는 초록 칸이 하나도 없다.</p>
+<p>multi-level 의 회색 page directory 는 네 조각에 대응하는 칸 4개를 갖는다.
+그 칸 하나가 <span class="term" data-term="PDE" tabindex="0">PDE</span>(page directory entry) 다. valid bit 와 조각의 PFN 을 기록한다.
+PDE 0 의 화살표는 PFN 201 의 조각, PDE 3 의 화살표는 PFN 204 의 조각으로 간다.
+PDE 1 · 2 는 invalid 이므로 화살표가 이어질 조각을 할당하지 않는다.
+점선으로 표시한 빈 자리는 메모리를 차지하는 조각이 아니다.</p>
+<p><span class="term" data-term="PDBR" tabindex="0">PDBR</span>(page directory base register) 은 directory 의 시작 주소를 담는 레지스터다.
+그림의 PFN 200 은 directory 가 놓인 frame 번호를 표시한다.
+PDBR 에서 directory 로 간 뒤 valid PDE 의 화살표를 따라 조각을 읽는다.</p>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
-<p>그림의 단계 번호를 따라간다.</p>
 <div class="step" id="step-1" data-panel-fig="ml-main" data-panel-scene="1"><div class="num">1</div><div class="st">page table 을 page 크기로 자른다</div><ul>
-<li>그림의 PTE 는 16개다. page 하나에는 4개가 들어간다.</li>
-<li>표를 자르면 4 page 다. linear 에서는 PFN 201~204 에 이어져 있다.</li>
-<li>PTBR(page table base register)은 표의 시작 주소를 담는 레지스터다. 그림에서는 첫 조각을 가리킨다.</li>
+<li>PTE 16개를 4개씩 묶는다. 조각 0 은 VPN 0~3, 조각 1 은 VPN 4~7 을 맡는다.</li>
+<li>같은 규칙으로 조각 2 는 VPN 8~11, 조각 3 은 VPN 12~15 를 맡는다.</li>
+<li>linear 표의 네 조각은 PFN 201~204 에 이어져 있다. 아직 조각을 나눠 보기만 했으므로 공간은 줄지 않았다.</li>
+<li>PTBR(page table base register) 은 linear 표의 시작 주소를 담는 레지스터다. 그림에서는 첫 조각을 가리킨다.</li>
+<li>page table 을 담는 page 와 데이터 page 를 구분한다. 여기서 4 page 는 PTE 를 저장하는 공간이다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="ml-main" data-panel-scene="2"><div class="num">2</div><div class="st">통째로 invalid 인 page 는 할당하지 않는다</div><ul>
-<li>그림의 PFN 202 · 203 은 PTE 4개가 모두 invalid 다.</li>
-<li>이 두 조각은 할당하지 않는다.</li>
-<li>어느 조각을 뺐는지 기록할 표가 필요하다.</li>
+<li>PFN 202 · 203 에 있던 조각은 PTE 4개가 모두 invalid 다. 두 조각에 대응하는 VPN 범위 전체를 쓰지 않는다.</li>
+<li>이 두 조각은 할당하지 않는다. invalid PTE 를 네 개씩 저장하는 공간 자체를 없애는 것이다.</li>
+<li>조각 안에 valid PTE 가 하나라도 있으면 그 조각은 남겨야 한다. 남긴 조각 안에는 invalid PTE 도 있을 수 있다.</li>
+<li>따라서 invalid PTE 를 하나씩 압축하는 방식과는 다르다. 절약 여부는 page 크기의 묶음으로 판단한다.</li>
+<li>뺀 조각의 자리를 다른 조각으로 당겨 채우는 대신 directory 에 없다고 기록한다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="ml-main" data-panel-scene="3"><div class="num">3</div><div class="st">page directory 가 조각을 가리킨다</div><ul>
-<li>그림의 page directory 는 조각 4개를 맡는다. 이 표의 칸 하나를 <span class="term" data-term="PDE" tabindex="0">PDE</span>(page directory entry)라고 한다.</li>
-<li>PDE 가 valid 면 조각의 PFN 을 담는다. PDE 0 은 PFN 201, PDE 3 은 PFN 204 를 가리킨다.</li>
-<li>PDE 1 · 2 는 invalid 다. 이 칸들은 남지만 가리킬 조각은 없다.</li>
-<li><span class="term" data-term="PDBR" tabindex="0">PDBR</span>(page directory base register)은 page directory 의 시작 주소를 담는 레지스터다. 그림은 위치를 PFN 200 으로 표시했다.</li>
+<li>directory 에는 가능한 조각마다 PDE 를 하나 둔다. 이 예에서는 조각이 4개이므로 PDE 도 4개다.</li>
+<li>valid PDE 는 할당한 조각의 PFN 을 담는다. PDE 0 은 PFN 201, PDE 3 은 PFN 204 를 가리킨다.</li>
+<li>PDE 1 · 2 는 valid 0 이다. 두 PDE 칸은 남지만 그 아래 조각은 없다.</li>
+<li>PDE 의 valid 는 해당 조각에 유효한 PTE 가 있어 조각을 두었다는 뜻이다. 조각 안의 모든 PTE 가 valid 라는 뜻은 아니다.</li>
+<li>PDBR 로 directory 를 찾고 PDE 로 조각을 찾는다. 조각 위치를 따로 기록하므로 조각끼리 이어질 필요가 없다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="ml-main" data-panel-scene="4"><div class="num">4</div><div class="st">4 page 가 3 page 로 준다</div><ul>
-<li>linear 는 그림에서 4 page 를 쓴다.</li>
-<li>multi-level 은 page directory 1 page 와 남긴 조각 2 page 를 쓴다. 합하면 3 page 다.</li>
-<li>page directory 도 공간을 쓴다는 점을 포함해 센다.</li>
+<li>linear 표는 PTE 16개를 저장하는 4 page 를 모두 쓴다.</li>
+<li>multi-level 은 첫 조각과 마지막 조각을 남겨 2 page 를 쓴다.</li>
+<li>조각의 위치를 기록한 directory 도 1 page 를 쓴다. 합은 3 page 다.</li>
+<li>절약량은 4 page 에서 3 page 를 뺀 1 page 다. 없앤 조각 2 page 전체가 순수 절약량은 아니다.</li>
+<li>표 크기 문제에서는 데이터를 담는 frame 을 더하지 않는다. directory 와 page table 조각만 센다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="ml-main" data-panel-scene="5"><div class="num">5</div><div class="st">장점: 쓰는 만큼만, 아무 곳에나</div><ul>
-<li>그림에서는 남긴 조각 2개만 메모리를 쓴다. 쓰는 주소 공간에 따라 표 공간을 할당한다.</li>
-<li>조각을 아무 frame 에나 둘 수 있다. page directory 에 위치가 적혀 있기 때문이다.</li>
-<li>이렇게 한 단계를 거쳐 위치를 찾는 것을 indirection 이라고 한다.</li>
+<li>필요한 조각만 두므로 통째로 쓰지 않는 VPN 구간에 표 공간을 주지 않아도 된다.</li>
+<li>그림의 두 조각은 각각 빈 frame 에 놓을 수 있다. directory 에 각 PFN 을 적어 두기 때문이다.</li>
+<li>이처럼 한 표를 거쳐 다른 표의 위치를 찾는 것을 indirection 이라고 한다.</li>
+<li>linear 표는 큰 배열 하나를 놓을 연속 공간이 필요했다. multi-level 은 조각마다 빈 frame 하나를 찾으면 된다.</li>
+<li>공간 절약은 쓰는 page 의 분포에도 달려 있다. 같은 수의 valid PTE 라도 여러 조각에 흩어지면 더 많은 조각을 남긴다.</li>
 </ul>
 </div>
 <div class="step" id="step-6" data-panel-fig="ml-main" data-panel-scene="6"><div class="num">6</div><div class="st">단점: TLB miss 때 두 번 읽는다</div><ul>
-<li>그림의 TLB miss 경로는 PDE, PTE, 데이터 순서다. 데이터 전에 표를 2번 읽는다.</li>
-<li>공간을 아끼는 대신 조회 시간이 늘어나는 관계가 <span class="term" data-term="time-space trade-off" tabindex="0">time-space trade-off</span> 다.</li>
-<li>TLB hit 면 표를 읽지 않는다. OS 는 여러 표를 관리해야 한다.</li>
+<li>TLB miss 는 필요한 주소 변환이 TLB 에 없는 경우다. 이때 directory 와 page table 조각을 찾아 읽는다.</li>
+<li>먼저 PDE 를 읽어 조각 위치를 알아낸다. 그 결과가 있어야 PTE 를 읽을 수 있다.</li>
+<li>2단계 변환이 성공하면 표를 2번 읽고 데이터를 1번 읽는다. 전체 접근은 3번이다.</li>
+<li>공간을 아끼는 대신 조회 시간이 늘어나는 관계가 <span class="term" data-term="time-space trade-off" tabindex="0">time-space trade-off</span> 다. 표가 작아졌다고 접근 횟수도 줄지는 않는다.</li>
+<li>TLB hit 는 변환을 이미 기억한 경우다. 표를 거치지 않으므로 데이터만 1번 읽는다.</li>
+<li>OS 는 하나의 배열 대신 directory 와 여러 조각을 관리한다. 구조가 복잡해지는 비용도 있다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기">손으로 해 보기</h2>
@@ -104,15 +122,15 @@ multi-level 의 크기 = directory 1 page + 조각 2 page = 3 page
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L16-20.webp" alt="16강 p.20"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li><strong>PDE 수는 valid 조각 수가 아니다.</strong> page table 의 page 마다 PDE 가 하나 있다. 할당하지 않은 조각의 PDE 는 valid 0 이다.</li>
-<li><strong>이 예에서는 page directory 도 page 하나를 쓴다.</strong> 전체 크기는 page directory 와 남긴 조각의 크기를 더해 구한다.</li>
-<li><strong>2단계 변환이 성공하면 TLB miss 때 표 2번과 데이터를 읽는다.</strong> linear 는 표 1번과 데이터를 읽는다. TLB hit 면 둘 다 데이터만 읽는다.</li>
-<li><strong>이어져 있어야 하는 것은 linear page table 이다.</strong> multi-level 의 조각은 흩어져도 된다(indirection).</li>
-<li><strong>page directory 의 위치는 PDBR 이 담는다.</strong> linear 의 PTBR 과 짝이다.</li>
+<li><strong>PDE 수와 valid 조각 수는 다르다.</strong> 두 조각만 남겨도 조각 0~3 을 구분할 PDE 는 4개다. 없는 조각은 PDE 의 valid 0 으로 표시한다.</li>
+<li><strong>valid PDE 아래에도 invalid PTE 가 있을 수 있다.</strong> 조각을 남기는 조건은 valid PTE 가 하나라도 있는가다. 조각을 찾은 뒤 해당 PTE 도 검사해야 한다.</li>
+<li><strong>directory 도 전체 표 크기에 더한다.</strong> 없앤 조각 수만 보고 절약량을 말하기 쉽다. 남긴 조각 2 page 와 directory 1 page 를 더해 3 page 로 센다.</li>
+<li><strong>TLB miss 의 표 접근과 전체 접근을 구분한다.</strong> 2단계가 성공하면 데이터 전에 2번, 데이터를 포함하면 3번이다. TLB hit 면 데이터만 1번이다.</li>
+<li><strong>조각들은 서로 이어질 필요가 없다.</strong> linear 배열의 규칙을 그대로 적용하기 쉽다. directory 에 각 조각의 PFN 이 있으므로 흩어진 조각도 찾을 수 있다.</li>
+<li><strong>PDBR 은 directory 의 주소를 담는다.</strong> 그림의 PFN 200 을 PDBR 의 주소 값과 혼동하지 않는다. frame 번호를 주소로 바꿀 때는 page 크기를 곱한다.</li>
 </ul>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>답은 값이나 용어로 쓴 뒤 해설과 맞춰 본다.</p>
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> A process has 128 virtual pages (VPN 0~127). One page of the page table holds 16 PTEs, and the page directory fits in one page. Only VPN 0~5, VPN 17, and VPN 126~127 are valid.</p>
 <ul>
 <li>(a) How many pages does the linear page table occupy?</li>
@@ -152,7 +170,7 @@ multi-level 의 크기 = directory 1 page + 조각 2 page = 3 page
 </ul>
 </details>
 <h2 id="그런데-남는-문제">그런데 남는 문제</h2>
-<p>조각의 위치를 알았으니 VA 하나로 PDE 와 PTE 를 찾아야 한다. 다음에는 VPN 을 두 index 로 나눠 실제 주소까지 계산한다.</p>
+<p>공간을 줄이는 대신 directory 를 거쳐 조각을 찾아야 한다. VA 하나를 어느 PDE 와 어느 PTE 에 대응시킬지도 정해야 한다. 다음에는 VPN 을 두 index 로 나누고 실제 주소까지 계산한다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=16-3" data-tag="16-3">이 주제 문제 풀기<span>13문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="16-3"> 이 페이지를 다 읽었다</label>

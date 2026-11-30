@@ -11,140 +11,164 @@
 <body data-rel="../" data-page="18-5" data-app="1">
 <header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">18-5 HDD 의 구조와 접근 시간</button><button type="button" class="mb-gl">용어</button></header>
 <div class="layout has-calc">
-<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details open><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class="active"><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a><div class="outline"><a href="#왜-필요한가-8-ms-는-어디서-오나">왜 필요한가</a><a href="#핵심-그림-sector-하나를-읽는-세-단계">핵심 그림</a><a href="#어떻게-동작하나-부품에서-접근-시간까지">어떻게 동작하나</a><a href="#손으로-해-보기-접근-시간-계산">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-요청이-여러-개면-어떤-순서로-처리하나">그런데 남는 문제</a></div></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details open><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class="active"><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a><div class="outline"><a href="#왜-필요한가-접근-시간은-어디서-오나">왜 필요한가</a><a href="#핵심-그림-sector-하나를-읽는-세-단계">핵심 그림</a><a href="#어떻게-동작하나-부품에서-접근-시간까지">어떻게 동작하나</a><a href="#손으로-해-보기-접근-시간-계산">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-요청이-여러-개면-어떤-순서로-처리하나">그런데 남는 문제</a></div></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">18강 I/O Devices and HDD</span><a class="dot done" href="../18-io-hdd/overview.html" title="18강 개요">18-0</a><a class="dot done" href="../18-io-hdd/18-1-io-structure.html" title="I/O 구조와 canonical device">18-1</a><a class="dot done" href="../18-io-hdd/18-2-polling-interrupt.html" title="polling 과 interrupt">18-2</a><a class="dot done" href="../18-io-hdd/18-3-pio-dma.html" title="PIO 와 DMA">18-3</a><a class="dot done" href="../18-io-hdd/18-4-port-mmio.html" title="port-mapped 와 memory-mapped I/O">18-4</a><span class="dot here" title="HDD 의 구조와 접근 시간">18-5</span><a class="dot done" href="../18-io-hdd/18-6-disk-scheduling.html" title="디스크 스케줄링">18-6</a><a class="dot done" href="../18-io-hdd/18-7-raid.html" title="RAID">18-7</a><a class="dot done" href="../18-io-hdd/problems.html" title="18강 문제">18-Q</a><a class="dot done" href="../18-io-hdd/answers.html" title="18강 해설">18-A</a></div><div class="meta"><span>18강 p.20~30</span><span>OSTEP 37.1~37.4절 (한국어판 40.1~40.4절)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../17-swapping/17-3-eat.html">17-3 page fault 는 얼마나 비싼가: EAT</a></div></div>
+<div class="band"><div class="where"><span class="g">18강 I/O Devices and HDD</span><a class="dot done" href="../18-io-hdd/overview.html" title="18강 개요">18-0</a><a class="dot done" href="../18-io-hdd/18-1-io-structure.html" title="I/O 구조와 canonical device">18-1</a><a class="dot done" href="../18-io-hdd/18-2-polling-interrupt.html" title="polling 과 interrupt">18-2</a><a class="dot done" href="../18-io-hdd/18-3-pio-dma.html" title="PIO 와 DMA">18-3</a><a class="dot done" href="../18-io-hdd/18-4-port-mmio.html" title="port-mapped 와 memory-mapped I/O">18-4</a><span class="dot here" title="HDD 의 구조와 접근 시간">18-5</span><a class="dot done" href="../18-io-hdd/18-6-disk-scheduling.html" title="디스크 스케줄링">18-6</a><a class="dot done" href="../18-io-hdd/18-7-raid.html" title="RAID">18-7</a><a class="dot done" href="../18-io-hdd/problems.html" title="18강 문제">18-Q</a><a class="dot done" href="../18-io-hdd/answers.html" title="18강 해설">18-A</a></div><div class="meta"><span>18강 p.20~30</span><span>OSTEP 37.1~37.4절 (한국어판 40.1~40.4절)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../17-swapping/17-3-eat.html">17-3 page fault 는 얼마나 비싼가: EAT</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">18강 3 「HDD 접근 시간」 <span class="n">11문항</span></span></div></div>
 <h1>HDD 의 구조와 접근 시간: seek + rotation + transfer</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p>sector 하나를 읽을 때는 head 를 옮기고, sector 가 오기를 기다리고, 지나가는 데이터를 읽는다. HDD 접근 시간은 <span class="term" data-term="seek time" tabindex="0">seek time</span> + <span class="term" data-term="rotational latency" tabindex="0">rotational latency</span> + <span class="term" data-term="transfer time" tabindex="0">transfer time</span> 이다.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>HDD 에서 sector 하나를 읽으려면 읽는 부품인 head 를 목표 track 으로 옮긴다. track 은 원판의 동심원이고, sector 는 track 을 나눈 데이터 칸이다. 그다음 원하는 sector 가 오기를 기다리고 데이터를 읽는다. 접근 시간은 <span class="term" data-term="seek time" tabindex="0">seek time</span> + <span class="term" data-term="rotational latency" tabindex="0">rotational latency</span> + <span class="term" data-term="transfer time" tabindex="0">transfer time</span> 이다. 평균 회전 대기는 반 바퀴, sector 하나의 전송은 한 바퀴 시간을 그 track 의 sector 수로 나누어 구한다.</p>
 </div>
-<h2 id="왜-필요한가-8-ms-는-어디서-오나">왜 필요한가: 8 ms 는 어디서 오나</h2>
-<p>장치에 읽기 명령을 보내도 데이터가 바로 오지는 않는다.
-HDD 는 head 를 옮기고 원판이 돌기를 기다려야 한다.
-이 움직임 때문에 메모리보다 오래 걸린다.
-접근 시간을 seek · rotation · transfer 로 나누면 직접 계산할 수 있다.</p>
+<h2 id="왜-필요한가-접근-시간은-어디서-오나">왜 필요한가: 접근 시간은 어디서 오나</h2>
+<p>disk 에 읽기 명령을 보내도 데이터가 바로 도착하지는 않는다.
+HDD 는 데이터가 담긴 원판을 회전시키는 장치다.
+읽는 부품인 head 가 먼저 목표 track 으로 가야 한다.
+track 에 도착해도 원하는 sector 가 아직 head 앞에 없을 수 있다.
+그 sector 가 회전해 올 때까지 기다린 뒤에야 데이터를 읽는다.
+예를 들어 seek 가 9 ms 라고 해서 접근 시간이 9 ms 로 끝나지는 않는다.
+회전 대기와 실제 전송 시간도 더해야 한다.
+명령을 보내는 방법만 알아서는 이 세 시간을 구별하기 어렵다.
+무엇이 움직이는지 나누어 보면 각 시간에 어떤 값을 넣을지 알 수 있다.
+이 구분은 sector 하나를 무작위로 읽는 경우와 연속 sector 를 읽는 경우를 비교할 때도 필요하다.</p>
 <h2 id="핵심-그림-sector-하나를-읽는-세-단계">핵심 그림: sector 하나를 읽는 세 단계</h2>
-<p>그림은 head 가 BLUE sector 를 읽은 뒤 RED sector 를 읽으러 가는 과정이다.
-표의 시간은 p.28 의 예제 조건인 7200 RPM · seek 9 ms · track 당 sector 400개일 때의 값이다.</p>
+<p>그림은 파란 BLUE sector 를 막 읽은 뒤 빨간 RED sector 를 읽는 과정이다.
+이번에 구하는 것은 RED 요청의 접근 시간이다. BLUE 를 읽은 시간은 포함하지 않는다.
+먼저 BLUE 와 RED 가 서로 다른 track 에 있다는 점을 본다.
+보라색 head 와 arm 은 읽을 track 을 바꾸는 부품이다. 원판을 가로지르는 방향으로 움직인다.
+회전 화살표는 platter 가 도는 방향을 나타낸다. head 가 track 을 바꾸는 움직임과 구분한다.
+그다음 seek → rotation → transfer 순서로 RED 와 head 의 관계를 본다.</p>
 <table>
 <thead>
 <tr>
 <th>단계</th>
-<th>무엇이 움직이나</th>
-<th>이름</th>
-<th>평균 시간</th>
+<th>그림에서 확인할 움직임</th>
+<th>예제의 시간</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>arm 이 RED 의 track 으로 간다</td>
 <td>seek</td>
+<td>arm 이 RED 가 있는 track 으로 간다</td>
 <td>9 ms</td>
 </tr>
 <tr>
-<td>2</td>
-<td>platter 가 돌아 RED 의 첫 bit 가 head 아래로 온다</td>
 <td>rotational latency</td>
-<td>4.17 ms (반 바퀴)</td>
+<td>RED 의 첫 bit 가 head 아래로 올 때까지 돈다</td>
+<td>평균 약 4.17 ms</td>
 </tr>
 <tr>
-<td>3</td>
-<td>RED 가 head 아래를 지나가며 읽힌다</td>
 <td>transfer</td>
-<td>0.0208 ms (sector 하나)</td>
+<td>RED sector 전체가 head 아래를 지나며 읽힌다</td>
+<td>약 0.0208 ms</td>
 </tr>
 </tbody>
 </table>
-<p>세 번째 단계는 앞의 둘보다 수백 배 짧다. 그래서 &quot;sector 의 첫 bit 가 가장 비싸고, 나머지는 거의 공짜다&quot;.</p>
-<div class="box analogy"><div class="lab">🎭 비유</div><p>회전 초밥집에서 원하는 접시를 고른다고 생각한다.
-접시가 있는 줄로 자리를 옮기는 것이 seek 다.
-접시가 내 앞에 오기를 기다리는 것이 rotational latency 다.
-지나가는 접시를 집는 것이 transfer 다.
-자리를 옮기고 기다리는 시간이 대부분을 차지한다.</p>
-</div>
+<p>예제 조건은 7200 RPM, seek 9 ms, track 당 400 sectors 다.
+RPM 은 1분 동안 도는 횟수다. 이 회전 속도로 한 바퀴에 걸리는 시간을 구한 뒤 ms 단위로 더한다.
+첫 bit 를 읽기 전의 이동과 기다림이 대부분을 차지한다. sector 전체를 읽는 transfer 는 그에 비해 매우 짧다.</p>
 <h2 id="어떻게-동작하나-부품에서-접근-시간까지">어떻게 동작하나: 부품에서 접근 시간까지</h2>
-<p>그림이 아래 단계 번호에 맞춰 바뀐다.</p>
 <div class="step" id="step-1" data-panel-fig="hdd-main" data-panel-scene="1"><div class="num">1</div><div class="st">HDD 의 부품</div><ul>
-<li>그림의 <span class="term" data-term="platter" tabindex="0">platter</span> 는 데이터를 담는 원판이다. <span class="term" data-term="spindle" tabindex="0">spindle</span> 은 원판이 도는 중심축이다.</li>
-<li><span class="term" data-term="read/write head" tabindex="0">read/write head</span> 는 데이터를 읽고 쓰는 부품이다. arm 끝에서 surface 위를 지난다.</li>
-<li>arm 은 head 를 반지름 방향으로 옮긴다. actuator 는 arm 을 움직이는 부품이다.</li>
-<li>controller 의 processor 와 memory 는 읽기 · 쓰기를 처리한다.</li>
+<li><span class="term" data-term="platter" tabindex="0">platter</span> 는 데이터를 담는 원판이다. <span class="term" data-term="spindle" tabindex="0">spindle</span> 은 원판이 도는 중심축이다.</li>
+<li><span class="term" data-term="read/write head" tabindex="0">read/write head</span> 는 데이터를 읽고 쓰는 부품이다. arm 끝에 있으며 surface 위에서 읽을 위치를 맞춘다.</li>
+<li>arm 은 head 를 반지름 방향으로 옮긴다. actuator 는 이 arm 을 움직이는 부품이다.</li>
+<li>원판의 회전과 arm 의 이동은 역할이 다르다. arm 은 읽을 track 을 고르고, 회전은 그 track 의 sector 를 head 로 보낸다.</li>
+<li>controller 의 processor 와 memory 는 읽기 · 쓰기를 처리한다. OS 가 레지스터에 명령을 쓰면 이 장치 내부가 실제 작업을 맡는다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="hdd-main" data-panel-scene="2"><div class="num">2</div><div class="st">surface · track · sector</div><ul>
-<li>그림에서 platter 하나에는 surface 가 2개다. surface 는 원판의 한쪽 면이다.</li>
-<li>surface 위의 동심원이 <span class="term" data-term="track" tabindex="0">track</span> 이다. head 가 어느 줄을 읽을지 고르는 기준이다.</li>
+<li>platter 의 한쪽 면을 surface 라 한다. platter 하나에는 surface 가 2개다.</li>
+<li>surface 위의 동심원이 <span class="term" data-term="track" tabindex="0">track</span> 이다. 반지름이 다르면 다른 track 이다.</li>
 <li>track 을 작게 나눈 칸이 <span class="term" data-term="sector" tabindex="0">sector</span> 다. disk 가 읽고 쓰는 단위다.</li>
+<li>그림은 surface 전체에서 track 하나를 고르고, 그 track 안에서 sector 를 고르는 순서로 읽는다.</li>
+<li>track 과 sector 를 같은 뜻으로 쓰지 않는다. head 를 다른 track 으로 옮기는 일과 같은 track 의 sector 를 기다리는 일은 다르다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="hdd-main" data-panel-scene="3"><div class="num">3</div><div class="st">여러 platter 와 cylinder</div><ul>
-<li>그림의 platter 3개에는 surface 가 6개 있다.</li>
-<li>같은 반지름의 track 을 여러 surface 에서 모은 것이 <span class="term" data-term="cylinder" tabindex="0">cylinder</span> 다.</li>
-<li>head 들은 함께 움직인다. 같은 cylinder 의 track 은 추가 seek 없이 읽을 수 있다.</li>
+<li>platter 가 3개면 surface 는 2 × 3 = 6개다. 그림에는 surface 0 부터 5 까지가 있다.</li>
+<li>여러 surface 에서 같은 반지름의 track 을 모은 것이 <span class="term" data-term="cylinder" tabindex="0">cylinder</span> 다. 원판 하나의 track 한 개를 뜻하지 않는다.</li>
+<li>head 들은 함께 움직인다. 따라서 같은 cylinder 에 있는 track 은 arm 을 다시 옮기지 않고 선택할 수 있다.</li>
+<li>추가 seek 가 없다고 회전 대기까지 0 인 것은 아니다. 선택한 surface 의 원하는 sector 가 올 때까지 기다릴 수 있다.</li>
+<li>부품 수를 세는 문제에서는 platter 수와 surface 수를 먼저 구분한다. cylinder 는 같은 반지름이라는 위치 관계로 판단한다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="hdd-main" data-panel-scene="4"><div class="num">4</div><div class="st">BLUE 를 막 읽었다</div><ul>
-<li>그림은 BLUE sector 1개를 막 읽은 상태다.</li>
-<li>다음 요청은 바깥 track 의 RED sector 다.</li>
-<li>platter 가 반시계 방향으로 돌며 sector 를 head 아래로 보낸다.</li>
+<li>BLUE sector 하나를 막 읽었다. 다음 요청은 바깥 track 의 RED sector 다.</li>
+<li>현재 head 는 BLUE 의 track 에 있다. RED 를 읽으려면 먼저 track 을 바꿔야 한다.</li>
+<li>platter 는 반시계 방향으로 계속 돈다. RED 가 움직이는 것은 원판의 회전이고 head 가 track 을 바꾸는 것은 arm 의 이동이다.</li>
+<li>이 두 움직임을 구분해야 다음 단계의 seek 와 회전 대기를 따로 셀 수 있다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="hdd-main" data-panel-scene="5"><div class="num">5</div><div class="st">seek: arm 이 RED 의 track 으로 간다</div><ul>
-<li>그림에서 arm 이 RED 가 있는 track 으로 움직인다.</li>
-<li>이 이동 시간이 seek time 이다.</li>
-<li>platter 는 계속 돈다. seek 를 마쳐도 RED 가 바로 head 아래에 오지는 않을 수 있다.</li>
+<li>arm 이 RED 가 있는 track 으로 움직인다. 이 시간이 seek time 이다.</li>
+<li>예제에서는 평균 seek 를 9 ms 로 준다. RPM 에서 seek 를 계산하지 않고 문제에서 준 값을 쓴다.</li>
+<li>seek 중에도 platter 는 계속 돈다. track 에 도착했을 때 RED 가 바로 head 아래에 있을 필요는 없다.</li>
+<li>seek 는 읽을 줄을 맞추는 시간이다. 목표 sector 의 첫 bit 를 기다리는 시간은 다음 rotational latency 다.</li>
 </ul>
 </div>
 <div class="step" id="step-6" data-panel-fig="hdd-main" data-panel-scene="6"><div class="num">6</div><div class="st">rotational latency: RED 가 올 때까지 기다린다</div><ul>
-<li>그림에서 head 는 목표 track 에 도착했다. 이제 RED 의 첫 bit 를 기다린다.</li>
-<li>이 시간이 rotational latency 다.</li>
-<li>기다림은 0 에서 거의 한 바퀴 사이다. 평균은 반 바퀴다.</li>
+<li>head 는 목표 track 에 도착했다. 이제 RED 의 첫 bit 가 head 아래로 올 때까지 기다린다.</li>
+<li>이 시간이 rotational latency 다. track 이 맞아도 sector 의 회전 위치가 맞아야 읽기를 시작할 수 있다.</li>
+<li>바로 앞에 오면 거의 기다리지 않는다. 막 지나갔다면 거의 한 바퀴를 기다린다.</li>
+<li>목표 sector 의 회전 위치가 한 바퀴에 고르게 분포한다고 가정하면 평균 기다림은 반 바퀴다. 한 바퀴가 약 8.33 ms 인 예제에서는 평균 회전 대기가 약 4.17 ms 다.</li>
+<li>평균 문제에서는 반 바퀴를 쓴다. 특정 시작 위치와 회전 위치가 주어지면 그 조건을 따라 실제 기다림을 센다.</li>
 </ul>
 </div>
 <div class="step" id="step-7" data-panel-fig="hdd-main" data-panel-scene="7"><div class="num">7</div><div class="st">transfer: RED 를 읽는다</div><ul>
-<li>그림에서 RED 가 head 아래를 지나며 읽힌다.</li>
-<li>sector 의 bit 를 읽는 시간이 transfer time 이다.</li>
-<li>sector 1개의 접근 시간은 seek + rotation + transfer 다.</li>
+<li>RED 의 첫 bit 가 head 에 도착하면 읽기를 시작한다. sector 의 나머지 bit 도 회전하면서 지나간다.</li>
+<li>이 bit 들을 읽는 시간이 transfer time 이다. 첫 bit 를 기다린 시간은 여기에 다시 넣지 않는다.</li>
+<li>track 당 sector 가 400개라면 sector 하나는 한 바퀴의 1/400 에 해당한다. 그래서 한 바퀴 시간을 400 으로 나눈다.</li>
+<li>sector 하나의 접근 시간에는 seek · rotation · transfer 를 각각 한 번씩 더한다.</li>
+<li>같은 track 의 연속 sector 를 이어 읽을 때는 transfer 가 계속된다. 매 sector 마다 새로 seek 하고 반 바퀴를 기다리는 것으로 계산하지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-8" data-panel-fig="hdd-main" data-panel-scene="8"><div class="num">8</div><div class="st">세 부분의 식</div><ul>
-<li>그림의 세 시간은 모두 ms 로 맞춰 더한다.</li>
-<li>seek 는 보통 3 ~ 9 ms 다. 문제에서 준 값을 쓴다.</li>
+<li>세 시간은 같은 단위로 맞춘 뒤 더한다. 예제에서는 모두 ms 를 쓴다.</li>
+<li>RPM 은 분당 회전 수다. 1분이 60000 ms 이므로 한 바퀴 시간은 60000 ÷ RPM ms 다.</li>
 <li>평균 회전 대기는 한 바퀴 시간의 절반이다. sector 하나의 transfer 는 한 바퀴 시간을 track 당 sector 수로 나눈다.</li>
+<li>두 계산이 한 바퀴 시간에서 각각 출발한다. 평균 대기에서 구한 반 바퀴 값을 sector 수로 나누면 transfer 를 절반으로 잘못 구하게 된다.</li>
+<li>seek 는 보통 3 ~ 9 ms 다. 계산에서는 문제에서 준 값을 쓴다.</li>
 <li>⚠️ p.27 의 &quot;Typical Tavg rotation = 7200 RPMs&quot; 는 단위 오류다. 7200 RPM 은 속도이고 평균 회전 대기는 4.17 ms 다.</li>
 </ul>
 </div>
 <div class="step" id="step-9" data-panel-fig="hdd-main" data-panel-scene="9"><div class="num">9</div><div class="st">p.28 의 계산</div><ul>
-<li>그림의 조건은 7200 RPM, seek 9 ms, track 당 400 sectors 다.</li>
-<li>한 바퀴는 약 8.33 ms, 평균 회전 대기는 약 4.17 ms 다.</li>
-<li>sector 1개의 transfer 는 약 0.0208 ms 다. 합은 약 13.19 ms 다.</li>
-<li>슬라이드는 회전 대기를 4 ms, transfer 를 0.02 ms 로 어림한다. 그 값을 더하면 13.02 ms 다.</li>
-<li>아래 손풀이에서 단위 변환부터 차례로 계산한다.</li>
+<li>조건은 7200 RPM, seek 9 ms, track 당 400 sectors 다. 먼저 회전 수를 한 바퀴 시간으로 바꾼다.</li>
+<li>60000 ÷ 7200 은 25/3 이다. 한 바퀴는 25/3 ms 이고 평균 회전 대기는 25/6 ms 다.</li>
+<li>transfer 는 25/3 ms 를 400 으로 나눈 1/48 ms 다. 회전 대기와 transfer 가 서로 다른 분모를 쓰는 이유를 확인한다.</li>
+<li>마지막에 seek 9 ms 를 더하면 약 13.19 ms 다. 분수를 유지하면 중간 반올림으로 답이 흔들리지 않는다.</li>
+<li>슬라이드는 회전 대기를 4 ms, transfer 를 0.02 ms 로 어림한다. 그 값을 더한 답은 13.02 ms 다.</li>
+<li>두 합의 차이는 어림한 시점에서 생긴다. 주어진 어림값을 쓰라는 문제인지, RPM 부터 계산하는 문제인지 읽는다.</li>
 </ul>
 </div>
 <div class="step" id="step-10" data-panel-fig="hdd-main" data-panel-scene="10"><div class="num">10</div><div class="st">disk 는 메모리보다 얼마나 느린가</div><ul>
-<li>그림은 disk 와 메모리의 속도를 비교한다. SRAM 은 8 B 당 4 ns, DRAM 은 8 B 당 60 ns 다.</li>
-<li>슬라이드의 약 40000배 · 2500배는 512 B 를 읽는 시간끼리 비교한 값으로 읽힌다. 이는 위키의 해석이다.</li>
-<li>512 B 는 8 B 의 64배다. 같은 크기를 읽는 시간으로 맞춰 비교해야 한다.</li>
-<li>아래 손풀이에서 메모리 시간과 약 10 ms 의 disk 시간을 비교한다.</li>
+<li>disk 와 메모리를 비교하려면 읽는 데이터 크기부터 같게 맞춘다. disk 의 512 B 와 메모리의 8 B 한 번을 바로 비교하면 안 된다.</li>
+<li>SRAM 은 8 B 당 4 ns, DRAM 은 8 B 당 60 ns 다. SRAM 과 DRAM 은 서로 다른 메모리 종류다.</li>
+<li>512 B 에는 8 B 단위가 64개 있다. 따라서 메모리 시간에도 64 를 곱한다.</li>
+<li>disk 의 약 10 ms 는 10000000 ns 다. 크기를 맞춘 다음 시간 단위도 ns 로 맞추어 나눈다.</li>
+<li>슬라이드의 약 40000배 · 2500배는 512 B 끼리 비교한 값으로 읽힌다. 비교 크기가 명시되지 않아 이 부분은 위키의 해석이다.</li>
 </ul>
 </div>
 <div class="step" id="step-11" data-panel-fig="hdd-main" data-panel-scene="11"><div class="num">11</div><div class="st">logical block 과 sector</div><ul>
-<li>그림에서 OS 는 <span class="term" data-term="logical block" tabindex="0">logical block</span> 번호 0, 1, 2, … 를 쓴다. 같은 크기의 데이터 칸에 붙인 번호다.</li>
-<li><span class="term" data-term="disk controller" tabindex="0">disk controller</span> 는 이 번호를 실제 surface · track · sector 위치로 바꾸는 장치다.</li>
-<li>연속 block 을 이웃 sector 에 두면 순서대로 읽기 쉽다.</li>
-<li><span class="term" data-term="bad sector" tabindex="0">bad sector</span> 는 쓰기 어려워진 sector 다. 그곳의 block 을 성한 sector 로 옮기면 이웃 관계가 깨져 느려질 수 있다.</li>
+<li>OS 는 <span class="term" data-term="logical block" tabindex="0">logical block</span> 번호 0, 1, 2, … 로 요청한다. logical block 은 같은 크기로 나눈 데이터 칸이다.</li>
+<li><span class="term" data-term="disk controller" tabindex="0">disk controller</span> 는 이 번호를 실제 surface · track · sector 위치로 바꾸는 장치다. OS 가 요청마다 head 의 위치를 직접 지정하지 않아도 된다.</li>
+<li>연속 block 을 이웃 sector 에 두면 이어서 읽기 쉽다. 예를 들어 block 0 다음에 1 을 읽을 때 먼 곳으로 이동할 필요를 줄인다.</li>
+<li><span class="term" data-term="bad sector" tabindex="0">bad sector</span> 는 쓰기 어려워진 sector 다. remap 은 그곳에 둘 block 을 성한 sector 로 옮겨 배정하는 일이다.</li>
+<li>block 번호는 그대로여도 실제 sector 가 멀어질 수 있다. 그래서 연속 block 이 항상 물리적으로 이웃한다고 가정하면 안 된다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-접근-시간-계산">손으로 해 보기: 접근 시간 계산</h2>
 <h3 id="풀이-예제-7200-rpm-의-접근-시간">풀이 예제: 7200 RPM 의 접근 시간</h3>
-<p>RPM 은 1분 동안 도는 횟수다. 1분을 60000 ms 로 바꾼 뒤 나눈다.</p>
+<p>RPM 은 1분 동안 도는 횟수다. 1분을 60000 ms 로 바꾼 뒤 7200 으로 나눈다.
+60000/7200 은 분자와 분모를 먼저 100 으로, 그다음 24 로 나누면 계산하기 쉽다.</p>
 <pre><code class="language-text">1분의 시간 = 60 × 1000 ms = 60000 ms
-한 바퀴 시간 = 60000 ms ÷ 7200 = 25/3 ms
+한 바퀴 시간의 분자에서 100 약분 = 60000 ÷ 100 = 600
+한 바퀴 시간의 분모에서 100 약분 = 7200 ÷ 100 = 72
+한 바퀴 시간의 분자에서 24 약분 = 600 ÷ 24 = 25
+한 바퀴 시간의 분모에서 24 약분 = 72 ÷ 24 = 3
+한 바퀴 시간 = 25/3 ms
 평균 회전 대기 = 25/3 ms ÷ 2 = 25/6 ms
 평균 회전 대기 근삿값 ≈ 4.17 ms
 sector 1개 transfer = 25/3 ms ÷ 400 = 25/1200 ms
-transfer 분수 약분 = 25/1200 ms = 1/48 ms
+transfer 분수의 분자 약분 = 25 ÷ 25 = 1
+transfer 분수의 분모 약분 = 1200 ÷ 25 = 48
+transfer 분수 약분 = 1/48 ms
 transfer 근삿값 ≈ 0.0208 ms
 seek 와 회전 대기 합 = 9 ms + 25/6 ms = 79/6 ms
 분모에 곱할 수 = 48 ÷ 6 = 8
@@ -156,12 +180,12 @@ seek 와 회전 대기 합 = 9 ms + 25/6 ms = 79/6 ms
 <p>계산기 없이 풀 때는 분수로 두고 마지막에 어림한다.
 흔한 실수는 transfer 를 반 바퀴 시간에서 구하는 것이다. transfer 는 한 바퀴에서 출발한다.</p>
 <h3 id="비교-예제-메모리와-같은-512-b-를-읽기">비교 예제: 메모리와 같은 512 B 를 읽기</h3>
-<p>슬라이드의 속도 배수를 읽는 위키의 해석이다. disk 시간은 약 10 ms 로 놓는다.</p>
+<p>같은 512 B 를 읽는 메모리 시간과 비교한다. disk 시간은 약 10 ms 로 놓는다.</p>
 <pre><code class="language-text">8 B 단위 개수 = 512 B ÷ 8 B = 64개
 SRAM 시간 = 64 × 4 ns = 256 ns
 DRAM 시간 = 64 × 60 ns = 3840 ns
-disk 시간 변환 = 10 × 1000 µs = 10000 µs
-disk 시간 변환 = 10000 × 1000 ns = 10000000 ns
+disk 시간의 µs 변환 = 10 × 1000 µs = 10000 µs
+disk 시간의 ns 변환 = 10000 × 1000 ns = 10000000 ns
 SRAM 대비 배수 = 10000000 ÷ 256 ≈ 39000배
 DRAM 대비 배수 = 10000000 ÷ 3840 ≈ 2600배
 </code></pre>
@@ -184,7 +208,7 @@ DRAM 대비 배수 = 10000000 ÷ 3840 ≈ 2600배
 <li>슬라이드처럼 회전 대기를 4 ms, transfer 를 0.02 ms 로 어림하면 답이 13.02 ms 가 된다. 문제가 이런 어림을 요구하지 않으면 분수로 계산한 뒤 마지막에 반올림한다(약 13.19 ms).</li>
 </ul>
 </div>
-<h3 id="예측하며-따라-하기-계산과-ostep-의-disk">예측하며 따라 하기: 계산과 OSTEP 의 disk</h3>
+<h3 id="예측하며-따라-하기-다른-회전-속도로-계산하기">예측하며 따라 하기: 다른 회전 속도로 계산하기</h3>
 <p>OSTEP 37.4절(한국어판 40.4절)의 Cheetah 15K.5 는 15000 RPM, 평균 seek 4 ms 다.
 무작위 읽기는 서로 떨어진 곳을 읽는 경우다. 같은 track 의 연속 sector 를 읽는 순차 읽기와 구분한다.</p>
 <pre><code class="language-text">한 바퀴 시간 = 60000 ms ÷ 15000 = 4 ms
@@ -193,6 +217,13 @@ DRAM 대비 배수 = 10000000 ÷ 3840 ≈ 2600배
 seek 와 회전 대기 합 = 4 ms + 2 ms = 6 ms
 무작위 4 KB 접근 시간 = 6 ms + 0.03 ms = 6.03 ms
 </code></pre>
+<p>4 KB 의 전송 시간은 명세 표의 125 MB/s 로 구한 어림값이다.</p>
+<pre><code class="language-text">4 KB 를 MB 로 바꾸기 = 4 ÷ 1024 MB = 1/256 MB
+4 KB 전송 시간 = 1/256 MB ÷ (125 MB/s) = 1/32000 s
+4 KB 전송 시간의 ms 변환 = 1000/32000 ms = 1/32 ms
+4 KB 전송 시간의 소수값 = 0.03125 ms
+</code></pre>
+<p>이를 소수 둘째 자리까지 어림해 0.03 ms 로 썼다.</p>
 <p>⚠️ 한국어판의 순차 읽기 계산 문단은 Cheetah 와 Barracuda 이름을 서로 바꿔 적었다.
 명세 표에서 전송 속도는 각각 125 MB/s, 105 MB/s 다. 100 MB 의 순수 전송 시간을 계산하면 다음과 같다.</p>
 <pre><code class="language-text">Cheetah 전송 시간 = 100 MB ÷ (125 MB/s) = 4/5 s
@@ -202,13 +233,11 @@ Barracuda 시간 변환 = 20/21 × 1000 ms = 20000/21 ms
 Barracuda 전송 시간의 근삿값 ≈ 950 ms
 </code></pre>
 <div class="predict" data-calc="1" id="predict-hdd-x" data-predict="hdd-x" data-panel-fig="hdd-x" data-panel-scene="q1"><div class="intro"><ul>
-<li>계산을 한 단계씩 예측하고, OSTEP 의 빠른 disk 로 한 번 더 해 본다. 숫자만 적는다.</li>
-<li>그림이 지금 단계를 보여 준다.</li>
+<li>7200 RPM 의 접근 시간을 구한 뒤 15000 RPM 의 조건으로 다시 계산한다.</li>
 </ul>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 11쪽의 요점 펼치기</summary><div class="fold-in">
 <div class="panel-anchor" data-panel-fig="hdd-core" data-panel-scene="0"></div>
-<p>필요하면 &quot;슬라이드 보기&quot;를 눌러 그림을 확인한다.</p>
 <section class="slide" id="p20"><div class="sh"><span class="pg">p.20</span>HDD</div><ul>
 <li>HDD 단원의 표지다.</li>
 </ul>
@@ -259,40 +288,17 @@ Barracuda 전송 시간의 근삿값 ≈ 950 ms
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-30.webp" alt="18강 p.30"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li><strong>평균 회전 대기는 반 바퀴다.</strong> 7200 RPM 이면 8.33 ms 가 아니라 4.17 ms 다.</li>
-<li><strong>transfer 는 한 바퀴 ÷ sector 수다.</strong> 반 바퀴 ÷ sector 수가 아니다.</li>
-<li><strong>seek 는 cylinder 로 간다.</strong> 정의 문장에 &quot;cylinder containing target sector&quot; 가 있다. sector 를 기다리는 것은 rotational latency 다.</li>
-<li><strong>rotational latency 는 첫 bit 까지다.</strong> sector 전체를 읽는 시간은 transfer 다.</li>
-<li><strong>4 ms · 13.02 ms 는 슬라이드의 어림값이다.</strong> 분수로 계산한 뒤 반올림하면 약 4.17 ms · 13.19 ms 다.</li>
-<li><strong>cylinder 는 같은 반지름의 track 모음이다.</strong> 한 surface 의 track 하나가 아니다.</li>
-<li><strong>bad sector 의 remap 은 성능을 떨어뜨릴 수 있다.</strong> 연속 block 이 이웃 sector 가 아니게 되기 때문이다.</li>
+<li><strong>평균 회전 대기는 반 바퀴다.</strong> 한 바퀴를 기다리는 경우만 떠올리면 두 배로 계산한다. 기다림이 거의 0 부터 한 바퀴 사이에 있으므로 평균을 구분한다.</li>
+<li><strong>transfer 는 한 바퀴 ÷ sector 수다.</strong> 회전 대기 값에서 시작하면 안 된다. 한 바퀴 동안 track 전체가 지나간다는 점에서 식을 세운다.</li>
+<li><strong>seek 와 rotational latency 는 다른 움직임이다.</strong> arm 이 목표 cylinder 로 가는 것은 seek 다. 그곳에서 첫 bit 를 기다리는 것은 rotational latency 다.</li>
+<li><strong>첫 bit 뒤에도 transfer 가 남는다.</strong> 첫 bit 를 만났다고 sector 전체를 다 읽은 것은 아니다. 그 뒤 bit 들이 지나가며 읽히는 시간을 더한다.</li>
+<li><strong>어림값과 계산값을 섞지 않는다.</strong> 슬라이드의 4 ms · 13.02 ms 와 분수 계산의 약 4.17 ms · 13.19 ms 는 어림 시점이 다르다. 문제의 조건에 맞춰 한 방식을 따른다.</li>
+<li><strong>연속 sector 의 접근 시간 전체를 개수만큼 곱하지 않는다.</strong> 같은 track 에서 이어 읽으면 seek 와 회전 대기는 한 번이다. transfer 만 sector 수만큼 늘린다.</li>
+<li><strong>cylinder 는 여러 surface 의 track 모음이다.</strong> 같은 반지름인지 확인한다. surface 하나에 있는 동심원 전체와도 구분한다.</li>
+<li><strong>bad sector 를 옮기면 이웃 관계가 깨질 수 있다.</strong> logical block 번호가 연속이라는 이유만으로 실제 이동도 없다고 판단하지 않는다.</li>
 </ul>
 </div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><table>
-<thead>
-<tr>
-<th>유형</th>
-<th>나올 만한 문제</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>TRACE</td>
-<td>RPM · seek · sector 수를 바꿔 주고 회전 대기, transfer, 접근 시간을 구하게 한다</td>
-</tr>
-<tr>
-<td>VOCAB</td>
-<td>정의 문장을 주고 seek time · rotational latency · transfer time 을 쓰게 한다</td>
-</tr>
-<tr>
-<td>MC</td>
-<td>접근 시간의 대부분이 무엇인지, cylinder 와 logical block 의 뜻을 고르게 한다</td>
-</tr>
-</tbody>
-</table>
-</div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> A disk spins at <strong>6,000 RPM</strong>, has an average seek time of <strong>6 ms</strong>, and has <strong>200 sectors per track</strong> on average.</p>
 <ul>
 <li>(a) What is the average rotational latency (ms)?</li>
@@ -323,12 +329,12 @@ Barracuda 전송 시간의 근삿값 ≈ 950 ms
 <details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) rotational latency (b) cylinder (c) disk controller</p>
 <ul>
 <li>(a) 첫 bit 를 기다리는 시간이 rotational latency 다. head 를 옮기는 시간은 seek time 이다.</li>
-<li>(b) &quot;Aligned tracks form a cylinder&quot;.</li>
+<li>(b) 여러 surface 에서 같은 반지름에 놓인 track 을 모으면 cylinder 다.</li>
 <li>(c) disk controller 가 실제 위치로 바꾼다. OS 는 logical block 번호만 쓴다.</li>
 </ul>
 </details>
 <h2 id="그런데-남는-문제-요청이-여러-개면-어떤-순서로-처리하나">그런데 남는 문제: 요청이 여러 개면 어떤 순서로 처리하나</h2>
-<p>접근 시간의 대부분은 seek 와 회전 대기다. 요청이 여러 개 쌓여 있다면 처리 순서를 바꿔 arm 의 이동을 줄일 수 있을까?</p>
+<p>sector 하나의 접근 시간은 계산할 수 있지만 요청이 여러 개면 처리 순서에 따라 head 이동이 달라진다. 같은 요청도 먼 곳을 오가며 처리하면 seek 가 늘어난다. 다음에는 대기 중인 요청의 순서를 정해 이동을 줄이는 disk scheduling 을 살펴본다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=18-5" data-tag="18-5">이 주제 문제 풀기<span>11문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="18-5"> 이 페이지를 다 읽었다</label>

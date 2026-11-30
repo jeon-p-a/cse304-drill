@@ -13,17 +13,32 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details open><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class="active"><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a><div class="outline"><a href="#왜-필요한가-빠른-쓰기가-남긴-영속화-문제">왜 필요한가</a><a href="#핵심-그림-file-하나를-늘려도-갱신-대상은-셋이다">핵심 그림</a><a href="#어떻게-동작하나-기존-file-에-한-block-을-붙인다">어떻게 동작하나</a><a href="#손으로-해-보기-바뀌는-block-만-추린다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-일부만-썼다는-말로는-결과를-모른다">그런데 남는 문제</a></div></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">22강 FSCK and Journaling</span><a class="dot done" href="../22-crash-consistency/overview.html" title="22강 개요">22-0</a><span class="dot here" title="crash consistency 문제">22-1</span><a class="dot done" href="../22-crash-consistency/22-2-crash-cases.html" title="crash 시나리오 여섯 가지">22-2</a><a class="dot done" href="../22-crash-consistency/22-3-fsck.html" title="fsck">22-3</a><a class="dot done" href="../22-crash-consistency/22-4-journaling.html" title="journaling 과 WAL">22-4</a><a class="dot done" href="../22-crash-consistency/22-5-data-journal.html" title="data journaling">22-5</a><a class="dot done" href="../22-crash-consistency/22-6-recovery.html" title="journal commit 과 recovery">22-6</a><a class="dot done" href="../22-crash-consistency/22-7-circular-log.html" title="log 를 유한하게">22-7</a><a class="dot done" href="../22-crash-consistency/22-8-journal-modes.html" title="ext3/4 journaling mode">22-8</a><a class="dot done" href="../22-crash-consistency/problems.html" title="22강 문제">22-Q</a><a class="dot done" href="../22-crash-consistency/answers.html" title="22강 해설">22-A</a></div><div class="meta"><span>22강 p.2~7</span><span>OSTEP 42.1절 (한국어판 45.1절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-6-rename-stat.html">19-6 fsync 와 영속화</a> · <a href="../20-fs-implementation/20-6-write-path.html">20-6 쓰기 경로</a> · <a href="../21-ffs/21-7-prealloc-delayed.html">21-7 지연 할당과 신뢰성</a></div></div>
+<div class="band"><div class="where"><span class="g">22강 FSCK and Journaling</span><a class="dot done" href="../22-crash-consistency/overview.html" title="22강 개요">22-0</a><span class="dot here" title="crash consistency 문제">22-1</span><a class="dot done" href="../22-crash-consistency/22-2-crash-cases.html" title="crash 시나리오 여섯 가지">22-2</a><a class="dot done" href="../22-crash-consistency/22-3-fsck.html" title="fsck">22-3</a><a class="dot done" href="../22-crash-consistency/22-4-journaling.html" title="journaling 과 WAL">22-4</a><a class="dot done" href="../22-crash-consistency/22-5-data-journal.html" title="data journaling">22-5</a><a class="dot done" href="../22-crash-consistency/22-6-recovery.html" title="journal commit 과 recovery">22-6</a><a class="dot done" href="../22-crash-consistency/22-7-circular-log.html" title="log 를 유한하게">22-7</a><a class="dot done" href="../22-crash-consistency/22-8-journal-modes.html" title="ext3/4 journaling mode">22-8</a><a class="dot done" href="../22-crash-consistency/problems.html" title="22강 문제">22-Q</a><a class="dot done" href="../22-crash-consistency/answers.html" title="22강 해설">22-A</a></div><div class="meta"><span>22강 p.2~7</span><span>OSTEP 42.1절 (한국어판 45.1절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-6-rename-stat.html">19-6 fsync 와 영속화</a> · <a href="../20-fs-implementation/20-6-write-path.html">20-6 쓰기 경로</a> · <a href="../21-ffs/21-7-prealloc-delayed.html">21-7 지연 할당과 신뢰성</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">22강 1 「crash 와 여섯 경우」 <span class="n">6문항</span></span></div></div>
 <h1>crash consistency 문제: append 한 번과 세 블록의 갱신</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p>file 에 1 block 을 붙여도 inode · data bitmap · 새 data 를 따로 써야 한다. <span class="term" data-term="crash consistency" tabindex="0">crash consistency</span> 는 그 쓰기 도중 crash 가 나도 disk 구조의 일관성을 지키는 문제다.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>file 에 1 block 을 붙여도 inode · data bitmap · 새 data 를 따로 써야 한다. <span class="term" data-term="crash consistency" tabindex="0">crash consistency</span> 는 그 쓰기 도중 crash 가 나도 disk 구조의 일관성을 지키는 문제다. file 이 가리키는 block 과 사용 중인 block 의 표시를 함께 맞춰야 한다.</p>
 </div>
 <h2 id="왜-필요한가-빠른-쓰기가-남긴-영속화-문제">왜 필요한가: 빠른 쓰기가 남긴 영속화 문제</h2>
-<p>앞에서는 쓰기를 메모리에 모아 성능을 높였다.
-메모리에만 남은 변경은 전원이 꺼지면 사라진다.
-disk 에 일부만 썼다면 inode 와 bitmap 의 정보가 어긋날 수 있다.
-file 에 1 block 을 붙이는 예로, 함께 바뀌어야 할 곳을 찾는다.</p>
+<p>기존 file 은 block 4 하나를 쓰고 있다.
+여기에 4 KB 를 붙여 block 5 도 쓰려 한다.
+append 는 file 끝에 새 내용을 덧붙이는 연산이다.
+inode 와 bitmap 처럼 file system 이 내용을 관리하는 데 쓰는 정보를 metadata 라고 한다.
+inode 는 file 의 크기와 data block 위치를 담는 구조다.
+data bitmap 은 각 data block 이 사용 중인지 bit 로 표시하는 구조다.
+inode 에 5 를 넣었다면 bitmap 도 5 를 사용 중으로 표시해야 한다.
+block 5 에는 사용자가 덧붙인 내용도 있어야 한다.
+메모리에서 셋을 바꾸어도 disk 에는 서로 다른 쓰기로 남긴다.
+전원이 그 사이에 꺼지면 일부만 새 값이 될 수 있다.
+빠르게 쓰려고 변경을 메모리에 모으는 것만으로는 이 문제를 풀지 못한다.
+먼저 함께 바뀌어야 할 세 block 을 찾고, 어느 정보끼리 맞아야 하는지 정한다.</p>
 <h2 id="핵심-그림-file-하나를-늘려도-갱신-대상은-셋이다">핵심 그림: file 하나를 늘려도 갱신 대상은 셋이다</h2>
-<p>그림은 append 가 끝났을 때의 <strong>목표 disk 상태</strong>다. <code>I</code> 는 inode, <code>B</code> 는 data bitmap, <code>D</code> 는 사용자 data 를 뜻한다.</p>
+<p>그림은 append 가 끝났을 때의 <strong>목표 disk 상태</strong>다.
+갈색 칸은 disk 에 남겨야 할 내용을 나타낸다.
+<code>I[v2]</code> 에서 size 와 direct pointer 를 먼저 읽는다.
+direct pointer 는 data block 번호를 직접 담는 inode 의 항목이다.
+이 예에서는 <code>[4, 5, null, null]</code> 이므로 block 4 와 5 를 file 에 연결한다.
+<code>null</code> 은 그 pointer 로 연결한 block 이 없다는 뜻이다.
+다음으로 <code>B[v2]</code> 에서 두 block 의 사용 중 표시를 확인한다.
+마지막으로 <code>Db</code> 에서 block 5 에 남겨야 할 새 사용자 내용을 확인한다.</p>
 <table>
 <thead>
 <tr>
@@ -36,7 +51,7 @@ file 에 1 block 을 붙이는 예로, 함께 바뀌어야 할 곳을 찾는다.
 <tr>
 <td>inode 가 든 block <code>I[v2]</code></td>
 <td>size 증가, 두 번째 direct pointer 설정</td>
-<td>owner · permissions</td>
+<td>owner (소유자) · permissions (접근 권한)</td>
 </tr>
 <tr>
 <td>data bitmap block <code>B[v2]</code></td>
@@ -50,43 +65,49 @@ file 에 1 block 을 붙이는 예로, 함께 바뀌어야 할 곳을 찾는다.
 </tr>
 </tbody>
 </table>
-<ul>
-<li>inode 2 는 이미 할당되어 있다. <strong>inode bitmap 은 바꾸지 않는다.</strong></li>
-<li><code>v1</code>, <code>v2</code> 는 설명을 위한 전후 상태 이름이다. 실제 inode 에 버전 필드가 있다는 뜻은 아니다.</li>
-</ul>
+<p>inode 2 는 이미 할당되어 있다. <strong>inode bitmap 은 바꾸지 않는다.</strong>
+inode bitmap 은 data block 대신 inode 의 사용 여부를 표시한다.
+<code>v1</code>, <code>v2</code> 는 설명을 위한 전후 상태 이름이다.
+실제 inode 에 버전 필드가 있다는 뜻은 아니다.
+단계 그림에서는 보라색 칸이 메모리에서 바뀌어 아직 disk 에 쓰지 않은 내용을 나타낸다.
+노란색은 새로 반영한 곳을, 붉은색은 부분 반영으로 문제가 생긴 곳을 짚는다.</p>
 <h2 id="어떻게-동작하나-기존-file-에-한-block-을-붙인다">어떻게 동작하나: 기존 file 에 한 block 을 붙인다</h2>
 <p><strong>단위</strong> block 은 4 KB (= 4096 B) 로 가정한다. 1 KB = 1024 B 다.
 size 는 block 수다. block 4 · 5 는 data region 안의 번호다.</p>
-<p>dirty block 은 메모리에서 바뀌었지만 아직 disk 에 반영하지 않은 block 이다.</p>
+<p>cache 는 disk 의 block 내용을 메모리에 보관해 두는 공간이다.
+dirty block 은 메모리에서 바뀌었지만 아직 disk 에 반영하지 않은 block 이다.</p>
 <p><strong>초기 상태 · 세는 대상</strong>: cache 에 이 연산의 dirty 변경은 없다. 필요한 읽기는 끝났다고 보고 읽기 I/O 는 세지 않는다. 갱신된 block 하나를 disk 에 완전히 기록하는 것을 block 쓰기 1회로 센다. timestamp 등 예제 밖 변경은 제외한다.</p>
 <div class="step" id="step-1" data-panel-fig="cc3-main" data-panel-scene="1"><div class="num">1</div><div class="st">disk 에는 I[v1] 과 Da 가 있다</div><ul>
-<li>그림의 inode 2 는 block 4 를 가리킨다. file 은 1 block 이다.</li>
-<li>나머지 direct pointer 3개는 <code>null</code> 이다. owner 와 permissions 는 그대로 둔다.</li>
-<li>bitmap 도 block 4 만 사용 중으로 표시한다. block 4 의 내용은 <code>Da</code> 다.</li>
-<li><code>open()</code> → <code>lseek()</code> → <code>write()</code> → <code>close()</code> 로 끝에 1 block 을 붙이려 한다.</li>
+<li>그림의 inode 2 는 block 4 를 가리킨다. file 은 1 block 이므로 크기는 4 KB 다.</li>
+<li>나머지 direct pointer 3개는 <code>null</code> 이다. 두 번째 pointer 에 새 block 을 연결할 자리가 있다.</li>
+<li>bitmap 도 block 4 만 사용 중으로 표시한다. 아직 쓰지 않는 block 5 는 free, 즉 새로 할당할 수 있는 빈 block 이다.</li>
+<li>block 4 의 내용은 <code>Da</code> 다. append 는 기존 내용을 유지하고 그 뒤에 새 내용을 붙인다.</li>
+<li><code>open()</code> → <code>lseek()</code> → <code>write()</code> → <code>close()</code> 로 끝에 1 block 을 붙이려 한다. 이 호출 수를 block 쓰기 수로 세지는 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="cc3-main" data-panel-scene="2"><div class="num">2</div><div class="st">메모리에서 I[v2], B[v2], Db 를 준비한다</div><ul>
-<li>그림에서 새로 쓸 곳은 block 5 다. inode number 는 여전히 2 다.</li>
-<li>size 는 1 block 에 1 block 을 더해 2 blocks 가 된다.</li>
-<li>두 번째 direct pointer 에 5 를 넣는다.</li>
-<li>data bitmap 의 bit 5 를 1 로 바꾼다.</li>
+<li>그림에서 새로 쓸 곳은 block 5 다. 기존 file 을 늘리므로 inode number 는 여전히 2 다.</li>
+<li>size 는 1 block 에 1 block 을 더해 2 blocks 가 된다. block 크기는 그대로이고 file 의 block 수가 늘어난다.</li>
+<li>두 번째 direct pointer 에 5 를 넣는다. 새 내용을 file 에서 찾으려면 그 위치를 inode 에 남겨야 한다.</li>
+<li>data bitmap 의 bit 5 를 1 로 바꾼다. 다른 file 에 같은 block 을 다시 주지 않으려는 표시다.</li>
 <li>block 5 에 쓸 새 내용 <code>Db</code> 는 4 KB 다. 이 변경들을 먼저 메모리에서 준비한다.</li>
+<li>보라색 칸은 아직 메모리에 있는 dirty block 이다. 이 순간 전원이 꺼지면 준비한 변경을 잃는다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="cc3-main" data-panel-scene="3"><div class="num">3</div><div class="st">세 block 을 각각 disk 에 써야 한다</div><ul>
-<li>그림의 세 갱신 대상은 서로 다른 block 이다.</li>
-<li><code>I[v2]</code> 쓰기는 새 size 와 pointer 를 남긴다.</li>
-<li><code>B[v2]</code> 쓰기는 block 5 의 사용 중 표시를 남긴다.</li>
-<li><code>Db</code> 쓰기는 새 사용자 내용을 남긴다. 필요한 block 쓰기는 3회다.</li>
+<li>그림의 세 갱신 대상은 서로 다른 block 이다. 한 file 의 변경이어도 저장 위치 셋을 각각 써야 한다.</li>
+<li><code>I[v2]</code> 쓰기는 새 size 와 pointer 를 남긴다. 이것만 남아도 file 은 block 5 를 가리키게 된다.</li>
+<li><code>B[v2]</code> 쓰기는 block 5 의 사용 중 표시를 남긴다. bitmap 만 바꾸어서는 file 에 새 block 이 연결되지 않는다.</li>
+<li><code>Db</code> 쓰기는 새 사용자 내용을 남긴다. metadata 두 block 과 합쳐 필요한 block 쓰기는 3회다.</li>
 <li>dirty block 은 cache 에 머물 수 있다. 이 목록만으로 완료 순서를 알 수는 없다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="cc3-main" data-panel-scene="4"><div class="num">4</div><div class="st">일부만 도달한 뒤 crash 나면 약속이 깨진다</div><ul>
-<li>그림처럼 inode 만 새 값이면 pointer 는 5 를 가리킨다.</li>
-<li>bitmap 은 아직 5 를 free 라고 표시한다. 두 정보가 어긋난다.</li>
-<li>Db 도 안 썼다면 block 5 에서는 그 주소의 옛 내용을 읽는다.</li>
-<li>crash 는 메모리의 변경을 없앤다. 이후 판단에는 disk 에 남은 상태만 쓴다.</li>
+<li>그림처럼 inode 만 새 값이면 size 는 2 blocks 이고 두 번째 pointer 는 5 다. disk 의 나머지 두 곳은 아직 옛 상태다.</li>
+<li>bitmap 은 아직 5 를 free 라고 표시한다. inode 가 쓰는 곳을 bitmap 은 빈 곳이라고 하므로 두 정보가 어긋난다.</li>
+<li>Db 도 안 썼다면 block 5 에서는 그 주소의 옛 내용을 읽는다. 새 사용자 내용은 pointer 만으로 만들 수 없다.</li>
+<li>crash 는 메모리의 변경을 없앤다. 메모리에 준비했던 B[v2] 와 Db 를 복구 근거로 쓸 수 없다.</li>
+<li>이후 판단에는 disk 에 남은 상태만 쓴다. 원했던 최종 상태와 실제로 남은 상태를 나누어 적는다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-바뀌는-block-만-추린다">손으로 해 보기: 바뀌는 block 만 추린다</h2>
@@ -175,7 +196,7 @@ metadata 쓰기 수 = inode 1회 + bitmap 1회 = 2회
 <section class="slide" id="p6"><div class="sh"><span class="pg">p.6</span>append 뒤의 세 변화</div><ul>
 <li>새 size 는 2 blocks, 두 번째 pointer 는 5 다. data bitmap 과 Db 도 바뀐다.</li>
 <li>inode bitmap 과 기존 Da 는 그대로다.</li>
-<li>⚠️ p.6 배치 그림의 <code>I[v1]</code> 은 <strong>I[v2]</strong> 로 읽는다. 같은 쪽의 새 size · pointer 와 OSTEP 의 갱신 후 설명이 근거다.</li>
+<li>⚠️ 배치 그림의 <code>I[v1]</code> 은 <strong>I[v2]</strong> 로 읽는다. 새 size · pointer 와 교재의 갱신 후 설명이 근거다.</li>
 </ul>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L22-06.webp" alt="22강 p.6"></details></section>
 <section class="slide" id="p7"><div class="sh"><span class="pg">p.7</span>별개인 세 쓰기와 cache</div><ul>
@@ -185,9 +206,10 @@ metadata 쓰기 수 = inode 1회 + bitmap 1회 = 2회
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L22-07.webp" alt="22강 p.7"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li>inode bitmap 은 그대로다. data bitmap 의 새 block bit 만 바꾼다.</li>
-<li>size 의 2 는 2 bytes 가 아니라 2 blocks 다.</li>
-<li>세 쓰기 목록은 실행 순서가 아니다. <code>close()</code> 반환도 영속 완료의 보장은 아니다.</li>
+<li>inode bitmap 과 data bitmap 은 표시하는 대상이 다르다. 기존 inode 2 를 계속 쓰므로 inode bitmap 은 그대로 두고 data bitmap 의 bit 5 만 바꾼다.</li>
+<li>size 의 2 를 byte 수로 읽기 쉽다. 이 예의 size 는 block 수이므로 크기를 물으면 2개에 block 당 4 KB 를 곱한다.</li>
+<li>I · B · D 를 나열한 순서는 완료 순서가 아니다. 지문이 어떤 쓰기의 완료를 보장했는지 따로 확인한다.</li>
+<li><code>write()</code> 나 <code>close()</code> 가 반환했어도 dirty block 이 cache 에 남을 수 있다. 반환만 보고 세 block 이 모두 영속 완료됐다고 판정하지 않는다.</li>
 </ul>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
@@ -238,7 +260,9 @@ metadata 쓰기 = inode 1회 + bitmap 1회 = 2회
 <p>영속 구조를 갱신하는 도중 crash 가 나서 일부 쓰기만 남는 문제다. 흔한 실수는 단순한 data 손실만 떠올리고 inode 와 bitmap 의 불일치를 놓치는 것이다.</p>
 </details>
 <h2 id="그런데-남는-문제-일부만-썼다는-말로는-결과를-모른다">그런데 남는 문제: 일부만 썼다는 말로는 결과를 모른다</h2>
-<p>세 쓰기 중 일부만 남으면 결과가 달라진다. 다음에는 무엇이 남았는지 보고 불일치 · garbage · space leak 을 구별한다.</p>
+<p>세 block 을 모두 써야 한다는 사실만으로는 crash 뒤 상태를 판정할 수 없다.
+inode 만 남은 경우와 data 만 남은 경우의 결과는 다르다.
+다음에는 살아남은 쓰기의 조합마다 metadata 불일치 · garbage · space leak 을 구별한다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=22-1" data-tag="22-1">이 주제 문제 풀기<span>6문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="22-1"> 이 페이지를 다 읽었다</label>

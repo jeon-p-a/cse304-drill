@@ -147,7 +147,9 @@
 </details>
 <h2 id="p3-ordering">P3. Ordering</h2>
 <details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) E → C → A → D → B (b) B → E → D → A → C</p>
-<p>(a) 는 앞 단계의 결과가 다음 단계의 입력이 되는 순서다. 지문의 T · I · B 는 모두 바이트 단위다. 아래 맨 앞의 B 는 순서 선택지 문자다.</p>
+<p>(a) 는 앞 단계의 결과가 다음 단계의 입력이 되는 순서다.
+지문의 T · I · B 는 모두 바이트 단위다.
+아래에서 등호 앞의 B 는 순서 선택지 문자이고, <code>B 로 나눔</code>의 B 는 block 크기다.</p>
 <pre><code class="language-text">E = 번호 범위 확인; 유효한 n 을 얻음
 C = n × I 계산; table 내 offset 을 얻음
 A = T 를 더함; 파티션 기준 주소를 얻음
@@ -302,7 +304,11 @@ report inode 뒤 = 9회 + 1회 = 10 reads
 <pre><code class="language-text">첫 논리 block 번호 = 49152 B ÷ 4096 B = 12
 첫 single entry = 12 − 12 = 0
 첫 read 뒤 offset = 49152 B + 4096 B = 53248 B
+둘째 논리 block 번호 = 53248 B ÷ 4096 B/block = 13
+둘째 single entry = 13 − 12 = 1
 둘째 read 뒤 offset = 53248 B + 4096 B = 57344 B
+셋째 논리 block 번호 = 57344 B ÷ 4096 B/block = 14
+셋째 single entry = 14 − 12 = 2
 셋째 read 뒤 offset = 57344 B + 4096 B = 61440 B
 inode 와 index 읽기 = 1회 + 1회 = 2 reads
 각 read 의 읽기 = 2회 + data 1회 = 3 reads

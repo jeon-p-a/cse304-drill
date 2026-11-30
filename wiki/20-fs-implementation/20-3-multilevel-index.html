@@ -13,17 +13,30 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details open><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class="active"><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림-data-까지-몇-층을-거치나">핵심 그림</a><a href="#어떻게-동작하나-용량을-늘리고-offset-의-경로를-정한다">어떻게 동작하나</a><a href="#손으로-해-보기-먼저-direct-single-구간을-뺀다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">20강 File System Implementation</span><a class="dot done" href="../20-fs-implementation/overview.html" title="20강 개요">20-0</a><a class="dot done" href="../20-fs-implementation/20-1-layout.html" title="파일 시스템의 전체 배치">20-1</a><a class="dot done" href="../20-fs-implementation/20-2-inode-address.html" title="inode 와 주소 계산">20-2</a><span class="dot here" title="multi-level index">20-3</span><a class="dot done" href="../20-fs-implementation/20-4-directory-free.html" title="directory 구조">20-4</a><a class="dot done" href="../20-fs-implementation/20-5-read-path.html" title="읽기 경로">20-5</a><a class="dot done" href="../20-fs-implementation/20-6-write-path.html" title="쓰기 경로">20-6</a><a class="dot done" href="../20-fs-implementation/20-7-cache-buffer.html" title="caching 과 buffering">20-7</a><a class="dot done" href="../20-fs-implementation/problems.html" title="20강 문제">20-Q</a><a class="dot done" href="../20-fs-implementation/answers.html" title="20강 해설">20-A</a></div><div class="meta"><span>20강 p.12~17</span><span>OSTEP 40.3절 (한국어판 43.3절)</span><span>약 18분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-5-offset.html">19-5 file offset</a></div></div>
+<div class="band"><div class="where"><span class="g">20강 File System Implementation</span><a class="dot done" href="../20-fs-implementation/overview.html" title="20강 개요">20-0</a><a class="dot done" href="../20-fs-implementation/20-1-layout.html" title="파일 시스템의 전체 배치">20-1</a><a class="dot done" href="../20-fs-implementation/20-2-inode-address.html" title="inode 와 주소 계산">20-2</a><span class="dot here" title="multi-level index">20-3</span><a class="dot done" href="../20-fs-implementation/20-4-directory-free.html" title="directory 구조">20-4</a><a class="dot done" href="../20-fs-implementation/20-5-read-path.html" title="읽기 경로">20-5</a><a class="dot done" href="../20-fs-implementation/20-6-write-path.html" title="쓰기 경로">20-6</a><a class="dot done" href="../20-fs-implementation/20-7-cache-buffer.html" title="caching 과 buffering">20-7</a><a class="dot done" href="../20-fs-implementation/problems.html" title="20강 문제">20-Q</a><a class="dot done" href="../20-fs-implementation/answers.html" title="20강 해설">20-A</a></div><div class="meta"><span>20강 p.12~17</span><span>OSTEP 40.3절 (한국어판 43.3절)</span><span>약 18분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-5-offset.html">19-5 file offset</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">20강 2 「multi-level index 와 directory」 <span class="n">9문항</span></span><span class="al">20강 3 「읽기 · 쓰기 경로의 I/O 수」 <span class="n">1문항</span></span></div></div>
 <h1>multi-level index: 작은 inode 로 큰 file 을 가리키기</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="multi-level index" tabindex="0">multi-level index</span> 는 pointer 를 여러 층으로 두는 구조다. file 앞부분은 <strong>direct pointer 로 data 에 바로 닿는다</strong>. file 이 커지면 뒷부분은 <strong>index block 을 거쳐 data 에 닿는다</strong>.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="multi-level index" tabindex="0">multi-level index</span> 는 큰 file 을 가리키기 위해 pointer 를 여러 층으로 두는 구조다.
+file 앞부분은 <strong>direct pointer 로 data 에 바로 닿는다</strong>.
+file 이 커지면 뒷부분은 <strong>pointer 목록인 index block 을 거쳐 data 에 닿는다</strong>.
+file 안의 byte 위치에 따라 사용할 경로를 고른다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p>inode 에 pointer 13개가 있고 각각 4 KB 를 가리킨다고 하자.
-이 구조로는 최대 52 KB 만 표현한다.
-inode 를 키우지 않고 더 큰 file 을 가리킬 방법이 필요하다.
-pointer 가 data 대신 pointer 목록을 담은 index block 을 가리키게 한다.</p>
+<p>inode 에 pointer 13개가 있고 각각 4 KB data block 을 가리킨다고 하자.
+최대 크기는 13 × 4 KB 로 52 KB 다.
+그보다 큰 file 은 이 pointer 들만으로 전부 가리킬 수 없다.</p>
+<p>모든 inode 에 pointer 자리를 계속 늘리면 작은 file 의 inode 도 커진다.
+대신 pointer 하나가 data 가 아니라 pointer 목록을 가리키게 한다.
+이 목록을 담은 저장 단위가 index block 이다.</p>
+<p>4 KB index block 에 4 B pointer 를 넣으면 1024개가 들어간다.
+inode 의 자리 하나로 data block 1024개를 더 가리킬 수 있는 셈이다.
+더 큰 범위가 필요하면 index block 이 또 다른 index block 을 가리키게 한다.
+작은 file 의 앞부분에는 direct 를 남겨 추가 index 를 읽는 비용을 피한다.</p>
 <h2 id="핵심-그림-data-까지-몇-층을-거치나">핵심 그림: data 까지 몇 층을 거치나</h2>
-<p>그림의 경로들은 같은 file 의 서로 다른 구간이다. offset 에 맞는 경로 하나를 고른다.</p>
+<p>그림의 보라색 inode 에서 화살표가 세 경로로 갈라진다.
+초록색 direct 경로는 바로 data 에 닿는다.
+갈색으로 표시한 single 과 double 경로는 중간에 index 를 거친다.
+세 경로는 같은 file 의 서로 다른 구간이다.
+한 byte 를 찾을 때 세 경로를 모두 걷는 것이 아니라 그 byte 가 속한 경로 하나를 고른다.</p>
 <table>
 <thead>
 <tr>
@@ -55,61 +68,115 @@ pointer 가 data 대신 pointer 목록을 담은 index block 을 가리키게 �
 </tr>
 </tbody>
 </table>
-<p>index block 은 다음 block 의 번호를 담은 pointer 목록이다. single 층은 data block 을, double 의 바깥 층은 다른 index block 을 가리킨다. index block 은 사용자 file 내용으로 세지 않는다.
-그림의 block 100 · 3942 등은 더 큰 disk 의 별도 예제다. 앞의 64개 block 배치와 합치지 않는다.</p>
+<p>single 은 data block 번호를 담은 index 를 한 번 거친다.
+double 의 바깥 index 는 안쪽 index 의 block 번호를 담는다.
+안쪽 index 에서 한 번 더 따라가야 data 에 닿는다.
+triple 은 같은 방법으로 index 층을 하나 더 두는 구조다.
+기본 그림과 계산에는 direct · single · double 만 쓴다.</p>
+<p>단계 그림은 inode 에서 화살표를 따라 data 까지 읽는다.
+갈색 상자를 지날 때마다 index block 하나가 필요하다.
+index block 은 위치를 찾는 정보이므로 사용자 file 내용에는 포함하지 않는다.
+그림의 block 100 · 3942 등은 더 큰 disk 의 별도 예제다.
+앞의 64개 block 배치와 합치지 않는다.</p>
 <h2 id="어떻게-동작하나-용량을-늘리고-offset-의-경로를-정한다">어떻게 동작하나: 용량을 늘리고 offset 의 경로를 정한다</h2>
 <p><strong>계산 전제</strong> 4096 B/block, pointer 크기 p=4 B 다. 아래 기본 구성은 direct 12개, single 하나, double 하나다. direct 13개인 경우만 따로 표시한다. 1 KB = 1024 B, 1 GB = 1024³ B 다. 모든 순번은 0 부터 센다.</p>
 <p>capacity 는 pointer 로 표현하는 최대 file data 크기다. index 공간은 빼고, 실제 disk 용량과 file-size 필드 제한도 제외한다.</p>
 <div class="step" id="step-1" data-panel-fig="mli-main" data-panel-scene="1"><div class="num">1</div><div class="st">direct pointer 만 있으면 개수만큼만 가리킨다</div><ul>
-<li>그림의 pointer 27 · 53 · 100 은 실제 disk block 번호다. disk 에 흩어져 있어도 file 순서대로 읽을 수 있다.</li>
-<li>direct pointer 13개만 있으면 <code>13 × 4 KB = 52 KB</code> 다.</li>
-<li>기본 구성의 direct 12개 구간은 <code>12 × 4 KB = 48 KB</code> 다.</li>
+<li>direct pointer 는 data block 의 disk 번호를 바로 담는다.
+pointer 자체가 file 의 data bytes 를 담는 것은 아니다.</li>
+<li>그림의 27 · 53 · 100 같은 disk 번호가 떨어져 있어도 pointer 순서대로 내용을 찾을 수 있다.
+file 안에서 연속된 두 block 을 disk 에서는 떨어진 곳에 둘 수 있다.</li>
+<li>direct pointer 13개만 있으면 <code>13 × 4 KB = 52 KB</code> 다.
+이 경우 표현할 수 있는 data block 도 13개다.</li>
+<li>기본 구성의 direct 12개 구간은 <code>12 × 4 KB = 48 KB</code> 다.
+이후 계산에서는 direct 수 12 를 쓴다.</li>
+<li>direct 는 중간 index 가 없어 작은 file 에 유리하다.
+하지만 pointer 수보다 많은 data block 은 이 경로만으로 가리킬 수 없다.</li>
 <li><strong>답</strong> direct 전용 13개 = 52 KB, 이후 구성의 direct 12개 = 48 KB</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="mli-main" data-panel-scene="2"><div class="num">2</div><div class="st">single indirect 로 pointer block 하나를 더 둔다</div><ul>
-<li>그림의 72 는 index block 번호다. 그 안의 100 · 101 · 102 가 data block 번호다.</li>
-<li><code>K = 4096 B ÷ 4 B/pointer = 1024 pointers</code> 다. K 를 fan-out 이라고 한다. index 하나가 아래로 가리키는 수다.</li>
-<li>direct 와 single 을 더하면 <code>12 + 1024 = 1036 data blocks</code> 다.</li>
-<li><code>1036 × 4 KB = 4144 KB</code> 까지 표현한다.</li>
+<li>그림의 inode 에 있는 single pointer 는 disk block 72 를 가리킨다.
+72 는 file 내용이 아니라 pointer 목록인 index block 이다.</li>
+<li>그 안의 100 · 101 · 102 는 data block 번호다.
+index 의 한 칸인 entry 를 고른 뒤 그 칸에 적힌 번호를 따라간다.</li>
+<li><code>K = 4096 B ÷ 4 B/pointer = 1024 pointers</code> 다.
+K 를 fan-out 이라고 한다.
+index 하나가 아래로 가리킬 수 있는 수다.</li>
+<li>direct 와 single 을 더하면 <code>12 + 1024 = 1036 data blocks</code> 다.
+single pointer 자리 하나가 data 한 개가 아니라 1024개를 더 담당한다.</li>
+<li><code>1036 × 4 KB = 4144 KB</code> 까지 표현한다.
+pointer 목록을 담은 index 자체의 4 KB 는 file data 용량에 더하지 않는다.</li>
+<li>작은 file 은 direct 만 써도 된다.
+single 구간이 필요할 만큼 커졌을 때 index block 을 할당한다.</li>
 <li><strong>답</strong> single indirect 포함: K = 1,024, data blocks = 1,036, 최대 file 크기 = 4,144 KB</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="mli-main" data-panel-scene="3"><div class="num">3</div><div class="st">double indirect 는 두 층으로 범위를 넓힌다</div><ul>
-<li>그림의 72 → 85 → 100 은 index → index → data 경로다.</li>
-<li>double 구간의 data block 수는 <code>1024² = 1048576 data blocks</code> 다.</li>
-<li>double 구간의 용량은 <code>2^20 × 2^12 B = 2^32 B</code> 다.</li>
-<li>GB 로 바꾸면 <code>2^32 B ÷ 2^30 B/GB = 4 GB</code> 다.</li>
-<li>direct · single 의 합은 <code>12 + 1024 = 1036 data blocks</code> 다.</li>
-<li>전체는 <code>1036 + 1048576 = 1049612 data blocks</code> 다.</li>
-<li>전체 byte 수를 구하는 계산은 아래 Q1 풀이에서 단위를 바꾸며 진행한다.</li>
+<li>그림의 72 → 85 → 100 은 index → index → data 경로다.
+바깥 index 의 pointer 하나가 안쪽 index 하나를 고른다.</li>
+<li>바깥 index 에 1024개 pointer 가 있고 안쪽 index 마다 1024개 data pointer 가 있다.
+따라서 double 구간의 data block 수는 <code>1024² = 1048576 data blocks</code> 다.</li>
+<li>1024 는 2^10 이므로 data block 수는 2^20 이다.
+같은 밑의 거듭제곱을 곱하면 지수를 더한다.
+따라서 <code>2^10 × 2^10 = 2^20</code> 이다.
+block 크기 4096 B 도 <code>2^12 B</code> 로 쓴다.
+용량은 <code>2^20 × 2^12 B = 2^32 B</code> 다.
+1 GB 는 <code>2^30 B</code> 다.
+GB 로 바꾸면 <code>2^32 B ÷ 2^30 B/GB = 4 GB</code> 다.</li>
+<li>direct · single 의 합은 <code>12 + 1024 = 1036 data blocks</code> 다.
+전체는 <code>1036 + 1048576 = 1049612 data blocks</code> 다.</li>
+<li>4 GB 는 double 구간만 더해 주는 용량이다.
+전체 최대 크기를 물으면 앞의 direct · single 구간도 포함한다.</li>
+<li>여기서는 pointer 로 표현할 수 있는 최대 data 용량을 구한다.
+index 를 위해 실제로 차지하는 저장 공간과는 구별한다.</li>
 <li><strong>답</strong> double 구간 = 1,048,576 blocks = 4,294,967,296 B, direct·single·double 전체 = 1,049,612 blocks = 4,299,210,752 B</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="mli-main" data-panel-scene="4"><div class="num">4</div><div class="st">file offset 에서 알맞은 pointer entry 를 고른다</div><ul>
-<li>그림의 offset 은 8450055 B 다. 논리 block 은 2063, 내부 위치는 7 B 다. 큰 수를 나누는 과정은 풀이 예제에서 확인한다.</li>
-<li>해당 block 의 시작 offset 은 <code>2063 × 4096 B = 8450048 B</code> 다.</li>
-<li>내부 offset 은 <code>8450055 B − 8450048 B = 7 B</code> 다.</li>
-<li>file 내용이 이 offset 까지 존재한다고 가정한다. 논리 block 은 file 안에서 센 순번이다.</li>
-<li>direct 를 빼면 <code>2063 − 12 = 2051</code> 이다.</li>
-<li>single 도 빼면 <code>2051 − 1024 = 1027</code> 이다.</li>
-<li>1027 을 1024 로 나눈 몫은 1, 나머지는 3 이다. outer(바깥) entry 1, inner(안쪽) entry 3 을 고른다. entry 는 pointer 목록의 칸이다.</li>
-<li>inode → double[1] → 안쪽 [3] → data 의 byte 7 순서다. 실제 disk 번호는 entry 내용을 읽어야 안다.</li>
+<li>file offset 은 file 처음부터 센 byte 위치다.
+논리 block 은 file 안에서 0 부터 센 block 순번이다.
+file 내용이 이 offset 까지 존재한다고 가정한다.</li>
+<li>그림의 offset 8450055 B 를 4096 B 로 나누면 논리 block 은 2063 이다.
+해당 block 의 시작 offset 은 <code>2063 × 4096 B = 8450048 B</code> 다.
+내부 offset 은 <code>8450055 B − 8450048 B = 7 B</code> 다.</li>
+<li>direct 구간은 논리 block 0~11 을 쓴다.
+이를 건너뛰면 <code>2063 − 12 = 2051</code> 이다.</li>
+<li>single 구간의 1024개도 건너뛴다.
+남은 double 내부 순번은 <code>2051 − 1024 = 1027</code> 이다.</li>
+<li>1027 을 1024 로 나눈 몫은 1, 나머지는 3 이다.
+안쪽 index 하나가 1024개 data 를 맡으므로 몫으로 index 를 고른다.
+나머지로 그 안의 data entry 를 고른다.</li>
+<li>inode → double[1] → 안쪽 [3] → data 의 byte 7 순서다.
+1 과 3 은 entry 번호다.
+실제 disk 번호는 각 entry 내용을 읽어야 안다.</li>
 <li><strong>답</strong> offset 8,450,055 B: logical block = 2,063, 경로 = double[1][3], block 내 offset = 7 B</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="mli-main" data-panel-scene="5"><div class="num">5</div><div class="st">cache 에 없는 index block 은 추가 읽기가 필요하다</div><ul>
-<li>cache 는 읽어 온 block 을 메모리에 남겨 재사용하는 공간이다. cached 는 여기에 있음, uncached 는 없음이라는 뜻이다.</li>
-<li>그림은 경로별 읽기 비용을 비교한다. inode 는 이미 cache 에 있다.</li>
-<li>index · data 는 cache 에 없다. 4 KB block 하나 읽기를 I/O 한 번으로 센다.</li>
-<li>각 경로는 index · data cache 가 빈 상태에서 따로 비교한다.</li>
-<li>direct 는 data 1회, single 은 index 1회와 data 1회, double 은 index 2회와 data 1회다.</li>
+<li>cache 는 읽어 온 block 을 메모리에 남겨 재사용하는 공간이다.
+cached 는 여기에 있음, uncached 는 없음이라는 뜻이다.</li>
+<li>그림은 경로별 읽기 비용을 비교한다.
+inode 는 이미 cache 에 있다.
+inode 의 pointer 조회에는 disk read 를 더하지 않는다.</li>
+<li>index · data 는 cache 에 없다.
+4 KB block 하나 읽기를 I/O 한 번으로 센다.
+I/O 는 저장 장치에서 block 을 읽거나 쓰는 작업이다.</li>
+<li>direct 는 data 1회를 읽는다.
+single 은 위치를 얻을 index 1회와 내용인 data 1회를 읽는다.
+double 은 index 2회와 data 1회를 읽는다.</li>
+<li>각 경로는 index · data cache 가 빈 상태에서 따로 비교한다.
+앞 경로에서 읽은 index 를 다음 경로에 재사용하는 계산이 아니다.</li>
+<li>inode 도 없으면 1회 더한다.
+cache 에 있는 index 는 읽지 않는다.
+경로 탐색 · read-ahead(미리 읽기) · atime 쓰기는 제외한다.</li>
 <li><strong>답</strong> inode cached, index·data uncached: direct = 1 I/O, single = 2 I/Os, double = 3 I/Os</li>
-<li>inode 도 없으면 1회 더한다. cache 에 있는 index 는 읽지 않는다. 경로 탐색 · read-ahead(미리 읽기) · atime 쓰기는 제외한다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-먼저-direct-single-구간을-뺀다">손으로 해 보기: 먼저 direct · single 구간을 뺀다</h2>
 <div class="card" id="card-mli-route"><div class="head">절차 카드 · 용량과 offset 의 경로</div><p><strong>입력</strong> block 크기 B, pointer 크기 p, direct 수 D, byte offset x. index block 은 pointer 로만 채운다. B 와 p 는 바이트 단위다. 나눗셈은 정수 몫을 쓴다.</p>
+<p>실제 byte 를 읽을 때는 먼저 <code>0 ≤ x &lt; file 크기</code>인지 확인한다.
+pointer 로 표현할 수 있는 범위 안이어도 file 끝 이후의 byte 를 읽을 수 있다는 뜻은 아니다.</p>
 <p>floor 는 정수 몫, mod 는 나머지를 구한다. j · outer · inner 는 개수가 아니라 0 부터 센 번호다.</p>
 <ol>
 <li>K = B ÷ p. index 하나에 담는 pointer 수다.</li>
@@ -175,16 +242,13 @@ inner entry = 1027 − 1024 = 3
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L20-14.webp" alt="20강 p.14"></details></section>
 <section class="slide" id="p15"><div class="sh"><span class="pg">p.15</span>Indirect and Double Indirect Pointers</div><ul>
 <li>이 그림의 72 는 double index 다. 72 → 85 → 100 은 index → index → data 다.</li>
-<li>double 구간의 data block 수는 <code>1024² = 1048576 blocks</code> 다.</li>
-<li>double 구간만의 추가 용량은 <code>1048576 blocks × 4 KB/block = 4194304 KB</code>, 즉 4 GB 다.</li>
-<li>MB 로 바꾸면 <code>4194304 KB ÷ 1024 KB/MB = 4096 MB</code> 다.</li>
-<li>GB 로 바꾸면 <code>4096 MB ÷ 1024 MB/GB = 4 GB</code> 다.</li>
+<li>double 구간의 data block 수는 <code>1024² = 1048576 blocks</code> 다. 추가 용량은 4 GB 다.</li>
 <li>cache 에 없는 index block 은 추가 disk read 가 필요하다.</li>
 </ul>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L20-15.webp" alt="20강 p.15"></details></section>
 <section class="slide" id="p16"><div class="sh"><span class="pg">p.16</span>The Multi-Level Index</div><ul>
 <li>기본 구성의 용량은 <code>(12 + 1024 + 1024²) × 4 KB</code> 다.</li>
-<li><strong>보충(OSTEP 40.3)</strong> EXT2 의 15 slots 는 12 direct + 1 single + 1 double + 1 triple 이다. slot 은 inode 안의 pointer 자리다. 이 예제는 triple 을 뺐다.</li>
+<li>EXT2 의 15 slots 는 12 direct + 1 single + 1 double + 1 triple 이다. slot 은 inode 안의 pointer 자리다. 이 예제는 triple 을 뺐다.</li>
 <li><strong>답</strong> EXT2 pointer slots = 15</li>
 </ul>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L20-16.webp" alt="20강 p.16"></details></section>
@@ -196,10 +260,18 @@ inner entry = 1027 − 1024 = 3
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L20-17.webp" alt="20강 p.17"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li>pointer slot 수와 data block 수는 다르다. single slot 하나가 index 를 통해 K개 data 를 가리킨다.</li>
-<li>capacity 에는 index 공간을 더하지 않는다. storage 사용량이면 index 도 더한다.</li>
-<li>4 GB 는 double 구간만의 용량이다. 전체는 direct · single 까지 더한다.</li>
-<li>서로 다른 그림의 block 72 는 역할도 다를 수 있다. single 인지 double 인지는 연결을 보고 판단한다.</li>
+<li>inode 의 pointer slot 하나와 data block 하나를 같게 보기 쉽다.
+slot 은 inode 안의 pointer 자리이며 single slot 하나는 index 를 통해 K개 data 를 가리킨다.</li>
+<li>index 도 disk 공간을 쓰므로 최대 file 크기에 더하고 싶어진다.
+capacity 는 file data 만 세고 storage 사용량을 물을 때 index 공간도 더한다.</li>
+<li>4 GB 를 전체 최대 크기로 쓰면 direct · single 을 빠뜨린다.
+double 구간만인지 전체인지 문제에서 먼저 확인한다.</li>
+<li>single 의 마지막 entry 다음을 single[1024] 로 쓰지 않는다.
+entry 는 0~1023 이므로 그다음 논리 block 은 double[0][0] 이다.</li>
+<li>double 에서 direct 수만 빼면 single 구간을 다시 센다.
+앞의 direct · single block 수를 모두 뺀 뒤 몫과 나머지를 구한다.</li>
+<li>서로 다른 그림의 block 72 를 같은 역할로 외우지 않는다.
+data 까지 index 를 몇 번 거치는지 화살표를 보고 single 인지 double 인지 판단한다.</li>
 </ul>
 </div>
 <div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">교수 강조</span></div><ul>
@@ -262,7 +334,9 @@ block 내 offset = 4243456 B mod 4096 B = 0 B
 <p>흔한 실수는 cache 에 있는 index 도 매번 disk 에서 읽는다고 세는 것이다.</p>
 </details>
 <h2 id="그런데-남는-문제">그런데 남는 문제</h2>
-<p>inode 번호를 알면 inode 와 file 내용을 찾을 수 있다. 이제 <code>/foo/bar</code> 같은 이름을 inode 번호로 바꿀 구조가 필요하다.</p>
+<p>inode 번호를 알면 inode 와 file 내용을 찾을 수 있다.
+하지만 사용자는 <code>/foo/bar</code> 같은 이름을 준다.
+다음 쪽에서는 이름을 inode 번호에 연결하는 directory 의 저장 구조를 살펴본다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=20-3" data-tag="20-3">이 주제 문제 풀기<span>10문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="20-3"> 이 페이지를 다 읽었다</label>

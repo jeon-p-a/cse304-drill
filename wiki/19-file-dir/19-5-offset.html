@@ -13,19 +13,33 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details open><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class="active"><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a><div class="outline"><a href="#왜-필요한가-read-에는-위치-인자가-없다">왜 필요한가</a><a href="#핵심-그림-offset-이-움직이는-두-가지-방법">핵심 그림</a><a href="#어떻게-동작하나-cat-이-file-을-읽는-과정">어떻게 동작하나</a><a href="#손으로-해-보기-offset-과-반환값을-따라간다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-write-가-돌아왔는데-disk-에는-아직-없다">그런데 남는 문제</a></div></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">19강 File and Directory</span><a class="dot done" href="../19-file-dir/overview.html" title="19강 개요">19-0</a><a class="dot done" href="../19-file-dir/19-1-storage-virt.html" title="저장장치의 가상화: file 과 directory">19-1</a><a class="dot done" href="../19-file-dir/19-2-path-tree.html" title="경로와 Unix 의 directory tree">19-2</a><a class="dot done" href="../19-file-dir/19-3-permissions.html" title="소유자와 권한 비트">19-3</a><a class="dot done" href="../19-file-dir/19-4-fd.html" title="file descriptor 와 open · close">19-4</a><span class="dot here" title="read · write 와 offset, lseek">19-5</span><a class="dot done" href="../19-file-dir/19-6-rename-stat.html" title="rename 의 atomic update 와 stat">19-6</a><a class="dot done" href="../19-file-dir/19-7-dir-api.html" title="directory API: unlink · mkdir · readdir · rmdir">19-7</a><a class="dot done" href="../19-file-dir/19-8-links.html" title="hard link 와 symbolic link">19-8</a><a class="dot done" href="../19-file-dir/problems.html" title="19강 문제">19-Q</a><a class="dot done" href="../19-file-dir/answers.html" title="19강 해설">19-A</a></div><div class="meta"><span>19강 p.18~20, p.22~23</span><span>OSTEP 39장 (한국어판 42.4 · 42.5절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-4-fd.html">19-4 file descriptor 와 open</a> · <a href="../18-io-hdd/18-5-hdd.html">18-5 disk 의 seek (lseek 와 구별할 때)</a></div></div>
+<div class="band"><div class="where"><span class="g">19강 File and Directory</span><a class="dot done" href="../19-file-dir/overview.html" title="19강 개요">19-0</a><a class="dot done" href="../19-file-dir/19-1-storage-virt.html" title="저장장치의 가상화: file 과 directory">19-1</a><a class="dot done" href="../19-file-dir/19-2-path-tree.html" title="경로와 Unix 의 directory tree">19-2</a><a class="dot done" href="../19-file-dir/19-3-permissions.html" title="소유자와 권한 비트">19-3</a><a class="dot done" href="../19-file-dir/19-4-fd.html" title="file descriptor 와 open · close">19-4</a><span class="dot here" title="read · write 와 offset, lseek">19-5</span><a class="dot done" href="../19-file-dir/19-6-rename-stat.html" title="rename 의 atomic update 와 stat">19-6</a><a class="dot done" href="../19-file-dir/19-7-dir-api.html" title="directory API: unlink · mkdir · readdir · rmdir">19-7</a><a class="dot done" href="../19-file-dir/19-8-links.html" title="hard link 와 symbolic link">19-8</a><a class="dot done" href="../19-file-dir/problems.html" title="19강 문제">19-Q</a><a class="dot done" href="../19-file-dir/answers.html" title="19강 해설">19-A</a></div><div class="meta"><span>19강 p.18~20, p.22~23</span><span>OSTEP 39장 (한국어판 42.4 · 42.5절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-4-fd.html">19-4 file descriptor 와 open</a> · <a href="../18-io-hdd/18-5-hdd.html">18-5 disk 의 seek (lseek 와 구별할 때)</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">19강 2 「fd · offset · lseek」 <span class="n">8문항</span></span></div></div>
 <h1>read · write 와 offset, lseek: 다음 read 는 어디부터 읽나</h1>
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="current offset" tabindex="0">current offset</span> 은 다음 <code>read</code> · <code>write</code> 를 시작할 바이트 위치다.
-실제로 처리한 바이트 수만큼 옮겨진다. <span class="term" data-term="lseek" tabindex="0">lseek</span> 는 원하는 위치로 offset 을 직접 바꾸는 호출이다.</p>
+실제로 읽거나 쓴 바이트 수만큼 offset 을 늘린다.
+<span class="term" data-term="lseek" tabindex="0">lseek</span> 는 읽거나 쓰지 않고 offset 을 원하는 위치로 바꾸는 호출이다.
+<code>lseek</code> 는 기준 위치에 인자를 더한 새 offset 을 돌려준다.</p>
 </div>
 <h2 id="왜-필요한가-read-에는-위치-인자가-없다">왜 필요한가: read 에는 위치 인자가 없다</h2>
-<p><code>read(fd, buf, 4096)</code> 에는 어디부터 읽을지 적는 인자가 없다.
-같은 호출을 반복해도 file 을 처음부터 다시 읽지 않아야 한다.
-kernel 이 열린 file 마다 읽은 위치를 기억하면 된다.
-그 값이 current offset 이다. 중간으로 건너뛸 때는 <code>lseek</code> 로 바꾼다.</p>
+<p>10 B file <code>ABCDEFGHIJ</code> 를 4 B 씩 읽는다고 하자.
+첫 호출은 <code>ABCD</code> 를 읽고, 두 번째는 <code>EFGH</code> 를 읽어야 한다.
+매번 처음부터 읽으면 <code>ABCD</code> 만 반복해서 얻는다.
+그런데 <code>read(fd, buf, 4)</code> 에는 시작 위치를 적는 인자가 없다.</p>
+<p>fd 는 어느 열린 file 인지 알려 주지만 바이트 위치 자체는 아니다.
+kernel 은 열린 file 마다 current offset 을 기억한다.
+처음 0 B 에서 4 B 를 읽으면 다음 시작 위치는 4 B 가 된다.
+두 번째 읽기 뒤에는 8 B 가 되어 남은 <code>IJ</code> 를 읽을 수 있다.</p>
+<p>앞부분을 다시 읽거나 중간으로 건너뛰려면 이 값을 직접 바꿔야 한다.
+그때 <code>lseek</code> 로 기준 위치와 옮길 양을 정한다.</p>
 <h2 id="핵심-그림-offset-이-움직이는-두-가지-방법">핵심 그림: offset 이 움직이는 두 가지 방법</h2>
-<p>그림은 10 B file 을 4 B 씩 두 번 읽은 뒤다.
-offset 은 0 B 에서 4 B 로, 다시 8 B 로 옮겨졌다.</p>
+<p>그림의 가로 칸 하나는 바이트 하나다.
+문자 <code>A</code> 부터 <code>J</code> 까지가 10 B file 의 내용이다.
+각 칸의 숫자 0 ~ 9 는 그 바이트의 위치다.</p>
+<p>위치 0 부터 4 B 를 읽으면 <code>ABCD</code> 를 얻는다.
+다음 4 B 는 <code>EFGH</code> 이며 그림에서 노란 칸으로 표시한다.
+붉은 화살표 offset 8 은 이 두 번의 읽기 뒤 다음에 읽을 <code>I</code> 의 위치다.
+마지막으로 읽은 <code>H</code> 의 위치 7 을 가리키는 것이 아니다.</p>
+<p>먼저 현재 offset 을 보고, 읽는 구간을 센 뒤, 그다음 시작 위치를 표시한다.</p>
 <table>
 <thead>
 <tr>
@@ -52,59 +66,73 @@ offset 은 0 B 에서 4 B 로, 다시 8 B 로 옮겨졌다.</p>
 </tr>
 </tbody>
 </table>
-<p>이 강의의 계산에서는 일반 file 을 읽으며, 오류 없이 요청량과 남은 양 중 작은 만큼 읽는다고 가정한다.
+<p>이 강의의 계산은 일반 file 을 오류 없이 읽는 경우다.
+요청량과 남은 양 중 작은 만큼 읽는다고 가정한다.
+풀이의 <code>min(a, b)</code> 는 a 와 b 중 작은 값을 고른다는 뜻이다.
 이 규칙을 장치나 통신 채널의 읽기까지 일반화하지 않는다.
 요청량이 양수여도 남은 바이트가 없으면 0 을 돌려준다.</p>
 <h2 id="어떻게-동작하나-cat-이-file-을-읽는-과정">어떻게 동작하나: cat 이 file 을 읽는 과정</h2>
-<p>그림이 단계 번호에 맞춰 바뀐다.</p>
 <div class="step" id="step-1" data-panel-fig="off-main" data-panel-scene="1"><div class="num">1</div><div class="st">open → read · write 반복 → close</div><ul>
-<li>그림은 <code>open → read · write 반복 → close</code> 순서다.</li>
-<li>한 번에 다 읽지 못하는 큰 file 은 <code>read</code> 를 여러 번 부른다.</li>
-<li>예를 들어 한 번에 4096 B 를 요청해도 끝까지 반복할 수 있다.</li>
+<li>그림은 <code>open → read · write 반복 → close</code> 순서다. 먼저 읽을 file 의 fd 를 받는다.</li>
+<li><code>read</code> 는 file 에서 읽은 바이트를 buffer 에 담는다. buffer 는 읽거나 쓸 data 를 잠시 담는 메모리 공간이다.</li>
+<li><code>write</code> 는 buffer 의 data 를 지정한 fd 에 쓴다. <code>cat</code> 은 읽은 내용을 표준 출력에 쓴다.</li>
+<li>큰 file 은 한 번에 끝나지 않을 수 있다. 4096 B 씩 요청한다면 읽기와 출력을 반복한다.</li>
+<li>매번 실제로 읽은 양만큼만 출력한다. 요청한 4096 B 가 모두 채워졌다고 가정하지 않는다.</li>
+<li>더 읽을 바이트가 없어 <code>read</code> 가 0 을 돌려주면 반복을 끝내고 닫는다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="off-main" data-panel-scene="2"><div class="num">2</div><div class="st">strace 로 cat 의 system call 을 본다</div><ul>
-<li>그림은 <code>strace cat foo</code> 의 호출 순서다. <span class="term" data-term="strace" tabindex="0">strace</span> 는 프로그램의 system call 을 보여 준다.</li>
-<li><code>open(&quot;foo&quot;, …) = 3</code> 이므로 fd 3 으로 읽는다.</li>
-<li><code>read(3, &quot;hello\n&quot;, 4096) = 6</code> 은 4096 B 를 요청해 6 B 를 읽었다는 뜻이다.</li>
-<li><code>write(1, &quot;hello\n&quot;, 6) = 6</code> 으로 출력한다. 다음 <code>read</code> 는 0 이라 멈춘다.</li>
-<li>⚠️ p.20 의 <code>open(file descriptor, flags)</code> 는 잘못됐다. 첫 인자는 경로이고 fd 는 반환값이다.</li>
+<li><span class="term" data-term="strace" tabindex="0">strace</span> 는 프로그램이 부르는 system call 과 반환값을 보여 주는 도구다. 그림은 <code>strace cat foo</code> 의 결과다.</li>
+<li><code>open(&quot;foo&quot;, …) = 3</code> 은 fd 3 을 받았다는 뜻이다. 이어지는 <code>read</code> 의 첫 인자도 3 이다.</li>
+<li><code>read(3, &quot;hello\n&quot;, 4096) = 6</code> 에서 4096 은 요청량, 6 은 실제로 읽은 양이다.</li>
+<li><code>hello</code> 5 B 에 줄바꿈 1 B 를 더한 내용이므로 6 B 다. <code>\n</code> 은 문자 두 개가 아니라 줄바꿈 하나를 적은 표기다.</li>
+<li><code>write(1, &quot;hello\n&quot;, 6) = 6</code> 은 읽은 6 B 를 표준 출력 fd 1 에 썼다는 뜻이다.</li>
+<li>다음 <code>read</code> 는 0 이므로 끝이다. 이 0 은 fd 번호나 <code>close</code> 의 성공값과 뜻이 다르다.</li>
+<li>⚠️ p.20 의 <code>open(file descriptor, flags)</code> 는 잘못됐다. 경로를 첫 인자로 주고 fd 는 반환값으로 받는다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="off-main" data-panel-scene="3"><div class="num">3</div><div class="st">read 가 offset 을 옮긴다</div><ul>
-<li>그림의 file 을 처음 열면 offset 은 0 B 다.</li>
-<li>6 B 를 읽으면 offset 은 6 B 가 된다.</li>
-<li>file 크기도 6 B 라 다음 <code>read</code> 는 0 을 돌려준다.</li>
-<li><code>write</code> 도 실제로 쓴 바이트 수만큼 offset 을 옮긴다.</li>
+<li>일반 file 을 처음 열면 current offset 은 0 B 다. 첫 바이트부터 읽기 시작한다.</li>
+<li>6 B 를 읽으면 새 offset 은 0 B + 6 B = 6 B 다.</li>
+<li>offset 은 다음에 읽을 위치다. 마지막으로 읽은 바이트의 위치 5 와 구별한다.</li>
+<li>그림에서는 file 크기도 6 B 다. 현재 위치부터 남은 양이 없어 다음 <code>read</code> 는 0 을 돌려준다.</li>
+<li>0 B 를 읽었으므로 offset 은 6 B 그대로다. 끝에서 읽었다고 처음으로 돌아가지 않는다.</li>
+<li><code>write</code> 도 실제로 쓴 양만큼 해당 열린 file 의 offset 을 옮긴다. 표준 출력에 썼다고 입력 file 의 offset 이 더 늘지는 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="off-main" data-panel-scene="4"><div class="num">4</div><div class="st">요청한 수와 돌려준 수는 다를 수 있다</div><ul>
-<li>그림의 10 B file 에 4 B 씩 요청하면 반환값은 4, 4, 2, 0 이다.</li>
-<li>세 번째에는 남은 <code>IJ</code> 2 B 만 읽는다. 오류가 아니다.</li>
-<li>네 번째에는 남은 바이트가 없어 0 이다. 오류의 반환값은 -1 이다.</li>
-<li>offset 에는 요청량이 아니라 실제로 읽은 양을 더한다.</li>
+<li>그림의 10 B file 에 4 B 씩 요청한다. 첫 두 호출은 각각 <code>ABCD</code> 와 <code>EFGH</code> 를 읽는다.</li>
+<li>두 번 읽은 뒤 offset 은 8 B 다. 남은 양은 10 B − 8 B = 2 B 다.</li>
+<li>세 번째에는 요청한 4 B 보다 적은 <code>IJ</code> 2 B 만 읽는다. 반환값이 2 라고 오류인 것은 아니다.</li>
+<li>세 번째 읽기 뒤 offset 은 8 B + 2 B = 10 B 다. 요청량 4 B 를 더하지 않는다.</li>
+<li>네 번째에는 남은 양이 0 B 라 반환값도 0 이다. 순서대로 받은 값은 4 · 4 · 2 · 0 이다.</li>
+<li>이 일반 file 예에서 0 은 끝, -1 은 오류다. 짧게 읽은 경우와 실패한 경우를 구별한다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="off-main" data-panel-scene="5"><div class="num">5</div><div class="st">lseek: SEEK_SET · SEEK_CUR · SEEK_END</div><ul>
-<li>그림은 <code>lseek</code> 의 기준 3가지를 보여 준다.</li>
-<li><code>SEEK_SET</code> 은 처음, <code>SEEK_CUR</code> 는 현재 offset, <code>SEEK_END</code> 는 file 크기가 기준이다.</li>
-<li>크기 10 B 에서 <code>lseek(fd, -4, SEEK_END)</code> 를 부르면 10 B − 4 B 로 옮긴다. 새 offset 은 6 B 다.</li>
-<li><code>lseek</code> 의 반환값도 새 offset 이다.</li>
+<li>그림의 <code>SEEK_SET</code> 은 file 처음인 0 B 를 기준으로 삼는다. <code>SEEK_CUR</code> 는 현재 offset 을 쓴다.</li>
+<li><code>SEEK_END</code> 는 file 크기를 기준으로 삼는다. 마지막 바이트의 위치를 기준으로 삼지 않는다.</li>
+<li>새 위치는 기준 위치에 두 번째 인자 k 를 더한 값이다. 음수 k 는 기준에서 앞쪽으로 가라는 뜻이다.</li>
+<li>크기 10 B 에서 <code>lseek(fd, -4, SEEK_END)</code> 의 새 offset 은 10 B − 4 B = 6 B 다.</li>
+<li>성공한 <code>lseek</code> 는 새 offset 6 을 돌려준다. 4 B 를 읽었다는 뜻이 아니다.</li>
+<li>다음 <code>read</code> 는 바뀐 6 B 위치부터 시작한다. <code>lseek</code> 자체는 data 를 읽지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-6" data-panel-fig="off-main" data-panel-scene="6"><div class="num">6</div><div class="st">lseek 는 disk 의 seek 가 아니다</div><ul>
-<li>그림에서 <code>lseek</code> 는 kernel 메모리의 offset 변수만 바꾼다. I/O 는 하지 않는다.</li>
-<li>예를 들어 offset 을 6 B 로 바꿔도 그 호출이 disk arm 을 움직이지는 않는다.</li>
-<li>disk seek 는 arm 을 다른 track 으로 옮기는 동작이다.</li>
-<li>나중의 <code>read</code> 가 다른 track 을 읽을 때 disk seek 가 필요할 수 있다.</li>
+<li>그림의 <code>lseek</code> 는 kernel 메모리에 있는 offset 값만 바꾼다. I/O 를 하는 호출은 아니다.</li>
+<li>offset 을 6 B 로 바꿔도 그 호출이 disk arm 을 움직이지는 않는다.</li>
+<li>disk seek 는 arm 을 다른 track 으로 옮기는 동작이다. 바이트 위치를 기억하는 일과 구별한다.</li>
+<li>이후 <code>read</code> 가 다른 track 의 data 를 요청하면 실제 disk seek 가 필요할 수 있다.</li>
+<li>호출 이름에 seek 가 들어 있다는 이유로 disk 접근 횟수를 더하지 않는다. 실제 읽기 · 쓰기가 일어났는지 본다.</li>
 </ul>
 </div>
 <div class="step" id="step-7" data-panel-fig="off-main" data-panel-scene="7"><div class="num">7</div><div class="st">offset 은 열린 file 에 있다 (보충)</div><ul>
-<li>그림은 같은 file 을 따로 <code>open</code> 한 경우다. 열린 file 이 2개라 offset 도 2개다.</li>
-<li>한쪽에서 읽어도 다른 쪽 offset 은 그대로다.</li>
-<li><code>fork</code> 는 자식 프로세스를 만들고, <code>dup</code> 은 fd 를 복제한다.</li>
-<li>이렇게 나눠 가진 fd 는 열린 file 1개를 함께 쓴다. 이때는 offset 도 함께 바뀐다.</li>
-<li>이 구별은 원고의 보충 규칙이다.</li>
+<li>그림은 같은 file 을 따로 두 번 <code>open</code> 한 경우와, 열린 file 하나를 함께 쓰는 경우를 비교한다.</li>
+<li>따로 <code>open</code> 하면 열린 file 이 2개라 offset 도 2개다. 같은 inode 라고 자동으로 하나가 되지 않는다.</li>
+<li>예를 들어 두 offset 이 0 B 일 때 한쪽에서 4 B 를 읽으면 그쪽만 4 B 가 된다. 다른 쪽은 0 B 다.</li>
+<li><code>fork</code> 는 자식 프로세스를 만드는 호출이다. <code>dup</code> 은 fd 를 복제하는 호출이다.</li>
+<li>이 호출로 나눠 가진 fd 는 열린 file 하나를 함께 쓴다. 한쪽의 읽기가 같은 offset 을 바꾼다.</li>
+<li>이 구별은 원고의 보충 규칙이다. 문제에서 따로 열었는지 함께 쓰는지 먼저 확인한다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-offset-과-반환값을-따라간다">손으로 해 보기: offset 과 반환값을 따라간다</h2>
@@ -137,13 +165,12 @@ read 뒤 offset = 0 B + 6 B = 6 B
 <p>흔한 실수는 4096 B 를 요청했으니 offset 도 4096 B 가 된다고 보는 것이다.</p>
 <h3 id="예측하며-따라-하기-offset-과-반환값">예측하며 따라 하기: offset 과 반환값</h3>
 <div class="predict" data-calc="1" id="predict-off-x" data-predict="off-x" data-panel-fig="off-x" data-panel-scene="q1"><div class="intro"><ul>
-<li>10 B file <code>data</code>(ABCDEFGHIJ)를 읽는다. 코드를 위에서부터 실행하며 값을 예측한다.</li>
+<li>10 B file <code>data</code> (<code>ABCDEFGHIJ</code>) 를 읽는다. 코드를 위에서부터 실행하며 값을 예측한다.</li>
 <li>그림의 화살표는 굵은 줄을 실행하기 전의 offset 이다.</li>
 </ul>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 5쪽의 요점 펼치기</summary><div class="fold-in">
 <div class="panel-anchor" data-panel-fig="off-core" data-panel-scene="0"></div>
-<p>&quot;슬라이드 보기&quot;에서 원본을 확인할 수 있다.</p>
 <section class="slide" id="p18"><div class="sh"><span class="pg">p.18</span>Reading and Writing Files</div><ul>
 <li><code>open → read · write 반복 → close</code> 순서다. 큰 file 은 여러 번 읽고 쓴다.</li>
 </ul>
@@ -167,21 +194,16 @@ read 뒤 offset = 0 B + 6 B = 6 B
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L19-23.webp" alt="19강 p.23"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li>offset 에 더하는 것은 요청량이 아니라 실제로 읽고 쓴 양이다.</li>
-<li>요청량이 양수인 <code>read</code> 의 0 은 file 의 끝을 뜻한다. -1 은 오류다.</li>
-<li><code>SEEK_END</code> 는 file 크기, <code>SEEK_CUR</code> 는 현재 offset 을 기준으로 한다.</li>
-<li><code>lseek</code> 는 disk arm 을 움직이지 않는다.</li>
-<li>따로 <code>open</code> 하면 offset 도 따로다. <code>fork</code> · <code>dup</code> 으로 나누면 함께 쓴다.</li>
-<li>⚠️ p.20 의 <code>open</code> 첫 인자는 경로다. &quot;it write&quot; 는 wrote 의 오타다.</li>
-</ul>
-</div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
-<li>TRACE 는 반환값과 실행 뒤 offset 을 따로 적는다.</li>
-<li>MC 는 <code>SEEK_*</code> 의 기준과 disk seek 의 차이를 구별한다.</li>
+<li>요청량과 반환값이 같을 때만 보고 규칙을 외우면 끝부분에서 틀린다. 먼저 남은 양을 구하고 실제로 읽은 양만 offset 에 더한다.</li>
+<li>요청량이 양수인 일반 file 의 <code>read</code> 에서 0 은 끝이고 -1 은 오류다. 끝에 도달해도 offset 은 처음으로 돌아가지 않는다.</li>
+<li><code>SEEK_END</code> 의 기준은 file 크기다. 10 B file 의 마지막 바이트 위치 9 와 끝 위치 10 을 구별한다.</li>
+<li><code>lseek</code> 의 반환값은 읽은 양이 아니라 새 offset 이다. <code>read</code> 의 반환값과 같은 뜻으로 더하지 않는다.</li>
+<li><code>lseek</code> 는 offset 변수만 바꾼다. disk arm 이동이나 I/O 여부를 묻는 문제에서는 뒤의 실제 읽기 · 쓰기와 나눠 판단한다.</li>
+<li>같은 file 이름만 보고 offset 을 합치지 않는다. 따로 <code>open</code> 했으면 따로 추적하고, <code>fork</code> · <code>dup</code> 으로 나눈 경우는 하나를 함께 쓴다.</li>
+<li>⚠️ p.20 의 <code>open</code> 첫 인자는 경로다. fd 는 반환값이며, &quot;it write&quot; 는 wrote 의 오타다.</li>
 </ul>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> File <code>f</code> is 12 bytes long. A process runs the code below. No call fails. Write the value of <code>a</code>, <code>b</code>, <code>c</code>, and <code>e</code>, and the current offset right after the <code>lseek</code> call (<code>d</code>).</p>
 <pre><code class="language-c">int fd = open(&quot;f&quot;, O_RDONLY);
 int a = read(fd, buf, 5);
@@ -235,7 +257,9 @@ e 뒤 offset = 9 B + 3 B = 12 B
 </ul>
 </details>
 <h2 id="그런데-남는-문제-write-가-돌아왔는데-disk-에는-아직-없다">그런데 남는 문제: write 가 돌아왔는데 disk 에는 아직 없다</h2>
-<p><code>write</code> 가 돌아와도 data 가 kernel 메모리에만 있을 수 있다. 저장 중 crash 가 나도 온전한 버전이 남게 하려면 <code>fsync</code> 와 <code>rename</code> 이 필요하다.</p>
+<p>offset 을 추적하면 어느 위치에 몇 B 를 썼는지 알 수 있다.
+하지만 <code>write</code> 가 돌아와도 data 가 kernel 메모리에만 있을 수 있다.
+다음에는 저장 중 crash 가 나도 온전한 버전이 남도록 <code>fsync</code> 와 <code>rename</code> 을 쓰는 방법을 다룬다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=19-5" data-tag="19-5">이 주제 문제 풀기<span>8문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="19-5"> 이 페이지를 다 읽었다</label>

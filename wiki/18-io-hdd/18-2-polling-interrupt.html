@@ -13,84 +13,93 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details open><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class="active"><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a><div class="outline"><a href="#왜-필요한가-4단계-중-둘이-기다림이다">왜 필요한가</a><a href="#핵심-그림-같은-15칸-다른-쓰임">핵심 그림</a><a href="#어떻게-동작하나">어떻게 동작하나</a><a href="#손으로-해-보기-어느-쪽이-cpu-를-덜-쓰나">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-데이터를-옮기는-일은-누가-하나">그런데 남는 문제</a></div></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">18강 I/O Devices and HDD</span><a class="dot done" href="../18-io-hdd/overview.html" title="18강 개요">18-0</a><a class="dot done" href="../18-io-hdd/18-1-io-structure.html" title="I/O 구조와 canonical device">18-1</a><span class="dot here" title="polling 과 interrupt">18-2</span><a class="dot done" href="../18-io-hdd/18-3-pio-dma.html" title="PIO 와 DMA">18-3</a><a class="dot done" href="../18-io-hdd/18-4-port-mmio.html" title="port-mapped 와 memory-mapped I/O">18-4</a><a class="dot done" href="../18-io-hdd/18-5-hdd.html" title="HDD 의 구조와 접근 시간">18-5</a><a class="dot done" href="../18-io-hdd/18-6-disk-scheduling.html" title="디스크 스케줄링">18-6</a><a class="dot done" href="../18-io-hdd/18-7-raid.html" title="RAID">18-7</a><a class="dot done" href="../18-io-hdd/problems.html" title="18강 문제">18-Q</a><a class="dot done" href="../18-io-hdd/answers.html" title="18강 해설">18-A</a></div><div class="meta"><span>18강 p.10~12</span><span>OSTEP 36.3~36.4절 (한국어판 39.3~39.4절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../18-io-hdd/18-1-io-structure.html">18-1 장치를 쓰는 4단계</a></div></div>
+<div class="band"><div class="where"><span class="g">18강 I/O Devices and HDD</span><a class="dot done" href="../18-io-hdd/overview.html" title="18강 개요">18-0</a><a class="dot done" href="../18-io-hdd/18-1-io-structure.html" title="I/O 구조와 canonical device">18-1</a><span class="dot here" title="polling 과 interrupt">18-2</span><a class="dot done" href="../18-io-hdd/18-3-pio-dma.html" title="PIO 와 DMA">18-3</a><a class="dot done" href="../18-io-hdd/18-4-port-mmio.html" title="port-mapped 와 memory-mapped I/O">18-4</a><a class="dot done" href="../18-io-hdd/18-5-hdd.html" title="HDD 의 구조와 접근 시간">18-5</a><a class="dot done" href="../18-io-hdd/18-6-disk-scheduling.html" title="디스크 스케줄링">18-6</a><a class="dot done" href="../18-io-hdd/18-7-raid.html" title="RAID">18-7</a><a class="dot done" href="../18-io-hdd/problems.html" title="18강 문제">18-Q</a><a class="dot done" href="../18-io-hdd/answers.html" title="18강 해설">18-A</a></div><div class="meta"><span>18강 p.10~12</span><span>OSTEP 36.3~36.4절 (한국어판 39.3~39.4절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../18-io-hdd/18-1-io-structure.html">18-1 장치를 쓰는 4단계</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">18강 2 「polling · interrupt · PIO · DMA · MMIO」 <span class="n">2문항</span></span></div></div>
 <h1>polling 과 interrupt: 끝난 것을 누가 알리나</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="polling" tabindex="0">polling</span> 은 CPU 가 Status 를 반복해서 읽으며 기다린다. <span class="term" data-term="interrupt" tabindex="0">interrupt</span> 는 장치가 완료를 알리는 신호다. 기다리는 동안 CPU 는 다른 task 를 돌릴 수 있다.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="polling" tabindex="0">polling</span> 은 CPU 가 Status 를 반복해서 읽으며 기다리는 방식이다. <span class="term" data-term="interrupt" tabindex="0">interrupt</span> 는 장치가 완료를 알리는 신호다. interrupt 를 쓰면 기다리는 동안 다른 task 를 돌릴 수 있다. 아끼는 기다림보다 task 를 바꾸는 비용이 작은지 비교한다.</p>
 </div>
 <h2 id="왜-필요한가-4단계-중-둘이-기다림이다">왜 필요한가: 4단계 중 둘이 기다림이다</h2>
-<p>장치에 데이터를 넣고 명령을 보내도, 끝날 때까지 기다려야 한다.
-CPU 가 Status 만 읽으면 다른 프로세스를 돌릴 시간을 잃는다.
-interrupt 를 쓰면 기다리는 동안 다른 일을 할 수 있다.
-장치가 끝났다는 신호를 보내면 OS 가 기다리던 프로세스를 깨운다.</p>
+<p>task 는 CPU 가 실행하는 작업이다. task 1 이 disk 에 요청을 보냈다고 하자.
+disk 가 일하는 동안 task 1 은 그 결과를 기다려야 한다.
+그렇다고 CPU 까지 기다리는 일만 해야 하는 것은 아니다.
+실행할 수 있는 task 2 가 있다면 그 작업을 먼저 할 수 있다.
+polling 은 CPU 가 Status 를 계속 읽으므로 이 기회를 쓰지 못한다.
+그림에서는 기다림이 5칸이어서 task 2 에 줄 수 있는 CPU 시간도 5칸이다.
+interrupt 를 쓰면 OS 는 task 1 을 재우고 task 2 를 실행한다.
+disk 가 끝나면 완료 신호를 보내므로 계속 Status 를 읽을 필요가 없다.
+다만 task 를 바꾸고 신호를 처리하는 데도 CPU 시간이 든다.
+기다림이 아주 짧다면 바꾸는 비용을 쓰지 않고 잠깐 polling 하는 편이 낫다.</p>
 <h2 id="핵심-그림-같은-15칸-다른-쓰임">핵심 그림: 같은 15칸, 다른 쓰임</h2>
-<p>그림은 두 방식의 시간 막대를 나란히 놓았다. 한 칸이 같은 시간이다.
-task 는 CPU 가 실행하는 작업이다. 숫자 1 · 2 는 서로 다른 task 를 가리킨다.</p>
+<p>그림의 시간은 막대의 칸 순서대로 흐른다. 한 칸의 길이는 모두 같다.
+먼저 CPU 줄의 1 을 찾는다. 파란 1 은 task 1 을 실행하는 시간이다.
+그다음 같은 시각의 Disk 줄을 본다. 갈색 1 은 disk 가 task 1 의 요청을 처리한다는 뜻이다.
+CPU 줄의 1 과 Disk 줄의 1 은 같은 task 를 위한 서로 다른 작업이다.</p>
 <table>
 <thead>
 <tr>
 <th>방식</th>
-<th>CPU 막대</th>
-<th>disk 가 일하는 5칸 동안 CPU 는</th>
-<th>task 1 · task 2 가 쓴 칸</th>
+<th>disk 가 일하는 가운데 5칸</th>
+<th>전체 15칸의 CPU 사용</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>polling</td>
-<td>1 1 1 1 1 p p p p p 1 1 1 1 1</td>
-<td>Status 를 읽는다(p)</td>
-<td>10 · 0</td>
+<td>빨간 p 는 Status 를 반복해서 읽는 시간</td>
+<td>task 1 이 10칸, polling 이 5칸</td>
 </tr>
 <tr>
 <td>interrupt</td>
-<td>1 1 1 1 1 2 2 2 2 2 1 1 1 1 1</td>
-<td>task 2 를 돌린다</td>
-<td>10 · 5</td>
+<td>초록 2 는 task 2 를 실행하는 시간</td>
+<td>task 1 이 10칸, task 2 가 5칸</td>
 </tr>
 </tbody>
 </table>
-<p>interrupt 쪽은 같은 시간에 task 2 를 5칸 더 돌렸다. disk 도 같은 시간 동안 일했다. CPU 와 disk 가 겹쳐서(overlap) 일한 것이다.</p>
-<div class="box analogy"><div class="lab">🎭 비유</div><p>택배가 왔는지 문밖을 계속 보는 것이 polling 이다.
-하던 일을 하다가 초인종이 울리면 나가는 것이 interrupt 다.
-일을 멈추고 돌아오는 데도 시간이 든다.
-금방 올 택배라면 잠깐 기다리는 편이 나을 수 있다.</p>
-</div>
+<p>두 방식에서 disk 가 일하는 시간은 같다. interrupt 는 그동안 CPU 가 할 일을 바꾼다.
+CPU 와 disk 가 같은 시간에 각자 일하는 것을 overlap 이라 한다.
+context switch 는 실행할 task 를 바꾸는 일이다. interrupt handler 는 장치의 신호를 처리하는 OS 코드다.
+이 핵심 그림은 두 작업에 드는 시간을 생략했다. 두 비용이 주어지는 계산에서는 따로 세어야 한다.</p>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
-<p>그림이 아래 단계 번호에 맞춰 바뀐다.</p>
 <div class="step" id="step-1" data-panel-fig="intr-main" data-panel-scene="1"><div class="num">1</div><div class="st">polling: 끝날 때까지 CPU 가 돈다</div><ul>
-<li>그림의 p 는 CPU 가 Status 를 읽는 시간이다.</li>
-<li>가운데 p 5칸 동안 disk 가 일한다. CPU 는 다른 task 를 돌리지 못한다.</li>
-<li>polling 은 간단하고 잘 동작하지만, 기다리는 만큼 CPU 시간을 쓴다.</li>
+<li>CPU 줄의 p 5칸은 Status 를 반복해서 읽는 시간이다. 그동안 Disk 줄에서는 task 1 의 요청을 처리한다.</li>
+<li>CPU 는 명령을 실행하고 있지만 task 1 의 계산을 진전시키지는 못한다. task 2 도 실행하지 못한다.</li>
+<li>task 1 을 실행한 칸은 앞의 5칸과 뒤의 5칸을 합쳐 10칸이다. p 는 task 1 의 유용한 계산 칸에 넣지 않는다.</li>
+<li>polling 은 상태를 직접 읽어 완료를 알아내므로 간단하고 잘 동작한다. 문제는 기다리는 동안 CPU 시간을 쓴다는 데 있다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="intr-main" data-panel-scene="2"><div class="num">2</div><div class="st">interrupt: 기다리는 동안 다른 일을 한다</div><ul>
-<li>그림의 가운데 5칸에서 CPU 는 task 2 를 돌린다. 그동안 disk 도 일한다.</li>
-<li>OS 는 요청한 프로세스를 재운다. 이어서 실행 중이던 task 의 상태를 저장하고 다른 task 의 상태를 불러온다. 이렇게 실행할 task 를 바꾸는 일이 <span class="term" data-term="context switch" tabindex="0">context switch</span> 다.</li>
+<li>OS 는 I/O 결과를 기다리는 task 1 을 재운다. 재운다는 것은 그 task 가 CPU 를 쓰며 반복문을 돌지 않고 기다리게 한다는 뜻이다.</li>
+<li>대신 실행할 수 있는 task 2 를 고른다. 실행하던 task 의 상태를 저장하고 다른 task 의 상태를 불러오는 일이 <span class="term" data-term="context switch" tabindex="0">context switch</span> 다.</li>
+<li>그림의 가운데 5칸에서 CPU 는 task 2 를 실행한다. 같은 5칸 동안 disk 도 task 1 의 요청을 처리한다.</li>
 <li>disk 가 끝나면 interrupt 를 보낸다. interrupt handler 는 이 신호를 처리하는 OS 코드다.</li>
-<li>handler 가 기다리던 프로세스를 깨우면 그 프로세스가 다시 실행될 수 있다.</li>
+<li>handler 가 task 1 을 깨우면 다시 실행될 수 있다. 깨어난다는 일과 CPU 에서 실제로 실행되는 일은 구분한다.</li>
+<li>이 예의 막대는 완료 뒤 task 1 이 다시 실행되는 모습을 그렸다. task 2 를 실행했다고 disk 요청의 주인이 바뀌는 것은 아니다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="intr-main" data-panel-scene="3"><div class="num">3</div><div class="st">장치가 빠르면 polling 이 낫다</div><ul>
-<li>그림은 짧은 기다림과 context switch 비용을 비교한다.</li>
-<li>다른 task 로 갔다가 돌아오려면 switch 가 2번 필요하다.</li>
-<li>장치가 아주 빨리 끝나면 switch 비용이 기다림보다 크다.</li>
-<li>빠른 장치에는 polling, 느린 장치에는 interrupt 가 낫다는 이유다.</li>
+<li>interrupt 를 쓰면 task 1 에서 task 2 로 갔다가 task 1 로 돌아온다. 이 모형에서는 context switch 가 두 번이다.</li>
+<li>장치가 아주 빨리 끝나면 그 두 번의 비용보다 잠깐 polling 하는 비용이 작을 수 있다.</li>
+<li>예를 들어 장치가 4 µs 걸리고 switch 한 번이 3 µs 라면, switch 두 번은 6 µs 다.</li>
+<li>이 경우 CPU 비용은 polling 의 4 µs 가 더 작다. interrupt 라는 이름만 보고 더 효율적이라고 고르면 안 된다.</li>
+<li>장치 자체가 더 느려진 것이 아니다. CPU 가 작업을 바꾸는 데 드는 비용 때문에 이득이 사라진다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="intr-main" data-panel-scene="4"><div class="num">4</div><div class="st">숫자로 비교한다: D 와 2S</div><ul>
-<li>이 위키에서 계산 연습에 쓰는 단순한 비용 모형이다.</li>
-<li>그림의 D 는 장치가 일하는 시간, S 는 switch 1번의 비용이다.</li>
-<li>polling 은 기다리는 동안 CPU 시간 D 를 쓴다.</li>
-<li>interrupt 는 다른 task 로 갈 때와 돌아올 때 S 를 쓴다. 이 모형의 비용은 2S 다.</li>
-<li>D &gt; 2S 면 interrupt, D &lt; 2S 면 polling 을 고른다.</li>
-<li>이 모형은 다른 task 가 있는 경우다. handler 시간도 주어지면 비용에 더한다.</li>
+<li>위키의 계산 연습용 비용 모형이다. D 는 장치가 일하는 시간이고 S 는 context switch 한 번의 비용이다. 다른 task 를 실행할 수 있고, 별도 조건이 없으면 handler 비용은 생략한다고 가정한다.</li>
+<li>polling 은 D 동안 Status 를 읽으므로 CPU 비용을 D 로 센다.</li>
+<li>interrupt 는 갈 때 S, 돌아올 때 S 를 쓴다. 따라서 이 모형의 CPU 비용은 2S 다.</li>
+<li>D &gt; 2S 면 interrupt 가 CPU 시간을 덜 쓴다. D &lt; 2S 면 polling 이 덜 쓴다.</li>
+<li>D = 2S 면 두 비용이 같다. 경계값에서 어느 한쪽이 더 낫다고 쓰지 않는다.</li>
+<li>4 µs 와 6 µs 처럼 단위를 맞춘 뒤 비교한다. handler 시간도 주어지면 interrupt 비용에 더한다.</li>
+<li>비교하는 것은 완료 확인에 쓰는 CPU 시간이다. interrupt 를 써도 장치가 일하는 시간 D 자체가 없어지지는 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="intr-main" data-panel-scene="5"><div class="num">5</div><div class="st">둘을 섞어 쓰는 방법</div><ul>
-<li>그림은 두 방식을 섞는 경우를 보여 준다. 다음 설명은 OSTEP 의 보충이다.</li>
-<li>two-phase 방식은 1차로 잠깐 polling 하고, 안 끝나면 interrupt 로 바꾼다.</li>
-<li><span class="term" data-term="livelock" tabindex="0">livelock</span> 은 interrupt 처리만 하느라 사용자 프로세스를 못 돌리는 상태다. 이때는 polling 이 도움이 된다.</li>
-<li><span class="term" data-term="interrupt coalescing" tabindex="0">interrupt coalescing</span> 은 여러 완료를 모아 한 번에 알린다. 처리 비용은 줄고 알림은 늦어진다.</li>
+<li>OSTEP 36.4절(한국어판 39.4절)의 two-phase 는 잠깐 polling 해 보고 끝나지 않으면 interrupt 로 바꾸는 방식이다. 장치가 얼마나 빨리 끝날지 모를 때 두 방식의 장점을 섞는다.</li>
+<li>아주 빨리 끝난 요청은 짧은 polling 만으로 처리한다. 오래 걸리는 요청은 계속 반복문을 돌지 않고 알림을 기다린다.</li>
+<li><span class="term" data-term="livelock" tabindex="0">livelock</span> 은 interrupt 처리에 매달려 사용자 프로세스를 실행하지 못하는 상태다. 신호를 처리하느라 CPU 가 바빠도 사용자 작업은 진전되지 않는다.</li>
+<li>interrupt 가 너무 자주 오는 경우에는 polling 이 도움이 될 수 있다. 알림이 많을수록 늘 유리한 것은 아니다.</li>
+<li><span class="term" data-term="interrupt coalescing" tabindex="0">interrupt coalescing</span> 은 여러 완료를 모아 한 번에 알리는 방식이다. handler 를 실행하는 횟수를 줄인다.</li>
+<li>알림을 모으려면 잠시 기다려야 한다. 처리 비용이 줄어드는 대신 완료를 알리는 시점은 늦어진다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-어느-쪽이-cpu-를-덜-쓰나">손으로 해 보기: 어느 쪽이 CPU 를 덜 쓰나</h2>
@@ -114,18 +123,16 @@ polling 의 절약 = 6 µs − 4 µs = 2 µs
 <ul>
 <li>interrupt 의 switch 는 두 번이다. S 한 번만 세면 갈림길이 반으로 줄어든다.</li>
 <li>시간 막대 문제에서는 칸을 센다. polling 의 p 칸은 &quot;CPU 를 쓰지만 일은 하지 않은&quot; 칸이다.</li>
-<li>이 모형은 위키의 단순화다. 문제가 다른 비용 구성을 주면 그 구성을 따른다.</li>
+<li>이 모형은 비용을 단순하게 센다. 문제가 다른 비용 항목을 주면 그 조건을 따른다.</li>
 </ul>
 </div>
 <h3 id="예측하며-따라-하기-칸-세기와-비용-비교">예측하며 따라 하기: 칸 세기와 비용 비교</h3>
 <div class="predict" data-calc="1" id="predict-intr-x" data-predict="intr-x" data-panel-fig="intr-x" data-panel-scene="q1"><div class="intro"><ul>
 <li>시간 막대에서 칸을 세고, 비용 모형으로 polling 과 interrupt 를 비교한다. 숫자만 적는다.</li>
-<li>그림이 지금 단계를 보여 준다.</li>
 </ul>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 3쪽의 요점 펼치기</summary><div class="fold-in">
 <div class="panel-anchor" data-panel-fig="intr-core" data-panel-scene="0"></div>
-<p>필요하면 &quot;슬라이드 보기&quot;를 눌러 그림을 확인한다.</p>
 <section class="slide" id="p10"><div class="sh"><span class="pg">p.10</span>Polling</div><ul>
 <li>Status 를 되풀이해 읽으며 기다린다. 간단하지만 CPU 시간을 버린다.</li>
 <li>그림: CPU 1 1 1 1 1 p p p p p 1 1 1 1 1, Disk 는 가운데 5칸에서 task 1 의 I/O 를 한다. p 5칸이 &quot;waiting IO&quot; 다.</li>
@@ -143,43 +150,15 @@ polling 의 절약 = 6 µs − 4 µs = 2 µs
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-12.webp" alt="18강 p.12"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li><strong>&quot;interrupt 가 늘 낫다&quot; 는 틀린 말이다.</strong> 빠른 장치에서는 polling 이 낫다.</li>
-<li><strong>interrupt 가 비싼 까닭은 context switch 다.</strong> &quot;interrupt 신호가 느려서&quot; 가 아니다.</li>
-<li><strong>polling 의 단점은 CPU 시간 낭비다.</strong> 정확성 문제가 아니다. polling 도 잘 동작한다.</li>
-<li><strong>강의의 interrupt 예에서는 요청한 프로세스가 잠든다.</strong> 바쁘게 기다리는(busy-wait) 것은 polling 이다.</li>
-<li><strong>이 모형에서 switch 는 두 번이다.</strong> task 2 로 가고, interrupt 뒤 task 1 로 돌아온다. handler 의 비용은 세지 않는다.</li>
-<li><strong>livelock 은 interrupt 가 너무 많을 때의 문제다.</strong> 이때는 오히려 polling 이 낫다 (OSTEP 36.4).</li>
+<li><strong>interrupt 가 늘 낫지는 않다.</strong> 다른 task 를 돌릴 수 있어도 switch 비용이 든다. D 와 2S 를 같은 단위로 놓고 비교한다.</li>
+<li><strong>switch 는 이 모형에서 두 번이다.</strong> 다른 task 로 가는 것만 떠올리면 S 만 세게 된다. 요청한 task 로 돌아오는 비용도 넣는다.</li>
+<li><strong>polling 은 틀리게 동작하는 방식이 아니다.</strong> 완료를 직접 확인할 수 있지만 CPU 시간을 쓴다. 정확성 문제와 비용 문제를 구분한다.</li>
+<li><strong>프로세스를 재우는 것은 interrupt 예의 흐름이다.</strong> polling 의 p 에서는 CPU 가 계속 상태를 읽는다. p 를 잠든 시간이나 task 2 의 실행 시간으로 세지 않는다.</li>
+<li><strong>interrupt 는 CPU 와 disk 의 작업을 겹친다.</strong> disk 의 5칸을 CPU 의 15칸에 또 더하면 전체 시간을 중복해서 세게 된다. 같은 세로 위치는 같은 시각이다.</li>
+<li><strong>livelock 에서는 알림이 지나치게 많다.</strong> 사용자 작업이 진행되는지를 본다. 이때 polling 이 도움이 될 수 있다는 점이 빠른 장치의 비용 비교와 별개의 이유다.</li>
 </ul>
 </div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><table>
-<thead>
-<tr>
-<th>유형</th>
-<th>나올 만한 문제</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>VOCAB</td>
-<td>정의 문장을 주고 polling · interrupt 를 쓰게 한다</td>
-</tr>
-<tr>
-<td>OPT</td>
-<td>장치 시간과 switch 비용을 주고 어느 쪽이 나은지, 얼마나 아끼는지 묻는다</td>
-</tr>
-<tr>
-<td>MC</td>
-<td>&quot;interrupt 가 늘 최선인가&quot;, 빠른 장치에 polling 이 나은 까닭을 고르게 한다</td>
-</tr>
-<tr>
-<td>TRACE</td>
-<td>시간 막대를 주고 task 별 칸 수나 CPU 이용률을 묻는다</td>
-</tr>
-</tbody>
-</table>
-</div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
 <div class="quiz" data-calc="1"><div class="qt"><b>OPT</b>최적화 · 비용 비교</div><p><strong>Q1.</strong> A context switch costs <strong>3 µs</strong>. Assume polling wastes the whole device time, and an interrupt costs two context switches.</p>
 <ul>
 <li>(a) Device A finishes in <strong>4 µs</strong>. Which is better, polling or interrupt? How many µs of CPU time does it save compared with the other?</li>
@@ -210,14 +189,14 @@ polling 의 절약 = 6 µs − 4 µs = 2 µs
 </div>
 <details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> ②</p>
 <ul>
-<li>② &quot;Enable CPU and the disk to be properly utilized&quot; 다. disk 가 일하는 동안 CPU 는 task 2 를 돌린다.</li>
+<li>② disk 가 일하는 동안 CPU 는 task 2 를 실행한다. 두 장치가 같은 시간에 각자 일을 할 수 있다.</li>
 <li>① 프로세스를 재우는 것은 interrupt 방식이다. polling 은 Status 를 읽으며 기다린다.</li>
 <li>③ context switch 비용이 있어서 빠른 장치에서는 polling 이 낫다.</li>
 <li>④ polling 은 간단하고 잘 동작한다. 빠른 장치에는 오히려 polling 이 낫다.</li>
 </ul>
 </details>
 <h2 id="그런데-남는-문제-데이터를-옮기는-일은-누가-하나">그런데 남는 문제: 데이터를 옮기는 일은 누가 하나</h2>
-<p>interrupt 를 쓰면 기다리는 동안 다른 일을 할 수 있다. 데이터 복사도 CPU 대신 장치에 맡길 수 있을까?</p>
+<p>interrupt 는 완료를 기다리는 동안 CPU 가 다른 task 를 실행하게 한다. 하지만 데이터를 장치로 복사하는 일까지 대신하지는 않는다. 다음에는 그 복사를 CPU 가 하는 PIO 와 controller 에 맡기는 DMA 를 비교한다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=18-2" data-tag="18-2">이 주제 문제 풀기<span>2문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="18-2"> 이 페이지를 다 읽었다</label>

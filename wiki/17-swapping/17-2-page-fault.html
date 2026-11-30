@@ -13,116 +13,129 @@
 <div class="layout">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details open><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class="active"><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a><div class="outline"><a href="#왜-필요한가-메모리에-없는-page-를-누가-가져오나">왜 필요한가</a><a href="#핵심-그림은-page-fault-의-여섯-화살표">핵심 그림은 page fault 의 여섯 화살표</a><a href="#어떻게-동작하나-vp-3-을-읽는-한-번의-page-fault">어떻게 동작하나</a><a href="#손으로-해-보기-page-fault-처리-순서">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-한-번의-page-fault-는-얼마나-비싼가">그런데 남는 문제</a></div></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">17강 Swapping</span><a class="dot done" href="../17-swapping/overview.html" title="17강 개요">17-0</a><a class="dot done" href="../17-swapping/17-1-swap-space.html" title="swap space 와 present bit">17-1</a><span class="dot here" title="page fault 한 번의 흐름">17-2</span><a class="dot done" href="../17-swapping/17-3-eat.html" title="page fault 는 얼마나 비싼가: EAT">17-3</a><a class="dot done" href="../17-swapping/17-4-when-replace.html" title="working set, thrashing, watermark">17-4</a><a class="dot done" href="../17-swapping/17-5-opt-fifo-random.html" title="누구를 내보내나 1: OPT · FIFO · Random">17-5</a><a class="dot done" href="../17-swapping/17-6-lru-workload.html" title="누구를 내보내나 2: LRU 와 workload">17-6</a><a class="dot done" href="../17-swapping/17-7-clock.html" title="Clock: LRU 를 싸게 흉내 낸다">17-7</a><a class="dot done" href="../17-swapping/17-8-dirty-prefetch.html" title="dirty page 와 page 를 들이는 시점">17-8</a><a class="dot done" href="../17-swapping/problems.html" title="17강 문제">17-Q</a><a class="dot done" href="../17-swapping/answers.html" title="17강 해설">17-A</a></div><div class="meta"><span>17강 p.18~23</span><span>OSTEP 21.3~21.5절 (한국어판 24.3~24.5절)</span><span>약 12분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../17-swapping/17-1-swap-space.html">17-1 swap space 와 present bit</a> · <a href="../15-paging/15-7-tlb-miss.html">15-7 TLB miss 처리 흐름</a></div></div>
+<div class="band"><div class="where"><span class="g">17강 Swapping</span><a class="dot done" href="../17-swapping/overview.html" title="17강 개요">17-0</a><a class="dot done" href="../17-swapping/17-1-swap-space.html" title="swap space 와 present bit">17-1</a><span class="dot here" title="page fault 한 번의 흐름">17-2</span><a class="dot done" href="../17-swapping/17-3-eat.html" title="page fault 는 얼마나 비싼가: EAT">17-3</a><a class="dot done" href="../17-swapping/17-4-when-replace.html" title="working set, thrashing, watermark">17-4</a><a class="dot done" href="../17-swapping/17-5-opt-fifo-random.html" title="누구를 내보내나 1: OPT · FIFO · Random">17-5</a><a class="dot done" href="../17-swapping/17-6-lru-workload.html" title="누구를 내보내나 2: LRU 와 workload">17-6</a><a class="dot done" href="../17-swapping/17-7-clock.html" title="Clock: LRU 를 싸게 흉내 낸다">17-7</a><a class="dot done" href="../17-swapping/17-8-dirty-prefetch.html" title="dirty page 와 page 를 들이는 시점">17-8</a><a class="dot done" href="../17-swapping/problems.html" title="17강 문제">17-Q</a><a class="dot done" href="../17-swapping/answers.html" title="17강 해설">17-A</a></div><div class="meta"><span>17강 p.18~23</span><span>OSTEP 21.3~21.5절 (한국어판 24.3~24.5절)</span><span>약 12분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../17-swapping/17-1-swap-space.html">17-1 swap space 와 present bit</a> · <a href="../15-paging/15-7-tlb-miss.html">15-7 TLB miss 처리 흐름</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">17강 1 「swap space 와 page fault 흐름」 <span class="n">7문항</span></span></div></div>
 <h1>page fault 한 번의 흐름</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="page fault" tabindex="0">page fault</span> 가 나면 OS 가 page 를 disk 에서 가져온다.
-이 일을 맡는 코드가 <span class="term" data-term="page-fault handler" tabindex="0">page-fault handler</span> 다.</p>
-<ul>
-<li>빈 frame 이 없으면 먼저 victim 을 내보낸다.</li>
-<li>page 를 가져오고 PTE 를 고친다.</li>
-<li>fault 를 낸 <strong>같은 명령을 다시 실행</strong>한다. disk I/O(입출력)를 기다리는 동안 프로세스는 blocked(대기) 상태다.</li>
-</ul>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="page fault" tabindex="0">page fault</span> 는 valid 이고 접근 권한이 있지만 지금 메모리에 없는 page 를 참조할 때 발생한다.
+<span class="term" data-term="page-fault handler" tabindex="0">page-fault handler</span> 는 그 page 를 disk 에서 가져오는 OS 코드다.
+빈 frame 이 없으면 먼저 기존 page 하나를 내보내고, 가져온 page 에 맞게 PTE 를 고친다.
+마지막에는 fault 를 낸 같은 명령을 다시 실행한다.</p>
 </div>
 <h2 id="왜-필요한가-메모리에-없는-page-를-누가-가져오나">왜 필요한가: 메모리에 없는 page 를 누가 가져오나</h2>
-<p>이 예제의 VP 3 은 valid 이고 읽기 권한도 있다. 다만 present bit 가 0 이므로 CPU 가 바로 읽을 수 없다.
-누군가 disk 에서 가져와야 한다.
-이 일을 맡는 OS 코드가 page-fault handler 다.
-handler 가 page 를 가져오면 CPU 는 멈췄던 명령을 다시 실행한다.</p>
+<p>Load M 이 VP 3 의 값을 읽으려 한다고 하자.
+VP 3 은 valid 이고 읽기 권한도 있다.
+하지만 present 가 0 이면 CPU 는 아직 그 값을 읽을 수 없다.
+PTE 에 적힌 disk 주소를 물리 frame 번호로 사용할 수도 없다.
+하드웨어는 page fault exception 을 일으켜 OS 에 처리를 맡긴다.
+exception 은 명령 실행 중에 처리가 필요한 일이 생겼다는 신호다.
+OS 의 handler 는 page 를 가져올 frame 을 확보한다.
+읽기가 끝나면 page 의 새 위치를 PTE 에 기록한다.
+이 과정을 마친 뒤에야 중단했던 Load M 을 끝낼 수 있다.
+disk I/O(입출력) 는 disk 와 메모리 사이에서 page 를 읽거나 쓰는 일이다.</p>
 <h2 id="핵심-그림은-page-fault-의-여섯-화살표">핵심 그림은 page fault 의 여섯 화살표</h2>
-<p>그림의 화살표를 따라가며 하드웨어와 OS 의 일을 구별하자.</p>
+<p>그림의 Load M 은 메모리 값을 읽으려는 명령이다.
+보라색 Page Table 에서 present 0 을 확인하면 빨간 Trap 화살표를 따라 Operating System 으로 넘어간다.
+trap 은 실행 제어를 OS 의 처리 코드로 넘기는 동작이다.
+갈색 Secondary Storage 는 page 를 보관한 disk 다. 초록색 Physical Memory 의 빈 frame 이 읽어 올 자리다.</p>
+<p>화살표는 1번부터 6번까지 읽는다.
+3번은 OS 가 disk 위치를 확인하는 흐름이고, 4번은 page 의 내용을 frame 으로 가져오는 흐름이다.
+5번은 새 위치를 page table 에 기록한다. 6번은 처음의 Load M 으로 돌아간다.
+끝에서 다음 명령으로 넘어가는 화살표가 아니라 같은 명령으로 돌아가는 화살표임을 확인한다.</p>
 <table>
 <thead>
 <tr>
 <th>순서</th>
 <th>하는 일</th>
-<th>누가</th>
+<th>맡는 쪽</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1. Reference</td>
-<td>명령(Load M) 이 page table 의 PTE 를 본다. present 가 0 이다</td>
-<td>하드웨어 (MMU)</td>
+<td>PTE 의 present 0 확인</td>
+<td>하드웨어</td>
 </tr>
 <tr>
 <td>2. Trap</td>
-<td>page fault exception 으로 OS 에 넘긴다</td>
-<td>하드웨어 → OS</td>
+<td>page fault exception 으로 OS 에 제어 넘기기</td>
+<td>하드웨어</td>
 </tr>
 <tr>
 <td>3. Check storage</td>
-<td>PTE 의 disk 주소로 page 의 위치를 확인한다</td>
-<td>OS (handler)</td>
+<td>page 의 disk 위치 확인</td>
+<td>OS</td>
 </tr>
 <tr>
 <td>4. Get the page</td>
-<td>빈 frame 으로 page 를 읽어 온다 (빈 frame 이 없으면 먼저 victim 을 내보낸다)</td>
-<td>OS + disk I/O</td>
+<td>확보한 frame 으로 page 읽기</td>
+<td>OS 와 disk I/O</td>
 </tr>
 <tr>
 <td>5. Reset page table</td>
-<td>PTE 를 present 1 · 새 PFN 으로 고친다</td>
+<td>present 1 · 새 PFN 기록</td>
 <td>OS</td>
 </tr>
 <tr>
 <td>6. reinstruction</td>
-<td>page fault 를 낸 그 명령을 다시 실행한다</td>
+<td>같은 명령 다시 실행</td>
 <td>하드웨어</td>
 </tr>
 </tbody>
 </table>
-<div class="box analogy"><div class="lab">🎭 비유</div><p>서고의 책을 요청했는데 열람실이 꽉 찼다고 생각하자.
-사서는 책 한 권을 돌려보내 자리를 만든다.
-요청한 책을 가져오고 목록 카드를 고친다.
-요청자는 처음 찾던 같은 책을 다시 읽는다.</p>
-</div>
+<p>빈 frame 이 없으면 4번에 앞서 victim 을 내보내야 한다.
+victim 은 새 page 를 넣으려고 메모리에서 내보낼 기존 page 다.</p>
 <h2 id="어떻게-동작하나-vp-3-을-읽는-한-번의-page-fault">어떻게 동작하나: VP 3 을 읽는 한 번의 page fault</h2>
-<p>그림에서 VP 3 을 읽다가 멈춘 뒤, page 를 가져와 같은 명령을 다시 실행한다.</p>
 <div class="step" id="step-1" data-panel-fig="pf-main" data-panel-scene="1"><div class="num">1</div><div class="st">참조: PTE 3 의 bit 가 0 이다</div><ul>
-<li>그림에서 Load M 이 VP 3 을 읽으려 한다.</li>
-<li>PTE 3 의 present 가 0 이므로 메모리에서 바로 읽을 수 없다. 이것이 <span class="term" data-term="page fault" tabindex="0">page fault</span> 다.</li>
+<li>Load M 이 VP 3 을 읽으려 하면 하드웨어가 PTE 3 을 확인한다. 이 예에서는 valid 이고 접근 권한도 있다.</li>
+<li>present 가 0 이므로 VP 3 은 메모리에 없다. PTE 의 disk 주소를 따라 메모리를 읽을 수는 없다.</li>
+<li>page fault 가 나면서 Load M 의 읽기는 아직 끝나지 않은 상태로 남는다.</li>
+<li>단순한 TLB miss 와 구별한다. TLB 에 변환이 없어도 present 가 1 이면 page 를 disk 에서 가져올 필요는 없다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="pf-main" data-panel-scene="2"><div class="num">2</div><div class="st">trap: page fault 는 exception 이다</div><ul>
-<li>VP 3 을 읽지 못하면 하드웨어가 exception 을 일으킨다.</li>
-<li>trap 으로 OS 에 제어를 넘긴다. OS 의 page-fault handler 가 처리를 시작한다.</li>
+<li>하드웨어가 page fault exception 을 일으킨다. page 를 읽을 수 없다는 상황을 OS 에 알리는 것이다.</li>
+<li>trap 으로 실행 제어가 OS 의 page-fault handler 로 넘어간다.</li>
+<li>하드웨어가 직접 swap space 를 찾아 읽는 것은 아니다. disk 위치를 확인하고 I/O 를 요청하는 일은 handler 가 맡는다.</li>
+<li>VP 3 을 읽을 권한은 있다. OS 가 내용을 가져오면 같은 읽기를 다시 시도할 수 있다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="pf-main" data-panel-scene="3"><div class="num">3</div><div class="st">storage 확인: page 는 disk 의 어디에?</div><ul>
-<li>handler 는 PTE 3 의 주소 칸을 읽는다.</li>
-<li>여기에 적힌 disk 주소로 swap space 에서 VP 3 을 찾는다.</li>
-<li>valid 가 0 인 잘못된 주소라면 page 를 가져오는 대상이 아니다.</li>
+<li>handler 는 PTE 3 의 주소 칸에서 disk 위치를 읽는다. present 가 0 인 동안 이 칸은 PFN 대신 disk 주소를 담는다.</li>
+<li>그 주소로 swap space 의 VP 3 을 찾는다. page 번호 3 을 물리 frame 번호 3 으로 바로 읽으면 안 된다.</li>
+<li>disk 의 위치를 알아도 아직 page 를 읽어 올 frame 은 필요하다. 다음 단계에서 그 자리를 확보한다.</li>
+<li>valid 가 0 이거나 접근 권한이 없는 경우는 이 흐름과 다르다. 여기서는 두 검사를 통과한 page 를 가져온다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="pf-main" data-panel-scene="4"><div class="num">4</div><div class="st">빈 frame 이 없다: victim 을 고른다</div><ul>
-<li>그림의 frame 4개가 모두 찼다. 내보낼 page 인 victim 을 골라야 한다.</li>
-<li>여기서는 VP 4 를 골라 PP 3 을 비운다.</li>
-<li>VP 4 가 dirty(메모리에 올라온 뒤 내용이 바뀐 상태)라면 먼저 disk 에 쓴다. 내용이 바뀌지 않았다면 바로 비운다.</li>
-<li>빈 frame 이 있었다면 교체는 생략한다.</li>
+<li>그림의 frame 4개가 모두 찼다. 새 VP 3 을 넣으려면 기존 page 하나를 내보내야 한다.</li>
+<li>여기서는 VP 4 를 victim 으로 골라 그 page 가 있던 PP 3 을 비운다.</li>
+<li>VP 4 가 dirty 라면 먼저 disk 에 쓴다. dirty 는 메모리에 올라온 뒤 내용이 바뀌어 disk 에 최신 내용이 없는 상태다.</li>
+<li>내용이 바뀌지 않은 clean page 라면 바로 frame 을 비운다.</li>
+<li>VP 4 를 내보낼 때 PTE 4 도 present 0 · disk 주소로 바꾼다. PP 3 을 다른 page 에 주기 전에 기존 연결을 끊어야 한다.</li>
+<li>빈 frame 이 있었다면 victim 을 고르는 과정은 생략한다. page fault 마다 반드시 교체가 일어나는 것은 아니다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="pf-main" data-panel-scene="5"><div class="num">5</div><div class="st">page 를 가져온다: disk → PP 3</div><ul>
-<li>disk 에 있는 VP 3 을 비워 둔 PP 3 으로 읽어 온다.</li>
-<li>읽는 동안 이 프로세스는 blocked 상태로 기다린다.</li>
-<li>OS 는 다른 프로세스를 실행할 수 있다.</li>
+<li>disk 에 있는 VP 3 을 확보한 PP 3 으로 읽어 온다. VP 는 가져올 page 의 이름이고 PP 는 넣을 자리다.</li>
+<li>disk I/O 가 끝나기 전에는 그 frame 의 내용을 VP 3 으로 사용할 수 없다.</li>
+<li>이 프로세스는 blocked 상태로 기다린다. blocked 는 기다리는 일이 끝나야 실행을 이어 갈 수 있는 상태다.</li>
+<li>OS 는 기다리는 동안 다른 프로세스를 실행할 수 있다. fault 하나가 CPU 전체를 멈춘다는 뜻은 아니다.</li>
+<li>빈 frame 을 바로 찾았더라도 disk 에서 읽는 이 단계는 필요하다.</li>
 </ul>
 </div>
 <div class="step" id="step-6" data-panel-fig="pf-main" data-panel-scene="6"><div class="num">6</div><div class="st">page table 을 고친다</div><ul>
-<li>들어온 VP 3 의 PTE 를 present 1 · PP 3 으로 고친다.</li>
-<li>내보낸 VP 4 의 PTE 도 present 0 · disk 주소로 고친다.</li>
-<li>PTE 4 를 그대로 두면 VP 4 를 읽으려다 VP 3 의 내용을 읽게 된다.</li>
+<li>읽기가 끝나면 VP 3 의 PTE 를 present 1 · PP 3 으로 고친다. 이제 새 위치를 따라가도 올바른 내용이 있다.</li>
+<li>내보낸 VP 4 의 PTE 는 앞 단계에서 present 0 · disk 주소로 바꿨다. VP 4 는 더 이상 PP 3 에 없다.</li>
+<li>PTE 4 를 그대로 두면 다음 VP 4 접근이 PP 3 의 VP 3 내용을 읽게 된다. 들어온 page 와 나간 page 를 둘 다 확인해야 한다.</li>
+<li>present 를 먼저 1 로 바꾸고 나중에 읽는 순서로 쓰면 안 된다. 1 은 내용이 이미 메모리에 있다는 표시다.</li>
 </ul>
 </div>
 <div class="step" id="step-7" data-panel-fig="pf-main" data-panel-scene="7"><div class="num">7</div><div class="st">같은 명령을 다시 실행한다</div><ul>
-<li>VP 3 이 메모리에 들어왔으므로 같은 Load M 을 다시 실행한다.</li>
-<li>다음 명령으로 건너뛰지 않는다. 그 명령은 아직 읽기를 마치지 못했다.</li>
-<li>OSTEP 흐름에서는 TLB 를 채우는 miss 를 한 번 더 거친다. handler 가 TLB 까지 채웠다면 이 miss 를 줄인다.</li>
+<li>VP 3 이 메모리에 들어왔으므로 같은 Load M 을 다시 실행한다. 이번에는 PTE 3 이 PP 3 을 가리킨다.</li>
+<li>다음 명령으로 건너뛰면 Load M 이 읽어야 할 값을 얻지 못한다. 따라서 재실행 대상은 fault 를 낸 그 명령이다.</li>
+<li>TLB 에 변환이 아직 없으면 재실행 중 TLB miss 를 처리해 채운 뒤 다시 실행한다.</li>
+<li>handler 가 TLB 까지 미리 채웠다면 그 miss 를 줄일 수 있다. page 가 메모리에 있는지와 TLB 에 변환이 있는지를 따로 판단한다.</li>
 </ul>
 </div>
-<details class="box note"><summary>💡 보충 · OSTEP 의 의사코드: 하드웨어와 OS 의 몫</summary><p>handler 의 조건문에서는 빈 frame 이 없을 때만 EvictPage 를 호출한다.
-DiskRead · PTE 갱신 · RetryInstruction 은 빈 frame 유무와 관계없이 실행한다.
-TLB miss 에서 valid 가 0 이면 segmentation fault 다. valid 가 1 이면 접근 권한을 확인한다. 권한이 있고 present 가 0 이면 page fault 다.</p>
-</details>
 <h2 id="손으로-해-보기-page-fault-처리-순서">손으로 해 보기: page fault 처리 순서</h2>
 <div class="card" id="card-pf-order"><div class="head">절차 카드 · page fault 처리 순서</div><p><strong>입력</strong> 참조한 page 의 PTE, 빈 frame 이 있는지</p>
 <ol>
@@ -137,18 +150,16 @@ TLB miss 에서 valid 가 0 이면 segmentation fault 다. valid 가 1 이면 �
 <ul>
 <li>재실행하는 것은 <strong>같은 명령</strong> 이다. 다음 명령으로 넘어가지 않는다.</li>
 <li>빈 frame 이 있으면 victim 단계가 없다. 순서 문제에서 이 단계를 넣을지 문제의 조건을 본다.</li>
-<li>disk I/O 를 기다리는 것은 fault 를 낸 프로세스뿐이다. CPU 는 다른 프로세스를 돌린다.</li>
+<li>fault 를 낸 프로세스는 disk I/O 동안 blocked 다. 실행할 수 있는 다른 프로세스가 있으면 OS 는 그 프로세스를 돌린다.</li>
 </ul>
 </div>
 <h3 id="예측하며-따라-하기-vp-3-의-page-fault">예측하며 따라 하기: VP 3 의 page fault</h3>
 <div class="predict" id="predict-pf-x" data-predict="pf-x" data-panel-fig="pf-x" data-panel-scene="q1"><div class="intro"><ul>
 <li>VP 3 을 가져오는 과정을 한 단계씩 고른다.</li>
-<li>그림이 지금 단계를 보여 준다.</li>
 </ul>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 6쪽의 요점 펼치기</summary><div class="fold-in">
 <div class="panel-anchor" data-panel-fig="pf-core" data-panel-scene="0"></div>
-<p>쪽마다 요점만 짚는다. &quot;슬라이드 보기&quot;를 누르면 원래 쪽이 펼쳐진다.</p>
 <section class="slide" id="p18"><div class="sh"><span class="pg">p.18</span>Page Fault</div><ul>
 <li>valid 이고 접근 권한도 있지만 물리 메모리에 없는 page 를 참조하면 page fault(DRAM cache miss)다. 그림에서 VA 가 PTE 3(0, disk 의 VP 3)을 가리킨다.</li>
 </ul>
@@ -175,21 +186,15 @@ TLB miss 에서 valid 가 0 이면 segmentation fault 다. valid 가 1 이면 �
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-23.webp" alt="17강 p.23"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li><strong>page fault 는 exception 이고 OS 가 처리한다.</strong> 하드웨어가 disk 를 직접 읽지 않는다.</li>
-<li><strong>재실행은 같은 명령이다.</strong> 그 명령은 아직 메모리를 읽지 못했다.</li>
-<li><strong>victim 의 PTE 도 고친다.</strong> present 0 · disk 주소로 바꾸지 않으면 그 VA 가 새 page 를 읽는다.</li>
-<li><strong>빈 frame 이 있으면 교체가 없다.</strong> page 를 읽기 전에 victim 을 내보낼지 문제의 조건으로 정한다.</li>
-<li><strong>I/O 동안 blocked 다.</strong> running 도 ready 도 아니다. OS 는 다른 프로세스를 돌린다.</li>
-<li><strong>TLB miss 와 page fault 는 다르다.</strong> TLB miss 여도 page 가 메모리에 있으면 page fault 가 아니다(그림 21.2 의 18~21행).</li>
-</ul>
-</div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
-<li>fault 처리 순서와 빈 frame 유무에 따른 차이를 묻는다.</li>
-<li>handler 코드의 EvictPage · DiskRead · PTE 갱신 · RetryInstruction 을 채운다.</li>
+<li><strong>page fault 처리는 OS 가 맡는다.</strong> trap 을 disk 읽기와 같은 동작으로 보기 쉽다. 하드웨어는 제어를 넘기고, handler 가 I/O 를 요청한다.</li>
+<li><strong>재실행 대상은 같은 명령이다.</strong> exception 이 났다고 명령을 끝낸 것은 아니다. 원래 읽기를 마쳐야 다음 명령으로 넘어갈 수 있다.</li>
+<li><strong>victim 의 PTE 도 고친다.</strong> 들어온 page 의 PTE 만 쓰기 쉽다. 나간 page 가 더 이상 그 frame 을 가리키지 않도록 present 0 · disk 주소로 바꾼다.</li>
+<li><strong>빈 frame 이 있으면 교체는 없다.</strong> page fault 와 page replacement 를 같은 사건으로 외우지 않는다. DiskRead · PTE 갱신 · RetryInstruction 은 빈 frame 이 있어도 수행한다.</li>
+<li><strong>I/O 동안은 blocked 다.</strong> 실행 순서만 기다리는 ready 상태와 다르다. page 가 도착해야 이 프로세스의 명령을 이어 갈 수 있다.</li>
+<li><strong>TLB miss 만으로 page fault 라고 쓰지 않는다.</strong> TLB 에 변환이 없어도 PTE 의 present 가 1 이면 page 는 이미 메모리에 있다.</li>
 </ul>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
 <div class="quiz"><div class="qt"><b>ORDER</b>순서 쓰기</div><p><strong>Q1.</strong> A process references a page. The page is valid, the access is permitted, and the page resides in swap space (present bit = 0). <strong>No free physical frame is available.</strong> Write the letters of the steps in order.</p>
 <ul>
 <li>(A) The OS updates the page table entry of the faulting page (present = 1, new PFN)</li>
@@ -228,7 +233,9 @@ PFN 대입 = page 가 들어온 frame 번호를 PTE 에 기록함
 <p>흔한 실수는 DiskRead 를 if 안에 넣는 것이다. 빈 frame 이 있어도 page 는 disk 에서 읽어야 한다.</p>
 </details>
 <h2 id="그런데-남는-문제-한-번의-page-fault-는-얼마나-비싼가">그런데 남는 문제: 한 번의 page fault 는 얼마나 비싼가</h2>
-<p>page fault 한 번에는 disk I/O 가 들어간다. 이것이 평균 접근 시간을 얼마나 늘리는지 계산해 보자.</p>
+<p>page fault 를 처리하면 명령을 이어 갈 수 있지만, 그동안 느린 disk I/O 를 기다린다.
+드물게 발생하는 fault 도 평균 접근 시간을 크게 늘릴 수 있다.
+다음에는 정상 접근과 fault 의 시간을 확률로 합쳐 그 비용을 계산한다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=17-2" data-tag="17-2">이 주제 문제 풀기<span>7문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="17-2"> 이 페이지를 다 읽었다</label>

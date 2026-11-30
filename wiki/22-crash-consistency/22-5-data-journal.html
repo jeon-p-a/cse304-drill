@@ -13,18 +13,30 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details open><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class="active"><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a><div class="outline"><a href="#왜-필요한가-먼저-쓰기만-하면-안전한가">왜 필요한가</a><a href="#핵심-그림-journal-의-5개-칸은-transaction-하나다">핵심 그림</a><a href="#어떻게-동작하나-구성-checkpoint-순서의-함정">어떻게 동작하나</a><a href="#손으로-해-보기-블록-수와-대기-경계를-센다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-txe-를-언제-써야-안전한가">그런데 남는 문제</a></div></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">22강 FSCK and Journaling</span><a class="dot done" href="../22-crash-consistency/overview.html" title="22강 개요">22-0</a><a class="dot done" href="../22-crash-consistency/22-1-crash-problem.html" title="crash consistency 문제">22-1</a><a class="dot done" href="../22-crash-consistency/22-2-crash-cases.html" title="crash 시나리오 여섯 가지">22-2</a><a class="dot done" href="../22-crash-consistency/22-3-fsck.html" title="fsck">22-3</a><a class="dot done" href="../22-crash-consistency/22-4-journaling.html" title="journaling 과 WAL">22-4</a><span class="dot here" title="data journaling">22-5</span><a class="dot done" href="../22-crash-consistency/22-6-recovery.html" title="journal commit 과 recovery">22-6</a><a class="dot done" href="../22-crash-consistency/22-7-circular-log.html" title="log 를 유한하게">22-7</a><a class="dot done" href="../22-crash-consistency/22-8-journal-modes.html" title="ext3/4 journaling mode">22-8</a><a class="dot done" href="../22-crash-consistency/problems.html" title="22강 문제">22-Q</a><a class="dot done" href="../22-crash-consistency/answers.html" title="22강 해설">22-A</a></div><div class="meta"><span>22강 p.22~27</span><span>OSTEP 42.3절 (한국어판 45.3절, 데이터 저널링)</span><span>약 13분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../22-crash-consistency/22-1-crash-problem.html">22-1 append 의 세 블록</a> · <a href="../22-crash-consistency/22-4-journaling.html">22-4 WAL 의 선후 관계</a></div></div>
+<div class="band"><div class="where"><span class="g">22강 FSCK and Journaling</span><a class="dot done" href="../22-crash-consistency/overview.html" title="22강 개요">22-0</a><a class="dot done" href="../22-crash-consistency/22-1-crash-problem.html" title="crash consistency 문제">22-1</a><a class="dot done" href="../22-crash-consistency/22-2-crash-cases.html" title="crash 시나리오 여섯 가지">22-2</a><a class="dot done" href="../22-crash-consistency/22-3-fsck.html" title="fsck">22-3</a><a class="dot done" href="../22-crash-consistency/22-4-journaling.html" title="journaling 과 WAL">22-4</a><span class="dot here" title="data journaling">22-5</span><a class="dot done" href="../22-crash-consistency/22-6-recovery.html" title="journal commit 과 recovery">22-6</a><a class="dot done" href="../22-crash-consistency/22-7-circular-log.html" title="log 를 유한하게">22-7</a><a class="dot done" href="../22-crash-consistency/22-8-journal-modes.html" title="ext3/4 journaling mode">22-8</a><a class="dot done" href="../22-crash-consistency/problems.html" title="22강 문제">22-Q</a><a class="dot done" href="../22-crash-consistency/answers.html" title="22강 해설">22-A</a></div><div class="meta"><span>22강 p.22~27</span><span>OSTEP 42.3절 (한국어판 45.3절, 데이터 저널링)</span><span>약 13분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../22-crash-consistency/22-1-crash-problem.html">22-1 append 의 세 블록</a> · <a href="../22-crash-consistency/22-4-journaling.html">22-4 WAL 의 선후 관계</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">22강 3 「journaling · commit · recovery」 <span class="n">5문항</span></span></div></div>
 <h1>data journaling: 블록과 쓰기 순서</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="data journaling" tabindex="0">data journaling</span> 은 metadata 와 사용자 data 를 모두 journal 에 기록한다. 새 내용 세 block 과 시작 · 끝 표시를 합쳐 transaction 하나를 만든다.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="data journaling" tabindex="0">data journaling</span> 은 metadata 와 사용자 data 를 모두 journal 에 기록한다. 새 내용 세 block 과 시작 · 끝 표시를 합쳐 transaction 하나를 만든다. 최종 위치에 쓰기 전 이 기록 전체가 안전하게 남아야 한다.</p>
 </div>
 <h2 id="왜-필요한가-먼저-쓰기만-하면-안전한가">왜 필요한가: 먼저 쓰기만 하면 안전한가</h2>
-<p>앞에서는 원래 위치를 덮어쓰기 전에 log 에 기록하기로 했다.
-그런데 기록도 여러 block 에 나뉜다.
-시작과 끝만 남고 가운데 내용이 빠질 수도 있다.
+<p>block 5 를 붙이려면 새 inode · bitmap · data 를 원래 위치에 써야 한다.
+이 셋을 journal 에 먼저 쓰면 crash 뒤 다시 반영할 내용을 남길 수 있다.
+그런데 journal 기록도 여러 block 에 나뉜다.
 transaction 은 하나의 갱신으로 묶어 완료 여부를 판단하는 단위다.
-이제 transaction 의 구성과 안전하지 않은 쓰기 순서를 살펴본다.</p>
+이 예에서는 세 block 의 변경을 transaction 하나로 묶는다.
+시작 표시와 끝 표시가 있으면 기록의 경계도 찾을 수 있다.
+문제는 시작과 끝만 먼저 남고 가운데 내용이 빠질 수 있다는 점이다.
+disk 가 함께 요청한 block 을 요청 순서대로 완료한다는 보장은 없다.
+끝 표시가 있어도 새 Db 가 없다면 그 기록으로 안전하게 복구할 수 없다.
+따라서 기록의 구성과 함께 완료 순서도 따져야 한다.</p>
 <h2 id="핵심-그림-journal-의-5개-칸은-transaction-하나다">핵심 그림: journal 의 5개 칸은 transaction 하나다</h2>
-<p>그림은 journal 과 home location (원래 위치)을 구별한다. 화살표는 기록한 내용을 최종 위치로 반영한다는 뜻이다.</p>
+<p>그림의 journal 묶음은 시작 표시 TxB → 새 내용 → 끝 표시 TxE 순서로 읽는다.
+회색 TxB · TxE 는 transaction 의 경계를 표시한다.
+보라색 가운데 칸은 <code>I[v2] · B[v2] · Db</code> 의 새 내용 세 block 을 묶은 것이다.
+이 새 내용 block 들을 payload 라고 한다.
+TxB · TxE 는 payload 에 포함하지 않는다.
+갈색 home locations 칸은 세 새 내용을 최종적으로 쓸 곳이다.
+화살표는 journal 의 payload 를 그 최종 위치에 반영한다는 뜻이다.
+이때 TxB · TxE 를 home location 으로 복사하지는 않는다.</p>
 <table>
 <thead>
 <tr>
@@ -61,55 +73,55 @@ transaction 은 하나의 갱신으로 묶어 완료 여부를 판단하는 단�
 </tr>
 </tbody>
 </table>
-<ul>
-<li><span class="term" data-term="transaction identifier" tabindex="0">transaction identifier</span> (TID, 뜻: transaction 식별자) 는 시작과 끝이 같은 갱신에 속함을 나타낸다.</li>
-<li>가운데 새 내용 block 들을 payload 라고 한다. TxB · TxE 는 payload 에 포함하지 않는다.</li>
-<li><span class="term" data-term="physical logging" tabindex="0">physical logging</span> 은 block 의 새 내용 자체를 기록하는 방식이다. “append 하라”는 명령만 저장하는 것이 아니다.</li>
-<li>data journaling 은 metadata 인 inode · bitmap 뿐 아니라 사용자 data <code>Db</code> 도 journal 에 쓴다.</li>
-</ul>
+<p><span class="term" data-term="transaction identifier" tabindex="0">transaction identifier</span> (TID) 는 어느 transaction 인지 구별하는 번호다.
+예를 들어 시작과 끝에 같은 id=1 이 있으면 두 표시가 같은 갱신에 속한다.
+<span class="term" data-term="physical logging" tabindex="0">physical logging</span> 은 block 의 새 내용 자체를 기록하는 방식이다.
+size 에 1 을 더하라는 명령 대신 size 가 이미 2 인 inode 내용 자체를 남긴다.
+단계 그림의 붉은 <code>??</code> 칸은 새 내용이 아직 기록되지 않은 자리를 나타낸다.</p>
 <h2 id="어떻게-동작하나-구성-checkpoint-순서의-함정">어떻게 동작하나: 구성 → checkpoint → 순서의 함정</h2>
 <div class="step" id="step-1" data-panel-fig="jwr-main" data-panel-scene="1"><div class="num">1</div><div class="st">세 갱신 블록을 journal 에 먼저 쓴다</div><ul>
 <li>그림의 원래 위치에는 <code>I[v1] · B[v1]</code> 이 있다. block 5 에 새 Db 는 아직 없다.</li>
-<li>반영할 내용은 <code>I[v2] · B[v2] · Db</code> 다. 새 내용은 3 block 이다.</li>
-<li>원래 위치를 바꾸기 전에 이 내용을 journal 에 쓴다.</li>
-<li>journal 사본과 원래 block 은 내용이 같아도 저장 위치가 다르다.</li>
+<li>반영할 내용은 <code>I[v2] · B[v2] · Db</code> 다. inode · bitmap · 사용자 data 를 합쳐 새 내용은 3 block 이다.</li>
+<li>원래 위치를 바꾸기 전에 이 내용을 journal 에 쓴다. 최종 위치 쓰기가 끊겨도 다시 쓸 사본을 남기는 것이다.</li>
+<li>journal 사본과 원래 block 은 내용이 같아도 저장 위치가 다르다. block 하나를 두 위치에 쓰면 비용도 따로 센다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="jwr-main" data-panel-scene="2"><div class="num">2</div><div class="st">TxB 와 TxE 로 하나의 기록을 감싼다</div><ul>
-<li>그림의 5칸은 <code>TxB · I[v2] · B[v2] · Db · TxE</code> 다.</li>
-<li>TxB 는 transaction 시작 표시다. TID 와 갱신 block 의 최종 주소를 담는다.</li>
+<li>그림의 5칸은 <code>TxB · I[v2] · B[v2] · Db · TxE</code> 다. 다섯 transaction 이 아니라 transaction 하나다.</li>
+<li>TxB 는 transaction 시작 표시다. TID 와 갱신 block 의 최종 주소를 담아 어디에 반영할지 알게 한다.</li>
 <li>TID 는 시작과 끝이 같은 transaction 임을 구별하는 번호다. TxE 도 같은 TID 를 담는다.</li>
-<li>가운데 3칸에는 새 block 내용 자체가 들어간다. 이것이 physical logging 이다.</li>
-<li>안전한 순서로 TxE 까지 저장되면 commit 이다. journal 기록을 완료했다는 뜻이다.</li>
+<li>가운데 3칸에는 새 block 내용 자체가 들어간다. 이것이 physical logging 이므로 복구 때 내용을 그대로 복사할 수 있다.</li>
+<li>안전한 순서로 TxE 까지 저장되면 commit 이다. journal 기록을 완료했다는 뜻이며 최종 위치 반영까지 끝났다는 뜻은 아니다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="jwr-main" data-panel-scene="3"><div class="num">3</div><div class="st">checkpoint 는 원래 위치를 갱신한다</div><ul>
-<li>그림의 화살표는 journal 에서 원래 위치로 향한다.</li>
+<li>그림의 화살표는 journal 에서 원래 위치로 향한다. 복구 사본을 남긴 뒤 실제 file system 구조를 새 내용으로 바꾸는 과정이다.</li>
 <li>checkpointing 은 안전하게 기록한 새 내용을 원래 위치에 쓰는 과정이다.</li>
-<li><code>I[v2] · B[v2] · Db</code> 의 최종 위치 3곳을 쓴다.</li>
-<li>TxB · TxE 는 복사하지 않는다. commit 완료와 checkpoint 완료도 구별한다.</li>
+<li><code>I[v2] · B[v2] · Db</code> 의 최종 위치 3곳을 쓴다. payload 가 3 block 이므로 checkpoint 쓰기도 3회다.</li>
+<li>TxB · TxE 는 복사하지 않는다. 두 표시는 journal 의 경계이며 inode · bitmap · data 의 최종 내용이 아니다.</li>
+<li>commit 완료와 checkpoint 완료를 구별한다. commit 뒤 checkpoint 중에 crash 가 나면 journal 을 복구에 쓴다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="jwr-main" data-panel-scene="4"><div class="num">4</div><div class="st">초기 두 단계 절차를 검토한다</div><ul>
-<li>그림의 초기 절차는 <code>Journal write → Checkpoint</code> 의 2단계다.</li>
-<li>첫 단계에 TxB · 새 내용 · TxE 를 함께 넣고 완료를 기다린다.</li>
-<li>첫 단계 도중 crash 가 나면 TxE 만 먼저 남을 수 있다.</li>
-<li>이 절차는 아직 안전한 최종 답이 아니다. 다음 페이지에서 TxE 를 분리한다.</li>
+<li>그림의 초기 절차는 <code>Journal write → Checkpoint</code> 의 2단계다. journal 의 다섯 block 을 먼저 쓰고 그 뒤 최종 위치를 쓴다.</li>
+<li>첫 단계에 TxB · 새 내용 · TxE 를 함께 넣고 완료를 기다린다. 모두 끝났을 때만 보면 기록은 완전하다.</li>
+<li>하지만 첫 단계 도중 crash 가 날 수도 있다. 그 순간에는 TxE 가 일부 payload 보다 먼저 남아 있을 수 있다.</li>
+<li>따라서 전체 완료를 기다린다는 말만으로 도중의 crash 를 해결하지 못한다. 완료 표시가 내용을 앞지르지 못하게 해야 한다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="jwr-main" data-panel-scene="5"><div class="num">5</div><div class="st">한 블록씩 기다리면 순서는 지키지만 느리다</div><ul>
-<li>그림에서는 5 block 을 하나씩 순서대로 쓴다.</li>
-<li>매번 영속 완료를 기다린 뒤 다음 block 을 요청한다. TxE 가 앞지르지 못한다.</li>
-<li>안전하지만 기다림이 5번이라 느리다.</li>
-<li>⚠️ p.26 의 <code>Write 5 transactions</code> 는 transaction 1개의 block 5개다. p.23 그림과 OSTEP 의 구성 설명으로 확인한다.</li>
+<li>그림에서는 5 block 을 하나씩 순서대로 쓴다. TxB 뒤에 I · B · D 를 쓰고 마지막에 TxE 를 쓴다.</li>
+<li>매번 영속 완료를 기다린 뒤 다음 block 을 요청한다. TxE 를 요청할 때에는 앞의 네 block 이 모두 남아 있다.</li>
+<li>따라서 TxE 가 내용을 앞지르지 못한다. 끝 표시가 남았다면 payload 도 있다는 판단을 할 수 있다.</li>
+<li>안전하지만 기다림이 5번이라 느리다. 앞의 네 block 내부에도 꼭 이런 대기 순서가 필요한지 생각할 수 있다.</li>
 </ul>
 </div>
 <div class="step" id="step-6" data-panel-fig="jwr-main" data-panel-scene="6"><div class="num">6</div><div class="st">한꺼번에 요청하면 TxE 만 먼저 남을 수 있다</div><ul>
-<li>그림에서는 5 block 을 함께 요청한다. device 가 기록 순서를 바꿀 수 있다.</li>
-<li><code>{TxB, I[v2], B[v2], TxE}</code> 만 남고 Db 는 아직 없을 수 있다.</li>
-<li>양 끝의 TID 는 맞지만 가운데 <code>??</code> 칸에는 새 Db 가 없다.</li>
-<li>이 기록을 믿으면 garbage 를 복사한다. metadata 내용까지 빠졌다면 file system 도 손상될 수 있다.</li>
-<li>⚠️ p.27 의 <code>5 transactions</code> 도 p.23 의 transaction 1개에 속한 block 5개다.</li>
+<li>그림에서는 5 block 을 함께 요청한다. device 가 기록 순서를 바꿀 수 있으므로 요청을 묶어도 전체가 한꺼번에 완료되지는 않는다.</li>
+<li><code>{TxB, I[v2], B[v2], TxE}</code> 만 남고 Db 는 아직 없을 수 있다. 이때 전원이 꺼지면 Db 자리는 옛 내용이다.</li>
+<li>양 끝의 TID 는 맞지만 가운데 <code>??</code> 칸에는 새 Db 가 없다. TID 의 일치는 소속을 나타낼 뿐 payload 의 완성을 증명하지 못한다.</li>
+<li>crash 뒤 복구 때 이 기록을 믿고 replay 하면 garbage 를 원래 위치에 복사한다. metadata 내용까지 빠졌다면 file system 도 손상될 수 있다.</li>
+<li>한 번에 요청한 block 수와 안전하게 완료된 block 집합을 나누어 본다. TxE 를 다른 내용보다 늦게 요청할 경계가 필요하다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-블록-수와-대기-경계를-센다">손으로 해 보기: 블록 수와 대기 경계를 센다</h2>
@@ -160,20 +172,21 @@ checkpoint 쓰기 C = 3회
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L22-25.webp" alt="22강 p.25"></details></section>
 <section class="slide" id="p26"><div class="sh"><span class="pg">p.26</span>Data Journaling (Cont.): 하나씩 쓰기</div><ul>
 <li>5 block 을 하나씩 쓰고 완료를 기다리면 순서는 지키지만 느리다.</li>
-<li>⚠️ p.26 의 <code>Write 5 transactions</code> 는 p.23 구성과 OSTEP 에 따라 transaction 하나의 block 5개로 읽는다.</li>
+<li>⚠️ 슬라이드의 <code>Write 5 transactions</code> 는 transaction 구성과 교재 설명에 따라 transaction 하나의 block 5개로 읽는다.</li>
 </ul>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L22-26.webp" alt="22강 p.26"></details></section>
 <section class="slide" id="p27"><div class="sh"><span class="pg">p.27</span>Data Journaling (Cont.): 함께 요청하기의 위험</div><ul>
 <li>함께 요청해도 전체가 atomic 하지는 않다. TxE 만 남고 Db 자리는 <code>??</code> 일 수 있다.</li>
-<li>⚠️ p.27 의 <code>5 transactions</code> 도 p.23 의 transaction 하나에 속한 block 5개다.</li>
+<li>⚠️ 슬라이드의 <code>5 transactions</code> 도 transaction 하나에 속한 block 5개다. 시작 · 끝 사이의 payload 세 block 이 근거다.</li>
 </ul>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L22-27.webp" alt="22강 p.27"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li>journal 의 5 block 은 transaction 하나다. TxB · TxE 는 checkpoint 하지 않는다.</li>
-<li>commit 은 journal 완료, checkpoint 는 최종 위치 반영이다.</li>
-<li>한 번에 요청해도 전체가 atomic 하지는 않다. 요청 접수와 영속 완료를 구별한다.</li>
-<li>안전한 기록 순서를 지켜야 TxE 를 믿을 수 있다. 내용보다 먼저 남은 TxE 는 완료 증거가 되지 못한다.</li>
+<li>journal 의 5 block 을 다섯 transaction 으로 세기 쉽다. 시작과 끝으로 감싼 payload 까지가 transaction 하나다.</li>
+<li>TxB · TxE 까지 checkpoint 비용에 넣지 않는다. 최종 위치로 보내는 대상은 새 내용 세 block 이므로 이 예의 비용은 journal 5회와 checkpoint 3회다.</li>
+<li>commit 과 checkpoint 는 서로 다른 완료다. 전자는 journal 기록의 완료이고 후자는 최종 위치 반영이다.</li>
+<li>한 요청으로 보냈다고 여러 block 전체가 atomic 하지는 않다. atomic 하다는 말은 도중에 일부만 남는 결과 없이 전부 하거나 안 한 것처럼 보인다는 뜻이다.</li>
+<li>같은 TID 의 TxB · TxE 만 보고 기록을 믿기 쉽다. 안전한 쓰기 순서가 지켜져야 끝 표시로 payload 완료를 판단할 수 있다.</li>
 </ul>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
@@ -203,7 +216,9 @@ TxE 는 나머지 block 이 모두 영속 완료된 뒤에 요청해야 한다.
 흔한 실수는 한 번에 요청했으니 5 block 전체가 atomic 하다고 보는 것이다.</p>
 </details>
 <h2 id="그런데-남는-문제-txe-를-언제-써야-안전한가">그런데 남는 문제: TxE 를 언제 써야 안전한가</h2>
-<p>한꺼번에 요청하면 끝 표시가 내용을 앞지를 수 있다. 다음에는 TxE 를 따로 써서 이 위험을 막는다.</p>
+<p>한 block 씩 기다리면 안전하지만 대기가 많다.
+전부 함께 요청하면 끝 표시가 내용을 앞지를 수 있다.
+다음에는 TxE 만 별도로 써서, 앞의 네 block 은 함께 요청하면서도 완료 표시를 믿을 수 있게 한다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=22-5" data-tag="22-5">이 주제 문제 풀기<span>5문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="22-5"> 이 페이지를 다 읽었다</label>

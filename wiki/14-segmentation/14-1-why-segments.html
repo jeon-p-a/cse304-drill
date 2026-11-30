@@ -13,29 +13,39 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details open><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class="active"><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나-통째로-올리던-것을-셋으로-나눠-올린다">어떻게 동작하나</a><a href="#손으로-해-보기-두-방식이-차지하는-물리-메모리를-비교한다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">14강 Segmentation</span><a class="dot done" href="../14-segmentation/overview.html" title="14강 개요">14-0</a><span class="dot here" title="base and bounds 의 낭비를 segment 로 줄인다">14-1</span><a class="dot done" href="../14-segmentation/14-2-segment-translation.html" title="segment 주소 변환: 위 2비트와 offset">14-2</a><a class="dot done" href="../14-segmentation/14-3-stack-segment.html" title="거꾸로 자라는 stack 을 변환한다">14-3</a><a class="dot done" href="../14-segmentation/14-4-sharing-protection.html" title="나눠 쓰고 지킨다: sharing 과 protection">14-4</a><a class="dot done" href="../14-segmentation/14-5-fragmentation.html" title="빈 틈이 생긴다: external fragmentation">14-5</a><a class="dot done" href="../14-segmentation/14-6-free-space.html" title="빈 공간 관리: free list 와 header">14-6</a><a class="dot done" href="../14-segmentation/14-7-fit-strategies.html" title="어느 빈칸을 줄까: fit 전략">14-7</a><a class="dot done" href="../14-segmentation/problems.html" title="14강 문제">14-Q</a><a class="dot done" href="../14-segmentation/answers.html" title="14강 해설">14-A</a></div><div class="meta"><span>14강 p.2~6</span><span>OSTEP 16장 (한국어판 19장 「세그멘테이션」)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../13-virtual-memory/13-5-base-and-bounds.html">13-5 base and bounds</a> · <a href="../13-virtual-memory/13-3-address-space.html">13-3 주소 공간의 code · heap · stack</a></div></div>
+<div class="band"><div class="where"><span class="g">14강 Segmentation</span><a class="dot done" href="../14-segmentation/overview.html" title="14강 개요">14-0</a><span class="dot here" title="base and bounds 의 낭비를 segment 로 줄인다">14-1</span><a class="dot done" href="../14-segmentation/14-2-segment-translation.html" title="segment 주소 변환: 위 2비트와 offset">14-2</a><a class="dot done" href="../14-segmentation/14-3-stack-segment.html" title="거꾸로 자라는 stack 을 변환한다">14-3</a><a class="dot done" href="../14-segmentation/14-4-sharing-protection.html" title="나눠 쓰고 지킨다: sharing 과 protection">14-4</a><a class="dot done" href="../14-segmentation/14-5-fragmentation.html" title="빈 틈이 생긴다: external fragmentation">14-5</a><a class="dot done" href="../14-segmentation/14-6-free-space.html" title="빈 공간 관리: free list 와 header">14-6</a><a class="dot done" href="../14-segmentation/14-7-fit-strategies.html" title="어느 빈칸을 줄까: fit 전략">14-7</a><a class="dot done" href="../14-segmentation/problems.html" title="14강 문제">14-Q</a><a class="dot done" href="../14-segmentation/answers.html" title="14강 해설">14-A</a></div><div class="meta"><span>14강 p.2~6</span><span>OSTEP 16장 (한국어판 19장 「세그멘테이션」)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../13-virtual-memory/13-5-base-and-bounds.html">13-5 base and bounds</a> · <a href="../13-virtual-memory/13-3-address-space.html">13-3 주소 공간의 code · heap · stack</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">14강 1 「segment 주소 변환」 <span class="n">5문항</span></span></div></div>
 <h1>base and bounds 의 낭비를 segment 로 줄인다</h1>
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p>segmentation 은 주소 공간을 code · heap · stack 같은 <span class="term" data-term="segment" tabindex="0">segment</span> 로 나눠 올린다.
 segment 는 주소 공간에서 이어진 한 부분이다.
 각 segment 에 base 와 size 를 따로 두므로 segment 사이의 빈 공간은 물리 메모리를 차지하지 않는다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p>주소 공간 16 KB 중 실제로 쓰는 부분이 6 KB 라고 하자.
-base and bounds 는 빈 곳까지 포함해 16 KB 를 통째로 올린다.
-쓰지 않는 10 KB 도 물리 메모리를 차지한다.
-segmentation 은 쓰는 부분만 나눠 올려 이 낭비를 줄인다.</p>
+<p>주소 공간은 프로그램이 쓰는 가상 주소의 전체 범위다.
+16 KB 주소 공간에서 code · heap · stack 이 각각 2 KB 를 쓴다고 하자.
+code 는 실행할 명령어를 담는 부분이다.
+heap 은 실행 중에 요청해 쓰는 공간이다.
+stack 은 함수 호출에 쓰는 공간이다.
+실제 사용량은 세 부분을 합친 6 KB 다.
+그런데 base and bounds 는 가상 주소 사이의 간격까지 유지해 16 KB 를 통째로 올린다.
+heap 과 stack 사이를 쓰지 않아도 그만큼 물리 메모리를 차지한다.
+할당한 단위 안에서 쓰지 않는 이런 공간을 internal fragmentation 이라고 한다.
+segmentation 은 쓰는 세 부분에 base 와 size 를 따로 둔다.
+가상 주소 사이의 빈 간격을 물리 메모리에 그대로 남겨 둘 필요가 없어진다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
-<p>segment 는 주소 공간에서 이어진 한 부분이다.
-그림에서는 code · heap · stack 을 물리 메모리의 서로 다른 곳에 놓는다.
-base 는 물리 메모리에서 위치를 잡는 기준 주소다.
-size 는 그 segment 의 크기다. 범위를 검사할 때는 bounds 라고도 부른다.</p>
+<p>그림의 segment 표부터 읽는다.
+각 행은 code · heap · stack 중 하나를 나타낸다.
+base 는 물리 메모리에서 그 segment 의 위치를 잡는 기준 주소다.
+size 는 그 segment 가 실제로 차지하는 길이다.
+범위를 검사할 때 이 길이를 bounds 라고도 부른다.</p>
+<p>그림의 물리 메모리에서 초록색 칸은 올려 둔 segment 다.
+점선 빈칸은 이 segment 들이 쓰지 않는 공간이다.
+표의 code base 32 KB 를 눈금에서 찾으면 code 칸이 시작된다.
+size 가 2 KB 이므로 그 칸의 끝은 34 KB 다.</p>
 <table>
 <thead>
 <tr>
 <th>segment</th>
 <th>가상 주소 범위</th>
-<th>base</th>
-<th>size</th>
 <th>물리 주소 범위</th>
 </tr>
 </thead>
@@ -43,49 +53,61 @@ size 는 그 segment 의 크기다. 범위를 검사할 때는 bounds 라고도 
 <tr>
 <td>code</td>
 <td>0~2 KB</td>
-<td>32 KB</td>
-<td>2 KB</td>
 <td>32~34 KB</td>
 </tr>
 <tr>
 <td>heap</td>
 <td>4~6 KB</td>
-<td>34 KB</td>
-<td>2 KB</td>
 <td>34~36 KB</td>
 </tr>
 <tr>
 <td>stack</td>
 <td>14~16 KB</td>
-<td>28 KB</td>
-<td>2 KB</td>
 <td>26~28 KB</td>
 </tr>
 </tbody>
 </table>
-<p>stack 은 base 에서 작은 주소 쪽으로 자란다. 그래서 base 28 KB 아래쪽을 쓴다.</p>
+<p>이 표의 범위는 시작 주소를 포함하고 끝 주소는 포함하지 않는다.
+예를 들어 32~34 KB 의 마지막 바이트 주소는 34 KB 바로 앞이다.
+이렇게 세면 끝에서 시작을 뺀 값이 정확히 2 KB 가 된다.</p>
+<p>세 segment 의 size 는 모두 2 KB 다.
+heap 의 base 는 34 KB 이고, stack 의 base 는 28 KB 다.
+stack 은 base 에서 작은 주소 쪽으로 자라므로 base 가 큰 주소 쪽 경계다.
+단계 그림의 파란색은 가상 주소에서 쓰는 부분을 나타낸다.
+화살표는 그 부분을 어느 물리 위치에 올리는지 잇는다.
+빨간색은 통째로 올렸을 때 차지하고도 쓰지 않는 부분이고, 노란색은 현재 살펴보는 부분이다.</p>
 <h2 id="어떻게-동작하나-통째로-올리던-것을-셋으로-나눠-올린다">어떻게 동작하나: 통째로 올리던 것을 셋으로 나눠 올린다</h2>
-<p>그림의 번호와 아래 단계 번호를 맞춰 읽는다.</p>
 <div class="step" id="step-1" data-panel-fig="seg-main" data-panel-scene="1"><div class="num">1</div><div class="st">base and bounds 는 16KB 를 통째로 올린다</div><ul>
 <li>그림의 가상 주소 공간은 0~16 KB 다.</li>
-<li>code · heap · stack 사이의 빈 곳까지 16 KB 전체를 물리 메모리에 올린다.</li>
+<li>base and bounds 는 이 전체를 물리 메모리의 한 구간에 올린다.</li>
+<li>가상 주소가 0 에서 얼마나 떨어졌는지에 같은 base 를 더하기 때문이다.</li>
+<li>code · heap · stack 사이의 빈 간격도 물리 배치에 남는다.</li>
+<li>따라서 필요한 물리 공간은 실제 사용량 6 KB 가 아닌 전체 16 KB 다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="seg-main" data-panel-scene="2"><div class="num">2</div><div class="st">올린 16KB 가운데 10KB 는 쓰지 않는다</div><ul>
 <li>그림에서 실제로 쓰는 부분은 각각 2 KB 인 segment 셋이다.</li>
-<li>사용량은 6 KB 이므로 올려 둔 16 KB 중 10 KB 를 쓰지 않는다.</li>
-<li>이처럼 할당한 단위 안에서 버리는 공간이 internal fragmentation 이다.</li>
+<li>code 와 heap 을 합치면 4 KB 다.</li>
+<li>stack 까지 합친 사용량은 6 KB 다.</li>
+<li>전체 16 KB 에서 사용량 6 KB 를 빼면 10 KB 를 쓰지 않는다.</li>
+<li>이 10 KB 는 이미 할당한 큰 구간 안에 있으므로 internal fragmentation 이다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="seg-main" data-panel-scene="3"><div class="num">3</div><div class="st">주소 공간을 segment 로 나눈다</div><ul>
-<li>그림은 주소 공간을 code · heap · stack 으로 나눈다.</li>
-<li>각각 이어진 2 KB 구간이지만 물리 메모리에서는 서로 떨어져 놓을 수 있다.</li>
+<li>그림은 주소 공간을 code · heap · stack segment 로 나눈다.</li>
+<li>각 segment 는 가상 주소에서 이어진 2 KB 구간이다.</li>
+<li>세 부분의 역할이 다르므로 각각 따로 위치와 길이를 기록한다.</li>
+<li>segment 하나 안의 바이트들은 물리 메모리에서도 이어져야 한다.</li>
+<li>서로 다른 segment 사이에는 빈 간격을 그대로 유지할 필요가 없다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="seg-main" data-panel-scene="4"><div class="num">4</div><div class="st">segment 마다 base 와 size 를 두고 따로 올린다</div><ul>
 <li>그림의 code base 는 32 KB, heap base 는 34 KB, stack base 는 28 KB 다.</li>
-<li>segment 마다 base 와 size 를 따로 기록한다.</li>
-<li>빈 곳은 올리지 않으므로 물리 메모리는 6 KB 만 쓴다.</li>
+<li>segment 표는 각 부분의 base 와 size 를 따로 기록한다.</li>
+<li>code 는 물리 32~34 KB 에, heap 은 34~36 KB 에 놓인다.</li>
+<li>stack 은 작은 주소 쪽으로 자라므로 26~28 KB 를 쓴다.</li>
+<li>가상 주소에서 뒤에 있는 stack 이 물리 메모리에서도 뒤에 있어야 하는 것은 아니다.</li>
+<li>빈 간격을 올리지 않아 이 예의 물리 사용량은 6 KB 가 된다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-두-방식이-차지하는-물리-메모리를-비교한다">손으로 해 보기: 두 방식이 차지하는 물리 메모리를 비교한다</h2>
@@ -103,7 +125,6 @@ segmentation 사용량 = 6 KB
 <h3 id="예측하며-따라-하기">예측하며 따라 하기</h3>
 <div class="predict" data-calc="1" id="predict-seg-x" data-predict="seg-x" data-panel-fig="seg-x" data-panel-scene="q1"><div class="intro"><ul>
 <li>주소는 숫자나 KB 로 적는다. 고르는 문제는 버튼을 누른다.</li>
-<li>그림이 지금 단계를 보여 준다.</li>
 </ul>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 5쪽의 요점 펼치기</summary><div class="fold-in">
@@ -125,14 +146,14 @@ stack 은 작은 주소 쪽으로 자라므로 물리 26~28 KB 를 쓴다.</p>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-06.webp" alt="14강 p.6"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li><strong>internal 과 external 을 바꿔 쓰지 않는다.</strong> internal fragmentation 은 할당한 단위 <strong>안</strong>의 낭비다. external fragmentation 은 할당 단위 <strong>바깥</strong>의 빈 틈이 흩어진 것이다.</li>
-<li><strong>stack 의 base 는 큰 주소 쪽 경계다.</strong> base 28 KB 에서 작은 주소 쪽으로 자라 26~28 KB 를 쓴다.</li>
+<li><strong>internal 과 external 은 낭비가 있는 곳으로 구별한다.</strong> 16 KB 를 통째로 할당한 뒤 안에서 10 KB 를 쓰지 않으면 internal 이다. 할당 단위 사이에 흩어진 빈칸은 external 이다.</li>
+<li><strong>가상 주소 범위의 끝을 크기로 쓰지 않는다.</strong> heap 의 끝은 6 KB 지만 시작은 4 KB 다. 크기는 끝에서 시작을 뺀 2 KB 다.</li>
+<li><strong>stack 의 base 는 큰 주소 쪽 경계다.</strong> 다른 segment 처럼 base 에 size 를 더하면 범위를 거꾸로 잡기 쉽다. base 28 KB 에서 작은 주소 쪽으로 2 KB 를 잡아 26~28 KB 로 읽는다.</li>
 </ul>
 </div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
-<li>주소 공간 그림에서 전체 크기 · 실제 사용량 · 낭비를 구한다.</li>
-<li>정의의 inside 는 internal fragmentation, contiguous portion 은 segment 를 가리킨다.</li>
-</ul>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><p>전체를 올리는 방식은 주소 공간의 길이를 센다.
+segment 로 나누는 방식은 각 segment 의 길이를 더한다.
+문제에서 contiguous portion 은 segment 를, inside the allocated unit 은 internal fragmentation 을 가리킨다.</p>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
 <div class="quiz"><div class="qt"><b>VOCAB</b>정의 → full term</div><p><strong>Q1.</strong> Write the full term: &quot;The space inside the allocated unit is not all used (i.e., is fragmented) and thus wasted.&quot; (2 words, i f)</p>
@@ -171,7 +192,9 @@ code 와 heap 합 = 4 KB + 4 KB = 8 KB
 <p>흔한 실수는 (b) 에 빈 구간 8~28 KB 를 포함하는 것이다.</p>
 </details>
 <h2 id="그런데-남는-문제">그런데 남는 문제</h2>
-<p>base 가 여러 개라면 주소마다 어느 base 를 쓸지 골라야 한다. 다음에는 주소의 위 2비트로 segment 를 고른다.</p>
+<p>segment 를 따로 올리면 하나의 base 만으로 모든 주소를 바꿀 수 없다.
+주소마다 code · heap · stack 중 어느 부분에 속하는지 먼저 알아야 한다.
+다음에는 가상 주소의 위 2비트로 segment 를 고르고 그 안의 위치를 읽는다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=14-1" data-tag="14-1">이 주제 문제 풀기<span>5문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="14-1"> 이 페이지를 다 읽었다</label>

@@ -13,78 +13,93 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details open><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class="active"><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a><div class="outline"><a href="#왜-필요한가-page-fault-를-드물게-만드는-조건">왜 필요한가</a><a href="#핵심-그림은-working-set-의-합과-빈-frame-의-수위">핵심 그림은 working set 의 합과 빈 frame 의 수위</a><a href="#어떻게-동작하나-working-set-부터-swap-daemon-까지">어떻게 동작하나</a><a href="#손으로-해-보기-thrashing-판정과-swap-daemon">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-누구를-내보내나">그런데 남는 문제</a></div></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">17강 Swapping</span><a class="dot done" href="../17-swapping/overview.html" title="17강 개요">17-0</a><a class="dot done" href="../17-swapping/17-1-swap-space.html" title="swap space 와 present bit">17-1</a><a class="dot done" href="../17-swapping/17-2-page-fault.html" title="page fault 한 번의 흐름">17-2</a><a class="dot done" href="../17-swapping/17-3-eat.html" title="page fault 는 얼마나 비싼가: EAT">17-3</a><span class="dot here" title="working set, thrashing, watermark">17-4</span><a class="dot done" href="../17-swapping/17-5-opt-fifo-random.html" title="누구를 내보내나 1: OPT · FIFO · Random">17-5</a><a class="dot done" href="../17-swapping/17-6-lru-workload.html" title="누구를 내보내나 2: LRU 와 workload">17-6</a><a class="dot done" href="../17-swapping/17-7-clock.html" title="Clock: LRU 를 싸게 흉내 낸다">17-7</a><a class="dot done" href="../17-swapping/17-8-dirty-prefetch.html" title="dirty page 와 page 를 들이는 시점">17-8</a><a class="dot done" href="../17-swapping/problems.html" title="17강 문제">17-Q</a><a class="dot done" href="../17-swapping/answers.html" title="17강 해설">17-A</a></div><div class="meta"><span>17강 p.27~28, p.54</span><span>OSTEP 21.6절, 22.11절 (한국어판 24.6절, 25.11절)</span><span>약 12분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../17-swapping/17-3-eat.html">17-3 EAT</a> · <a href="../13-virtual-memory/13-1-memory-hierarchy.html">13-1 메모리 계층과 locality</a></div></div>
+<div class="band"><div class="where"><span class="g">17강 Swapping</span><a class="dot done" href="../17-swapping/overview.html" title="17강 개요">17-0</a><a class="dot done" href="../17-swapping/17-1-swap-space.html" title="swap space 와 present bit">17-1</a><a class="dot done" href="../17-swapping/17-2-page-fault.html" title="page fault 한 번의 흐름">17-2</a><a class="dot done" href="../17-swapping/17-3-eat.html" title="page fault 는 얼마나 비싼가: EAT">17-3</a><span class="dot here" title="working set, thrashing, watermark">17-4</span><a class="dot done" href="../17-swapping/17-5-opt-fifo-random.html" title="누구를 내보내나 1: OPT · FIFO · Random">17-5</a><a class="dot done" href="../17-swapping/17-6-lru-workload.html" title="누구를 내보내나 2: LRU 와 workload">17-6</a><a class="dot done" href="../17-swapping/17-7-clock.html" title="Clock: LRU 를 싸게 흉내 낸다">17-7</a><a class="dot done" href="../17-swapping/17-8-dirty-prefetch.html" title="dirty page 와 page 를 들이는 시점">17-8</a><a class="dot done" href="../17-swapping/problems.html" title="17강 문제">17-Q</a><a class="dot done" href="../17-swapping/answers.html" title="17강 해설">17-A</a></div><div class="meta"><span>17강 p.27~28, p.54</span><span>OSTEP 21.6절, 22.11절 (한국어판 24.6절, 25.11절)</span><span>약 12분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../17-swapping/17-3-eat.html">17-3 EAT</a> · <a href="../13-virtual-memory/13-1-memory-hierarchy.html">13-1 메모리 계층과 locality</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">17강 2 「EAT · thrashing · watermark」 <span class="n">8문항</span></span></div></div>
 <h1>교체는 언제 일어나나: working set, thrashing, watermark</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="working set" tabindex="0">working set</span> 은 지금 활발하게 쓰는 page 들이다.
-이 page 들을 메모리에 둘 수 있어야 fault 를 줄인다.</p>
-<ul>
-<li>working set 이 메모리를 넘으면 page 를 계속 주고받는 <span class="term" data-term="thrashing" tabindex="0">thrashing</span> 이 생긴다.</li>
-<li>LW(low watermark) 는 잠든 <span class="term" data-term="swap daemon" tabindex="0">swap daemon</span> 을 깨우는 빈 frame 수의 기준이다. 빈 frame 이 LW 보다 적어지면 깨어난다.</li>
-<li>HW(high watermark) 는 비우기를 멈추는 목표다. daemon 은 빈 frame 이 HW 가 될 때까지 page 를 내보낸다.</li>
-</ul>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="working set" tabindex="0">working set</span> 은 프로그램이 지금 활발하게 쓰는 page 의 집합이다.
+그 집합이 메모리에 들어가지 않아 page 를 계속 주고받으면 <span class="term" data-term="thrashing" tabindex="0">thrashing</span> 으로 성능이 무너진다.
+OS 는 빈 frame 이 <span class="term" data-term="low watermark" tabindex="0">low watermark</span>(LW) 보다 적어지면 <span class="term" data-term="swap daemon" tabindex="0">swap daemon</span> 을 깨운다.
+daemon 은 빈 frame 이 <span class="term" data-term="high watermark" tabindex="0">high watermark</span>(HW) 가 될 때까지 page 를 내보낸다.</p>
 </div>
 <h2 id="왜-필요한가-page-fault-를-드물게-만드는-조건">왜 필요한가: page fault 를 드물게 만드는 조건</h2>
-<p>앞에서 fault 가 약 400000번에 한 번보다 드물어야 한다고 계산했다.
-프로그램은 한동안 몇 개의 page 를 집중해서 쓴다.
-그 page 들이 메모리에 들어가면 fault 를 줄일 수 있다.
-OS 는 새 page 가 들어올 빈 frame 도 미리 마련해 둔다.</p>
+<p>프로그램이 한동안 page 1 · 2 · 3 만 반복해서 쓴다고 하자.
+frame 이 4개라면 세 page 를 가져온 뒤 계속 메모리에서 읽을 수 있다.
+처음 가져올 때의 miss 를 빼면 fault 를 줄이기 좋은 상황이다.
+반대로 page 1 · 2 · 3 · 4 를 반복하는데 frame 이 3개면 하나는 항상 밖에 있다.
+곧 쓸 page 를 내보내면 다음 접근에서 다시 가져와야 한다.
+교체 규칙만 외우기 전에 지금 필요한 page 가 모두 들어가는지 봐야 한다.
+여러 프로세스를 함께 돌리면 각각의 working set 을 합쳐 비교한다.
+한편 들어갈 수 있는 상황에서도 새 page 를 받을 빈 frame 은 필요하다.
+OS 는 빈 frame 이 완전히 없어지기 전에 미리 조금씩 비워 둔다.</p>
 <h2 id="핵심-그림은-working-set-의-합과-빈-frame-의-수위">핵심 그림은 working set 의 합과 빈 frame 의 수위</h2>
-<p>그림은 working set 의 합이 메모리를 넘는 상황을 보여 준다. 빈 frame 의 수와 두 기준선(LW, HW) 도 보여 준다.</p>
-<div class="box analogy"><div class="lab">🎭 비유</div><p>working set 은 지금 공부할 책 몇 권이다.
-책상에 모두 놓이면 처음 한 번씩만 가져오면 된다.
-책상이 좁아 곧 볼 책을 계속 돌려보내면 공부보다 왕복에 시간을 쓴다.
-이것이 thrashing 이다.</p>
-</div>
+<p>그림은 필요한 page 수와 빈 frame 수를 따로 보여 준다.
+먼저 working set 막대에서 A · B · C 가 요구하는 40 · 35 · 30 page 를 읽는다.
+합은 105 page 다. 메모리 한계인 100 frame 을 넘은 빨간 부분은 들어가지 못한 5 page 다.
+이 비교는 지금 실행할 프로세스들의 요구가 너무 큰지 판단하는 데 쓴다.</p>
+<p>다음으로 빈 frame 의 수위를 읽는다.
+초록색 구간은 현재 빈 frame 수이고, 보라색 선은 LW 와 HW 다.
+가로 눈금의 LW 는 daemon 을 깨우는 기준이고, HW 는 깨어난 daemon 이 도달할 목표다.
+현재 빈 frame 8개는 LW 10 보다 작다. 따라서 page 를 내보내 빈 frame 을 HW 25개까지 늘린다.
+비교하는 수는 사용 중인 frame 수가 아닌 <strong>빈 frame 수</strong> 다.
+이 예에서는 다른 할당과 반환 없이 daemon 만 page 를 내보낸다. 따라서 내보낸 page 하나마다 빈 frame 이 하나 늘어난다.</p>
 <h2 id="어떻게-동작하나-working-set-부터-swap-daemon-까지">어떻게 동작하나: working set 부터 swap daemon 까지</h2>
-<p>그림이 아래 단계 번호에 맞춰 바뀐다.</p>
 <div class="step" id="step-1" data-panel-fig="wm-main" data-panel-scene="1"><div class="num">1</div><div class="st">working set: 지금 활발하게 쓰는 page 들</div><ul>
-<li>그림의 앞부분은 page 1 · 2 · 3 을 주로 쓴다.</li>
-<li>이렇게 지금 활발하게 쓰는 page 의 집합이 <span class="term" data-term="working set" tabindex="0">working set</span> 이다.</li>
-<li>뒷부분은 page 4 · 5 를 쓴다. working set 은 시간에 따라 바뀐다.</li>
+<li>그림의 앞부분에서 프로그램은 page 1 · 2 · 3 을 주로 쓴다. 이때의 working set 은 이 세 page 다.</li>
+<li>working set 은 프로그램이 지금 활발하게 쓰는 page 의 집합이다. 프로그램이 가진 모든 page 를 뜻하지는 않는다.</li>
+<li>뒷부분에서는 page 4 · 5 를 쓴다. 실행하는 작업이 달라지면 working set 도 달라질 수 있다.</li>
+<li>frame 이 충분한지 판단할 때는 지금의 working set 크기를 쓴다. 오래전에 잠깐 쓴 page 까지 모두 더하지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="wm-main" data-panel-scene="2"><div class="num">2</div><div class="st">working set &lt; 메모리: compulsory miss 뒤에는 hit</div><ul>
-<li>그림에는 working set 3 page 와 frame 4개가 있다. 모두 들어간다.</li>
-<li>처음에는 page 를 하나씩 가져오느라 miss 가 3번 난다.</li>
-<li>이 첫 miss 가 <span class="term" data-term="compulsory miss" tabindex="0">compulsory miss</span> 다. 이후 같은 page 만 쓰면 hit 다.</li>
+<li>working set 은 3 page, 메모리는 4 frame 이다. page 하나씩 모두 넣어도 frame 하나가 남는다.</li>
+<li>빈 메모리에서 시작하면 page 1 · 2 · 3 을 처음 읽을 때 각각 miss 가 난다. 합은 3번이다.</li>
+<li>이렇게 처음 가져와야 해서 피할 수 없는 miss 를 <span class="term" data-term="compulsory miss" tabindex="0">compulsory miss</span> 라고 한다.</li>
+<li>그 뒤 같은 세 page 만 쓰고 메모리에 계속 남아 있으면 hit 다. 정책이 좋아도 처음 세 miss 까지 없앨 수는 없다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="wm-main" data-panel-scene="3"><div class="num">3</div><div class="st">working set &gt; 메모리: thrashing</div><ul>
-<li>그림은 page 1 · 2 · 3 · 4 를 반복해서 쓰지만 frame 은 3개다.</li>
-<li>LRU 와 FIFO 는 곧 다시 쓸 page 를 내보내므로 12번 모두 miss 다.</li>
-<li>page 를 계속 swap in · out 하느라 성능이 무너진다. 이것이 <span class="term" data-term="thrashing" tabindex="0">thrashing</span> 이다.</li>
+<li>그림은 page 1 · 2 · 3 · 4 를 차례로 반복하지만 frame 은 3개다. 네 page 를 동시에 둘 수 없다.</li>
+<li>LRU 나 FIFO 로 1 · 2 · 3 을 채운 뒤 4 를 넣으면 1 이 나간다. 바로 다음 참조가 1 이므로 또 miss 다.</li>
+<li>1 을 넣으며 2 를 내보내고, 다음 2 도 miss 가 된다. 이 패턴이 반복되어 12번 모두 miss 다.</li>
+<li>page 를 계속 swap in · out 하느라 성능이 무너지는 상태가 thrashing 이다.</li>
+<li>working set 이 넘는다는 판단과 특정 참조열의 miss 수 계산을 구별한다. 여기서 12번 모두 miss 는 이 순서와 정책으로 추적한 결과다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="wm-main" data-panel-scene="4"><div class="num">4</div><div class="st">여러 프로세스: working set 의 합이 넘친다</div><ul>
-<li>그림의 A · B · C 는 각각 40 · 35 · 30 page 를 활발하게 쓴다.</li>
-<li>합은 105 page 라 frame 100개에 들어가지 않는다.</li>
-<li>어느 프로세스가 실행되든 다른 프로세스의 page 를 내보내야 한다.</li>
+<li>A · B · C 가 각각 40 · 35 · 30 page 를 활발하게 쓴다. page 를 공유하지 않는 예다.</li>
+<li>먼저 A 와 B 를 더하면 75 page 다. C 의 30 page 를 더하면 105 page 다.</li>
+<li>frame 은 100개이므로 5 page 가 넘친다. 프로세스 하나씩은 들어가도 모두의 working set 은 함께 들어가지 않는다.</li>
+<li>부족한 page 를 가져오려면 다른 page 를 밀어내야 한다. 그 page 도 곧 쓰이면 fault 가 이어진다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="wm-main" data-panel-scene="5"><div class="num">5</div><div class="st">CPU 이용률이 갑자기 떨어진다</div><ul>
-<li>그림에는 축이 2개다. 가로축은 메모리에 올려 둔 프로세스 수, 세로축은 CPU 이용률이다.</li>
-<li>처음에는 프로세스를 늘릴수록 CPU 가 덜 논다.</li>
-<li>working set 합이 메모리를 넘으면 page fault 를 기다리느라 이용률이 급격히 떨어진다.</li>
+<li>그림의 가로축은 메모리에 올려 둔 프로세스 수, 세로축은 CPU 이용률이다.</li>
+<li>처음에는 한 프로세스가 I/O 를 기다릴 때 다른 프로세스를 돌릴 수 있어 CPU 가 덜 논다.</li>
+<li>프로세스를 계속 늘리면 working set 의 합이 메모리를 넘는다. 이제 여러 프로세스가 page fault 를 기다리게 된다.</li>
+<li>곡선이 급격히 떨어지는 부분이 thrashing 의 영향이다. 프로세스가 많으면 이용률이 항상 높아진다고 읽지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-6" data-panel-fig="wm-main" data-panel-scene="6"><div class="num">6</div><div class="st">해결: 일부 프로세스를 돌리지 않는다</div><ul>
-<li>그림에서 C 를 멈추면 A 와 B 만 남는다.</li>
-<li>40 + 35 = 75 page 이므로 frame 100개에 들어간다.</li>
-<li>이처럼 일부 프로세스를 돌리지 않는 방법을 admission control 이라고 한다.</li>
+<li>C 를 멈추고 A 와 B 만 실행한다고 하자. 필요한 page 수를 다시 더한다.</li>
+<li>필요한 page 수는 40 page + 35 page = 75 page 다.</li>
+<li>이 page 들을 모두 넣어도 100 frame − 75 frame = 25 frame 의 여유가 있다.</li>
+<li>실행할 프로세스 수를 줄여 남은 프로세스들의 page 가 들어가게 하는 방법을 admission control 이라고 한다.</li>
+<li>프로세스를 계속 늘리거나 page 만 더 자주 교체해서는 전체 working set 이 너무 큰 문제가 풀리지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-7" data-panel-fig="wm-main" data-panel-scene="7"><div class="num">7</div><div class="st">교체는 꽉 찰 때까지 기다리지 않는다</div><ul>
-<li>그림의 LW 와 HW 는 빈 frame 수의 기준선 2개다.</li>
-<li><span class="term" data-term="low watermark" tabindex="0">low watermark</span>(LW) 는 잠든 <span class="term" data-term="swap daemon" tabindex="0">swap daemon</span> 을 깨우는 기준이다. swap daemon 은 메모리를 비우는 백그라운드 thread 다.</li>
-<li><span class="term" data-term="high watermark" tabindex="0">high watermark</span>(HW) 는 깨어난 daemon 이 비우기를 멈추는 목표다.</li>
-<li>빈 frame 이 LW 이상이면 잠든 daemon 은 계속 잔다.</li>
+<li>low watermark 와 high watermark 는 모두 빈 frame 수의 기준이다. 사용 중인 page 수와 비교하지 않는다.</li>
+<li>swap daemon 은 메모리를 비우는 백그라운드 thread 다. 백그라운드 thread 는 OS 가 프로그램의 작업과 별도로 실행하는 작업 흐름이다.</li>
+<li>잠든 daemon 은 빈 frame 이 LW 보다 적을 때 깨어난다. LW 10 이면 8개에서는 깨고, 10개에서는 계속 잔다.</li>
+<li>깨어난 daemon 의 목표는 HW 다. 두 기준을 두므로 조금 비웠다고 바로 멈추지 않고 여유 frame 을 마련한다.</li>
+<li>빈 frame 이 0 이 될 때까지 기다리는 방식과 다르다. page 를 가져올 자리를 미리 준비한다.</li>
 </ul>
 </div>
 <div class="step" id="step-8" data-panel-fig="wm-main" data-panel-scene="8"><div class="num">8</div><div class="st">swap daemon 이 HW 까지 비운다</div><ul>
-<li>그림은 LW 10 · HW 25 에 빈 frame 이 8개인 상황이다.</li>
-<li>8 이 10 보다 작으므로 daemon 이 깨어난다.</li>
-<li>25 − 8 = 17 page 를 내보내 빈 frame 을 25개로 만든다.</li>
-<li>목표에 도달하면 다시 잔다. 여러 page 의 쓰기는 모아서 처리할 수 있다.</li>
+<li>LW 10 · HW 25 에서 빈 frame 은 8개다. 8 &lt; 10 이므로 잠든 daemon 이 깨어난다.</li>
+<li>page 하나를 내보내면 frame 하나가 빈다. 다른 할당과 반환이 없다고 두고 필요한 개수를 센다.</li>
+<li>25 − 8 = 17 page 를 내보내면 빈 frame 이 25개가 된다. LW 와의 차이인 2개만 비우면 목표에 못 미친다.</li>
+<li>HW 에 도달하면 daemon 은 다시 잔다. 여러 dirty page 의 쓰기는 모아서 처리할 수 있다.</li>
+<li>HW 아래라는 이유만으로 잠든 daemon 을 깨우지 않는다. 깨우는 조건은 LW, 멈추는 목표는 HW 다.</li>
 </ul>
 </div>
 <details class="box note"><summary>💡 보충 · swap daemon 이 있으면 page fault handler 가 바뀐다</summary><p>handler 는 빈 frame 을 확인한다. 없으면 swap daemon 에게 알리고 기다린다. daemon 이 frame 을 비우면 handler 가 원하는 page 를 읽어 온다.</p>
@@ -119,7 +134,6 @@ C 를 멈춘 뒤 합 = 105 page − 30 page = 75 page
 <h3 id="예측하며-따라-하기-메모리-64-frame-의-세-프로세스">예측하며 따라 하기: 메모리 64 frame 의 세 프로세스</h3>
 <div class="predict" data-calc="1" id="predict-wm-x" data-predict="wm-x" data-panel-fig="wm-x" data-panel-scene="q1"><div class="intro"><ul>
 <li>메모리 64 frame 에 A · B · C 의 working set 이 20 · 18 · 30 page 다. LW 는 6, HW 는 16 이고, swap daemon 은 처음에 잠들어 있다.</li>
-<li>그림이 지금 단계를 보여 준다.</li>
 </ul>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 3쪽의 요점 펼치기</summary><div class="fold-in">
@@ -142,20 +156,15 @@ C 를 멈춘 뒤 합 = 105 page − 30 page = 75 page
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L17-54.webp" alt="17강 p.54"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li><strong>thrashing 의 조건은 working set 이다.</strong> 프로세스가 가진 page 전체가 아니다. 합이 메모리를 넘는지를 본다.</li>
-<li><strong>처음 한 번씩의 miss 는 피할 수 없다.</strong> working set 이 메모리에 들어가도 compulsory miss 는 난다.</li>
-<li><strong>swap daemon 은 HW 까지 비운다.</strong> 깨어나는 기준이 LW, 멈추는 기준이 HW 다. 둘을 바꿔 쓰는 실수가 잦다.</li>
-<li><strong>thrashing 은 프로세스를 늘려서 풀리지 않는다.</strong> 오히려 더 나빠진다. 일부 프로세스를 멈춘다.</li>
-<li><strong>CPU 이용률 그래프는 천천히 내려가지 않는다.</strong> working set 의 합이 메모리를 넘는 순간 급격히 떨어진다.</li>
-</ul>
-</div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
-<li>working set 합으로 thrashing 을 판정한다.</li>
-<li>빈 frame 수와 LW · HW 로 daemon 의 동작을 구한다.</li>
+<li><strong>working set 은 가진 page 전체가 아니다.</strong> 주소 공간이 크다는 이유만으로 thrashing 이라고 쓰기 쉽다. 지금 실행할 프로세스들이 활발하게 쓰는 page 의 합을 frame 수와 비교한다.</li>
+<li><strong>처음 가져오는 miss 는 남는다.</strong> working set 이 들어간다고 시작부터 전부 hit 는 아니다. 빈 frame 에서 시작하면 각 page 의 compulsory miss 를 센다.</li>
+<li><strong>깨우는 기준은 LW, 비우는 목표는 HW 다.</strong> LW 까지만 비우는 실수가 잦다. 다른 할당과 반환이 없을 때 내보낼 수는 HW 에서 현재 빈 frame 수를 뺀 값이다.</li>
+<li><strong>LW 와 같으면 잠든 daemon 은 깨지 않는다.</strong> 조건은 빈 frame &lt; LW 다. 이미 깨어나 일하는 중이라면 LW 를 넘어도 HW 까지 계속 비운다.</li>
+<li><strong>thrashing 을 프로세스 추가로 풀지 않는다.</strong> I/O 대기를 다른 프로세스로 메우던 상황과 다르다. working set 의 합이 이미 넘쳤으므로 일부 프로세스를 멈춰 합을 줄인다.</li>
+<li><strong>CPU 이용률 그래프의 급락을 본다.</strong> 프로세스가 많을수록 좋다고 외우기 쉽다. working set 합이 메모리를 넘는 구간에서는 page 를 기다리는 시간이 늘어 이용률이 떨어진다.</li>
 </ul>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> A system has <strong>50 physical frames</strong>. Four processes have working sets of <strong>15, 12, 20, and 10</strong> pages. The OS uses LW = 5 and HW = 12. Assume a simple model: the working sets are fixed and share no pages, all 50 frames are available to these processes, and the system thrashes exactly when the total working set exceeds the number of frames.</p>
 <ul>
 <li>(a) Is the system thrashing when all four processes run? (Yes/No)</li>
@@ -199,7 +208,9 @@ C 를 멈춘 뒤 합 = 105 page − 30 page = 75 page
 <p>흔한 실수는 깨어나는 기준과 멈추는 목표를 바꿔 쓰는 것이다.</p>
 </details>
 <h2 id="그런데-남는-문제-누구를-내보내나">그런데 남는 문제: 누구를 내보내나</h2>
-<p>swap daemon 이 page 17개를 비우려 한다. 곧 다시 쓸 page 를 내보내지 않으려면 무엇을 기준으로 골라야 할까?</p>
+<p>watermark 는 언제 비우고 빈 frame 을 얼마나 확보할지 알려 준다.
+하지만 17 page 를 내보낼 때 어떤 page 를 고를지는 아직 정하지 않았다.
+다음에는 같은 참조열에서 victim 을 고르는 규칙에 따라 miss 수가 어떻게 달라지는지 본다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=17-4" data-tag="17-4">이 주제 문제 풀기<span>8문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="17-4"> 이 페이지를 다 읽었다</label>

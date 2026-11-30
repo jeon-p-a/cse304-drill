@@ -13,18 +13,34 @@
 <div class="layout">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details open><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class="active"><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a><div class="outline"><a href="#왜-필요한가-매번-경로를-따라갈-수는-없다">왜 필요한가</a><a href="#핵심-그림-프로세스마다-있는-fd-표">핵심 그림</a><a href="#어떻게-동작하나-open-에서-close-까지">어떻게 동작하나</a><a href="#손으로-해-보기-fd-번호를-따라간다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-같은-fd-로-다시-읽으면-어디부터-읽나">그런데 남는 문제</a></div></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">19강 File and Directory</span><a class="dot done" href="../19-file-dir/overview.html" title="19강 개요">19-0</a><a class="dot done" href="../19-file-dir/19-1-storage-virt.html" title="저장장치의 가상화: file 과 directory">19-1</a><a class="dot done" href="../19-file-dir/19-2-path-tree.html" title="경로와 Unix 의 directory tree">19-2</a><a class="dot done" href="../19-file-dir/19-3-permissions.html" title="소유자와 권한 비트">19-3</a><span class="dot here" title="file descriptor 와 open · close">19-4</span><a class="dot done" href="../19-file-dir/19-5-offset.html" title="read · write 와 offset, lseek">19-5</a><a class="dot done" href="../19-file-dir/19-6-rename-stat.html" title="rename 의 atomic update 와 stat">19-6</a><a class="dot done" href="../19-file-dir/19-7-dir-api.html" title="directory API: unlink · mkdir · readdir · rmdir">19-7</a><a class="dot done" href="../19-file-dir/19-8-links.html" title="hard link 와 symbolic link">19-8</a><a class="dot done" href="../19-file-dir/problems.html" title="19강 문제">19-Q</a><a class="dot done" href="../19-file-dir/answers.html" title="19강 해설">19-A</a></div><div class="meta"><span>19강 p.14~17, p.21</span><span>OSTEP 39장 (한국어판 42.3 · 42.4절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-2-path-tree.html">19-2 경로를 따라 inode 를 찾는다</a> · <a href="../19-file-dir/19-3-permissions.html">19-3 권한 비트</a></div></div>
+<div class="band"><div class="where"><span class="g">19강 File and Directory</span><a class="dot done" href="../19-file-dir/overview.html" title="19강 개요">19-0</a><a class="dot done" href="../19-file-dir/19-1-storage-virt.html" title="저장장치의 가상화: file 과 directory">19-1</a><a class="dot done" href="../19-file-dir/19-2-path-tree.html" title="경로와 Unix 의 directory tree">19-2</a><a class="dot done" href="../19-file-dir/19-3-permissions.html" title="소유자와 권한 비트">19-3</a><span class="dot here" title="file descriptor 와 open · close">19-4</span><a class="dot done" href="../19-file-dir/19-5-offset.html" title="read · write 와 offset, lseek">19-5</a><a class="dot done" href="../19-file-dir/19-6-rename-stat.html" title="rename 의 atomic update 와 stat">19-6</a><a class="dot done" href="../19-file-dir/19-7-dir-api.html" title="directory API: unlink · mkdir · readdir · rmdir">19-7</a><a class="dot done" href="../19-file-dir/19-8-links.html" title="hard link 와 symbolic link">19-8</a><a class="dot done" href="../19-file-dir/problems.html" title="19강 문제">19-Q</a><a class="dot done" href="../19-file-dir/answers.html" title="19강 해설">19-A</a></div><div class="meta"><span>19강 p.14~17, p.21</span><span>OSTEP 39장 (한국어판 42.3 · 42.4절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-2-path-tree.html">19-2 경로를 따라 inode 를 찾는다</a> · <a href="../19-file-dir/19-3-permissions.html">19-3 권한 비트</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">19강 2 「fd · offset · lseek」 <span class="n">5문항</span></span></div></div>
 <h1>file descriptor 와 open · close: 열린 file 을 번호로 가리킨다</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p><code>open</code> 은 file 을 찾고 <span class="term" data-term="file descriptor" tabindex="0">file descriptor</span> 를 돌려준다.
-file descriptor 는 열린 file 을 가리키는 작은 정수다. 줄여서 fd 라고 한다. <code>read</code> · <code>write</code> · <code>close</code> 는 이 번호를 쓴다.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><code>open</code> 은 경로로 file 을 찾고 <span class="term" data-term="file descriptor" tabindex="0">file descriptor</span> 를 돌려준다.
+file descriptor 는 열린 file 을 가리키는 작은 정수이며 fd 라고 줄여 쓴다.
+성공하면 음이 아닌 정수 중 가장 작은 빈 번호를 주고, 실패하면 -1 을 준다.
+그 뒤의 <code>read</code> · <code>write</code> · <code>close</code> 는 이 번호를 쓴다.</p>
 </div>
 <h2 id="왜-필요한가-매번-경로를-따라갈-수는-없다">왜 필요한가: 매번 경로를 따라갈 수는 없다</h2>
-<p>경로로 file 을 찾고 권한을 검사하는 데는 여러 단계가 필요하다.
-같은 file 을 1000번 읽을 때마다 반복하면 느리다.
-<code>open</code> 할 때 그 일을 하고 kernel 이 결과를 기억한다.
-프로세스는 그 결과를 가리키는 fd 로 읽고 쓴다.</p>
+<p><code>/home/dgist/file1</code> 을 조금씩 1000번 읽는다고 하자.
+매번 경로를 따라가면 같은 directory 표를 반복해서 찾아야 한다.
+권한 검사도 file 을 쓸 준비를 할 때 필요하다.</p>
+<p><code>open</code> 은 처음에 이 일을 하고 kernel 이 열린 file 의 정보를 기억하게 한다.
+kernel 은 OS 에서 system call 을 처리하고 file 같은 자원을 관리하는 부분이다.
+프로세스는 그 정보를 가리키는 fd 하나를 받는다.</p>
+<p>예를 들어 fd 3 을 받았다면 그 뒤에는 <code>read(3, …)</code> 으로 읽는다.
+3 은 file 의 inode 번호가 아니라 이 프로세스에서 열린 file 을 가리키는 번호다.
+다 쓴 뒤 <code>close(3)</code> 을 하면 3 번 칸이 빈다.
+다음 <code>open</code> 은 빈 번호를 다시 쓸 수 있으므로 호출마다 표의 현재 상태를 봐야 한다.</p>
 <h2 id="핵심-그림-프로세스마다-있는-fd-표">핵심 그림: 프로세스마다 있는 fd 표</h2>
-<p>그림은 프로세스 하나의 fd 표다.</p>
+<p>그림의 fd 표는 프로세스 하나의 상태다.
+그림의 붉은 숫자는 fd 번호다.
+각 행의 파란 칸은 그 번호로 가리키는 열린 file 을 나타낸다.
+비어 있는 칸은 아직 쓰지 않는 번호다.</p>
+<p>0 · 1 · 2 는 표준 입력 · 출력 · 오류에 연결되어 있다.
+표준 입력은 입력을 읽는 곳이고, 표준 출력과 표준 오류는 출력과 오류 메시지를 쓰는 곳이다.</p>
+<p>0 부터 빈 행을 찾으면 처음 빈 번호는 3 이다.
+노란 테두리의 3 번 행은 <code>open(&quot;foo&quot;, …)</code> 로 이번에 채운 칸이다.
+그림의 호출 순서는 <code>open</code> 으로 번호를 받고 그 번호로 읽거나 쓴 뒤 <code>close</code> 하는 것이다.</p>
 <table>
 <thead>
 <tr>
@@ -49,65 +65,71 @@ file descriptor 는 열린 file 을 가리키는 작은 정수다. 줄여서 fd 
 <td><code>STDERR_FILENO</code></td>
 <td>표준 오류</td>
 </tr>
-<tr>
-<td>3</td>
-<td></td>
-<td>처음 <code>open</code> 한 file</td>
-</tr>
 </tbody>
 </table>
-<p><code>open</code> 은 0 번부터 보며 가장 작은 빈 번호를 고른다.
-<code>close</code> 하면 그 번호를 다시 쓸 수 있다.</p>
+<p>이 기호 상수는 각 번호에 붙인 이름이다.
+0 · 1 · 2 가 닫혀 있으면 <code>open</code> 이 그 번호도 고를 수 있다.</p>
 <h2 id="어떻게-동작하나-open-에서-close-까지">어떻게 동작하나: open 에서 close 까지</h2>
-<p>그림이 단계 번호에 맞춰 바뀐다.</p>
 <div class="step" id="step-1" data-panel-fig="fd-main" data-panel-scene="1"><div class="num">1</div><div class="st">open: 경로를 주고 번호를 받는다</div><ul>
-<li>그림에서 <code>open</code> 은 경로를 받아 inode 를 찾는다.</li>
-<li>kernel 은 접근 권한을 검사하고 file 을 쓸 준비를 한다.</li>
-<li>성공하면 fd 를 돌려준다. 실패하면 -1 이다.</li>
-<li><code>fd &lt; 0</code> 이면 <code>perror</code> 로 오류 이유를 출력한다.</li>
+<li>그림에서 <code>open</code> 의 입력은 pathname 이다. 먼저 경로를 따라 대상 inode 를 찾는다.</li>
+<li>kernel 은 요청한 접근 권한을 검사하고 file 을 쓸 준비를 한다.</li>
+<li>성공하면 프로세스의 fd 표에서 빈 번호를 골라 돌려준다. 반환값이 inode 번호는 아니다.</li>
+<li>예를 들어 <code>/etc/hosts</code> 를 열어 3 을 받으면 그다음 읽기는 fd 3 을 쓴다.</li>
+<li>실패하면 -1 을 돌려준다. <code>fd &lt; 0</code> 으로 검사하는 이유다.</li>
+<li><code>perror</code> 는 오류 이유를 출력하는 함수다. 실패한 -1 을 정상 fd 처럼 이어 쓰지 않게 오류를 처리한다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="fd-main" data-panel-scene="2"><div class="num">2</div><div class="st">새 file 만들기: O_CREAT · O_WRONLY · O_TRUNC</div><ul>
-<li>그림의 <code>O_CREAT</code> 는 file 이 없으면 만든다.</li>
-<li><code>O_WRONLY</code> 는 쓰기만 허용한다. <code>O_TRUNC</code> 는 기존 file 크기를 0 B 로 만든다.</li>
-<li>플래그는 <code>|</code> 로 묶는다. 읽기만 하려면 <code>O_RDONLY</code> 를 쓴다.</li>
-<li>⚠️ p.15 · p.24 와 OSTEP 한국어판의 <code>open</code> 은 <code>O_CREAT</code> 에 필요한 세 번째 인자 mode 를 빠뜨렸다. mode 는 새 file 의 권한을 정하는 인자다.</li>
-<li><code>S_IRUSR</code> 는 소유자의 읽기, <code>S_IWUSR</code> 는 소유자의 쓰기 권한이다. 둘을 <code>|</code> 로 묶으면 권한 600 이다.</li>
+<li>플래그는 <code>open</code> 에게 어떤 방식으로 file 을 열지 알려 주는 옵션이다. 여러 플래그는 <code>|</code> 로 묶는다.</li>
+<li>그림의 <code>O_CREAT</code> 는 file 이 없으면 만든다. 이미 있는 file 을 비우는 일은 <code>O_TRUNC</code> 가 맡는다.</li>
+<li><code>O_WRONLY</code> 는 반환된 fd 로 쓰기만 허용한다. 읽기만 하려면 <code>O_RDONLY</code> 를 쓴다.</li>
+<li><code>O_TRUNC</code> 는 기존 file 크기를 0 B 로 만든다. 덧붙이기를 뜻하지 않는다.</li>
+<li>mode 는 새 file 의 권한을 정하는 세 번째 인자다.</li>
+<li><code>S_IRUSR</code> 는 소유자의 읽기 권한, <code>S_IWUSR</code> 는 소유자의 쓰기 권한이다. <code>|</code> 로 묶으면 두 권한을 함께 요청한다.</li>
 </ul>
-<pre><code class="language-text">소유자 권한값 = 4 + 2 = 6
+<pre><code class="language-text">user 권한값 = 4 + 2 = 6
 group 권한값 = 0
 others 권한값 = 0
 세 자리를 이어 쓴 권한 = 600
 </code></pre>
 <ul>
 <li><code>creat(&quot;foo&quot;, mode)</code> 도 이 세 플래그로 여는 것과 같다.</li>
-<li>⚠️ OSTEP 한국어판의 <code>creat(&quot;foo&quot;)</code> 예에도 mode 인자가 빠졌다.</li>
+<li>⚠️ p.15 · p.24 와 OSTEP 한국어판 42.3 · 42.6 · 42.7절의 <code>open</code> 예에는 mode 인자가 빠졌다. <code>O_CREAT</code> 를 쓸 때는 세 번째 인자 mode 를 주어야 한다.</li>
+<li>⚠️ OSTEP 한국어판 42.3절의 <code>creat(&quot;foo&quot;)</code> 예에도 mode 인자가 빠졌다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="fd-main" data-panel-scene="3"><div class="num">3</div><div class="st">0 · 1 · 2 는 이미 열려 있다</div><ul>
 <li>그림의 0 · 1 · 2 는 표준 입력 · 출력 · 오류로 이미 열려 있다.</li>
-<li>그래서 <code>open(&quot;foo&quot;, …)</code> 의 첫 반환값은 보통 3 이다.</li>
-<li><code>read</code> · <code>write</code> 의 첫 인자는 fd 다. <code>write(1, …)</code> 은 표준 출력에 쓴다.</li>
+<li>새 번호는 0 부터 찾는다. 이 세 칸이 차 있으므로 첫 <code>open(&quot;foo&quot;, …)</code> 은 보통 3 을 받는다.</li>
+<li><code>read</code> 와 <code>write</code> 의 첫 인자는 fd 다. <code>write(1, …)</code> 은 표준 출력에 쓴다.</li>
+<li>file 이름과 다른 번호를 쓰는 이유는 이미 준비한 열린 file 을 다시 가리키기 위해서다.</li>
+<li>3 이 첫 번호라는 것은 처음 상태에 따른 결과다. 문제에서 닫힌 칸을 주면 그 상태를 먼저 반영한다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="fd-main" data-panel-scene="4"><div class="num">4</div><div class="st">쓰이지 않는 가장 작은 번호</div><ul>
-<li>그림에서 <code>open(&quot;a&quot;)</code> 는 3, <code>open(&quot;b&quot;)</code> 는 4 를 받는다.</li>
-<li><code>close(3)</code> 을 하면 3 이 빈다. 다음 <code>open(&quot;c&quot;)</code> 는 다시 3 을 받는다.</li>
-<li>규칙은 음이 아닌 정수 중 가장 작은 빈 번호다.</li>
-<li><code>close(0)</code> 뒤에 열면 0 을 받는다. shell 은 이 규칙으로 입력을 file 로 바꿀 수 있다.</li>
+<li>그림에서 <code>open(&quot;a&quot;)</code> 뒤에는 fd 3 이 차고, <code>open(&quot;b&quot;)</code> 뒤에는 fd 4 도 찬다.</li>
+<li><code>close(3)</code> 은 3 번 칸만 비운다. 4 번의 <code>b</code> 는 그대로다.</li>
+<li>다음 <code>open(&quot;c&quot;)</code> 는 0 부터 빈칸을 찾아 다시 3 을 받는다. 마지막 번호 4 의 다음인 5 를 주는 것이 아니다.</li>
+<li>가장 작은 빈 번호를 쓰므로 표에 작은 구멍이 생겼는지가 중요하다.</li>
+<li><code>close(0)</code> 뒤에 열면 0 을 받는다. 0 은 예약되어 절대 쓸 수 없는 번호가 아니다.</li>
+<li>fd 추적에서는 <code>open</code> 과 <code>close</code> 를 실행할 때마다 해당 행을 채우거나 지운다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="fd-main" data-panel-scene="5"><div class="num">5</div><div class="st">close 와 오류 처리</div><ul>
-<li>그림의 <code>close</code> 는 kernel 에 file 을 다 썼다고 알린다.</li>
-<li>닫힌 fd 칸은 빈다. 예를 들어 3 을 닫으면 다음 <code>open</code> 이 다시 쓸 수 있다.</li>
+<li><code>close</code> 는 kernel 에 이 열린 file 을 다 썼다고 알리는 호출이다.</li>
+<li>그림처럼 3 을 닫으면 fd 표의 3 번 칸이 빈다. 다음 <code>open</code> 이 그 번호를 다시 고를 수 있다.</li>
+<li>file 을 닫는 것은 directory 에서 이름을 지우는 일이 아니다. <code>close</code> 뒤에도 이름으로 다시 열 수 있다.</li>
+<li>성공한 <code>close</code> 의 반환값은 0 이다. <code>open</code> 에서 0 을 받았을 때와 뜻이 다르다.</li>
 <li><code>close</code> 도 실패할 수 있다. 반환값이 0 보다 작으면 오류를 처리한다.</li>
 </ul>
 </div>
 <div class="step" id="step-6" data-panel-fig="fd-main" data-panel-scene="6"><div class="num">6</div><div class="st">kernel 안: fd → 열린 file → inode (보충)</div><ul>
-<li>그림은 <code>fd → 열린 file → inode</code> 를 보여 준다. kernel 안의 구조를 설명하는 보충이다.</li>
-<li>fd 는 표의 칸 번호다. 예를 들어 fd 3 은 3 번 칸이다.</li>
-<li>그 칸이 가리키는 열린 file 에 offset 과 읽기 · 쓰기 가능 여부가 있다.</li>
-<li>offset 은 다음에 읽거나 쓸 위치다. 그 아래 inode 는 file 자체의 정보를 가리킨다.</li>
+<li>그림은 <code>fd → 열린 file → inode</code> 를 순서대로 보여 준다. 세 대상의 역할을 구별하기 위한 보충이다.</li>
+<li>fd 는 프로세스 표의 칸 번호다. fd 3 은 3 번 칸을 뜻한다.</li>
+<li>그 칸은 열린 file 을 가리킨다. 열린 file 은 이번 접근의 읽기 · 쓰기 가능 여부를 기억한다.</li>
+<li>열린 file 에는 offset 도 있다. offset 은 다음 읽기나 쓰기를 시작할 바이트 위치다.</li>
+<li>inode 는 file 자체의 정보를 담는 구조체다. fd 3 이라고 inode 번호도 3 인 것은 아니다.</li>
+<li>같은 file 을 따로 두 번 <code>open</code> 하면 같은 inode 를 가리켜도 열린 file 은 두 개 생긴다. 이후 offset 문제에서 이 구별을 쓴다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-fd-번호를-따라간다">손으로 해 보기: fd 번호를 따라간다</h2>
@@ -129,7 +151,6 @@ others 권한값 = 0
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 5쪽의 요점 펼치기</summary><div class="fold-in">
 <div class="panel-anchor" data-panel-fig="fd-core" data-panel-scene="0"></div>
-<p>&quot;슬라이드 보기&quot;에서 원본을 확인할 수 있다.</p>
 <section class="slide" id="p14"><div class="sh"><span class="pg">p.14</span>Unix File IO</div><ul>
 <li>file I/O 를 다루는 단원의 시작이다.</li>
 </ul>
@@ -154,20 +175,16 @@ others 권한값 = 0
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L19-21.webp" alt="19강 p.21"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li>첫 fd 는 보통 3 이다. 0 · 1 · 2 가 열려 있기 때문이다. 닫힌 번호는 다시 쓴다.</li>
-<li><code>open</code> 의 실패는 -1 이다. 0 은 정상 fd 일 수 있다.</li>
-<li><code>O_TRUNC</code> 는 기존 크기를 0 B 로 만든다.</li>
-<li>fd 는 프로세스마다 따로다. inode 번호와도 다르다.</li>
-<li>⚠️ p.15 · p.24 의 <code>open</code> 은 mode 인자가 빠졌다. p.20 의 첫 인자 &quot;file descriptor&quot; 는 pathname 이어야 한다.</li>
-</ul>
-</div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
-<li>TRACE 는 <code>open</code> · <code>close</code> 때마다 fd 표를 고친다.</li>
-<li>MC 는 플래그의 뜻과 실패값 -1 을 구별한다.</li>
+<li>첫 fd 를 무조건 3 으로 외우면 0 · 1 · 2 중 하나를 닫은 문제를 틀린다. 매번 0 부터 가장 작은 빈 번호를 찾는다.</li>
+<li>반환값 0 을 실패로 읽지 않는다. 0 은 정상 fd 일 수 있고, <code>open</code> 실패는 -1 이다.</li>
+<li><code>O_CREAT</code> 와 <code>O_TRUNC</code> 를 섞기 쉽다. 없을 때 만드는 옵션과 이미 있는 내용을 비우는 옵션을 따로 확인한다.</li>
+<li>fd 는 프로세스마다 있는 표의 번호다. 같은 정수 3 이라도 다른 프로세스의 fd 나 file 의 inode 번호와 같다고 판단하지 않는다.</li>
+<li><code>close</code> 는 번호를 반납한다. 이름을 지우는 호출과 혼동하면 다음에 다시 열 수 있는지 잘못 판단한다.</li>
+<li>⚠️ p.15 · p.24 의 <code>open</code> 은 mode 인자가 빠졌다. <code>O_CREAT</code> 로 새 file 을 만들 때 그 권한을 정할 인자가 필요하다.</li>
+<li>⚠️ p.20 의 <code>open</code> 첫 인자 &quot;file descriptor&quot; 는 pathname 이어야 한다. fd 는 경로를 찾은 뒤 받는 반환값이다.</li>
 </ul>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
 <div class="quiz"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> A process starts with file descriptors 0, 1, and 2 open. It runs the code below. All files exist. Write the value of <code>a</code>, <code>b</code>, <code>c</code>, <code>d</code>, and <code>e</code>.</p>
 <pre><code class="language-c">int a = open(&quot;p&quot;, O_RDONLY);
 int b = open(&quot;q&quot;, O_RDONLY);
@@ -214,7 +231,9 @@ open t 뒤 사용 중 fd = {0, 1, 2, 3, 4, 5}
 </ul>
 </details>
 <h2 id="그런데-남는-문제-같은-fd-로-다시-읽으면-어디부터-읽나">그런데 남는 문제: 같은 fd 로 다시 읽으면 어디부터 읽나</h2>
-<p>fd 를 얻은 뒤 <code>read</code> 를 두 번 부르면 두 번째는 어디부터 읽을까? 열린 file 이 기억하는 current offset 을 본다.</p>
+<p>fd 로 어느 열린 file 을 쓸지는 정할 수 있다.
+하지만 <code>read</code> 에는 어느 바이트부터 읽을지 지정하는 인자가 없다.
+다음에는 열린 file 이 기억하는 current offset 으로 연속해서 읽고, <code>lseek</code> 로 위치를 바꾸는 방법을 다룬다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=19-4" data-tag="19-4">이 주제 문제 풀기<span>5문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="19-4"> 이 페이지를 다 읽었다</label>

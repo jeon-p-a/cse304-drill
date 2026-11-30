@@ -109,7 +109,10 @@
 <h2 id="p3-ordering">P3. Ordering</h2>
 <details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> B → D → F → A → H → E → I</p>
 <p>A 의 실행을 멈춰 B 를 실행한 뒤, B 의 범위 밖 접근을 처리하는 순서다.
-한 줄마다 담당 주체와 바뀐 상태를 함께 적는다.</p>
+한 줄마다 담당 주체와 바뀐 상태를 함께 적는다.
+HW 는 하드웨어다. PC(program counter) 는 다음에 실행할 명령어의 주소를 담는 레지스터다.
+핸들러는 인터럽트나 예외가 났을 때 실행하는 OS 코드다.
+return-from-trap 은 OS 의 처리를 마치고 프로그램 실행으로 돌아가는 명령이다.</p>
 <pre><code class="language-text">B | HW | 타이머 인터럽트 → 커널 모드, 인터럽트 핸들러로 간다.
 D | OS | A 레지스터를 A 의 PCB 에 저장한다. A 의 base · bounds 가 PCB 에 남는다.
 F | OS | B 의 PCB 에서 레지스터를 복원한다. base · bounds 가 B 의 값으로 바뀐다.
@@ -144,7 +147,9 @@ bounds = 12000 B + 288 B = 12288 B
 (b) PA = 20480 B + 5000 B = 25480 B
 
 (c) 범위 검사 = 0 ≤ 12287 B &lt; 12288 B → 통과
-(c) PA = 20480 B + 12287 B = 32767 B
+(c) VA 와 bounds 의 차이 = 12288 B − 12287 B = 1 B
+(c) 물리 구간 끝 경계 = 20480 B + 12288 B = 32768 B
+(c) PA = 32768 B − 1 B = 32767 B
 
 (d) 범위 검사 = 12288 B &lt; 12288 B → 거짓
 (d) 결과 = exception

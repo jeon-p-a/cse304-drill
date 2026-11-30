@@ -13,26 +13,40 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details open><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class="active"><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a><div class="outline"><a href="#왜-필요한가-seek-를-순서로-줄인다">왜 필요한가</a><a href="#핵심-그림-같은-queue-다른-순서">핵심 그림</a><a href="#어떻게-동작하나">어떻게 동작하나</a><a href="#손으로-해-보기-총-이동량">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-disk-하나로는-부족하다">그런데 남는 문제</a></div></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">18강 I/O Devices and HDD</span><a class="dot done" href="../18-io-hdd/overview.html" title="18강 개요">18-0</a><a class="dot done" href="../18-io-hdd/18-1-io-structure.html" title="I/O 구조와 canonical device">18-1</a><a class="dot done" href="../18-io-hdd/18-2-polling-interrupt.html" title="polling 과 interrupt">18-2</a><a class="dot done" href="../18-io-hdd/18-3-pio-dma.html" title="PIO 와 DMA">18-3</a><a class="dot done" href="../18-io-hdd/18-4-port-mmio.html" title="port-mapped 와 memory-mapped I/O">18-4</a><a class="dot done" href="../18-io-hdd/18-5-hdd.html" title="HDD 의 구조와 접근 시간">18-5</a><span class="dot here" title="디스크 스케줄링">18-6</span><a class="dot done" href="../18-io-hdd/18-7-raid.html" title="RAID">18-7</a><a class="dot done" href="../18-io-hdd/problems.html" title="18강 문제">18-Q</a><a class="dot done" href="../18-io-hdd/answers.html" title="18강 해설">18-A</a></div><div class="meta"><span>18강 p.31~40</span><span>OSTEP 37.5절 (한국어판 40.5절)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../18-io-hdd/18-5-hdd.html">18-5 HDD 의 접근 시간</a></div></div>
+<div class="band"><div class="where"><span class="g">18강 I/O Devices and HDD</span><a class="dot done" href="../18-io-hdd/overview.html" title="18강 개요">18-0</a><a class="dot done" href="../18-io-hdd/18-1-io-structure.html" title="I/O 구조와 canonical device">18-1</a><a class="dot done" href="../18-io-hdd/18-2-polling-interrupt.html" title="polling 과 interrupt">18-2</a><a class="dot done" href="../18-io-hdd/18-3-pio-dma.html" title="PIO 와 DMA">18-3</a><a class="dot done" href="../18-io-hdd/18-4-port-mmio.html" title="port-mapped 와 memory-mapped I/O">18-4</a><a class="dot done" href="../18-io-hdd/18-5-hdd.html" title="HDD 의 구조와 접근 시간">18-5</a><span class="dot here" title="디스크 스케줄링">18-6</span><a class="dot done" href="../18-io-hdd/18-7-raid.html" title="RAID">18-7</a><a class="dot done" href="../18-io-hdd/problems.html" title="18강 문제">18-Q</a><a class="dot done" href="../18-io-hdd/answers.html" title="18강 해설">18-A</a></div><div class="meta"><span>18강 p.31~40</span><span>OSTEP 37.5절 (한국어판 40.5절)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../18-io-hdd/18-5-hdd.html">18-5 HDD 의 접근 시간</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">18강 4 「디스크 스케줄링」 <span class="n">12문항</span></span></div></div>
 <h1>디스크 스케줄링: FCFS · SSTF · SCAN · C-SCAN</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="disk scheduling" tabindex="0">disk scheduling</span> 은 쌓인 요청의 처리 순서를 정한다. 같은 요청도 <span class="term" data-term="FCFS" tabindex="0">FCFS</span> 는 도착 순서대로, <span class="term" data-term="SSTF" tabindex="0">SSTF</span> 는 현재 head 에서 가까운 순서대로 처리한다.
-FCFS 는 First-Come, First-Served, SSTF 는 Shortest Seek Time First 의 약자다.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="disk scheduling" tabindex="0">disk scheduling</span> 은 대기 중인 disk 요청의 처리 순서를 정하는 방법이다. <span class="term" data-term="FCFS" tabindex="0">FCFS</span> 는 도착 순서대로, <span class="term" data-term="SSTF" tabindex="0">SSTF</span> 는 현재 head 에서 가장 가까운 요청부터 처리한다. 이동량은 실제로 지나간 위치 사이의 거리를 모두 더한다.</p>
 </div>
 <h2 id="왜-필요한가-seek-를-순서로-줄인다">왜 필요한가: seek 를 순서로 줄인다</h2>
-<p>sector 하나를 읽을 때는 head 가 목표 track 으로 가야 한다.
-요청이 여러 개 쌓이면 처리 순서에 따라 이동 거리가 달라진다.
-가까운 요청을 먼저 처리하면 이동을 줄일 수 있다.
-disk scheduling 은 queue 에서 다음 요청을 고르는 규칙이다. queue 는 대기 중인 요청 목록이다.</p>
+<p>head 가 cylinder 53 에 있고 98 과 65 의 요청이 기다린다고 하자. cylinder 는 여러 원판 면에서 같은 반지름에 놓인 track 의 모음이다.
+98 을 먼저 읽으면 첫 이동은 다음과 같다.</p>
+<pre><code class="language-text">98 까지 첫 이동 = 98 − 53 = 45 cylinders
+65 까지 첫 이동 = 65 − 53 = 12 cylinders
+</code></pre>
+<p>65 를 먼저 읽으면 첫 이동은 12 cylinders 로 줄어든다.
+요청이 여러 개 쌓이면 첫 선택 이후의 경로도 달라진다.
+접근 시간을 계산하는 식만으로는 어느 요청을 먼저 처리할지 정할 수 없다.
+disk scheduling 은 대기 목록인 queue 에서 다음 요청을 고르는 규칙이다.
+가까운 요청을 고르면 seek 를 줄이기 쉽다.
+하지만 가까운 새 요청이 계속 오면 먼 요청은 오래 기다릴 수 있다.
+한 방향으로 훑는 규칙은 이동 방향을 유지하며 요청들을 처리한다.
+따라서 총 이동이 작은지와 어떤 요청이 계속 밀리는지를 함께 살펴야 한다.</p>
 <h2 id="핵심-그림-같은-queue-다른-순서">핵심 그림: 같은 queue, 다른 순서</h2>
-<p>그림은 queue 를 네 규칙으로 처리한 궤적이다. head 는 53 이고, 번호 범위는 0 ~ 199 다.
-번호가 커지는 방향을 상행, 작아지는 방향을 하행이라고 부른다.</p>
+<p>그림의 네 작은 궤적은 같은 queue 를 서로 다른 규칙으로 처리한 결과다.
+시작 head 는 53 이고 번호 범위는 0 ~ 199 다.
+각 궤적에서 가로축은 cylinder 번호다. 세로 방향으로 내려갈수록 다음 이동이다.
+보라색 점은 시작 head, 파란 점은 요청, 갈색 선은 head 가 이동한 경로다.
+화살표는 경로의 진행을 나타낸다. 선의 기울기로 실제 속도를 계산하는 그림은 아니다.</p>
+<p>먼저 53 의 점에서 선을 따라가며 만나는 요청 번호를 적는다.
+번호가 커지는 쪽을 상행, 작아지는 쪽을 하행이라 부른다.
+C-SCAN 의 희미한 복귀 선은 이동은 하지만 요청을 처리하지 않는 구간이다.</p>
 <p>⚠️ p.34 의 번호 표기는 LBA(Logical Block Address), 즉 logical block 번호다. 이 예에서는 번호 차이를 arm 의 이동 거리로 세므로 cylinder 번호처럼 다룬다. 실제 위치와 번호를 같게 보는 단순화다.</p>
 <table>
 <thead>
 <tr>
 <th>규칙</th>
 <th>처리 순서</th>
-<th>총 이동</th>
+<th>총 이동 (cylinders)</th>
 </tr>
 </thead>
 <tbody>
@@ -58,52 +72,56 @@ disk scheduling 은 queue 에서 다음 요청을 고르는 규칙이다. queue 
 </tr>
 </tbody>
 </table>
-<p>총 이동은 차례로 지나간 cylinder 수를 모두 더한 값이다. 예: FCFS 는 |98 − 53| + |183 − 98| + … 다.</p>
-<div class="box analogy"><div class="lab">🎭 비유</div><p>head 를 엘리베이터, cylinder 를 층으로 생각한다.
-FCFS 는 버튼을 누른 순서대로 간다. SSTF 는 가장 가까운 호출로 간다.
-SCAN 은 끝 층까지 간 뒤 돌아온다. LOOK 은 마지막 호출에서 돌아온다.
-C-SCAN 은 한 방향에서만 태우고, 돌아올 때는 태우지 않는다.</p>
-</div>
+<p>총 이동은 이웃한 두 위치 사이의 거리를 더한다. FCFS 의 첫 구간은 53 → 98 이므로 45 다.
+출발점 53 은 처리할 요청 수에 넣지 않지만, 첫 요청까지의 이동에는 반드시 넣는다.</p>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
-<p>그림이 아래 단계 번호에 맞춰 바뀐다.</p>
 <div class="step" id="step-1" data-panel-fig="dsch-main" data-panel-scene="1"><div class="num">1</div><div class="st">요청은 queue 에서 기다린다</div><ul>
-<li>그림의 시작 head 는 53 이다. 요청은 98, 183, 37, 122, 14, 124, 65, 67 이다.</li>
-<li>disk 가 비어 있으면 바로 처리한다. 바쁘면 queue 에 넣는다. queue 는 대기 중인 요청 목록이다.</li>
-<li>요청에는 읽기 · 쓰기, 메모리 주소, disk 주소, sector 수가 들어 있다.</li>
-<li>여러 요청 중 다음 것을 골라 arm 의 이동을 줄인다.</li>
+<li>시작 head 는 53 이다. 도착 순서대로 적힌 요청은 98, 183, 37, 122, 14, 124, 65, 67 이다.</li>
+<li>disk 가 비어 있으면 요청을 바로 처리한다. 이미 일하고 있으면 새 요청은 queue 에서 기다린다.</li>
+<li>요청에는 읽기 · 쓰기 여부, 메모리 주소, disk 주소, sector 수가 들어 있다. 메모리 주소와 disk 주소는 서로 다른 위치를 가리킨다.</li>
+<li>여러 요청이 기다릴 때 규칙에 따라 다음 요청을 고른다. 같은 요청 목록이라도 처리 순서를 바꾸면 arm 의 이동이 달라진다.</li>
+<li>queue 를 번호순으로 정렬하기 전에 규칙부터 확인한다. FCFS 는 번호순 정렬을 하지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="dsch-main" data-panel-scene="2"><div class="num">2</div><div class="st">FCFS: 온 순서대로</div><ul>
-<li>그림의 FCFS 는 53 에서 첫 요청 98 로 간다. 첫 이동은 45 다.</li>
-<li>이후에도 도착 순서대로 간다. 총 이동은 640 이다.</li>
-<li>183 다음에 37 로 돌아오는 식으로 head 가 크게 오간다.</li>
+<li>FCFS 는 First-Come, First-Served 다. 먼저 온 요청부터 처리하므로 queue 의 순서를 그대로 쓴다.</li>
+<li>첫 요청은 98 이다. head 53 에서의 첫 이동은 98 − 53 = 45 다.</li>
+<li>다음 요청은 183 이므로 현재 head 를 98 로 바꾸고 거리를 구한다. 그 뒤 37 로 크게 돌아온다.</li>
+<li>도착 순서만 지키므로 가까운 요청을 골라 이동을 줄이지 않는다. 이 queue 의 총 이동은 640 이다.</li>
+<li>정해진 queue 에서는 앞선 요청을 차례로 마치면 내 차례가 온다. 어떤 요청이 계속 밀려 처리되지 못하는 상태를 starvation 이라 한다. FCFS 에서는 뒤에 온 가까운 요청 때문에 내 차례가 계속 밀리는 starvation 은 없다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="dsch-main" data-panel-scene="3"><div class="num">3</div><div class="st">SSTF: 가장 가까운 요청부터</div><ul>
-<li>그림의 SSTF 는 현재 head 에서 가장 가까운 남은 요청을 고른다.</li>
-<li>53 에서 65 까지는 12, 37 까지는 16 이므로 65 를 고른다.</li>
-<li>다음 위치에서도 거리를 새로 비교한다. 순서는 65 → 67 → 37 → 14 → 98 → 122 → 124 → 183 이다.</li>
-<li>총 이동은 236 이다. 가장 가까운 것을 매번 골라도 전체 이동이 최소라는 보장은 없다.</li>
-<li><span class="term" data-term="starvation" tabindex="0">starvation</span> 은 어떤 요청이 계속 밀리는 상태다. 가까운 요청이 계속 오면 먼 요청이 밀린다.</li>
+<li>SSTF 는 Shortest Seek Time First 다. 현재 head 에서 가장 가까운 남은 요청을 매번 고른다.</li>
+<li>53 에서 65 까지는 12, 37 까지는 16 이다. 처음에는 65 를 고른다.</li>
+<li>65 에 도착하면 67 까지가 2 다. 처음 53 에서 잰 순위를 재사용하지 않고 새 위치에서 비교한다.</li>
+<li>이후 순서는 65 → 67 → 37 → 14 → 98 → 122 → 124 → 183 이다. 총 이동은 236 이다.</li>
+<li><span class="term" data-term="starvation" tabindex="0">starvation</span> 은 어떤 요청이 계속 밀려 처리되지 못하는 상태다. head 근처에 새 요청이 계속 오면 먼 요청은 선택되지 못할 수 있다.</li>
+<li>매번 가까운 곳을 고른다고 전체 경로도 가장 짧은 것은 아니다. 이 queue 에는 이동이 208 인 다른 순서가 있다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="dsch-main" data-panel-scene="4"><div class="num">4</div><div class="st">SCAN: 끝까지 갔다 돌아온다</div><ul>
-<li>그림의 <span class="term" data-term="SCAN" tabindex="0">SCAN</span> 은 0 방향의 요청을 처리하고 0 까지 간 뒤 방향을 바꾼다.</li>
-<li>돌아오면서 반대쪽 요청을 처리한다. 이 예의 총 이동은 236 이다.</li>
+<li><span class="term" data-term="SCAN" tabindex="0">SCAN</span> 은 한 방향으로 요청을 처리하며 끝까지 간 뒤 방향을 바꾼다. 엘리베이터처럼 왕복하는 규칙이다.</li>
+<li>이 예는 0 방향으로 출발한다. 37 과 14 를 처리한 뒤 요청이 없는 0 까지도 간다.</li>
+<li>0 에서 방향을 바꾸고 65, 67, 98 순으로 상행 요청을 처리한다. 요청이 있는 14 와 방향을 바꾸는 0 을 구분한다.</li>
+<li>하행 이동은 53, 상행 이동은 183 이다. 합은 236 이며 마지막 요청 183 을 처리하면 이 추적을 마친다.</li>
 <li>⚠️ p.37 의 208 은 그림처럼 0 까지 가는 경로와 맞지 않는다. 0 까지 가면 236 이다.</li>
-<li>head 가 움직이는 중에도 새 요청이 도착할 수 있다.</li>
+<li>실제로는 head 가 이동하는 중에도 새 요청이 도착할 수 있다. 고정된 queue 의 계산은 문제에 제시된 요청을 기준으로 따른다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="dsch-main" data-panel-scene="5"><div class="num">5</div><div class="st">208 은 어디서 나왔나: LOOK</div><ul>
-<li>그림은 마지막 요청 14 에서 방향을 바꾼다. 0 까지는 가지 않는다.</li>
-<li>끝 대신 마지막 요청에서 꺾는 방식을 <span class="term" data-term="LOOK" tabindex="0">LOOK</span> 이라 한다. 강의 슬라이드에는 없는 이름이다.</li>
-<li>이 경로의 총 이동은 208 이다. 문제에서 어디까지 가라고 했는지 확인한다.</li>
+<li><span class="term" data-term="LOOK" tabindex="0">LOOK</span> 은 진행 방향의 마지막 요청에서 돌아서는 방식이다. disk 끝까지 갈 필요가 있는지 먼저 본다.</li>
+<li>이 예에서는 0 방향의 마지막 요청이 14 다. 14 를 처리한 뒤 바로 반대 방향으로 간다.</li>
+<li>SCAN 이 갔던 14 → 0 → 14 를 생략한다. 각 14 만큼의 이동을 두 번 줄이므로 총 이동은 28 줄어든다.</li>
+<li>SCAN 의 236 에서 28 을 빼면 LOOK 의 208 이다. 요청 순서가 비슷해도 꺾는 위치 때문에 이동량이 다르다.</li>
+<li>LOOK 은 슬라이드에는 없는 보충 이름이다. 문제에서 끝까지 간다고 했는지, 마지막 요청에서 꺾는다고 했는지로 경로를 정한다.</li>
 </ul>
 </div>
 <div class="step" id="step-6" data-panel-fig="dsch-main" data-panel-scene="6"><div class="num">6</div><div class="st">SCAN 의 문제: 바로 뒤의 요청</div><ul>
-<li>그림의 head 120 은 상행 중이다. A 는 130, B 는 110 에 있다.</li>
-<li>A 는 10 만큼 이동하면 만난다. B 는 head 가 199 에 갔다가 돌아와야 만난다.</li>
-<li>B 까지의 이동은 두 구간으로 나눠 센다. 단위는 cylinders 다.</li>
+<li>head 120 이 상행 중이고 A 는 130, B 는 110 에 있다고 하자. 두 요청 모두 현재 head 에서 10 만큼 떨어져 있다.</li>
+<li>A 는 진행 방향 앞에 있으므로 10 만큼 이동하면 만난다. B 는 방금 지난 쪽에 있다.</li>
+<li>SCAN 은 B 를 위해 바로 돌아서지 않는다. 199 까지 갔다가 하행하면서 B 를 처리한다.</li>
+<li>B 까지의 경로는 120 → 199 → 110 이다. 두 구간을 나누어 계산한다.</li>
 </ul>
 <pre><code class="language-text">A 까지 이동 = 130 − 120 = 10 cylinders
 끝까지 이동 = 199 − 120 = 79 cylinders
@@ -111,22 +129,24 @@ C-SCAN 은 한 방향에서만 태우고, 돌아올 때는 태우지 않는다.<
 B 까지 총 이동 = 79 + 89 = 168 cylinders
 </code></pre>
 <ul>
-<li>head 바로 앞의 요청과 바로 뒤의 요청은 기다리는 시간이 다르다.</li>
+<li>현재 위치에서의 직선거리만 보면 두 요청이 같아 보인다. 기다림을 판단할 때는 진행 방향과 끝에서 돌아오는 경로까지 본다.</li>
 </ul>
 </div>
 <div class="step" id="step-7" data-panel-fig="dsch-main" data-panel-scene="7"><div class="num">7</div><div class="st">C-SCAN: 한 방향으로만</div><ul>
-<li>그림의 <span class="term" data-term="C-SCAN" tabindex="0">C-SCAN</span> 은 상행 중에만 요청을 처리한다.</li>
-<li>199 에 닿으면 요청을 처리하지 않고 0 으로 돌아간다. 이후 다시 올라간다.</li>
-<li>이 예는 복귀를 세면 382, 빼면 183 이다. 아래에서 구간별로 계산한다.</li>
-<li>모든 cylinder 를 같은 방향으로 지나가 대기 시간이 더 고르다.</li>
+<li><span class="term" data-term="C-SCAN" tabindex="0">C-SCAN</span> 은 한 방향으로 이동할 때만 요청을 처리하는 규칙이다. 이 예는 상행 요청부터 처리한다.</li>
+<li>65 부터 183 까지 처리한 뒤 끝인 199 에 간다. 그다음 0 으로 돌아올 때는 요청을 처리하지 않는다.</li>
+<li>14 와 37 은 복귀 뒤 다시 상행하면서 처리한다. 돌아오는 길에 만났다고 먼저 처리하면 SCAN 의 규칙을 섞은 것이다.</li>
+<li>처음 상행은 146, 복귀는 199, 두 번째 상행은 37 만큼이다. 복귀를 세면 382, 빼면 183 이다. 두 답의 차이는 복귀 거리다.</li>
+<li>모든 cylinder 를 같은 방향으로 지나가므로 대기 시간이 더 고르다. 총 이동이 언제나 가장 작다는 뜻은 아니다.</li>
+<li>⚠️ OSTEP 한국어판 40.5절의 C-SCAN 설명은 두 방향으로 요청을 처리하는 것처럼 뒤집혀 있다. 강의의 정의대로 한 방향으로만 처리하고, 반대쪽 끝으로 돌아올 때는 처리하지 않는다.</li>
 </ul>
-<p>⚠️ OSTEP 한국어판 40.5절의 C-SCAN 설명은 두 방향으로 요청을 처리하는 것처럼 뒤집혀 있다. p.39 의 정의를 따른다. C-SCAN 은 한 방향으로만 처리하고, 반대쪽 끝으로 돌아올 때는 처리하지 않는다.</p>
 </div>
 <div class="step" id="step-8" data-panel-fig="dsch-main" data-panel-scene="8"><div class="num">8</div><div class="st">무엇을 고르나</div><ul>
-<li>그림은 요청의 수와 종류에 맞춰 규칙을 고르는 단계다.</li>
-<li>가까운 요청을 고르는 SSTF 는 자연스럽고 흔하다.</li>
-<li>부하가 크면 starvation 이 적은 SCAN · C-SCAN 이 낫다.</li>
-<li>보충 개념인 C-LOOK 은 양 끝 대신 마지막 요청 사이를 점프한다. 같은 queue 의 이동은 322 이고, 점프를 빼면 153 이다.</li>
+<li>요청이 적은지 많은지, 어느 위치에 몰리는지에 따라 규칙의 성능이 달라진다. 한 queue 의 합만으로 모든 상황의 최선을 정하지 않는다.</li>
+<li>SSTF 는 가까운 요청을 골라 seek 를 줄이는 자연스러운 선택이다. 다만 먼 요청이 밀릴 수 있다.</li>
+<li>부하가 크면 starvation 이 적은 SCAN · C-SCAN 이 낫다. 가까운 요청을 매번 새로 고르는 대신 한 방향을 훑는다.</li>
+<li>C-LOOK 은 C-SCAN 처럼 한 방향으로만 처리하되 양 끝 대신 마지막 요청 사이를 점프하는 보충 방식이다.</li>
+<li>이 queue 에서는 183 에서 14 로 점프한다. 점프 포함 이동은 322, 점프 제외 이동은 153 이다. 끝인 199 와 0 을 쓰는 C-SCAN 과 구분한다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-총-이동량">손으로 해 보기: 총 이동량</h2>
@@ -244,12 +264,10 @@ C-LOOK 점프 포함 이동 = 153 + 169 = 322 cylinders
 <h3 id="예측하며-따라-하기-queue">예측하며 따라 하기: queue</h3>
 <div class="predict" data-calc="1" id="predict-dsch-x" data-predict="dsch-x" data-panel-fig="dsch-x" data-panel-scene="q1"><div class="intro"><ul>
 <li>queue(head 53)를 규칙마다 처리하고 총 이동량을 예측한다. 숫자만 적는다.</li>
-<li>그림이 지금 단계를 보여 준다.</li>
 </ul>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 10쪽의 요점 펼치기</summary><div class="fold-in">
 <div class="panel-anchor" data-panel-fig="dsch-core" data-panel-scene="0"></div>
-<p>필요하면 &quot;슬라이드 보기&quot;를 눌러 그림을 확인한다.</p>
 <section class="slide" id="p31"><div class="sh"><span class="pg">p.31</span>Disk Scheduling</div><ul>
 <li>디스크 스케줄링 단원의 표지다.</li>
 </ul>
@@ -294,40 +312,17 @@ C-LOOK 점프 포함 이동 = 153 + 169 = 322 cylinders
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-40.webp" alt="18강 p.40"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li><strong>208 은 SCAN 의 그림과 맞지 않는다.</strong> 0 까지 가면 236, 14 에서 꺾으면 208 이다.</li>
-<li><strong>SSTF 는 최적이 아니다.</strong> 같은 queue 에서 208 인 순서가 있다. 가장 가까운 것을 고르는 욕심쟁이 방식일 뿐이다.</li>
-<li><strong>SSTF 의 약점은 starvation 이다.</strong> FCFS 에는 starvation 이 없다.</li>
-<li><strong>C-SCAN 은 돌아가는 길에 처리하지 않는다.</strong> SCAN 은 돌아오는 길에도 처리한다.</li>
-<li><strong>부하가 크면 SCAN · C-SCAN</strong> 이다. 근거는 &quot;less starvation&quot; 이다.</li>
-<li><strong>총 이동은 거리의 합이다.</strong> 지나간 요청의 수나 처리 순서의 번호가 아니다.</li>
-<li><strong>처음 방향과 복귀 이동의 포함 여부를 확인한다.</strong> C-SCAN 은 382 와 183 이 모두 맞을 수 있다.</li>
+<li><strong>SCAN 의 208 은 그림 경로와 맞지 않는다.</strong> 요청 14 만 보고 꺾으면 LOOK 을 계산하게 된다. 0 까지 가는 SCAN 은 236 이다.</li>
+<li><strong>SSTF 는 이동한 위치에서 다시 고른다.</strong> 처음 head 에서의 거리순으로 끝까지 처리하면 다른 경로가 된다. 하나를 처리할 때마다 head 와 남은 queue 를 갱신한다.</li>
+<li><strong>SSTF 가 전체 최적을 보장하지는 않는다.</strong> 이 queue 에서 SSTF 는 236 이지만 LOOK 은 208 이다. 한 단계의 최소와 전체 합의 최소를 구분한다.</li>
+<li><strong>SSTF 의 starvation 은 새 요청이 계속 들어올 때 드러난다.</strong> 고정된 유한 queue 를 모두 처리하는 예만 보면 놓치기 쉽다. 먼 요청이 계속 뒤로 밀릴 수 있는지 생각한다.</li>
+<li><strong>C-SCAN 은 복귀 중에 처리하지 않는다.</strong> SCAN 은 돌아오는 길에도 처리한다. 경로를 그릴 때 복귀 구간을 먼저 따로 표시한다.</li>
+<li><strong>복귀를 처리하지 않아도 이동은 한다.</strong> C-SCAN 의 382 와 183 은 복귀 포함 여부가 다르다. 문제 조건이 없으면 두 값을 구분해 적는다.</li>
+<li><strong>처음 방향과 마지막 요청을 확인한다.</strong> 시작 방향이 다르면 경로도 다르다. 주어진 요청을 모두 처리한 뒤 불필요한 이동을 덧붙이지 않는다.</li>
+<li><strong>총 이동은 양수 거리의 합이다.</strong> 하행의 번호 차를 음수로 더하면 상행과 상쇄된다. 각 이동의 큰 번호에서 작은 번호를 뺀다.</li>
 </ul>
 </div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><table>
-<thead>
-<tr>
-<th>유형</th>
-<th>나올 만한 문제</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>TRACE</td>
-<td>head 와 queue 를 바꿔 주고 FCFS · SSTF · SCAN · C-SCAN 의 순서와 총 이동량을 구하게 한다</td>
-</tr>
-<tr>
-<td>VOCAB</td>
-<td>정의 문장을 주고 SSTF · C-SCAN 을 쓰게 한다</td>
-</tr>
-<tr>
-<td>MC</td>
-<td>SSTF 의 문제, SCAN 의 문제, 부하가 클 때 고를 규칙을 묻는다</td>
-</tr>
-</tbody>
-</table>
-</div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Cylinders are numbered 0–199. The head is at <strong>50</strong>. The queue (in arrival order) is <strong>82, 170, 43, 140, 24, 16, 190</strong>.</p>
 <ul>
 <li>(a) Total head movement with FCFS?</li>
@@ -357,7 +352,7 @@ C-LOOK 점프 포함 이동 = 153 + 169 = 322 cylinders
 6단계 head 140 → 170 | 이동 30 | 누적 188 cylinders
 7단계 head 170 → 190 | 이동 20 | 누적 208 cylinders
 </code></pre>
-<p>SCAN 은 위쪽 요청을 처리하고 199 까지 간 뒤 내려온다.</p>
+<p>SCAN 은 번호가 큰 쪽의 요청을 처리하고 199 까지 간 뒤 번호가 작아지는 방향으로 돌아온다.</p>
 <pre><code class="language-text">(c) SCAN (199 에서 전환)
 1단계 head 50 → 82 | 이동 32 | 누적 32 cylinders
 2단계 head 82 → 140 | 이동 58 | 누적 90 cylinders
@@ -390,7 +385,7 @@ C-LOOK 점프 포함 이동 = 153 + 169 = 322 cylinders
 </ul>
 </details>
 <h2 id="그런데-남는-문제-disk-하나로는-부족하다">그런데 남는 문제: disk 하나로는 부족하다</h2>
-<p>요청 순서를 바꿔도 disk 하나의 속도와 용량에는 한계가 있다. disk 여러 개를 묶으면 용량을 늘리고 고장에도 대비할 수 있을까?</p>
+<p>요청 순서를 바꾸면 불필요한 seek 를 줄일 수 있다. 그래도 disk 하나의 용량과 처리 속도에는 한계가 있고, 고장 나면 데이터를 잃는다. 다음에는 여러 disk 에 데이터를 배치하는 RAID 로 이 문제를 살펴본다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=18-6" data-tag="18-6">이 주제 문제 풀기<span>12문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="18-6"> 이 페이지를 다 읽었다</label>

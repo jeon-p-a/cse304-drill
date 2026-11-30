@@ -265,7 +265,7 @@ creat p/t = p 의 항목 {., .., q, r, t}
 (c) p/q 의 Links = 2개 + 1개 = 3개
 (d) rmdir p/q = s 가 남아 있으므로 -1, 상태 그대로
 </code></pre>
-<p>(e) 는 아래쪽부터 지운다. 일반 file 인 t 에만 <code>unlink</code> 를 쓴다.</p>
+<p>(e) 는 가장 안쪽 directory 부터 지운다. 일반 file 인 t 에만 <code>unlink</code> 를 쓴다.</p>
 <pre><code class="language-text">1단계 rmdir p/q/s = 성공, q 의 항목 {., ..}
 2단계 rmdir p/q = 성공, p 의 항목 {., .., r, t}
 3단계 rmdir p/r = 성공, p 의 항목 {., .., t}

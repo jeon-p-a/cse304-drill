@@ -13,106 +13,122 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details open><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class="active"><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a><div class="outline"><a href="#왜-필요한가-기다림을-없애도-복사가-남는다">왜 필요한가</a><a href="#핵심-그림-복사-칸이-어디로-갔나">핵심 그림</a><a href="#어떻게-동작하나">어떻게 동작하나</a><a href="#손으로-해-보기-pio-와-dma-의-cpu-시간">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-그-레지스터는-어떤-주소로-부르나">그런데 남는 문제</a></div></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">18강 I/O Devices and HDD</span><a class="dot done" href="../18-io-hdd/overview.html" title="18강 개요">18-0</a><a class="dot done" href="../18-io-hdd/18-1-io-structure.html" title="I/O 구조와 canonical device">18-1</a><a class="dot done" href="../18-io-hdd/18-2-polling-interrupt.html" title="polling 과 interrupt">18-2</a><span class="dot here" title="PIO 와 DMA">18-3</span><a class="dot done" href="../18-io-hdd/18-4-port-mmio.html" title="port-mapped 와 memory-mapped I/O">18-4</a><a class="dot done" href="../18-io-hdd/18-5-hdd.html" title="HDD 의 구조와 접근 시간">18-5</a><a class="dot done" href="../18-io-hdd/18-6-disk-scheduling.html" title="디스크 스케줄링">18-6</a><a class="dot done" href="../18-io-hdd/18-7-raid.html" title="RAID">18-7</a><a class="dot done" href="../18-io-hdd/problems.html" title="18강 문제">18-Q</a><a class="dot done" href="../18-io-hdd/answers.html" title="18강 해설">18-A</a></div><div class="meta"><span>18강 p.13~15</span><span>OSTEP 36.5절 (한국어판 39.5절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../18-io-hdd/18-2-polling-interrupt.html">18-2 polling 과 interrupt</a></div></div>
+<div class="band"><div class="where"><span class="g">18강 I/O Devices and HDD</span><a class="dot done" href="../18-io-hdd/overview.html" title="18강 개요">18-0</a><a class="dot done" href="../18-io-hdd/18-1-io-structure.html" title="I/O 구조와 canonical device">18-1</a><a class="dot done" href="../18-io-hdd/18-2-polling-interrupt.html" title="polling 과 interrupt">18-2</a><span class="dot here" title="PIO 와 DMA">18-3</span><a class="dot done" href="../18-io-hdd/18-4-port-mmio.html" title="port-mapped 와 memory-mapped I/O">18-4</a><a class="dot done" href="../18-io-hdd/18-5-hdd.html" title="HDD 의 구조와 접근 시간">18-5</a><a class="dot done" href="../18-io-hdd/18-6-disk-scheduling.html" title="디스크 스케줄링">18-6</a><a class="dot done" href="../18-io-hdd/18-7-raid.html" title="RAID">18-7</a><a class="dot done" href="../18-io-hdd/problems.html" title="18강 문제">18-Q</a><a class="dot done" href="../18-io-hdd/answers.html" title="18강 해설">18-A</a></div><div class="meta"><span>18강 p.13~15</span><span>OSTEP 36.5절 (한국어판 39.5절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../18-io-hdd/18-2-polling-interrupt.html">18-2 polling 과 interrupt</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">18강 2 「polling · interrupt · PIO · DMA · MMIO」 <span class="n">7문항</span></span></div></div>
 <h1>PIO 와 DMA: 데이터를 누가 옮기나</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="programmed I/O" tabindex="0">PIO</span> 는 CPU 가 데이터를 직접 옮기는 방식이다. <span class="term" data-term="direct memory access" tabindex="0">DMA</span> 는 그 복사를 DMA controller 에 맡기는 방식이다. CPU 는 메모리 주소와 크기를 알려 준다.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="programmed I/O" tabindex="0">PIO</span> 는 CPU 가 데이터를 직접 옮기는 방식이다. <span class="term" data-term="direct memory access" tabindex="0">DMA</span> 는 복사를 DMA controller 에 맡기는 방식이다. CPU 는 메모리 주소와 크기를 알려 준다. CPU 비용을 비교할 때는 직접 복사하는 시간과 설정 · 완료 처리 시간을 구분한다.</p>
 </div>
 <h2 id="왜-필요한가-기다림을-없애도-복사가-남는다">왜 필요한가: 기다림을 없애도 복사가 남는다</h2>
-<p>interrupt 로 기다리는 시간을 다른 task 에 쓸 수 있게 됐다.
-그래도 데이터를 Data 레지스터로 옮기는 일은 CPU 가 한다.
-큰 데이터를 조금씩 복사하면 CPU 가 오래 묶인다.
-DMA 는 이 복사를 전용 controller 에 맡긴다.</p>
+<p>interrupt 로 완료를 알리면 기다리는 동안 다른 task 를 실행할 수 있다.
+하지만 메모리의 데이터를 장치로 옮기는 일은 여전히 남는다.
+PIO 에서는 CPU 가 데이터를 조금씩 직접 복사한다.
+4 KB 를 한 번에 8 B 씩 옮긴다면 512번 복사해야 한다.
+복사할 데이터가 커질수록 CPU 가 이 일에 쓰는 시간도 늘어난다.
+완료 알림을 interrupt 로 바꾸는 것만으로 이 복사 시간은 줄지 않는다.
+DMA controller 는 CPU 대신 메모리와 장치 사이에서 데이터를 옮기는 전용 처리 장치다.
+CPU 는 데이터가 있는 주소와 옮길 크기를 먼저 알려 준다.
+그 뒤 controller 가 복사하는 동안 CPU 는 다른 task 를 실행할 수 있다.
+CPU 는 설정과 완료 처리를 하므로 DMA 의 CPU 비용도 0 은 아니다.</p>
 <h2 id="핵심-그림-복사-칸이-어디로-갔나">핵심 그림: 복사 칸이 어디로 갔나</h2>
-<p>그림은 두 방식의 시간 막대를 나란히 놓았다.</p>
+<p>먼저 PIO 의 CPU 줄을 시간 순서대로 읽는다. 파란 1 은 task 1, 초록 2 는 task 2 다.
+빨간 c 3칸은 CPU 가 데이터를 복사하는 시간이다. 이때 task 2 는 실행하지 못한다.
+그다음 DMA 의 CPU 줄과 DMA 줄에서 같은 시각의 칸을 함께 본다.
+회색 C 3칸은 DMA controller 가 복사하는 시간이다. 이 세 칸 동안 CPU 줄은 초록 2 다.
+갈색 Disk 줄은 disk 가 요청을 처리하는 시간이다. CPU 줄의 task 번호와 구분한다.</p>
 <table>
 <thead>
 <tr>
 <th>방식</th>
-<th>CPU 막대</th>
-<th>복사(c · C)는 누가</th>
-<th>task 2 가 받은 칸</th>
+<th>복사를 맡은 곳</th>
+<th>task 2 의 CPU 시간</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>PIO</td>
-<td>1 1 1 1 c c c 2 2 2 2 2 1 1 1</td>
-<td>CPU 가 3칸</td>
-<td>5</td>
+<td>CPU 의 c 3칸</td>
+<td>5칸</td>
 </tr>
 <tr>
 <td>DMA</td>
-<td>1 1 1 1 2 2 2 2 2 2 2 2 1 1 1</td>
-<td>DMA controller 가 3칸</td>
-<td>8</td>
+<td>DMA 줄의 C 3칸</td>
+<td>8칸</td>
 </tr>
 </tbody>
 </table>
-<p>PIO 에서 CPU 가 하던 복사 3칸을 DMA 에서는 DMA controller 가 한다. 그 3칸만큼 CPU 는 task 2 를 더 돌린다.</p>
-<div class="box analogy"><div class="lab">🎭 비유</div><p>집주인이 짐을 하나씩 직접 옮기면 PIO 다.
-업체에 어느 방의 짐을 몇 상자 옮길지 알려 주면 DMA 다.
-짐을 옮기는 동안 집주인은 다른 일을 한다.
-업체가 다 옮겼다고 전화하는 것이 완료 interrupt 다.</p>
-</div>
+<p>DMA 는 복사할 일을 없애지 않는다. CPU 가 하던 3칸을 다른 처리 장치가 맡아 CPU 시간을 돌려준다.
+같은 시각의 CPU · DMA · Disk 칸을 세로로 맞춰 보면 어떤 작업들이 겹치는지 알 수 있다.</p>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
-<p>그림이 아래 단계 번호에 맞춰 바뀐다.</p>
 <div class="step" id="step-1" data-panel-fig="dma-main" data-panel-scene="1"><div class="num">1</div><div class="st">PIO: CPU 가 데이터를 직접 옮긴다</div><ul>
-<li>그림의 CPU 줄에서 c 3칸이 복사 시간이다.</li>
-<li>CPU 가 데이터를 직접 옮기므로 PIO 다.</li>
-<li>이 복사가 끝나야 CPU 가 task 2 를 돌린다.</li>
+<li>PIO 의 CPU 줄에서 c 3칸이 복사 시간이다. CPU 가 메모리의 데이터를 직접 장치로 옮긴다.</li>
+<li>이 복사가 끝나야 CPU 가 task 2 를 실행한다. 그림에서 task 2 가 받은 시간은 5칸이다.</li>
+<li>PIO 라는 이름은 데이터 이동의 주체를 나타낸다. 복사 뒤 완료를 어떻게 확인하는지는 다른 질문이다.</li>
+<li>한 번에 옮기는 양이 같다면 데이터가 두 배일 때 복사 횟수도 두 배다. CPU 비용을 구할 때 먼저 전송 횟수를 세는 이유다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="dma-main" data-panel-scene="2"><div class="num">2</div><div class="st">DMA: 복사를 DMA controller 에 맡긴다</div><ul>
-<li>그림에서는 복사 C 3칸이 CPU 줄에서 DMA 줄로 옮겨 갔다.</li>
-<li>DMA controller 는 복사를 맡는 전용 처리 장치다. 메모리 주소와 크기를 받아 복사한다.</li>
-<li>CPU 는 그동안 task 2 를 돌린다. 복사가 끝나면 DMA 가 interrupt 를 보낸다.</li>
+<li>DMA 에서는 복사 C 3칸이 DMA 줄에 있다. CPU 줄에서 사라진 복사 시간을 DMA controller 가 맡았다.</li>
+<li>controller 는 메모리 주소와 크기를 받아 그 범위의 데이터를 옮긴다. CPU 가 모든 byte 를 하나씩 넘길 필요가 없다.</li>
+<li>CPU 는 그동안 task 2 를 실행한다. 복사를 맡기기 전 5칸이던 task 2 의 시간이 8칸이 된다.</li>
+<li>이 예에서는 복사가 끝나면 DMA 가 interrupt 를 보낸다. DMA 는 복사를 맡는 방식이고 interrupt 는 완료를 알리는 방식이다.</li>
+<li>설정과 완료 처리는 CPU 가 한다. 그림의 c 칸이 없어졌다고 CPU 비용이 모두 0 이 되었다고 읽지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="dma-main" data-panel-scene="3"><div class="num">3</div><div class="st">DMA 1단계: driver 가 요청을 받는다</div><ul>
-<li>그림의 1단계에서 <span class="term" data-term="device driver" tabindex="0">device driver</span> 가 읽기 요청을 받는다. driver 는 장치를 다루는 OS 코드다.</li>
-<li>목적지는 메모리의 buffer X 다. buffer 는 읽은 데이터를 담을 공간이다.</li>
-<li>앞의 두 장면은 disk 에 쓰기이고, 이제는 disk 에서 읽기다.</li>
+<li><span class="term" data-term="device driver" tabindex="0">device driver</span> 가 disk 읽기 요청을 받는다. driver 는 장치를 다루는 OS 코드다.</li>
+<li>목적지는 메모리의 buffer X 다. buffer 는 읽어 온 데이터를 담아 둘 공간이고 X 는 그 시작 주소다.</li>
+<li>앞의 시간 막대는 disk 에 쓰는 예였다. 이 단계부터는 disk 에서 읽어 메모리에 넣는 예다.</li>
+<li>예를 들어 X = 2000 이면 첫 byte 를 넣을 메모리 주소가 2000 이라는 뜻이다. disk 안의 위치와 메모리 목적지 주소를 구분한다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="dma-main" data-panel-scene="4"><div class="num">4</div><div class="st">DMA 2단계: disk controller 에 알린다</div><ul>
-<li>그림의 2단계에서 driver 가 disk controller 에 요청을 알린다.</li>
-<li>알려 줄 값은 목적지 주소 X 와 옮길 byte 수 C 다.</li>
-<li>CPU 가 모든 byte 를 직접 넘기는 것은 아니다.</li>
+<li>driver 는 disk controller 에 데이터를 buffer X 로 옮기라고 알린다. disk controller 는 disk 의 읽기 · 쓰기를 처리하는 장치다.</li>
+<li>목적지 주소 X 와 옮길 byte 수 C 를 함께 알려 준다. 시작점만 있으면 어디서 멈출지 알 수 없으므로 크기도 필요하다.</li>
+<li>X = 2000, C = 4096 이면 메모리의 2000 번지부터 4096 B 를 채우라는 요청이다.</li>
+<li>이 단계에서 CPU 가 전달하는 것은 복사를 위한 정보다. 4096 B 전체를 CPU 가 직접 옮기는 단계가 아니다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="dma-main" data-panel-scene="5"><div class="num">5</div><div class="st">DMA 3단계: DMA 전송을 시작한다</div><ul>
-<li>그림의 3단계에서 disk controller 가 DMA 전송을 시작한다.</li>
-<li>주소 X 와 크기 C 를 먼저 알린 뒤에 시작한다.</li>
+<li>disk controller 가 DMA 전송을 시작한다. 먼저 받은 주소와 크기가 이후 전송의 기준이 된다.</li>
+<li>주소 X 를 준비하지 않고 시작하면 어디에 쓸지 정해지지 않는다. 크기 C 를 준비하지 않으면 전송을 끝낼 기준이 없다.</li>
+<li>이 예의 시작값은 X = 2000, C = 4096 이다. 아직 byte 를 옮기기 전이므로 남은 크기도 4096 B 다.</li>
+<li>요청을 알리는 단계와 실제 전송 시작을 구분한다. 순서 문제에서는 설정을 먼저, 시작을 그다음에 둔다.</li>
 </ul>
 </div>
 <div class="step" id="step-6" data-panel-fig="dma-main" data-panel-scene="6"><div class="num">6</div><div class="st">DMA 4단계: byte 를 DMA controller 로 보낸다</div><ul>
-<li>그림의 4단계에서 disk controller 가 byte 를 DMA controller 로 보낸다.</li>
-<li>한 번에 1 byte 씩 보내는 흐름이다. 이 이동에는 CPU 가 끼지 않는다.</li>
+<li>disk controller 가 읽은 byte 를 DMA controller 로 보낸다. 그림의 데이터 화살표는 이 이동을 나타낸다.</li>
+<li>이 예는 1 byte 씩 보내는 흐름이다. 데이터가 이동할 때마다 CPU 가 복사 명령을 실행하지 않는다.</li>
+<li>첫 byte 는 이 경로를 거쳐 메모리의 2000 번지에 들어갈 데이터다. 실제 메모리 쓰기는 다음 단계에서 한다.</li>
+<li>disk controller 와 DMA controller 는 역할이 다르다. 하나는 disk 쪽에서 데이터를 내보내고, 다른 하나는 그 데이터를 메모리로 옮긴다.</li>
 </ul>
 </div>
 <div class="step" id="step-7" data-panel-fig="dma-main" data-panel-scene="7"><div class="num">7</div><div class="st">DMA 5단계: buffer X 로 옮긴다</div><ul>
-<li>그림의 5단계에서 DMA controller 가 받은 byte 를 buffer 에 쓴다.</li>
-<li>1 byte 를 쓰면 주소는 1 늘고, 남은 크기 C 는 1 줄어든다.</li>
-<li>X = 2000 번지, C = 4096 B 이면 첫 주소는 2000 번지이고 마지막 주소는 6095 번지다.</li>
-<li>첫 byte 를 X 에 쓰므로 마지막 주소는 X + C − 1 이다. 이 식의 C 는 전송을 시작할 때의 전체 byte 수다.</li>
+<li>DMA controller 가 받은 byte 를 현재 목적지 주소에 쓴다. 첫 byte 는 2000 번지에 쓴다.</li>
+<li>1 B 를 쓴 뒤 다음 주소는 2001 이 된다. 남은 크기는 4096 에서 4095 로 줄어든다.</li>
+<li>주소를 늘리는 이유는 다음 byte 를 다음 칸에 넣기 위해서다. 남은 크기를 줄이면 언제 멈출지 알 수 있다.</li>
+<li>4096 B 를 채우면 마지막 주소는 6095 다. 첫 byte 도 한 개로 세므로 마지막 주소는 X + C − 1 이다.</li>
+<li>마지막 주소 식의 C 는 처음의 전체 크기다. 전송 도중 줄어드는 남은 크기를 그 식에 넣지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-8" data-panel-fig="dma-main" data-panel-scene="8"><div class="num">8</div><div class="st">DMA 6단계: C = 0 이면 interrupt</div><ul>
-<li>그림의 6단계에서 C = 0 이 된다. 옮길 byte 가 남지 않았다는 뜻이다.</li>
-<li>DMA 가 CPU 에 interrupt 를 보내 전송이 끝났다고 알린다.</li>
-<li>DMA 는 데이터 이동을, interrupt 는 완료 알림을 맡는다.</li>
+<li>byte 를 옮길 때마다 남은 C 가 줄어든다. C = 0 은 옮길 byte 가 더 없다는 뜻이다.</li>
+<li>이 예에서는 처음 요청한 4096 B 를 모두 옮긴 뒤에 0 이 된다. 시작 주소 X 가 0 이 되었다는 뜻이 아니다.</li>
+<li>DMA 가 CPU 에 interrupt 를 보내 완료를 알린다. CPU 가 매 byte 의 복사를 따라가지 않아도 마지막에 끝났음을 알 수 있다.</li>
+<li>데이터 이동의 이름을 물으면 DMA 다. 완료 알림의 이름을 물으면 interrupt 다.</li>
 </ul>
 </div>
 <div class="step" id="step-9" data-panel-fig="dma-main" data-panel-scene="9"><div class="num">9</div><div class="st">정리: CPU 는 알려 주기만 한다</div><ul>
-<li>그림에서 CPU 는 1 ~ 2단계의 요청과 설정을 맡는다. 완료 뒤 interrupt 도 처리한다.</li>
-<li>실제 복사는 disk controller 와 DMA controller 가 맡는다.</li>
-<li>이 예는 interrupt 로 완료를 알린다. DMA 의 완료를 polling 으로 확인할 수도 있다.</li>
+<li>CPU 는 driver 코드를 실행해 요청을 받고 주소와 크기를 설정한다. 완료 뒤 처리도 CPU 의 일이다.</li>
+<li>실제 byte 복사는 disk controller 와 DMA controller 가 맡는다. 그래서 데이터 크기가 커져도 CPU 가 매 byte 를 직접 옮기지는 않는다.</li>
+<li>CPU 비용 문제에서는 PIO 의 복사 비용과 DMA 의 설정 · 완료 처리 비용을 비교한다. 장치가 복사하는 전체 시간을 CPU 비용에 더하지 않는다.</li>
+<li>이 예는 interrupt 로 완료를 알린다. DMA 의 완료를 polling 으로 확인할 수도 있으므로 데이터 이동 방식만 보고 완료 확인 방식을 단정하지 않는다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-pio-와-dma-의-cpu-시간">손으로 해 보기: PIO 와 DMA 의 CPU 시간</h2>
 <h3 id="풀이-예제-4-kb-를-8-b-씩-옮길-때">풀이 예제: 4 KB 를 8 B 씩 옮길 때</h3>
 <p>PIO 는 한 번에 8 B 를 옮기며 10 ns 를 쓴다. DMA 는 설정 300 ns, 완료 처리 700 ns 를 쓴다.</p>
-<pre><code class="language-text">크기 중 1000 부분 = 4 × 1000 B = 4000 B
+<pre><code class="language-text">1 KB 의 크기 = 1024 B
+1024 B 를 나누어 보기 = 1000 B + 24 B
+크기 중 1000 부분 = 4 × 1000 B = 4000 B
 크기 중 24 부분 = 4 × 24 B = 96 B
 전체 크기 = 4000 B + 96 B = 4096 B
 4000 B 의 전송 횟수 = 4000 B ÷ 8 B = 500번
@@ -141,19 +157,17 @@ DMA CPU 시간 = 300 ns + 700 ns = 1000 ns
 <ul>
 <li>1 KB = 1024 B 다. 4 KB = 4096 B.</li>
 <li>DMA 도 CPU 시간이 0 은 아니다. 설정과 interrupt 처리는 CPU 가 한다.</li>
-<li>데이터가 클수록 PIO 의 CPU 시간은 커지지만, DMA 의 CPU 시간은 크기와 거의 무관하다. 작은 전송에서는 DMA 의 설정 비용이 더 클 수도 있다.</li>
+<li>이 비용 모형에서는 DMA 의 설정 · 완료 처리 시간을 고정값으로 둔다. 데이터가 클수록 PIO 의 CPU 시간은 커진다. 작은 전송에서는 DMA 의 설정 비용이 직접 복사 비용보다 더 클 수도 있다.</li>
 <li>마지막 주소는 X + C 가 아니라 X + C − 1 이다. 첫 byte 가 X 이기 때문이다.</li>
 </ul>
 </div>
 <h3 id="예측하며-따라-하기-칸-세기와-cpu-시간">예측하며 따라 하기: 칸 세기와 CPU 시간</h3>
 <div class="predict" data-calc="1" id="predict-dma-x" data-predict="dma-x" data-panel-fig="dma-x" data-panel-scene="q1"><div class="intro"><ul>
 <li>그림에서 칸과 주소를 세고, PIO 와 DMA 의 CPU 시간을 비교한다. 숫자만 적는다.</li>
-<li>그림이 지금 단계를 보여 준다.</li>
 </ul>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 3쪽의 요점 펼치기</summary><div class="fold-in">
 <div class="panel-anchor" data-panel-fig="dma-core" data-panel-scene="0"></div>
-<p>필요하면 &quot;슬라이드 보기&quot;를 눌러 그림을 확인한다.</p>
 <section class="slide" id="p13"><div class="sh"><span class="pg">p.13</span>Programmed I/O (PIO)</div><ul>
 <li>CPU 가 직접 데이터를 옮기면 PIO 다. 그림의 c 3칸 동안 CPU 는 복사를 맡는다.</li>
 </ul>
@@ -168,43 +182,16 @@ DMA CPU 시간 = 300 ns + 700 ns = 1000 ns
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-15.webp" alt="18강 p.15"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li><strong>DMA 는 interrupt 를 대신하지 않는다.</strong> 6단계는 interrupt 로 완료를 알린다. 완료를 어떻게 감지할지는 데이터 이동 방식과 따로 정한다.</li>
-<li><strong>DMA controller 가 알아야 할 것은 둘이다.</strong> 메모리의 어디(주소)와 얼마나(크기)다.</li>
-<li><strong>5단계는 주소를 늘리고 C 를 줄인다.</strong> 반대로 쓰면 틀린다.</li>
-<li><strong>시간 막대는 disk 에 쓰기, DMA 6단계는 disk 에서 읽기다.</strong> 데이터가 가는 방향을 확인한다.</li>
-<li><strong>PIO 의 문제는 CPU 시간이다.</strong> 정확성 문제가 아니다.</li>
-<li><strong>DMA 의 CPU 시간도 0 이 아니다.</strong> 설정과 완료 처리는 CPU 몫이다.</li>
+<li><strong>PIO 와 polling 을 구분한다.</strong> 둘 다 CPU 가 관여해서 섞기 쉽다. 데이터를 옮기면 PIO, Status 를 반복해서 읽으면 polling 이다.</li>
+<li><strong>DMA 에도 CPU 비용이 있다.</strong> 복사를 맡겨도 설정과 완료 처리는 해야 한다. 문제가 준 두 비용을 더한다.</li>
+<li><strong>CPU 시간과 전체 전송 시간을 구분한다.</strong> DMA controller 가 일하는 동안 CPU 는 다른 task 를 실행할 수 있다. CPU 비용에 복사 시간까지 더하면 이 이득을 지워 버린다.</li>
+<li><strong>4 KB 는 4096 B 다.</strong> 크기를 B 로 바꾼 뒤 한 번에 옮기는 B 로 나눠야 횟수가 나온다. 4 를 그대로 8 로 나누지 않는다.</li>
+<li><strong>마지막 주소는 X + C − 1 이다.</strong> 첫 byte 를 이미 X 에 넣으므로 C 칸을 채우는 데 주소는 C − 1 만큼 증가한다.</li>
+<li><strong>C = 0 은 완료 조건이다.</strong> 주소 X 는 다음 칸으로 증가하고 남은 크기 C 는 감소한다. 두 값의 역할을 바꾸지 않는다.</li>
+<li><strong>DMA 와 interrupt 는 함께 쓸 수 있다.</strong> 하나는 복사, 다른 하나는 알림을 맡는다. 한 방식이 다른 방식의 대체물이라고 판단하지 않는다.</li>
 </ul>
 </div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><table>
-<thead>
-<tr>
-<th>유형</th>
-<th>나올 만한 문제</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>ORDER</td>
-<td>6단계를 섞어 놓고 순서대로 늘어놓게 한다</td>
-</tr>
-<tr>
-<td>VOCAB</td>
-<td>정의 문장을 주고 PIO · DMA 를 쓰게 한다</td>
-</tr>
-<tr>
-<td>MC</td>
-<td>DMA 가 알아야 하는 정보, DMA 와 interrupt 의 관계를 고르게 한다</td>
-</tr>
-<tr>
-<td>OPT</td>
-<td>전송 크기와 비용을 주고 PIO 와 DMA 의 CPU 시간을 비교하게 한다</td>
-</tr>
-</tbody>
-</table>
-</div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
 <div class="quiz"><div class="qt"><b>ORDER</b>순서 쓰기</div><p><strong>Q1.</strong> Arrange the DMA steps for reading disk data into a buffer at address X.</p>
 <ul>
 <li>(A) The disk controller initiates the DMA transfer.</li>
@@ -235,7 +222,9 @@ DMA CPU 시간 = 300 ns + 700 ns = 1000 ns
 </div>
 <details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 10,240 ns (b) 1,000 ns (c) 9,240 ns</p>
 <p>먼저 KB 를 B 로 바꾼다. 그다음 전송 횟수와 CPU 시간을 따로 구한다.</p>
-<pre><code class="language-text">크기 중 1000 부분 = 8 × 1000 B = 8000 B
+<pre><code class="language-text">1 KB 의 크기 = 1024 B
+1024 B 를 나누어 보기 = 1000 B + 24 B
+크기 중 1000 부분 = 8 × 1000 B = 8000 B
 크기 중 24 부분 = 8 × 24 B = 192 B
 전체 크기 = 8000 B + 192 B = 8192 B
 8000 B 의 전송 횟수 = 8000 B ÷ 4 B = 2000번
@@ -250,7 +239,7 @@ DMA CPU 시간 = 300 ns + 700 ns = 1000 ns
 <p>흔한 실수는 8 KB 를 8000 B 로 쓰는 것이다. 1 KB = 1024 B 다.</p>
 </details>
 <h2 id="그런데-남는-문제-그-레지스터는-어떤-주소로-부르나">그런데 남는 문제: 그 레지스터는 어떤 주소로 부르나</h2>
-<p>DMA 를 시작하려면 driver 가 장치 레지스터에 주소 · 크기 · 명령을 써야 한다. CPU 는 그 레지스터를 어떤 주소로 찾을까?</p>
+<p>DMA 는 CPU 대신 복사하지만 CPU 가 주소와 크기를 알려 주는 단계는 남는다. 이 값을 어느 장치의 어느 레지스터에 쓸지도 정해야 한다. 다음에는 port 번호와 메모리 주소로 장치를 가리키는 두 방식을 비교한다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=18-3" data-tag="18-3">이 주제 문제 풀기<span>7문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="18-3"> 이 페이지를 다 읽었다</label>

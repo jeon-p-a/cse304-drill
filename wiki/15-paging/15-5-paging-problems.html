@@ -13,27 +13,39 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details open><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class="active"><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나">어떻게 동작하나</a><a href="#손으로-해-보기">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">15강 Paging</span><a class="dot done" href="../15-paging/overview.html" title="15강 개요">15-0</a><a class="dot done" href="../15-paging/15-1-why-paging.html" title="segmentation 의 문제와 paging 의 발상">15-1</a><a class="dot done" href="../15-paging/15-2-vpn-offset.html" title="VA 를 VPN 과 offset 으로 나눈다">15-2</a><a class="dot done" href="../15-paging/15-3-page-table.html" title="page table 은 어디에 두고, 무엇을 담나">15-3</a><a class="dot done" href="../15-paging/15-4-sharing-cow.html" title="page 공유와 copy-on-write">15-4</a><span class="dot here" title="paging 의 문제 세 가지">15-5</span><a class="dot done" href="../15-paging/15-6-tlb.html" title="TLB: 변환을 캐시한다">15-6</a><a class="dot done" href="../15-paging/15-7-tlb-miss.html" title="TLB miss 는 누가 처리하나">15-7</a><a class="dot done" href="../15-paging/15-8-context-switch-asid.html" title="context switch 와 TLB: flush 와 ASID">15-8</a><a class="dot done" href="../15-paging/problems.html" title="15강 문제">15-Q</a><a class="dot done" href="../15-paging/answers.html" title="15강 해설">15-A</a></div><div class="meta"><span>15강 p.26~30</span><span>OSTEP 18장 (한국어판 21장 「페이징: 개요」), 20장 (한국어판 23장 「페이징: 더 작은 테이블」) 23.1절</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../14-segmentation/14-1-why-segments.html">14-1 internal fragmentation</a> · <a href="../15-paging/15-3-page-table.html">15-3 page table 크기</a></div></div>
+<div class="band"><div class="where"><span class="g">15강 Paging</span><a class="dot done" href="../15-paging/overview.html" title="15강 개요">15-0</a><a class="dot done" href="../15-paging/15-1-why-paging.html" title="segmentation 의 문제와 paging 의 발상">15-1</a><a class="dot done" href="../15-paging/15-2-vpn-offset.html" title="VA 를 VPN 과 offset 으로 나눈다">15-2</a><a class="dot done" href="../15-paging/15-3-page-table.html" title="page table 은 어디에 두고, 무엇을 담나">15-3</a><a class="dot done" href="../15-paging/15-4-sharing-cow.html" title="page 공유와 copy-on-write">15-4</a><span class="dot here" title="paging 의 문제 세 가지">15-5</span><a class="dot done" href="../15-paging/15-6-tlb.html" title="TLB: 변환을 캐시한다">15-6</a><a class="dot done" href="../15-paging/15-7-tlb-miss.html" title="TLB miss 는 누가 처리하나">15-7</a><a class="dot done" href="../15-paging/15-8-context-switch-asid.html" title="context switch 와 TLB: flush 와 ASID">15-8</a><a class="dot done" href="../15-paging/problems.html" title="15강 문제">15-Q</a><a class="dot done" href="../15-paging/answers.html" title="15강 해설">15-A</a></div><div class="meta"><span>15강 p.26~30</span><span>OSTEP 18장 (한국어판 21장 「페이징: 개요」), 20장 (한국어판 23장 「페이징: 더 작은 테이블」) 23.1절</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../14-segmentation/14-1-why-segments.html">14-1 internal fragmentation</a> · <a href="../15-paging/15-3-page-table.html">15-3 page table 크기</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">15강 3 「paging 의 문제와 TLB」 <span class="n">4문항</span></span></div></div>
 <h1>paging 의 문제 세 가지</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p>paging 에는 세 비용이 남는다.</p>
-<ul>
-<li>page 안을 덜 쓰면 internal fragmentation 이 생긴다.</li>
-<li>PTE 를 읽느라 메모리 접근이 늘어난다.</li>
-<li>프로세스마다 큰 page table 이 필요하다.</li>
-</ul>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>paging 은 빈 frame 을 쉽게 쓰게 하지만 page 안의 낭비, 추가 메모리 접근, 큰 page table 이라는 비용을 남긴다.
+page 안을 덜 쓰면 internal fragmentation 이 생긴다.
+최근 변환을 보관하는 TLB 가 없으면 데이터를 읽기 전에 메모리에서 PTE 도 읽어야 한다.
+같은 주소 공간과 PTE 크기에서 page 를 키우면 표는 작아진다.
+대신 page 안에 남을 수 있는 공간은 커진다. 실제 낭비는 영역 크기에 따라 같을 수도 있다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
 <p>같은 크기의 frame 을 쓰면 external fragmentation 은 없어진다.
 하지만 2 KB page 에 900 B 만 담아도 page 전체를 차지한다.
-남는 부분을 줄이려고 page 를 작게 하면 PTE 수는 늘어난다.
-이 페이지에서는 공간 낭비, 표 크기, 접근 횟수를 따로 계산한다.</p>
+2 KB 는 2048 B 이므로 그 안에서 1148 B 가 남는다.</p>
+<p>page 를 1 KB 로 줄이면 같은 900 B 를 담고 124 B 만 남긴다.
+대신 같은 주소 공간을 더 많은 page 로 나누므로 PTE 수도 늘어난다.
+page 크기만 줄여서는 공간 비용을 모두 줄일 수 없다.</p>
+<p>표를 메모리에 두면 데이터 위치를 알기 위해 PTE 를 먼저 읽는 시간도 든다.
+page 안의 낭비, 표가 차지하는 공간, 접근 횟수는 서로 다른 비용이다.
+각 비용의 원인을 나누어야 무엇을 바꿔 줄일 수 있는지 판단할 수 있다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
+<p>그림에는 paging 의 문제를 적은 상자가 세 개 있다.
+① 상자는 할당한 page 안에 내용이 덜 찼을 때 남는 공간을 말한다.
+② 상자는 PTE 를 읽고 데이터를 읽는 두 번의 메모리 접근을 말한다.
+③ 상자는 프로세스마다 page table 전체를 둘 공간이 필요하다는 뜻이다.
+각 상자에서 문제, 원인, 해결 방향 순서로 읽는다.
+노란 강조가 나오는 단계에서는 강조한 비용을 먼저 살펴본다.
+공간 낭비 그림의 초록 부분은 실제 내용이며 빨간 부분은 할당받았지만 남는 칸이다.
+접근 흐름 그림의 빨간 화살표는 PTE 읽기, 초록 화살표는 데이터 읽기다.</p>
 <table>
 <thead>
 <tr>
 <th>문제</th>
 <th>원인</th>
-<th>해결 방향</th>
+<th>줄이는 방법</th>
 </tr>
 </thead>
 <tbody>
@@ -54,42 +66,53 @@
 </tr>
 </tbody>
 </table>
-<p>page 를 키우면 PTE 수가 줄어 표는 작아진다.
-대신 page 안의 낭비가 커진다.</p>
+<p>TLB 는 자주 쓰는 주소 변환을 담는 작은 cache 다.
+cache 는 자주 쓸 정보의 사본을 가까이 두어 빨리 꺼내는 저장소다.
+hybrid · multi-level paging 은 page table 구조를 바꾸어 표 공간을 줄이는 방법이다.</p>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
-<p>그림의 단계 번호를 따라 읽는다.</p>
 <div class="step" id="step-1" data-panel-fig="prob-main" data-panel-scene="1"><div class="num">1</div><div class="st">paging 의 문제 세 가지</div><ul>
-<li>그림은 paging 의 문제 3가지를 나란히 보여 준다.</li>
-<li>같은 크기로 자르면 page 안의 낭비가 남는다.</li>
-<li>PTE 를 읽는 시간과 page table 을 둘 공간도 필요하다.</li>
+<li>그림의 세 상자는 공간 비용 두 가지와 시간 비용 한 가지를 구별한다.</li>
+<li>page 안의 빈칸은 내용을 담기 위해 할당한 공간에서 생긴다.</li>
+<li>page table 은 그 내용의 위치를 기록하기 위한 별도 공간이다.</li>
+<li>PTE 읽기는 위치를 알아내기 위한 추가 메모리 접근이다.</li>
+<li>앞의 900 B 예에서 1148 B 가 남는 것은 첫 비용이며 PTE 의 크기와는 다르다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="prob-main" data-panel-scene="2"><div class="num">2</div><div class="st">page 보다 작은 데이터는 page 안을 남긴다</div><ul>
 <li>그림에서 code · heap · stack 은 각각 2 KB page 의 일부만 쓴다.</li>
 <li><span class="term" data-term="internal fragmentation" tabindex="0">internal fragmentation</span> 은 할당받은 공간 안에서 쓰지 못하고 남는 부분이다.</li>
-<li>크기 S 인 영역에 필요한 page 수는 S ÷ page 크기를 올림한 값이다.</li>
-<li>영역마다 마지막 page 에 page 크기보다 작은 양이 남는다.</li>
+<li>영역 크기를 S 라고 하면 필요한 page 수는 S ÷ page 크기를 올림한 값이다.</li>
+<li>900 B 는 2048 B 보다 작아도 page 하나를 받아야 한다.</li>
+<li>2048 B 에서 실제 내용 900 B 를 빼면 1148 B 가 남는다.</li>
+<li>영역이 page 크기의 정확한 배수이면 남는 공간은 0 B 다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="prob-main" data-panel-scene="3"><div class="num">3</div><div class="st">작은 page 는 낭비를 줄이지만 page table 을 키운다</div><ul>
 <li>그림에서 page 를 2 KB 에서 1 KB 로 줄인다.</li>
+<li>code 1500 B 는 page 2개가 필요하지만 heap 900 B 와 stack 300 B 는 각각 page 하나면 된다.</li>
 <li>남는 칸의 합은 3444 B 에서 1396 B 로 줄었다.</li>
 <li>16 KB 주소 공간을 나누는 page 가 8개에서 16개로 늘어난다.</li>
-<li>page 수가 늘면 PTE 수도 늘어 표가 커진다.</li>
+<li>linear page table 은 가능한 page 마다 PTE 를 두므로 항목 수도 8개에서 16개로 늘어난다.</li>
+<li>실제 내용을 담는 page 수와 표의 PTE 수를 같은 값으로 세지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="prob-main" data-panel-scene="4"><div class="num">4</div><div class="st">접근 하나에 메모리를 두 번 읽는다</div><ul>
 <li>그림의 첫 메모리 접근은 PTE 를 읽는다.</li>
-<li>두 번째 접근은 그 PTE 로 찾은 데이터를 읽는다.</li>
-<li>TLB 가 없으면 명령어 fetch 와 load · store 도 이 변환을 거친다.</li>
-<li>OSTEP 은 추가 접근 때문에 2배 이상 느려질 수 있다고 설명한다. TLB 는 자주 쓰는 변환을 담아 이 비용을 줄인다.</li>
+<li>PTE 에서 PFN 을 알아야 데이터의 물리 주소를 만들 수 있다.</li>
+<li>두 번째 접근에서 그 주소의 데이터를 읽는다.</li>
+<li>TLB 가 없는 이 한 단계 page table 예에서는 데이터 읽기 하나에 메모리 접근이 2번 든다.</li>
+<li>fetch 는 실행할 명령어를 읽는 일이며 이때도 주소 변환이 필요하다.</li>
+<li>load 명령의 fetch 와 데이터 읽기를 모두 물으면 두 과정을 각각 센다.</li>
+<li>TLB 에 변환을 담아 두면 PTE 를 메모리에서 다시 읽는 비용을 줄일 수 있다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="prob-main" data-panel-scene="5"><div class="num">5</div><div class="st">page table 이 너무 크다</div><ul>
 <li>그림에서 32비트 주소 · 4 KB page · 4 B PTE 이면 표 하나가 4 MB 다.</li>
-<li>프로세스 100개의 표는 400 MB 다.</li>
-<li>page 를 16 KB 로 키우면 표는 1 MB 로 줄지만 page 안의 낭비가 커진다.</li>
-<li>표 자체를 줄이는 방법이 hybrid 와 multi-level paging 이다.</li>
+<li>프로세스마다 표를 두므로 프로세스 100개의 표는 400 MB 다.</li>
+<li>page 를 16 KB 로 키우면 같은 주소 공간을 나누는 page 수가 4분의 1 이 된다.</li>
+<li>PTE 크기는 그대로이므로 표도 4 MB 에서 1 MB 로 줄어든다.</li>
+<li>대신 영역의 마지막 page 안에 남을 수 있는 공간은 커진다.</li>
+<li>작은 page 를 유지하며 표 공간을 줄이려는 방법이 hybrid 와 multi-level paging 이다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기">손으로 해 보기</h2>
@@ -114,7 +137,14 @@ stack 낭비 = 1024 B − 300 B = 724 B
 앞의 두 낭비 합 = 548 B + 124 B = 672 B
 전체 낭비 = 672 B + 724 B = 1396 B
 </code></pre>
+<p>code 의 낭비는 두 경우 모두 548 B 다. page 를 줄여도 모든 영역의 낭비가 줄어드는 것은 아니다.
+이 예에서는 heap 과 stack 의 낭비가 줄어 전체 낭비가 줄었다.</p>
 <p>흔한 실수는 세 영역을 먼저 합쳐 page 를 할당하는 것이다. 이 예는 각 영역의 마지막 page 에 남는 공간을 따로 센다.</p>
+<p>표 크기를 셀 때는 세 영역이 실제로 쓰는 page 수와 전체 주소 공간의 page 수를 구별한다.</p>
+<pre><code class="language-text">주소 공간 크기 = 16 × 1024 B = 16384 B
+2 KB page 일 때 PTE 수 = 16384 B ÷ 2048 B = 8개
+1 KB page 일 때 PTE 수 = 16384 B ÷ 1024 B = 16개
+</code></pre>
 <h3 id="예제-프로세스-100개의-표와-16-kb-page">예제 · 프로세스 100개의 표와 16 KB page</h3>
 <p>32비트 주소와 4 B PTE 를 그대로 쓴다. 4 KB page 의 표 하나는 4 MB 였다.</p>
 <pre><code class="language-text">표 100개 크기 = 4 MB × 100 = 400 MB
@@ -157,20 +187,16 @@ PTE 수 = 2^18개
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L15-29.webp" alt="15강 p.29"></details></section>
 <section class="slide" id="p30"><div class="sh"><span class="pg">p.30</span>Problem #3: Huge Page Table</div><ul>
 <li>32비트 주소 · 4 B PTE 에서 4 KB page 이면 표 하나가 4 MB 다. 100개면 400 MB 다.</li>
-<li>16 KB page 이면 표는 1 MB 다. page 안의 낭비가 커져 hybrid · multi-level 구조로 표를 줄인다.</li>
+<li>16 KB page 이면 표는 1 MB 다. 대신 page 안의 낭비가 커질 수 있다.</li>
+<li>작은 page 를 유지하며 표 공간을 줄이는 방법이 hybrid · multi-level 구조다.</li>
 </ul>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L15-30.webp" alt="15강 p.30"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li>paging 은 external fragmentation 을 없앤다. page 안의 internal fragmentation 은 남는다.</li>
-<li>page 를 키우면 표는 작아지지만 page 안의 낭비는 커진다.</li>
-<li>TLB 없이 load 명령의 fetch 까지 세면 명령어 쪽 2번과 데이터 쪽 2번이 필요하다.</li>
-<li>⚠️ 슬라이드 p.28 의 표는 VPN 2 → PFN 3 이지만 물리 메모리 그림과 p.23 의 표는 PFN 2 다. 문제에 주어진 표의 값을 따른다.</li>
-</ul>
-</div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
-<li>page 크기에 따른 낭비와 page table 크기를 계산한다.</li>
-<li>paging 의 세 문제와 해결책을 연결한다.</li>
+<li>빈 frame 을 모두 쓸 수 있다는 장점만 보면 낭비도 없다고 생각하기 쉽다. external fragmentation 은 할당할 연속 공간이 부족한 문제다. internal fragmentation 은 할당한 page 안에 공간이 남는 문제다.</li>
+<li>page 를 키우면 모든 공간 비용이 줄어든다고 생각하기 쉽다. PTE 수가 줄어 표는 작아지지만 page 안의 낭비는 커질 수 있다.</li>
+<li>메모리 접근 수를 물으면 데이터 쪽만 세기 쉽다. TLB 없이 load 명령의 fetch 까지 세면 명령어 쪽 2번과 데이터 쪽 2번이 필요하다.</li>
+<li>⚠️ 슬라이드 p.28 의 작은 page 비교 표는 VPN 2 → PFN 3 이지만 물리 메모리 그림과 p.23 의 공유 예 표는 PFN 2 다. 문제에 주어진 표의 값을 따른다.</li>
 </ul>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
@@ -211,7 +237,9 @@ PTE 수 = 2^18개
 </ul>
 </div>
 <details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> ②</p>
-<p>page 가 커지면 가능한 VPN 수가 줄어 표가 작아진다. 대신 각 영역의 마지막 page 에 남는 공간은 커진다.</p>
+<p>같은 주소 공간과 PTE 크기에서 page 가 커지면 가능한 VPN 수가 줄어 표가 작아진다.
+대신 각 영역의 마지막 page 에 남을 수 있는 공간은 커진다.
+이것은 일반적인 비용 비교다. 특정 영역의 실제 낭비는 같을 수도 있으므로 계산 문제에서는 할당 크기에서 영역 크기를 빼서 확인한다.</p>
 <p>흔한 실수는 page 크기를 바꾸면 PTE 읽기도 사라진다고 생각하는 것이다. 그 비용은 TLB 로 줄인다.</p>
 </details>
 <div class="quiz"><div class="qt"><b>VOCAB</b>정의 → full term</div><p><strong>Q3.</strong> Write the full term: &quot;For a given block, ______ occurs if a payload is smaller than block size.&quot; (2 words, i f)</p>
@@ -234,7 +262,9 @@ load 접근 수 = 1번 + 1번 = 2번
 <p>흔한 실수는 명령어 fetch 의 주소 변환을 빼먹는 것이다.</p>
 </details>
 <h2 id="그런데-남는-문제">그런데 남는 문제</h2>
-<p>PTE 를 매번 메모리에서 읽는 비용을 줄여 보자. 최근에 쓴 변환을 MMU 안에 조금 담아 두는 장치가 TLB 다.</p>
+<p>page 를 작게 하거나 크게 하는 것만으로 세 비용을 함께 없앨 수는 없다.
+먼저 PTE 를 매번 메모리에서 읽는 시간 비용을 줄일 수 있다.
+다음에는 최근에 쓴 변환을 MMU 안에 담아 재사용하는 TLB 를 본다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=15-5" data-tag="15-5">이 주제 문제 풀기<span>4문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="15-5"> 이 페이지를 다 읽었다</label>

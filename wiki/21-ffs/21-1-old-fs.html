@@ -13,50 +13,71 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details open><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class="active"><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나-단순한-구조에서-단편화까지">어떻게 동작하나</a><a href="#손으로-해-보기">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">21강 Fast File System</span><a class="dot done" href="../21-ffs/overview.html" title="21강 개요">21-0</a><span class="dot here" title="old Unix file system 의 문제">21-1</span><a class="dot done" href="../21-ffs/21-2-cylinder-group.html" title="cylinder group">21-2</a><a class="dot done" href="../21-ffs/21-3-placement.html" title="배치 정책">21-3</a><a class="dot done" href="../21-ffs/21-4-locality.html" title="file locality 측정">21-4</a><a class="dot done" href="../21-ffs/21-5-large-file.html" title="large-file exception">21-5</a><a class="dot done" href="../21-ffs/21-6-ssd-extent.html" title="SSD 와 ext4 extent">21-6</a><a class="dot done" href="../21-ffs/21-7-prealloc-delayed.html" title="preallocation 과 delayed allocation">21-7</a><a class="dot done" href="../21-ffs/problems.html" title="21강 문제">21-Q</a><a class="dot done" href="../21-ffs/answers.html" title="21강 해설">21-A</a></div><div class="meta"><span>21강 p.2~4</span><span>OSTEP 41.1절 (한국어판 44.1절)</span><span>약 12분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../18-io-hdd/18-5-hdd.html">18-5 HDD 의 접근 시간</a> · <a href="../19-file-dir/19-1-storage-virt.html">19-1 file · directory 추상화</a> · <a href="../20-fs-implementation/20-1-layout.html">20-1 파일 시스템의 전체 배치</a></div></div>
+<div class="band"><div class="where"><span class="g">21강 Fast File System</span><a class="dot done" href="../21-ffs/overview.html" title="21강 개요">21-0</a><span class="dot here" title="old Unix file system 의 문제">21-1</span><a class="dot done" href="../21-ffs/21-2-cylinder-group.html" title="cylinder group">21-2</a><a class="dot done" href="../21-ffs/21-3-placement.html" title="배치 정책">21-3</a><a class="dot done" href="../21-ffs/21-4-locality.html" title="file locality 측정">21-4</a><a class="dot done" href="../21-ffs/21-5-large-file.html" title="large-file exception">21-5</a><a class="dot done" href="../21-ffs/21-6-ssd-extent.html" title="SSD 와 ext4 extent">21-6</a><a class="dot done" href="../21-ffs/21-7-prealloc-delayed.html" title="preallocation 과 delayed allocation">21-7</a><a class="dot done" href="../21-ffs/problems.html" title="21강 문제">21-Q</a><a class="dot done" href="../21-ffs/answers.html" title="21강 해설">21-A</a></div><div class="meta"><span>21강 p.2~4</span><span>OSTEP 41.1절 (한국어판 44.1절)</span><span>약 12분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../18-io-hdd/18-5-hdd.html">18-5 HDD 의 접근 시간</a> · <a href="../19-file-dir/19-1-storage-virt.html">19-1 file · directory 추상화</a> · <a href="../20-fs-implementation/20-1-layout.html">20-1 파일 시스템의 전체 배치</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">21강 1 「old FS 의 문제와 cylinder group」 <span class="n">2문항</span></span></div></div>
 <h1>old Unix file system 의 문제: 맞게 읽어도 느린 이유</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p>inode 와 data 가 멀면 읽으러 이동하는 시간이 길다. file block 까지 흩어지면 순서대로 읽어도 여러 위치를 오가야 한다.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>old Unix file system 의 배치를 보면 file 을 맞게 읽어도 느릴 수 있는 이유를 알 수 있다. inode 는 file 의 정보와 data 위치를 담는 기록이다. inode 와 data 가 멀거나 한 file 의 block 이 흩어지면 HDD 에서 위치를 잡는 비용이 커진다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p>inode 에서 data 위치를 찾으면 file 을 읽을 수 있다.
-하지만 HDD 는 먼 위치로 이동할 때 시간이 든다.
-<span class="term" data-term="positioning cost" tabindex="0">positioning cost</span> 는 읽을 위치를 잡는 비용이다. head 의 seek 와 회전 대기를 합친다.
-inode 와 data 를 가까이 두면 이 비용을 줄일 수 있다.</p>
+<p>4개 block 으로 된 file E 를 처음부터 끝까지 읽는다고 하자.
+응용 프로그램은 E1 → E2 → E3 → E4 순서로 요청한다.
+inode 에 각 block 의 주소가 있으면 필요한 내용을 찾을 수 있다.
+하지만 주소를 안다고 읽을 위치에 곧바로 도착하는 것은 아니다.
+HDD 의 head 는 data 를 읽고 쓰는 장치다. seek 는 이 head 를 필요한 track 으로 옮기는 동작이다.
+track 은 disk 표면의 고리 모양 저장 구간이다. 회전 대기는 원하는 부분이 head 에 도착할 때까지 기다리는 시간이다.
+<span class="term" data-term="positioning cost" tabindex="0">positioning cost</span> 는 이 seek 와 회전 대기를 합친 비용이다.
+E 의 inode 가 data 에서 멀면 첫 data 를 읽으러 갈 때도 이 비용이 커진다.
+data 가 두 구간에 나뉘면 E2 를 읽은 뒤 E3 쪽으로 다시 위치를 바꿔야 한다.
+단순히 빈 block 을 골라 주는 방식은 이런 거리를 고려하지 않는다.
+관련 inode 와 data 를 가까이 놓을 구조와 배치 규칙이 필요하다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
-<p>E1 · E2 는 붙어 있지만 E3 · E4 와는 떨어져 있다.
-E2 다음 E3 를 읽으려면 C1 · C2 를 건너뛰어야 한다.
-file 안의 순서와 disk 에 놓인 순서는 다를 수 있다.
-block 번호만으로 실제 seek 시간을 계산할 수는 없다.</p>
+<p>보라색 <code>E 의 inode</code> 상자부터 읽는다. 여기에는 E 의 data 를 찾을 정보가 있다.
+파란색 두 상자는 같은 file E 의 data 다.
+<code>E1 · E2</code> 는 한 구간이고 <code>E3 · E4</code> 는 다른 구간이다.
+inode 에서 첫 data 로 가는 빨간 화살표는 먼 data 를 찾아가는 이동을 나타낸다.
+두 data 상자를 잇는 빨간 화살표는 E2 다음에 떨어진 E3 쪽으로 가는 이동이다.
+E2 와 E3 사이에는 다른 file 의 block 이 있다.
+논리적 순서는 file 안에서 읽는 순서이고, 물리적 배치는 disk 에 놓인 위치다.
+그림은 두 순서가 다를 수 있음을 보여 준다.
+화살표는 이동의 필요를 나타낸다. 화살표 길이나 block 번호 차이로 실제 ms 를 구하지 않는다.</p>
 <h2 id="어떻게-동작하나-단순한-구조에서-단편화까지">어떻게 동작하나: 단순한 구조에서 단편화까지</h2>
 <div class="step" id="step-1" data-panel-fig="ufs-main" data-panel-scene="1"><div class="num">1</div><div class="st">추상화는 유지되지만 disk 배치는 단순하다</div><ul>
 <li>그림은 superblock → inode bitmap → data bitmap → inodes → data 순서다.</li>
-<li>file 과 directory 를 구현하기 쉽지만, inode 와 data 가 멀어질 수 있다.</li>
-<li>그림의 block 은 4 KB 다. 역사적 old Unix FS 의 512 B block 과 구별한다.</li>
+<li>superblock 은 file system 전체 정보를 담는다. bitmap 은 inode 나 data block 의 사용 여부를 bit 로 적는다.</li>
+<li>inodes 에는 file 의 크기 · 권한 · data 위치 같은 metadata 가 모인다. metadata 는 file 내용을 관리하는 정보다.</li>
+<li>구조가 단순해 file 과 directory 를 구현하기 쉽다. 하지만 inode 영역과 data 영역을 나누기만 해서는 둘 사이의 거리를 줄이지 못한다.</li>
+<li>그림의 block 은 4 KB 다. 작은 요청 비용을 비교할 때 쓰는 별도 비교 조건인 512 B block 과 구별한다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="ufs-main" data-panel-scene="2"><div class="num">2</div><div class="st">inode 에서 data 로 갈 때 멀리 움직인다</div><ul>
-<li>그림의 화살표는 inode 를 읽은 뒤 먼 data 로 가는 이동이다.</li>
-<li>block 1개를 읽는 요청을 I/O 1번으로 센다.</li>
-<li>positioning 은 요청에서 위치를 잡는 데 드는 시간이다. 전송 시간과 구별하며, 별도의 block 읽기로 더하지 않는다.</li>
+<li>그림의 첫 빨간 화살표를 따라 inode 에서 E1 · E2 로 간다. data 주소를 알아낸 뒤에도 실제 읽을 위치를 잡아야 한다.</li>
+<li>두 번째 빨간 화살표에서는 E2 다음 E3 를 읽는다. file 안에서는 다음 block 이지만 disk 에서는 바로 이웃하지 않는다.</li>
+<li>block 1개를 읽는 요청을 I/O 1번으로 센다. I/O 는 저장장치에 읽기나 쓰기를 요청하는 일이다.</li>
+<li>positioning 은 요청에서 위치를 잡는 데 드는 시간이다. data 를 옮기는 전송 시간과 따로 더한다.</li>
+<li>위치를 잡는 동작 자체를 별도의 block 읽기 1회로 세지 않는다. 같은 I/O 횟수에서도 배치에 따라 걸리는 시간은 달라진다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="ufs-main" data-panel-scene="3"><div class="num">3</div><div class="st">B · D 를 삭제하면 빈 공간이 둘로 나뉜다</div><ul>
-<li>처음에는 <code>A1 A2 B1 B2 C1 C2 D1 D2</code> 순서다.</li>
-<li>B · D 를 지우면 번호 2 · 3 · 6 · 7 이 빈다.</li>
-<li>빈 block 은 4개다. 하지만 4개가 연속한 빈 구간은 없다.</li>
+<li>처음 배치는 <code>A1 A2 B1 B2 C1 C2 D1 D2</code> 다. block 번호는 왼쪽부터 0 으로 센다.</li>
+<li>B 를 지우면 번호 2 · 3 이 빈다. D 를 지우면 번호 6 · 7 도 빈다.</li>
+<li>A 와 C 는 그대로 둔다. 삭제했다고 남은 file 을 한쪽으로 모으는 과정은 이 예에 없다.</li>
+<li>빈 block 은 모두 4개다. 하지만 C 의 4 · 5 가 사이에 있어 4개가 연속한 빈 구간은 없다.</li>
+<li>빈 공간의 총량을 셀 때와 연속 구간의 길이를 셀 때는 답이 다르다. 다음 file 을 배치할 때 두 값을 구별해야 한다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="ufs-main" data-panel-scene="4"><div class="num">4</div><div class="st">E 를 만들 수는 있지만 block 이 흩어진다</div><ul>
-<li>낮은 빈 번호부터 E1 · E2 를 2 · 3 에 둔다.</li>
-<li>E3 · E4 는 6 · 7 에 둔다. 중간의 C 는 그대로다.</li>
-<li>이것이 <span class="term" data-term="file fragmentation" tabindex="0">file fragmentation</span> 이다. 한 file 의 block 이 여러 물리 구간에 나뉜 상태다.</li>
-<li>E 저장은 성공한다. 순차 읽기에서 2개 구간을 오가야 하는 것이 문제다.</li>
+<li>낮은 빈 번호부터 E1 · E2 를 2 · 3 에 둔다. 아직 필요한 E3 · E4 는 다음 빈 번호 6 · 7 에 둔다.</li>
+<li>C 는 그대로이므로 E 의 물리 번호는 <code>2 → 3 → 6 → 7</code> 이 된다. file 의 논리적 순서는 계속 E1 → E2 → E3 → E4 다.</li>
+<li><span class="term" data-term="file fragmentation" tabindex="0">file fragmentation</span> 은 한 file 의 block 이 여러 물리 구간에 나뉜 상태다. 이 예에서 E 는 저장에 성공했지만 두 구간에 나뉜다.</li>
+<li>run 은 물리 번호가 1씩 이어지는 구간이다. <code>[2,3]</code> 과 <code>[6,7]</code> 을 각각 한 run 으로 센다.</li>
+<li>E2 에서 E3 로 갈 때 비연속 전환이 한 번 생긴다. 처음 E1 의 위치를 잡는 일은 이 전환 수에 넣지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="ufs-main" data-panel-scene="5"><div class="num">5</div><div class="st">보충 · 작은 block 은 positioning 비용을 자주 낸다</div><ul>
-<li>그림은 같은 8 KB 를 512 B 씩 읽을 때와 4 KB 씩 읽을 때를 비교한다.</li>
-<li>작은 block 은 <span class="term" data-term="internal fragmentation" tabindex="0">internal fragmentation</span> 을 줄인다. 할당한 block 안에 남는 공간이 작아진다.</li>
-<li>매 요청마다 positioning 을 내는 모형에서는 작은 요청을 많이 보낼수록 총시간이 늘어난다.</li>
+<li>그림은 같은 8 KB 를 512 B 씩 읽을 때와 4 KB 씩 읽을 때를 비교한다. 매 요청이 positioning 을 새로 내는 모형이다.</li>
+<li><span class="term" data-term="internal fragmentation" tabindex="0">internal fragmentation</span> 은 할당한 block 안에서 쓰지 않고 남긴 공간이다. 작은 block 은 이 낭비를 줄일 수 있다.</li>
+<li>512 B 는 0.5 KB 이므로 8 KB 를 읽는 데 요청 16회가 필요하다. 4 KB 씩 읽으면 요청은 2회다.</li>
+<li>전송하는 양은 양쪽 모두 8 KB 다. 전송 시간은 같지만 요청마다 내는 고정 비용의 합계가 달라진다.</li>
+<li>여기서는 작은 요청이 더 느리다. 이 결론을 적용하기 전에 문제의 요청 병합 여부와 positioning 조건을 확인한다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기">손으로 해 보기</h2>
@@ -96,7 +117,7 @@ positioning 합계 = 2회 × 1 ms/회 = 2 ms
 <section class="slide" id="p2"><div class="sh"><span class="pg">p.2</span>Old Unix File System</div><ul>
 <li>관리 구조와 inode 영역 뒤에 큰 data 영역이 있다.</li>
 <li>file · directory 를 구현하기 쉽지만 배치 때문에 느려질 수 있다.</li>
-<li>그림은 4 KB block 이다. 역사적 512 B block 은 작은 전송의 비용을 설명하는 별도 조건이다.</li>
+<li>그림은 4 KB block 이다. 512 B block 은 작은 전송의 비용을 설명하는 별도 조건이다.</li>
 </ul>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-02.webp" alt="21강 p.2"></details></section>
 <section class="slide" id="p3"><div class="sh"><span class="pg">p.3</span>High positioning costs</div><ul>
@@ -106,21 +127,19 @@ positioning 합계 = 2회 × 1 ms/회 = 2 ms
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-03.webp" alt="21강 p.3"></details></section>
 <section class="slide" id="p4"><div class="sh"><span class="pg">p.4</span>Fragmentation makes it worse</div><ul>
 <li>B · D 를 지운 뒤 E 를 넣으면 <code>A1 A2 E1 E2 C1 C2 E3 E4</code> 가 된다.</li>
-<li>⚠️ p.4 의 <code>contiguous</code> 는 <code>non-contiguous</code> 로 읽는다. E 의 두 구간 사이에는 C 가 있다.</li>
+<li>⚠️ <code>contiguous</code> 는 <code>non-contiguous</code> 로 읽는다. E 의 두 구간 사이에는 C 가 있다.</li>
 </ul>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L21-04.webp" alt="21강 p.4"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li>빈 공간 총량이 충분해도 연속 배치가 되지 않을 수 있다. 이 예제에서 E 생성 자체는 성공한다.</li>
-<li>file 의 순차 읽기와 disk 의 물리적 순차 읽기는 다르다.</li>
-<li>같은 I/O 횟수라도 positioning 시간이 다를 수 있다.</li>
-<li>작은 block 내부의 낭비와 file block 이 흩어진 현상을 구별한다.</li>
-<li>block 번호 사이에 간격이 있다고 해서 추가 회전 수나 ms 를 정할 수는 없다. 그 계산에는 disk 모형이 더 필요하다.</li>
+<li>빈 공간 4개가 있다고 길이 4 의 연속 구간이 있는 것은 아니다. 2 · 3 · 6 · 7 처럼 나뉘어 있어도 E 생성 자체는 성공한다.</li>
+<li>file 을 순차 읽기하면 disk 에서도 순서대로 읽는다고 생각하기 쉽다. E 의 논리적 순서를 물리 번호로 바꿔 <code>2 → 3 → 6 → 7</code> 의 끊기는 지점을 찾는다.</li>
+<li>I/O 횟수만 같으면 읽기 시간도 같다고 볼 수 없다. 위치를 잡는 시간과 data 전송 시간을 따로 구해 더한다.</li>
+<li>internal fragmentation 과 file fragmentation 은 모두 공간과 관련돼 헷갈리기 쉽다. 전자는 할당한 block 안의 낭비이고 후자는 한 file 의 block 이 여러 구간에 흩어진 상태다.</li>
+<li>block 번호 차이를 이동 시간으로 곧바로 바꾸지 않는다. 번호 간격만으로 추가 회전 수나 ms 를 알 수 없으므로 지문이 준 disk 모형과 비용을 써야 한다.</li>
 </ul>
 </div>
 <div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">교수 강조</span></div><p>왜 느린지 두 가지로 설명한다. inode 와 data 가 멀고, 한 file 의 data 도 여러 구간에 흩어져 있다.</p>
-</div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><p>TRACE 는 삭제 · 할당 후 물리 번호와 run 수를 묻는다. OPT 는 요청 크기에 따른 총시간을 비교한다.</p>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Data blocks 0 through 7 initially contain <code>A1 A2 B1 B2 C1 C2 D1 D2</code>. Delete B and D, then allocate a four-block file E using the lowest free block numbers first. (a) List E's physical block numbers in logical order. (b) Count its contiguous runs. (c) Count transitions between non-adjacent blocks, excluding the initial positioning.</p>
@@ -133,7 +152,7 @@ E3 배치 = block 6, 남은 빈 번호 7
 E4 배치 = block 7, 남은 빈 번호 없음
 연속 구간 = [2,3], [6,7]
 구간 수 = 2구간
-비연속 전환 수 = 2 − 1 = 1회
+비연속 전환 수 = 2구간 − 1구간 = 1회
 </code></pre>
 <p>흔한 실수는 첫 위치 잡기도 비연속 전환에 넣는 것이다. 실제 seek 시간은 주어지지 않았다.</p>
 </details>
@@ -152,7 +171,8 @@ E4 배치 = block 7, 남은 빈 번호 없음
 <p>흔한 실수는 512 B 를 0.512 KB 로 바꾸는 것이다. 여기서는 1 KB = 1024 B 다.</p>
 </details>
 <h2 id="그런데-남는-문제">그런데 남는 문제</h2>
-<p>관련 block 을 가까이 놓으려면 inode 와 data 를 함께 담을 공간 단위가 필요하다. 다음은 disk 를 cylinder group 으로 나눈다.</p>
+<p>빈 block 을 찾는 기능만으로는 관련 inode 와 data 를 가까이 놓기 어렵다.
+다음 쪽은 disk 를 cylinder group 으로 나누고 각 group 에 inode 와 data 를 함께 담을 자리를 만든다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=21-1" data-tag="21-1">이 주제 문제 풀기<span>2문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="21-1"> 이 페이지를 다 읽었다</label>

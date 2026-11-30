@@ -76,6 +76,12 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .band .dot.here { background: var(--accent); border-color: var(--accent); color: #f6f8fb; font-weight: 650; }
 .band .meta span + span::before { content: "  ·  "; white-space: pre; }
 .band .pre { margin-top: 4px; }
+/* 문제 앱의 레슨(content/app-lessons.json): 소주제 쪽은 한 줄, 강의 개요는 레슨마다 다루는 위키 쪽 */
+.applink { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; color: var(--ink-2); }
+.applink .lab { font-size: 12px; font-weight: 700; color: #2f6f62; background: #e3eeeb; border-radius: 6px; padding: 0 7px; }
+.applink .n { color: var(--ink-3); font-size: 12.5px; }
+.applink.ov ul { list-style: none; margin: 2px 0 0; padding: 0; width: 100%; }
+.applink.ov li { margin: 2px 0; }
 
 /* ── 제목과 본문 */
 h1 { font-size: 29px; line-height: 1.4; font-weight: 750; margin: 0 0 24px; letter-spacing: -0.02em; }

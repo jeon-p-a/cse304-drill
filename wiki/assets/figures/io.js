@@ -109,7 +109,7 @@
   function proto(k) {
     var o = title("OS 가 장치를 쓰는 4단계 (p.9)") + code(k) + wire(ACT[k]);
     if (k) o += lines(410, NOTE[k]);
-    else o += lines(410, ["• 1 · 4단계는 기다리고, 2 · 3단계는 레지스터에 쓴다", "• 레지스터 세 개만으로 어떤 장치든 이렇게 다룬다"]);
+    else o += lines(410, ["• 1 · 4단계는 기다리고, 2 · 3단계는 레지스터에 쓴다", "• 이 모형의 장치는 레지스터 세 개로 다룬다"]);
     return o;
   }
 

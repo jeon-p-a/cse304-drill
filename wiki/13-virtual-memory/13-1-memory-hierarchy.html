@@ -13,67 +13,78 @@
 <div class="layout">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details open><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class="active"><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나">어떻게 동작하나</a><a href="#손으로-해-보기">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">13강 Virtual Memory</span><a class="dot done" href="../13-virtual-memory/overview.html" title="13강 개요">13-0</a><span class="dot here" title="메모리는 왜 계층으로 나뉘나">13-1</span><a class="dot done" href="../13-virtual-memory/13-2-why-virtualize.html" title="왜 메모리를 가상화해야 하나">13-2</a><a class="dot done" href="../13-virtual-memory/13-3-address-space.html" title="프로세스가 보는 메모리">13-3</a><a class="dot done" href="../13-virtual-memory/13-4-when-translate.html" title="주소는 언제, 누가 바꾸나">13-4</a><a class="dot done" href="../13-virtual-memory/13-5-base-and-bounds.html" title="base and bounds">13-5</a><a class="dot done" href="../13-virtual-memory/13-6-os-issues.html" title="OS 가 할 일과 남는 문제">13-6</a><a class="dot done" href="../13-virtual-memory/problems.html" title="13강 문제">13-Q</a><a class="dot done" href="../13-virtual-memory/answers.html" title="13강 해설">13-A</a></div><div class="meta"><span>13강 p.2~10</span><span>OSTEP 에 없음 (CS:APP 6장의 내용)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <span title="준비 중">2의 거듭제곱과 KB</span></div></div>
+<div class="band"><div class="where"><span class="g">13강 Virtual Memory</span><a class="dot done" href="../13-virtual-memory/overview.html" title="13강 개요">13-0</a><span class="dot here" title="메모리는 왜 계층으로 나뉘나">13-1</span><a class="dot done" href="../13-virtual-memory/13-2-why-virtualize.html" title="왜 메모리를 가상화해야 하나">13-2</a><a class="dot done" href="../13-virtual-memory/13-3-address-space.html" title="프로세스가 보는 메모리">13-3</a><a class="dot done" href="../13-virtual-memory/13-4-when-translate.html" title="주소는 언제, 누가 바꾸나">13-4</a><a class="dot done" href="../13-virtual-memory/13-5-base-and-bounds.html" title="base and bounds">13-5</a><a class="dot done" href="../13-virtual-memory/13-6-os-issues.html" title="OS 가 할 일과 남는 문제">13-6</a><a class="dot done" href="../13-virtual-memory/problems.html" title="13강 문제">13-Q</a><a class="dot done" href="../13-virtual-memory/answers.html" title="13강 해설">13-A</a></div><div class="meta"><span>13강 p.2~10</span><span>OSTEP 에 없음 (CS:APP 6장의 내용)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <span title="준비 중">2의 거듭제곱과 KB</span></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">13강 1 「메모리 계층과 가상화의 목표」 <span class="n">3문항</span></span></div></div>
 <h1>메모리는 왜 계층으로 나뉘나: 빠른 것은 작고, 큰 것은 느리다</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="memory hierarchy" tabindex="0">memory hierarchy</span> 는 작고 빠른 메모리를 위에, 크고 느린 메모리를 아래에 쌓은 구조다.
-위 층은 아래 층의 일부를 담는 <span class="term" data-term="cache" tabindex="0">cache</span> 다. 자주 쓰는 것을 가까이 두어 빨리 꺼낸다.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="memory hierarchy" tabindex="0">memory hierarchy</span> 는 작은 고속 메모리와 큰 저속 메모리를 함께 써서 속도와 용량을 얻는 구조다.
+<span class="term" data-term="cache" tabindex="0">cache</span> 는 아래 층에서 가져온 데이터의 일부를 가까이 보관하는 작은 저장 공간이다.
+최근 쓴 데이터나 그 근처를 다시 쓰면, 아래 층까지 가지 않고 cache 에서 꺼낼 수 있다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p><span class="term" data-term="SRAM" tabindex="0">SRAM</span> 은 static random-access memory 다. CPU cache 에 쓴다.
-<span class="term" data-term="DRAM" tabindex="0">DRAM</span> 은 dynamic random-access memory 다. main memory 에 쓴다.
-main memory 는 실행할 프로그램과 데이터를 담는 주 메모리다.
-cache 는 자주 쓸 데이터의 복사본을 가까이 두는 작은 저장 공간이다.
+<p>배열의 값을 더하는 루프는 <code>sum</code> 을 계속 다시 쓴다.
+매번 느린 메모리에서 같은 값을 가져오면 기다리는 시간이 길어진다.
+<span class="term" data-term="SRAM" tabindex="0">SRAM</span> 은 static random-access memory 로, CPU cache 에 쓰는 빠른 메모리다.
+<span class="term" data-term="DRAM" tabindex="0">DRAM</span> 은 dynamic random-access memory 로, 실행할 명령어와 데이터를 담는 main memory 에 쓴다.
+main memory 는 주 메모리다. CPU 가 실행할 프로그램과 데이터를 담는다.
 슬라이드에서 SRAM 의 접근 시간은 10 ns, DRAM 은 100 ns 다.
 SRAM 이 빠르지만 같은 용량을 만드는 데 더 비싸다.
-빠른 메모리만으로 큰 용량을 만들기는 어렵다.
-그래서 작은 SRAM 과 큰 DRAM 을 함께 쓰는 계층을 만든다.</p>
+전체를 SRAM 으로 만들기에는 비용이 크다.
+DRAM 만 쓰면 자주 쓰는 값도 DRAM 의 접근 시간을 기다려야 한다.
+그래서 큰 DRAM 에 데이터를 두고, 곧 다시 쓸 일부를 작은 SRAM cache 에 둔다.
+프로그램이 같은 주소나 가까운 주소를 자주 쓰므로 일부만 가까이 두어도 도움이 된다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
-<p>그림은 위로 갈수록 작고 빠르다. 아래로 갈수록 크고 바이트당 싸다.</p>
+<p>먼저 L0 부터 L5 까지 층 이름을 읽는다.
+초록색 상자는 메모리 계층의 각 층이다.
+상자 폭은 아래 층일수록 용량이 커지는 관계를 보여 준다.</p>
 <ul>
-<li>L0 은 registers 다. CPU 안에서 지금 쓸 값을 담는다.</li>
-<li>L1 · L2 는 SRAM cache, L3 은 DRAM main memory 다.</li>
-<li>L4 는 Optane, L5 는 SSD · HDD 다.</li>
-<li>이 그림의 L3 은 DRAM 이다. CPU 의 L3 cache 이름과 구별한다.</li>
+<li>L0 은 registers 다. register 는 CPU 안에서 지금 계산할 값을 담는 작은 저장 칸이다.</li>
+<li>L1 · L2 는 SRAM cache 다. main memory 에 있는 데이터 중 일부를 담는다.</li>
+<li>L3 은 DRAM main memory 다. 이 그림의 층 번호이며 CPU 의 L3 cache 이름과 구별한다.</li>
+<li>L4 는 Optane, L5 는 SSD · HDD 다. SSD 와 HDD 는 프로그램과 파일을 보관하는 저장 장치다.</li>
+<li>그림의 화살표를 따라 위로 읽으면 작고 빠르며 바이트당 비싸진다. 반대 방향으로 읽으면 크고 느리며 바이트당 싸진다.</li>
 </ul>
-<div class="box analogy"><div class="lab">🎭 비유</div><p>책상에는 오늘 볼 책 몇 권만 두고, 나머지는 책꽂이에 둔다.
-같은 책을 다시 보면 책꽂이에 갈 필요가 없다.
-펼친 쪽의 옆 쪽을 읽을 때도 책상에서 해결된다.
-메모리 계층도 다시 쓸 것과 그 근처를 가까이 둔다.</p>
-</div>
+<p>층의 순서를 본 뒤에는 무엇을 담는지 본다.
+예를 들어 L1 은 L2 에서 가져온 일부를 담는다.
+따라서 L1 이 작아도, 필요한 데이터가 그 안에 있으면 L2 까지 갈 필요가 없다.</p>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
 <div class="step" id="step-1" data-panel-fig="mh-main" data-panel-scene="1"><div class="num">1</div><div class="st">메모리는 종류마다 속도와 값이 다르다</div><ul>
-<li>그림의 SRAM 은 10 ns, DRAM 은 100 ns 다.</li>
-<li>SRAM 은 GB 당 860 달러, DRAM 은 8.6 달러다. 빠른 쪽이 비싸다.</li>
-<li>DRAM 은 값을 유지하려고 10~100 ms 마다 refresh 한다. 저장한 값을 주기적으로 다시 써 주는 일이다.</li>
-<li>둘 다 전원이 꺼지면 값을 잃는다. NAND Flash 는 전원이 꺼져도 값이 남고, 접근 시간은 10 µs 다.</li>
+<li>그림의 접근 시간 행에서 SRAM 10 ns 와 DRAM 100 ns 를 비교한다. 같은 값을 가져와도 기다리는 시간이 다르다.</li>
+<li>비용 행에서 SRAM 은 GB 당 860 달러, DRAM 은 8.6 달러다. 빠른 SRAM 만으로 큰 용량을 만들기 어려운 이유다.</li>
+<li>refresh 는 저장한 값을 유지하려고 주기적으로 다시 써 주는 일이다. DRAM 은 10~100 ms 마다 필요하지만 SRAM 은 필요 없다.</li>
+<li>volatile memory 는 전원이 꺼지면 값을 잃는 메모리다. SRAM 과 DRAM 은 모두 여기에 속한다.</li>
+<li>NAND Flash 는 전원이 꺼져도 값이 남는다. 대신 이 표의 접근 시간은 10 µs 로 SRAM · DRAM 보다 길다.</li>
+<li>refresh 여부와 전원이 꺼진 뒤 값이 남는지는 따로 판단한다. SRAM 이 refresh 를 안 한다고 값이 영구히 남는 것은 아니다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="mh-main" data-panel-scene="2"><div class="num">2</div><div class="st">작고 빠른 것을 위에, 크고 느린 것을 아래에 쌓는다</div><ul>
-<li>그림의 맨 위 L0 은 registers 다.</li>
-<li>L1 · L2 는 SRAM cache, L3 은 DRAM main memory 다.</li>
-<li>아래의 L4 · L5 로 갈수록 더 큰 용량을 싸게 마련한다.</li>
+<li>그림의 L0 registers 에는 CPU 가 지금 쓸 값이 있다. 가장 가까운 저장 공간부터 읽는다.</li>
+<li>L1 · L2 는 SRAM cache 이고 L3 은 DRAM main memory 다. 작은 SRAM 과 큰 DRAM 이 서로의 부족한 점을 메운다.</li>
+<li>L4 · L5 로 갈수록 큰 용량을 더 싸게 마련한다. 모든 데이터를 가장 빠른 층에 넣으려 하지 않는다.</li>
+<li>그림에서 폭이 넓다는 것은 용량이 큰 쪽이라는 뜻이다. 더 빠르다는 뜻으로 읽으면 순서가 뒤집힌다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="mh-main" data-panel-scene="3"><div class="num">3</div><div class="st">각 층은 아래 층의 일부를 담아 두는 cache 다</div><ul>
-<li>그림의 위 층은 바로 아래 층에서 가져온 일부를 담는다.</li>
-<li>cache line(block) 은 cache 가 한꺼번에 가져오는 데이터 묶음이다.</li>
-<li>L1 은 L2 의 cache line 을 담고, main memory 는 디스크 블록을 담는다.</li>
-<li>page 는 가상 메모리가 다루는 고정 크기 데이터 묶음이다.</li>
-<li>이 슬라이드에서 L1 · L2 의 block 은 64 B, main memory 에 담는 page 는 4 KB 다.</li>
+<li>각 층은 바로 아래 층에서 가져온 일부를 담는다. L1 은 L2 의 일부를 담는 cache 다.</li>
+<li>cache line 또는 block 은 cache 가 한꺼번에 가져오는 데이터 묶음이다. 이 슬라이드의 L1 · L2 는 64 B block 을 담는다.</li>
+<li>필요한 값과 가까운 데이터도 함께 가져오므로, 곧 옆 주소를 읽을 때 가져온 묶음을 다시 쓸 수 있다.</li>
+<li>page 는 virtual memory 가 다루는 고정 크기 데이터 묶음이다. 이 슬라이드에서는 main memory 에 4 KB page 를 담는다.</li>
+<li>main memory 도 디스크에서 가져온 블록을 담는 층이다. cache 라는 역할이 SRAM 에만 해당하는 것은 아니다.</li>
 <li>L1 · L2 는 하드웨어가 관리한다. virtual memory 는 하드웨어와 OS 가 함께 관리한다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="mh-main" data-panel-scene="4"><div class="num">4</div><div class="st">옆 칸을 곧이어 쓰면 spatial locality 다</div><ul>
-<li>그림의 배열을 a[0], a[1], a[2] 순서로 읽는다.</li>
-<li><span class="term" data-term="spatial locality" tabindex="0">spatial locality</span> 는 가까운 주소를 곧이어 쓰는 성질이다. 배열의 옆 칸을 읽는 흐름이 여기에 맞는다.</li>
-<li>다음 주소의 명령어를 차례로 가져올 때도 같다.</li>
+<li><span class="term" data-term="spatial locality" tabindex="0">spatial locality</span> 는 가까운 주소를 짧은 시간 안에 이어서 쓰는 성질이다. 같은 주소일 필요는 없다.</li>
+<li>그림의 배열 참조를 시간순으로 읽으면 a[0], a[1], a[2] 다. 서로 다른 칸이지만 주소가 가깝다.</li>
+<li>block 을 가져올 때 근처 데이터도 함께 들어오므로, 다음 칸을 읽을 때 그 block 이 도움이 된다.</li>
+<li>명령어도 다음 주소의 명령어를 차례로 가져오면 spatial locality 를 보인다.</li>
+<li>같은 배열이라는 이름보다 실제로 어느 칸을 읽는지가 중요하다. a[0] 을 다시 읽는 것과 a[1] 로 넘어가는 것을 구별한다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="mh-main" data-panel-scene="5"><div class="num">5</div><div class="st">같은 것을 곧 다시 쓰면 temporal locality 다</div><ul>
-<li>그림의 sum 은 반복할 때마다 다시 쓴다. a[0] 다음에 a[1] 을 읽는 흐름과 구별한다.</li>
-<li><span class="term" data-term="temporal locality" tabindex="0">temporal locality</span> 는 같은 대상을 곧 다시 쓰는 성질이다.</li>
-<li>같은 루프의 명령어를 반복해서 가져올 때도 같다.</li>
-<li><span class="term" data-term="principle of locality" tabindex="0">principle of locality</span> 는 최근 쓴 주소나 그 근처를 다시 쓰는 경향이다. 이 덕분에 작은 cache 가 도움이 된다.</li>
+<li><span class="term" data-term="temporal locality" tabindex="0">temporal locality</span> 는 최근 쓴 같은 대상을 곧 다시 쓰는 성질이다. 주소가 가까운 다른 대상과 구별한다.</li>
+<li>그림의 sum 참조는 반복마다 같은 변수로 돌아온다. 가까이 보관해 두면 다음 반복에도 다시 쓸 수 있다.</li>
+<li>같은 루프의 명령어를 다음 반복에서 다시 가져오는 흐름도 temporal locality 다.</li>
+<li>한 반복 안에서 가까운 주소의 명령어를 차례로 가져오면 spatial 이다. 같은 루프에서도 무엇을 비교하느냐에 따라 두 성질이 모두 보인다.</li>
+<li><span class="term" data-term="principle of locality" tabindex="0">principle of locality</span> 는 최근 쓴 주소나 그 근처를 다시 쓰는 경향이다. temporal 과 spatial 을 함께 설명하는 원리다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기">손으로 해 보기</h2>
@@ -88,7 +99,6 @@ SRAM 이 빠르지만 같은 용량을 만드는 데 더 비싸다.
 <h3 id="예측하며-따라-하기">예측하며 따라 하기</h3>
 <div class="predict" id="predict-mh-x" data-predict="mh-x" data-panel-fig="mh-x" data-panel-scene="q1"><div class="intro"><ul>
 <li>앞의 네 문제는 루프에서 나오는 참조이고, 뒤의 두 문제는 메모리 성질이다.</li>
-<li>버튼을 눌러 고른다. 그림이 그 참조를 보여 준다.</li>
 </ul>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 9쪽의 요점 펼치기</summary><div class="fold-in">
@@ -140,19 +150,13 @@ SRAM 이 빠르지만 같은 용량을 만드는 데 더 비싸다.
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L13-10.webp" alt="13강 p.10"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li>배열의 다른 칸을 차례로 읽으면 spatial 이다. 같은 칸을 다시 읽어야 temporal 이다.</li>
-<li>refresh 가 필요한 것은 DRAM 이다. SRAM 과 DRAM 은 둘 다 전원이 꺼지면 값을 잃는다.</li>
-<li>cache 는 위 층이 아래 층의 일부를 담는 방향이다.</li>
-<li>⚠️ 슬라이드 p.8 제목 “Why is the Hierarchy Works?” 는 문법이 어긋난다. 뜻은 “계층은 왜 통하나”다.</li>
-</ul>
-</div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
-<li>같은 대상인지, 가까운 다른 주소인지 구별한다.</li>
-<li>SRAM · DRAM 의 refresh 와 전원 꺼짐을 비교한다.</li>
+<li>같은 배열을 읽는다는 이유만으로 temporal 을 고르기 쉽다. 다른 칸을 차례로 읽으면 spatial, 같은 칸을 다시 읽으면 temporal 이다.</li>
+<li>SRAM 이 refresh 를 안 하므로 전원이 꺼져도 값이 남는다고 생각하기 쉽다. 둘 중 refresh 가 필요한 것은 DRAM 이다. 전원이 꺼지면 SRAM 과 DRAM 모두 값을 잃는다.</li>
+<li>cache 를 큰 저장 장치의 이름으로만 외우면 계층 관계를 놓친다. 위 층이 아래 층의 일부를 담는 방향으로 읽는다.</li>
+<li>⚠️ <a href="#p8">슬라이드 제목</a> “Why is the Hierarchy Works?” 는 문법이 어긋난다. 뜻은 “계층은 왜 통하나”다.</li>
 </ul>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>답을 먼저 정한 뒤 해설을 펼친다.</p>
 <div class="quiz"><div class="qt"><b>VOCAB</b>정의 → full term</div><p><strong>Q1.</strong> Write the full term: &quot;Recently referenced items are likely to be referenced again in the near future.&quot; (2 words, t l)</p>
 </div>
 <details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> temporal locality</p>
@@ -194,7 +198,9 @@ SRAM 이 빠르지만 같은 용량을 만드는 데 더 비싸다.
 </ul>
 </details>
 <h2 id="그런데-남는-문제">그런데 남는 문제</h2>
-<p>메모리 계층을 만들었어도 물리 메모리는 여러 프로세스가 나눠 써야 한다. 서로의 메모리를 침범하지 않게 할 방법이 필요하다.</p>
+<p>메모리 계층은 자주 쓰는 데이터를 가까이 두는 문제를 푼다.
+그 메모리를 여러 프로세스가 함께 쓰면 서로의 데이터를 건드릴 수 있다.
+다음 쪽의 memory virtualization 은 각 프로세스가 자기 메모리만 쓰도록 주소를 나누고 연결한다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=13-1" data-tag="13-1">이 주제 문제 풀기<span>3문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="13-1"> 이 페이지를 다 읽었다</label>

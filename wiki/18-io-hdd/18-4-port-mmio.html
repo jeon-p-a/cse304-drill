@@ -13,104 +13,115 @@
 <div class="layout">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details open><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class="active"><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a><div class="outline"><a href="#왜-필요한가-레지스터에도-주소가-있어야-한다">왜 필요한가</a><a href="#핵심-그림-주소-공간이-둘이냐-하나냐">핵심 그림</a><a href="#어떻게-동작하나">어떻게 동작하나</a><a href="#손으로-해-보기-세-질문으로-나눠-답한다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-그-장치-disk-는-왜-느린가">그런데 남는 문제</a></div></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">18강 I/O Devices and HDD</span><a class="dot done" href="../18-io-hdd/overview.html" title="18강 개요">18-0</a><a class="dot done" href="../18-io-hdd/18-1-io-structure.html" title="I/O 구조와 canonical device">18-1</a><a class="dot done" href="../18-io-hdd/18-2-polling-interrupt.html" title="polling 과 interrupt">18-2</a><a class="dot done" href="../18-io-hdd/18-3-pio-dma.html" title="PIO 와 DMA">18-3</a><span class="dot here" title="port-mapped 와 memory-mapped I/O">18-4</span><a class="dot done" href="../18-io-hdd/18-5-hdd.html" title="HDD 의 구조와 접근 시간">18-5</a><a class="dot done" href="../18-io-hdd/18-6-disk-scheduling.html" title="디스크 스케줄링">18-6</a><a class="dot done" href="../18-io-hdd/18-7-raid.html" title="RAID">18-7</a><a class="dot done" href="../18-io-hdd/problems.html" title="18강 문제">18-Q</a><a class="dot done" href="../18-io-hdd/answers.html" title="18강 해설">18-A</a></div><div class="meta"><span>18강 p.16~19</span><span>OSTEP 36.6절 (한국어판 39.6절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../18-io-hdd/18-1-io-structure.html">18-1 장치를 쓰는 4단계</a></div></div>
+<div class="band"><div class="where"><span class="g">18강 I/O Devices and HDD</span><a class="dot done" href="../18-io-hdd/overview.html" title="18강 개요">18-0</a><a class="dot done" href="../18-io-hdd/18-1-io-structure.html" title="I/O 구조와 canonical device">18-1</a><a class="dot done" href="../18-io-hdd/18-2-polling-interrupt.html" title="polling 과 interrupt">18-2</a><a class="dot done" href="../18-io-hdd/18-3-pio-dma.html" title="PIO 와 DMA">18-3</a><span class="dot here" title="port-mapped 와 memory-mapped I/O">18-4</span><a class="dot done" href="../18-io-hdd/18-5-hdd.html" title="HDD 의 구조와 접근 시간">18-5</a><a class="dot done" href="../18-io-hdd/18-6-disk-scheduling.html" title="디스크 스케줄링">18-6</a><a class="dot done" href="../18-io-hdd/18-7-raid.html" title="RAID">18-7</a><a class="dot done" href="../18-io-hdd/problems.html" title="18강 문제">18-Q</a><a class="dot done" href="../18-io-hdd/answers.html" title="18강 해설">18-A</a></div><div class="meta"><span>18강 p.16~19</span><span>OSTEP 36.6절 (한국어판 39.6절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../18-io-hdd/18-1-io-structure.html">18-1 장치를 쓰는 4단계</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">18강 2 「polling · interrupt · PIO · DMA · MMIO」 <span class="n">3문항</span></span></div></div>
 <h1>port-mapped 와 memory-mapped I/O: 장치를 어떻게 부르나</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="port-mapped I/O" tabindex="0">port-mapped I/O</span> 는 별도 port 번호를 전용 명령어로 부르는 방식이다. <span class="term" data-term="memory-mapped I/O" tabindex="0">memory-mapped I/O</span> 는 장치에 배정한 메모리 주소를 보통의 load · store 로 읽고 쓰는 방식이다.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="port-mapped I/O" tabindex="0">port-mapped I/O</span> 는 별도 port 번호를 전용 명령어로 부르는 방식이다. <span class="term" data-term="memory-mapped I/O" tabindex="0">memory-mapped I/O</span> 는 장치에 배정한 메모리 주소를 보통의 load · store 로 읽고 쓰는 방식이다. 주소를 부르는 방법과 데이터를 옮기는 주체는 따로 판단한다.</p>
 </div>
 <h2 id="왜-필요한가-레지스터에도-주소가-있어야-한다">왜 필요한가: 레지스터에도 주소가 있어야 한다</h2>
-<p>CPU 가 장치에 일을 시키려면 레지스터를 읽고 써야 한다.
-장치가 여러 개면 어느 장치의 어느 레지스터인지 가리켜야 한다.
-port-mapped I/O 는 별도 port 번호를 쓴다.
-memory-mapped I/O 는 메모리 주소의 일부를 장치에 준다.</p>
+<p>OS 가 장치에 명령을 보내려면 Command 레지스터에 값을 써야 한다.
+Status 를 읽을 때도 어느 장치의 레지스터인지 골라야 한다.
+레지스터의 역할만 알아서는 CPU 명령으로 어디를 읽고 쓸지 정할 수 없다.
+장치가 여러 개라면 각 장치의 창구를 구분할 번호가 필요하다.
+port-mapped I/O 는 메모리와 별도인 port 번호로 장치 레지스터를 고른다.
+예를 들어 <code>outb(0x1f2, reg)</code> 는 port 0x1f2 에 데이터를 보낸다.
+memory-mapped I/O 는 메모리 주소 공간의 일부를 장치에 배정한다.
+그 주소를 읽거나 쓰면 하드웨어가 요청을 RAM 대신 장치로 보낸다.
+따라서 보통의 메모리 명령어로도 장치 레지스터에 접근할 수 있다.
+어느 방식이든 완료 확인과 데이터 복사는 별도로 정해야 한다.</p>
 <h2 id="핵심-그림-주소-공간이-둘이냐-하나냐">핵심 그림: 주소 공간이 둘이냐, 하나냐</h2>
-<p>그림은 두 방식을 나란히 놓았다. HW 는 하드웨어, RAM 은 일반 메모리를 뜻한다.
-load 는 읽기 명령, store 는 쓰기 명령이다.</p>
+<p>그림은 port-mapped 와 memory-mapped 방식의 주소 공간을 비교한다.
+주소 공간은 번호를 붙여 접근할 수 있는 자리들의 모음이다.
+먼저 초록 RAM 영역을 찾고, 회색 장치 영역이 어디에 속하는지 비교한다.
+RAM 은 프로그램의 데이터 등을 담는 일반 메모리다. load 는 읽기 명령이고 store 는 쓰기 명령이다.</p>
+<ul>
+<li>port-mapped 쪽에는 memory 공간과 I/O port 공간이 따로 있다. 장치 레지스터는 port 공간 안에 있다.</li>
+<li>memory-mapped 쪽에는 주소 공간 하나 안에 RAM 구간과 I/O 구간이 있다. 같은 종류의 주소를 쓰되 목적지가 다르다.</li>
+<li>단계 그림의 화살표는 CPU 명령이 향하는 곳을 나타낸다. 보라색 I/O 경로와 초록 RAM 경로를 구분한다.</li>
+<li>장치에 배정한 주소에 store 하면 RAM 에 값을 보관하는 대신 장치 레지스터에 쓴다. 주소처럼 보이는 것과 실제 RAM 인 것은 다르다.</li>
+</ul>
 <table>
 <thead>
 <tr>
-<th></th>
+<th>구분</th>
 <th>port-mapped I/O</th>
 <th>memory-mapped I/O</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>장치 레지스터의 자리</td>
-<td>메모리와 따로 있는 port 공간</td>
-<td>메모리 주소 공간의 한 구간</td>
+<td>레지스터를 고르는 번호</td>
+<td>메모리와 별도의 port 번호</td>
+<td>메모리 주소 공간의 일부</td>
 </tr>
 <tr>
-<td>쓰는 명령어</td>
-<td>전용 I/O 명령어(x86 의 in · out)</td>
-<td>보통의 load · store(mov 등)</td>
+<td>읽고 쓰는 명령</td>
+<td>in · out 같은 전용 명령어</td>
+<td>보통의 load · store</td>
 </tr>
 <tr>
-<td>보호</td>
-<td>전용 명령어의 사용 권한을 제한한다</td>
-<td>장치 주소에 대한 사용자 접근을 제한한다</td>
-</tr>
-<tr>
-<td>슬라이드의 표현</td>
-<td>&quot;Unlike Memory&quot;, 옛 방식</td>
-<td>&quot;Like Memory&quot;</td>
+<td>접근 보호</td>
+<td>전용 명령어의 사용 권한 제한</td>
+<td>장치 주소의 사용자 접근 제한</td>
 </tr>
 <tr>
 <td>예</td>
 <td>outb(0x1f2, reg)</td>
-<td>xv6-riscv 의 UART0 = 0x10000000</td>
+<td>UART0 = 0x10000000</td>
 </tr>
 </tbody>
 </table>
-<div class="box analogy"><div class="lab">🎭 비유</div><p>port-mapped 는 집 주소와 별개인 관리사무소 창구 번호를 쓴다.
-memory-mapped 는 집 주소 중 일부를 관리사무소 주소로 정한다.
-그 주소로 보낸 편지는 관리사무소가 받는다.
-메모리 주소처럼 쓴다고 해서 RAM 이 받는 것은 아니다.</p>
-</div>
+<p>번호와 명령어를 한 쌍으로 본다. 포인터로 장치 주소에 접근한다는 단서는 memory-mapped 를 가리킨다.</p>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
-<p>그림이 아래 단계 번호에 맞춰 바뀐다.</p>
 <div class="step" id="step-1" data-panel-fig="mmio-main" data-panel-scene="1"><div class="num">1</div><div class="st">방법은 두 가지다</div><ul>
-<li>그림에는 장치 레지스터를 부르는 방법이 2개 있다.</li>
-<li>port-mapped 는 메모리와 별도인 번호를 쓴다.</li>
-<li>memory-mapped 는 메모리 주소 공간의 한 구간을 쓴다.</li>
+<li>두 방식 모두 Status · Command · Data 같은 장치 레지스터를 고른다. 차이는 그 창구에 번호를 붙이는 방법이다.</li>
+<li>port-mapped 는 메모리와 별도의 번호를 쓴다. 따라서 메모리 접근과 구분하는 전용 I/O 명령어가 필요하다.</li>
+<li>memory-mapped 는 메모리 주소 공간의 한 구간을 쓴다. 보통의 load · store 를 하드웨어가 장치로 보낸다.</li>
+<li>두 방식은 주소 지정 방법이다. CPU 가 직접 복사하는지, 장치가 완료 신호를 보내는지는 이 구분만으로 알 수 없다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="mmio-main" data-panel-scene="2"><div class="num">2</div><div class="st">port-mapped I/O: 전용 명령어로 부른다</div><ul>
-<li>그림의 <code>outb(0x1f2, reg)</code> 는 reg 의 1 byte 를 port 0x1f2 로 보낸다.</li>
-<li>x86 의 in · out 은 I/O 전용 명령어다.</li>
-<li>이런 명령어는 보통 privileged 다. 사용자 프로그램이 마음대로 쓰지 못하는 명령어라는 뜻이다.</li>
-<li>지정할 것은 데이터가 든 레지스터와 목적지 port 다.</li>
+<li><code>outb(0x1f2, reg)</code> 에서 0x1f2 는 목적지 port 다. reg 는 보낼 데이터가 든 CPU 레지스터다.</li>
+<li>이 명령은 reg 의 1 byte 를 그 port 로 보낸다. 두 인자를 바꾸면 목적지와 데이터의 역할을 거꾸로 해석하게 된다.</li>
+<li>x86 의 in · out 은 I/O 전용 명령어다. 보통의 메모리 load · store 와 구분한다.</li>
+<li>이런 명령어는 보통 privileged 다. privileged 는 허용된 권한으로만 실행할 수 있다는 뜻이다.</li>
+<li>사용자 프로그램이 마음대로 장치를 제어하지 못하도록 명령어 사용 권한을 제한한다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="mmio-main" data-panel-scene="3"><div class="num">3</div><div class="st">memory-mapped I/O: 메모리처럼 부른다</div><ul>
-<li>그림의 주소 범위 0x00000 ~ 0xFFFFF 중 일부가 장치 몫이다.</li>
-<li>OS 는 그 주소를 load 로 읽고 store 로 쓴다.</li>
-<li>HW 가 이 요청을 RAM 대신 장치로 보낸다. 장치 레지스터가 메모리 주소처럼 보이는 이유다.</li>
+<li>그림의 0x00000 ~ 0xFFFFF 는 주소 공간의 예다. 그중 I/O 라고 표시한 구간은 장치 레지스터에 배정했다.</li>
+<li>OS 가 이 구간을 load 하면 장치 레지스터를 읽는다. store 하면 그 레지스터에 쓴다.</li>
+<li>하드웨어가 주소를 보고 RAM 대신 장치로 요청을 보낸다. 별도의 in · out 없이 장치를 다룰 수 있는 이유다.</li>
+<li>같은 store 라도 RAM 주소인지 I/O 주소인지에 따라 목적지가 다르다. memory-mapped 라는 이름만 보고 RAM 에 복사본을 둔다고 해석하지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="mmio-main" data-panel-scene="4"><div class="num">4</div><div class="st">xv6-riscv 는 memory-mapped I/O 를 쓴다</div><ul>
-<li>UART 는 한 글자씩 보내고 받는 직렬 통신 장치다. 그림의 UART0 주소는 0x10000000 이다. xv6-riscv 는 이 주소의 레지스터를 포인터로 읽고 쓴다.</li>
-<li><code>uartputc_sync()</code> 는 Status 를 반복해서 읽고 한 글자를 직접 쓴다. polling · PIO · memory-mapped 조합이다.</li>
-<li>장치 주소에는 사용자 접근 권한인 PTE_U 를 주지 않는다. page table 로 접근을 막는다.</li>
+<li>UART 는 한 글자씩 보내고 받는 직렬 통신 장치다. 이 예의 UART0 주소는 0x10000000 이다.</li>
+<li>xv6-riscv 는 이 주소의 장치 레지스터를 포인터로 읽고 쓴다. 포인터는 읽고 쓸 주소를 가리키는 값이다.</li>
+<li><code>uartputc_sync()</code> 는 다음 글자를 쓸 준비가 되었는지 Status 를 반복해서 읽는다. 이 준비 확인은 polling 이다.</li>
+<li>준비가 되면 CPU 가 한 글자를 직접 쓴다. 이 동작은 PIO 다. 따라서 전체 조합은 polling · PIO · memory-mapped 다.</li>
+<li>장치 주소에는 사용자 접근 권한인 PTE_U 를 주지 않는다. page table 을 통해 사용자 프로그램의 접근을 막는다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="mmio-main" data-panel-scene="5"><div class="num">5</div><div class="st">세 질문을 한 표로</div><ul>
-<li>그림의 3개 질문에 따로 답한다.</li>
-<li>완료 확인은 polling 또는 interrupt 다.</li>
-<li>데이터 이동은 PIO 또는 DMA 다.</li>
-<li>주소 지정은 port-mapped 또는 memory-mapped I/O 다.</li>
+<li>첫 질문은 상태 확인이다. Status 를 반복해서 읽는 loop(반복문)가 있는지, 완료 신호를 처리하는 handler 가 프로세스를 깨우는지 찾는다. 반복문이 준비를 기다리는지 완료를 기다리는지도 구분한다.</li>
+<li>둘째 질문은 데이터 이동이다. CPU 가 데이터를 직접 쓰는지, 주소와 크기만 알려 주는지 찾는다.</li>
+<li>셋째 질문은 주소 지정이다. 전용 명령어와 port 번호인지, 포인터와 장치 주소인지 찾는다.</li>
+<li>UART 예에서는 각각 polling · PIO · memory-mapped 가 답이다. 세 답은 같은 코드의 서로 다른 부분에서 나온다.</li>
+<li>먼저 찾은 단서 하나로 모든 답을 채우지 않는다. 특히 포인터는 주소 지정의 단서이지 DMA 의 근거가 아니다.</li>
 </ul>
 </div>
 <div class="step" id="step-6" data-panel-fig="mmio-main" data-panel-scene="6"><div class="num">6</div><div class="st">세 질문은 서로 독립이다</div><ul>
-<li>그림의 UART 예는 polling · PIO · memory-mapped 의 3개 답을 갖는다.</li>
-<li>virtio disk 는 interrupt · DMA · memory-mapped 다.</li>
-<li>OSTEP 의 IDE disk 는 interrupt · PIO · port-mapped 다. 준비 확인에는 polling 도 쓴다.</li>
-<li>같은 주소 방식이라도 완료 확인과 데이터 이동 방식은 다를 수 있다.</li>
+<li>UART 는 polling · PIO · memory-mapped 조합이다. CPU 가 직접 복사해도 memory-mapped 를 쓸 수 있다.</li>
+<li>virtio disk 는 interrupt · DMA · memory-mapped 조합이다. 주소 방식은 UART 와 같지만 나머지 두 답은 다르다.</li>
+<li>IDE disk 예는 interrupt · PIO · port-mapped 조합이다. 완료를 interrupt 로 알려도 데이터 이동은 PIO 일 수 있다.</li>
+<li>IDE 는 명령 전 준비 확인에는 polling 도 쓴다. 어느 시점의 확인을 묻는지 먼저 읽는다.</li>
+<li>같은 코드에 polling 과 interrupt 가 함께 보이면 모순이라고 판단하지 않는다. 준비 확인과 완료 확인을 나누어 보면 된다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-세-질문으로-나눠-답한다">손으로 해 보기: 세 질문으로 나눠 답한다</h2>
 <h3 id="풀이-예제-uart-에-한-글자-보내기">풀이 예제: UART 에 한 글자 보내기</h3>
 <p><code>uartputc_sync()</code> 는 Status 를 계속 읽다가 한 글자를 직접 쓴다. 레지스터는 포인터로 읽고 쓴다.</p>
-<pre><code class="language-text">완료 확인 = Status 를 반복해서 읽음 → polling
+<pre><code class="language-text">준비 확인 = 다음 글자를 쓸 수 있을 때까지 Status 를 반복해서 읽음 → polling
 데이터 이동 = CPU 가 한 글자를 직접 씀 → PIO
 주소 지정 = 레지스터를 포인터로 읽고 씀 → memory-mapped I/O
 </code></pre>
@@ -171,12 +182,10 @@ memory-mapped 는 집 주소 중 일부를 관리사무소 주소로 정한다.
 <h3 id="예측하며-따라-하기-어느-방식인가">예측하며 따라 하기: 어느 방식인가</h3>
 <div class="predict" id="predict-mmio-x" data-predict="mmio-x" data-panel-fig="mmio-x" data-panel-scene="q1"><div class="intro"><ul>
 <li>문장 하나를 보고 여섯 방식(polling · interrupt · PIO · DMA · port-mapped · memory-mapped) 중 하나를 고른다.</li>
-<li>그림이 지금 단계를 보여 준다.</li>
 </ul>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 4쪽의 요점 펼치기</summary><div class="fold-in">
 <div class="panel-anchor" data-panel-fig="mmio-core" data-panel-scene="0"></div>
-<p>필요하면 &quot;슬라이드 보기&quot;를 눌러 그림을 확인한다.</p>
 <section class="slide" id="p16"><div class="sh"><span class="pg">p.16</span>Methods Of Device Interaction</div><ul>
 <li>OS 가 장치 레지스터를 고르는 방법은 두 가지다. 전용 I/O 명령어(옛 방식)와 memory-mapped I/O.</li>
 </ul>
@@ -187,7 +196,7 @@ memory-mapped 는 집 주소 중 일부를 관리사무소 주소로 정한다.
 </ul>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-17.webp" alt="18강 p.17"></details></section>
 <section class="slide" id="p18"><div class="sh"><span class="pg">p.18</span>Memory-mapped I/O</div><ul>
-<li>장치 레지스터를 메모리 위치처럼 보이게 한다. load · store(mov)를 HW 가 장치로 보낸다.</li>
+<li>장치 레지스터를 메모리 위치처럼 보이게 한다. load · store(mov)를 하드웨어가 장치로 보낸다.</li>
 <li>그림: 메모리 공간 0x00000 ~ 0xFFFFF 중 한 구간을 I/O 장치에 배정한다.</li>
 </ul>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-18.webp" alt="18강 p.18"></details></section>
@@ -197,39 +206,15 @@ memory-mapped 는 집 주소 중 일부를 관리사무소 주소로 정한다.
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L18-19.webp" alt="18강 p.19"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li><strong>port-mapped 는 &quot;Unlike Memory&quot;, memory-mapped 는 &quot;Like Memory&quot; 다.</strong> 짝을 바꾸지 않는다.</li>
-<li><strong>전용 I/O 명령어는 보통 privileged 다.</strong> 사용자 모드에서 허락 없이 in · out 을 쓰면 exception 이 난다.</li>
-<li><strong>memory-mapped 에서 load · store 는 RAM 으로 가지 않는다.</strong> HW 가 장치로 보낸다.</li>
-<li><strong>슬라이드는 port-mapped 를 &quot;old style&quot; 이라고 했다.</strong> 그래도 x86 에는 지금도 있다.</li>
-<li><strong>세 질문은 독립이다.</strong> memory-mapped 라고 DMA 나 interrupt 인 것은 아니다.</li>
-<li><strong>outb(0x1f2, reg) 에서 port 는 0x1f2, 데이터는 reg 다.</strong> 인자의 역할을 바꾸지 않는다.</li>
+<li><strong>memory-mapped 의 load · store 는 장치로 갈 수 있다.</strong> 명령어 모양이 메모리 접근과 같아 RAM 으로 간다고 생각하기 쉽다. 접근 주소가 어느 구간에 속하는지 본다.</li>
+<li><strong>in · out 은 port-mapped 의 단서다.</strong> 장치에 쓴다는 사실만으로 두 방식을 구분할 수 없다. 전용 명령어인지 보통의 load · store 인지 확인한다.</li>
+<li><strong>전용 I/O 명령어는 보통 privileged 다.</strong> 사용자 모드에서 허락 없이 쓰면 exception 이 난다. 명령어가 있다는 것과 모든 프로그램이 쓸 수 있다는 것은 다르다.</li>
+<li><strong>세 질문은 독립이다.</strong> memory-mapped 라고 DMA 나 interrupt 를 골라서는 안 된다. 데이터 복사와 완료 확인에 대한 별도 근거를 찾는다.</li>
+<li><strong>outb(0x1f2, reg) 의 port 는 0x1f2 다.</strong> reg 는 보낼 데이터를 담는다. 괄호 안의 두 값을 목적지와 내용으로 나누어 읽는다.</li>
+<li><strong>한 driver 에 확인 방식이 둘 있을 수 있다.</strong> 준비는 polling, 완료는 interrupt 인 경우가 있다. 문제에서 묻는 단계에 맞춰 답한다.</li>
 </ul>
 </div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><table>
-<thead>
-<tr>
-<th>유형</th>
-<th>나올 만한 문제</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>VOCAB</td>
-<td>정의 문장을 주고 port-mapped · memory-mapped 를 쓰게 한다</td>
-</tr>
-<tr>
-<td>MC</td>
-<td>표를 섞어 놓고 맞는 짝을 고르게 한다</td>
-</tr>
-<tr>
-<td>OPT</td>
-<td>코드 조각을 주고 세 질문에 각각 답하게 한다</td>
-</tr>
-</tbody>
-</table>
-</div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
 <div class="quiz"><div class="qt"><b>OPT</b>최적화 · 비용 비교</div><p><strong>Q1.</strong> A driver does the following. For each of the three questions on p.19, give the method used.</p>
 <pre><code class="language-c">#define DEV ((volatile uint64 *) 0x10002000)
 DEV[ADDR] = (uint64) buf;     // memory address of the data
@@ -261,14 +246,14 @@ sleep(chan);                  // woken up by the device's handler
 </div>
 <details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> ③</p>
 <ul>
-<li>③ &quot;Such instructions are usually privileged&quot; 다.</li>
+<li>③ 전용 I/O 명령어는 보통 권한을 제한한다. 허용된 권한으로만 실행할 수 있다는 뜻이다.</li>
 <li>① in · out 은 port-mapped 의 명령어다. memory-mapped 는 보통의 load · store 를 쓴다.</li>
 <li>② store 를 장치로 보내는 것은 memory-mapped 의 설명이다.</li>
 <li>④ 세 질문은 독립이다. xv6 의 UART 는 memory-mapped 이지만 PIO 다.</li>
 </ul>
 </details>
 <h2 id="그런데-남는-문제-그-장치-disk-는-왜-느린가">그런데 남는 문제: 그 장치, disk 는 왜 느린가</h2>
-<p>이제 OS 가 장치에 요청하는 방법을 알았다. disk 안에서 실제로 데이터를 읽을 때는 무엇이 움직이고 얼마나 걸릴까?</p>
+<p>레지스터에 요청을 보낼 수 있어도 장치 안에서 끝내는 데 드는 시간은 남는다. HDD 는 head 이동과 원판 회전을 기다려야 한다. 다음에는 이 움직임을 나누어 접근 시간을 계산한다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=18-4" data-tag="18-4">이 주제 문제 풀기<span>3문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="18-4"> 이 페이지를 다 읽었다</label>

@@ -116,7 +116,7 @@
     { b: 4, r: 196, h: RB, x: "", t1: "1. BLUE sector 를 막 읽었다 (data transfer)", t2: "다음 요청은 바깥 track 의 RED sector 다" },
     { b: 64, r: 256, h: RR, x: "seek", t1: "2. arm 이 RED 가 있는 track 으로 움직인다 (seek)", t2: "그동안에도 platter 는 계속 돈다" },
     { b: 142, r: 334, h: RR, x: "rot", t1: "3. RED 의 첫 bit 가 head 아래로 올 때까지 기다린다", t2: "(rotational latency)" },
-    { b: 172, r: 364, h: RR, x: "", t1: "4. RED sector 가 head 아래를 지나며 읽힌다", t2: "(data transfer). 1~4 를 합친 것이 접근 시간이다" }
+    { b: 172, r: 364, h: RR, x: "", t1: "4. RED sector 가 head 아래를 지나며 읽힌다", t2: "(data transfer). 2~4 를 합친 것이 접근 시간이다" }
   ];
   function access(k) {
     var s = AC[k], o = title("sector 하나를 읽는 과정 (p.25~26)") + surface(s.b, s.r, s.h);

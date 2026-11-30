@@ -197,7 +197,7 @@ bound 검사 = 5 &lt; 3 이 아니므로 memory trap
 </tr>
 </tbody>
 </table>
-<p>(b) · (c) 는 표의 주소를 구한다. page 64 B 는 2^6 B 이므로 PFN 뒤에 0 을 6개 붙이면 시작 주소다.</p>
+<p>(b) · (c) 는 표의 주소를 구한다. page 64 B 는 2^6 B 이므로 <strong>2진수 PFN</strong> 뒤에 0 을 6개 붙이면 시작 주소다.</p>
 <pre><code class="language-text">(b) PDE 까지 거리 = 2 × 4 B = 8 B
 PDE 주소 = 0x300 B + 0x8 B = 0x308 B
 PDE 읽기 = valid, PFN 0x31
@@ -336,7 +336,8 @@ hash 값 = 5 mod 8 = 5
 </tr>
 </tbody>
 </table>
-<p>X · W · R = 111 이므로 read-write-execute page 다. U = 1 이므로 user mode 에서 접근할 수 있다.</p>
+<p>V = 1 이고 X · W · R = 111 이므로 read-write-execute page 다.
+U = 1 이므로 user mode 에서 접근할 수 있다.</p>
 <p>(c) · (d) 는 아래 10비트를 버린 뒤 주소로 바꾼다.</p>
 <pre><code class="language-text">(c) 10비트 제거 후 PPN = 0011 1100 0111 0100
 PPN 의 16진수 = 0x3C74

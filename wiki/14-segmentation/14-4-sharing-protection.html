@@ -13,19 +13,26 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details open><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class="active"><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나-공유하고-권한을-붙이고-검사한다">어떻게 동작하나</a><a href="#손으로-해-보기-접근-하나의-결과를-판정한다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">14강 Segmentation</span><a class="dot done" href="../14-segmentation/overview.html" title="14강 개요">14-0</a><a class="dot done" href="../14-segmentation/14-1-why-segments.html" title="base and bounds 의 낭비를 segment 로 줄인다">14-1</a><a class="dot done" href="../14-segmentation/14-2-segment-translation.html" title="segment 주소 변환: 위 2비트와 offset">14-2</a><a class="dot done" href="../14-segmentation/14-3-stack-segment.html" title="거꾸로 자라는 stack 을 변환한다">14-3</a><span class="dot here" title="나눠 쓰고 지킨다: sharing 과 protection">14-4</span><a class="dot done" href="../14-segmentation/14-5-fragmentation.html" title="빈 틈이 생긴다: external fragmentation">14-5</a><a class="dot done" href="../14-segmentation/14-6-free-space.html" title="빈 공간 관리: free list 와 header">14-6</a><a class="dot done" href="../14-segmentation/14-7-fit-strategies.html" title="어느 빈칸을 줄까: fit 전략">14-7</a><a class="dot done" href="../14-segmentation/problems.html" title="14강 문제">14-Q</a><a class="dot done" href="../14-segmentation/answers.html" title="14강 해설">14-A</a></div><div class="meta"><span>14강 p.13~15</span><span>OSTEP 16장 (한국어판 19장 「세그멘테이션」 19.4절)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../14-segmentation/14-2-segment-translation.html">14-2 segment 주소 변환</a> · <a href="../14-segmentation/14-3-stack-segment.html">14-3 stack 의 음수 offset</a></div></div>
+<div class="band"><div class="where"><span class="g">14강 Segmentation</span><a class="dot done" href="../14-segmentation/overview.html" title="14강 개요">14-0</a><a class="dot done" href="../14-segmentation/14-1-why-segments.html" title="base and bounds 의 낭비를 segment 로 줄인다">14-1</a><a class="dot done" href="../14-segmentation/14-2-segment-translation.html" title="segment 주소 변환: 위 2비트와 offset">14-2</a><a class="dot done" href="../14-segmentation/14-3-stack-segment.html" title="거꾸로 자라는 stack 을 변환한다">14-3</a><span class="dot here" title="나눠 쓰고 지킨다: sharing 과 protection">14-4</span><a class="dot done" href="../14-segmentation/14-5-fragmentation.html" title="빈 틈이 생긴다: external fragmentation">14-5</a><a class="dot done" href="../14-segmentation/14-6-free-space.html" title="빈 공간 관리: free list 와 header">14-6</a><a class="dot done" href="../14-segmentation/14-7-fit-strategies.html" title="어느 빈칸을 줄까: fit 전략">14-7</a><a class="dot done" href="../14-segmentation/problems.html" title="14강 문제">14-Q</a><a class="dot done" href="../14-segmentation/answers.html" title="14강 해설">14-A</a></div><div class="meta"><span>14강 p.13~15</span><span>OSTEP 16장 (한국어판 19장 「세그멘테이션」 19.4절)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../14-segmentation/14-2-segment-translation.html">14-2 segment 주소 변환</a> · <a href="../14-segmentation/14-3-stack-segment.html">14-3 stack 의 음수 offset</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">14강 2 「stack segment 와 protection」 <span class="n">8문항</span></span></div></div>
 <h1>나눠 쓰고 지킨다: sharing 과 protection bit</h1>
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p>여러 프로세스가 code 한 벌을 함께 쓸 수 있다.
 <span class="term" data-term="protection bit" tabindex="0">protection bit</span> 는 읽기 · 쓰기 · 실행 중 허용할 일을 정한다.
 공유 code 는 읽기와 실행만 허용하고 쓰기를 막는다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p>같은 프로그램을 실행하는 두 프로세스가 있다고 하자.
-code 를 한 벌만 물리 메모리에 올려 함께 쓰면 메모리를 아낀다.
-한 프로세스가 그 code 를 고치면 다른 프로세스도 영향을 받는다.
-protection bit 는 읽기 · 쓰기 · 실행 중 무엇을 허용할지 정하는 비트다.</p>
+<p>같은 프로그램을 실행하는 프로세스 A 와 B 가 있다고 하자.
+각자 code 를 복사해 올리는 대신 물리 메모리의 code 한 벌을 함께 쓰면 메모리를 아낀다.
+두 프로세스의 segment 표가 같은 code base 를 가리키면 같은 code offset 은 같은 물리 주소로 바뀐다.
+하지만 위치만 같게 두면 한 프로세스가 공유 code 를 고쳐 버릴 수 있다.
+그러면 다른 프로세스가 실행할 명령어도 바뀐다.
+이를 막으려면 범위 검사에 더해 어떤 접근을 허용할지도 정해야 한다.
+protection bit 는 segment 에 읽기 · 쓰기 · 실행 권한을 붙이는 비트다.
+공유 code 는 읽기와 실행을 허용하고 쓰기를 막는다.
+주소가 code 안에 있어도 쓰기 접근은 거절한다.
+즉, 주소가 유효한지와 그 동작을 허용하는지는 따로 판단한다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
-<p>그림은 store 가 크기 검사와 권한 검사를 차례로 지나는 모습을 보여 준다.
+<p>그림의 segment 표에서 base · size · 방향을 먼저 읽고 prot 열을 본다.
+prot 는 그 segment 가 허용하는 접근 종류다.
 store 는 메모리에 쓰는 접근이고, load 는 읽는 접근이다.
 명령어 fetch 는 실행할 명령어를 가져오는 접근이다.</p>
 <table>
@@ -78,37 +85,57 @@ store 는 메모리에 쓰는 접근이고, load 는 읽는 접근이다.
 </table>
 <p>Read-Execute 는 RX, Read-Write 는 RW 로 줄여 쓴다.
 공유 그림의 RE 도 Read-Execute 를 뜻한다.</p>
-<p>범위를 벗어나면 segmentation fault 로 끝난다.
-범위 안이라도 필요한 권한이 없으면 protection fault 로 끝난다.</p>
+<p>그림의 파란색 offset 칸에서 화살표를 따라 크기 비교로 간다.
+통과하면 base 를 더하거나 빼는 원을 지나 권한 비교로 간다.
+두 검사를 통과한 길만 초록색 물리 주소 칸에 닿는다.
+그림의 <code>&lt;</code> 비교는 code · heap 을 기준으로 읽는다.
+stack 은 끝에서 떨어진 거리인 |음수 offset| 이 size 이하인지 검사한다.
+크기 검사에서 no 로 갈라지면 빨간색 segmentation fault 다.
+권한 검사에서 no 로 갈라지면 protection fault 다.
+protection fault 는 범위 안의 주소에 허용하지 않은 동작을 하려 했다는 결과다.</p>
+<p>단계 그림의 공유 장면에서는 A 와 B 의 표에서 나온 화살표가 Code (A &amp; B) 한 칸에 모인다.
+이 공유 예는 code size 가 4 KB 이고, 접근 판정에 쓰는 표는 2 KB 다.</p>
 <h2 id="어떻게-동작하나-공유하고-권한을-붙이고-검사한다">어떻게 동작하나: 공유하고, 권한을 붙이고, 검사한다</h2>
-<p>그림의 번호와 아래 단계 번호를 맞춰 읽는다.</p>
 <div class="step" id="step-1" data-panel-fig="prot-main" data-panel-scene="1"><div class="num">1</div><div class="st">두 프로세스가 같은 code 를 쓴다</div><ul>
 <li>그림의 프로세스 A 와 B 는 물리 메모리의 code 한 벌을 함께 쓴다.</li>
-<li>다음 장면에서 두 표가 같은 base 32 KB 를 가리키는지 확인한다.</li>
+<li>code 를 두 벌 올릴 필요가 없어 물리 메모리를 아낀다.</li>
+<li>heap 과 stack 은 각 프로세스가 따로 쓴다.</li>
+<li>code 를 공유한다고 두 프로세스의 메모리 전체를 함께 쓰는 것은 아니다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="prot-main" data-panel-scene="2"><div class="num">2</div><div class="st">두 segment 표의 code 행이 같은 곳을 가리킨다</div><ul>
 <li>그림에서 A 와 B 의 code 행은 모두 base 32 KB, size 4 KB 다.</li>
-<li>두 행의 권한도 RE 로 같다. heap 과 stack 은 각자 다른 곳을 쓴다.</li>
-<li>이 공유 예의 code 는 4 KB 다. 앞의 권한 표에 있는 2 KB 와 섞지 않는다.</li>
+<li>두 행이 같은 base 를 쓰므로 code 안의 같은 offset 은 같은 PA 로 바뀐다.</li>
+<li>두 행의 RE 권한은 읽기와 실행을 허용한다.</li>
+<li>쓰기를 막아야 한 프로세스가 다른 프로세스의 명령어까지 바꾸는 일을 막는다.</li>
+<li>이 공유 예의 code 는 4 KB 이므로 size 2 KB 인 접근 판정 예와 섞지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="prot-main" data-panel-scene="3"><div class="num">3</div><div class="st">segment 마다 권한 비트를 둔다</div><ul>
-<li>그림은 segment 표에 권한 열을 붙인다.</li>
-<li>code 는 Read-Execute 다. heap · stack 은 Read-Write 다.</li>
-<li>이 권한 표의 size 는 세 segment 모두 2 KB 다.</li>
+<li>그림의 권한 표에서 세 segment 의 size 는 모두 2 KB 다.</li>
+<li>code 의 Read-Execute 는 load 와 명령어 fetch 를 허용한다.</li>
+<li>code 에는 W 가 없으므로 store 를 허용하지 않는다.</li>
+<li>heap · stack 의 Read-Write 는 load 와 store 를 허용한다.</li>
+<li>두 segment 에는 X 가 없으므로 명령어 fetch 는 허용하지 않는다.</li>
+<li>방향 비트는 주소를 계산할 방향이고, 권한 비트는 허용할 동작이다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="prot-main" data-panel-scene="4"><div class="num">4</div><div class="st">접근마다 크기, base, 권한을 차례로 본다</div><ul>
 <li>그림의 접근은 heap offset 100 B 에 store 하는 경우다.</li>
-<li>100 B 가 size 2048 B 보다 작으므로 base 를 더한다.</li>
-<li>heap 에 W 권한이 있으므로 물리 주소에 쓸 수 있다.</li>
+<li>100 B &lt; 2048 B 이므로 크기 검사를 통과한다.</li>
+<li>heap base 에 offset 을 더해 PA 를 구한다.</li>
+<li>store 에 필요한 권한은 W 다.</li>
+<li>heap 은 Read-Write 이므로 권한 검사도 통과해 그 PA 에 쓴다.</li>
+<li>PA 를 구하는 단계와 실제로 메모리에 쓰는 단계를 구별한다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="prot-main" data-panel-scene="5"><div class="num">5</div><div class="st">code 에 쓰면 protection fault 다</div><ul>
 <li>그림의 접근은 code offset 100 B 에 store 하는 경우다.</li>
-<li>크기 검사는 통과하지만 code 에 W 권한이 없다.</li>
-<li>권한 검사에서 protection fault 로 끝난다.</li>
+<li>100 B &lt; 2048 B 이므로 code 범위 안이다.</li>
+<li>base 를 더해 PA 를 구할 수 있지만 code 에 W 권한이 없다.</li>
+<li>권한 검사에서 protection fault 로 끝나므로 그 PA 에 쓰지 않는다.</li>
+<li>같은 위치를 load 하거나 명령어 fetch 하면 R 또는 X 로 검사한다.</li>
+<li>주소만 보고 결과를 정하지 말고 접근 종류까지 함께 읽는다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-접근-하나의-결과를-판정한다">손으로 해 보기: 접근 하나의 결과를 판정한다</h2>
@@ -137,7 +164,7 @@ code base = 32 KB = 2^15 B = 32768 B
 <h3 id="예측하며-따라-하기">예측하며 따라 하기</h3>
 <div class="predict" data-calc="1" id="predict-prot-x" data-predict="prot-x" data-panel-fig="prot-x" data-panel-scene="q1"><div class="intro"><ul>
 <li>code 는 RX, heap · stack 은 RW 다. size 는 모두 2 KB 다. stack 은 |offset − 4096| ≤ size 로 검사한다.</li>
-<li>버튼을 눌러 고른다. 그림이 그 접근이 지나는 길을 보여 준다.</li>
+<li>버튼을 눌러 고른다.</li>
 </ul>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 3쪽의 요점 펼치기</summary><div class="fold-in">
@@ -146,22 +173,20 @@ code base = 32 KB = 2^15 B = 32768 B
 code 는 Read-Execute, heap · stack 은 Read-Write 다. size 는 모두 2 KB 다.</p>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-13.webp" alt="14강 p.13"></details></section>
 <section class="slide" id="p14"><div class="sh"><span class="pg">p.14</span>Example: Code Sharing</div><p>A 와 B 의 code 행이 같은 base 32 KB 를 가리켜 code 를 공유한다.
-이 예의 code size 는 4 KB 다. p.13 의 2 KB 표와 섞지 않는다.</p>
+이 공유 예의 code size 는 4 KB 다. 접근 판정에 쓰는 2 KB 표와 구별한다.</p>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-14.webp" alt="14강 p.14"></details></section>
 <section class="slide" id="p15"><div class="sh"><span class="pg">p.15</span>Protection</div><p>store 는 크기 검사 → base 로 PA 계산 → 쓰기 권한 검사 순서로 진행한다.
 범위 밖이면 segmentation fault, 쓰기 권한이 없으면 protection fault 다.</p>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-15.webp" alt="14강 p.15"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li><strong>검사 순서를 바꾸지 않는다.</strong> 크기 → base → 권한 순서다. 둘 다 어기면 segmentation fault 다.</li>
-<li><strong>명령어 fetch 는 실행 권한을 본다.</strong> code 의 Read-Execute 는 fetch 를 허용한다. heap · stack 의 Read-Write 에는 실행이 없다.</li>
-<li><strong>두 fault 를 섞지 않는다.</strong> 범위를 벗어나면 segmentation fault, 범위 안이지만 권한이 없으면 protection fault 다.</li>
+<li><strong>두 검사를 모두 어겨도 먼저 막힌 곳에서 끝난다.</strong> code offset 3000 B 에 store 하면 범위도 벗어나고 W 도 없다. 크기 검사가 먼저이므로 결과는 segmentation fault 다.</li>
+<li><strong>load 와 명령어 fetch 의 권한을 섞지 않는다.</strong> heap 의 RW 에는 R 이 있지만 X 는 없다. 데이터를 읽을 수 있다고 그곳의 명령어를 실행할 수도 있는 것은 아니다.</li>
+<li><strong>PA 를 계산했다고 접근이 성공한 것은 아니다.</strong> 범위 안의 code 주소도 store 에 필요한 W 가 없으면 protection fault 다. 실제 접근은 권한 검사까지 통과한 뒤에 한다.</li>
 </ul>
 </div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
-<li>범위 검사와 권한 검사를 순서대로 적용한다.</li>
-<li>공유 code 에 쓰기를 막는 이유를 설명할 수 있어야 한다.</li>
-</ul>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><p>접근 하나마다 범위 검사 결과와 필요한 권한을 따로 적는다.
+공유 여부는 두 표의 code base 로 확인하고, 공유한 code 를 고칠 수 있는지는 W 유무로 판단한다.</p>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Use the segment table on p.13 (code: base 32K, size 2K, positive, Read-Execute; heap: base 34K, size 2K, positive, Read-Write; stack: base 28K, size 2K, negative, Read-Write). The maximum segment size is 4KB. For each access, write <em>OK</em>, <em>segmentation fault</em>, or <em>protection fault</em>.</p>
@@ -212,7 +237,9 @@ code 는 Read-Execute, heap · stack 은 Read-Write 다. size 는 모두 2 KB �
 <p>흔한 실수는 protection bit 와 방향 비트를 바꾸는 것이다. 작은 주소 쪽 성장은 방향 비트가 나타낸다.</p>
 </details>
 <h2 id="그런데-남는-문제">그런데 남는 문제</h2>
-<p>크기가 다른 segment 가 들어왔다 나가면 빈칸이 여기저기 흩어진다. 다음에는 빈칸의 합이 충분해도 할당에 실패하는 이유를 본다.</p>
+<p>권한을 붙이면 공유하는 내용을 지킬 수 있지만 빈 공간의 배치 문제는 남는다.
+크기가 다른 segment 가 들어왔다 나가면 그 사이의 빈칸도 크기가 제각각이 된다.
+다음에는 빈칸의 합이 충분한데도 새 segment 를 넣지 못하는 이유를 본다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=14-4" data-tag="14-4">이 주제 문제 풀기<span>8문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="14-4"> 이 페이지를 다 읽었다</label>

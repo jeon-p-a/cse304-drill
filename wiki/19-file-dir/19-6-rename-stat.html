@@ -13,21 +13,34 @@
 <div class="layout">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details open><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class="active"><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a><div class="outline"><a href="#왜-필요한가-편집기가-저장하다-죽으면">왜 필요한가</a><a href="#핵심-그림-atomic-update-다섯-줄">핵심 그림</a><a href="#어떻게-동작하나-이름만-바꾸는-rename-으로-file-을-바꿔-끼운다">어떻게 동작하나</a><a href="#손으로-해-보기-crash-가-나면-무엇이-남나">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제-file-을-지우는-system-call-은-왜-unlink-일까">그런데 남는 문제</a></div></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">19강 File and Directory</span><a class="dot done" href="../19-file-dir/overview.html" title="19강 개요">19-0</a><a class="dot done" href="../19-file-dir/19-1-storage-virt.html" title="저장장치의 가상화: file 과 directory">19-1</a><a class="dot done" href="../19-file-dir/19-2-path-tree.html" title="경로와 Unix 의 directory tree">19-2</a><a class="dot done" href="../19-file-dir/19-3-permissions.html" title="소유자와 권한 비트">19-3</a><a class="dot done" href="../19-file-dir/19-4-fd.html" title="file descriptor 와 open · close">19-4</a><a class="dot done" href="../19-file-dir/19-5-offset.html" title="read · write 와 offset, lseek">19-5</a><span class="dot here" title="rename 의 atomic update 와 stat">19-6</span><a class="dot done" href="../19-file-dir/19-7-dir-api.html" title="directory API: unlink · mkdir · readdir · rmdir">19-7</a><a class="dot done" href="../19-file-dir/19-8-links.html" title="hard link 와 symbolic link">19-8</a><a class="dot done" href="../19-file-dir/problems.html" title="19강 문제">19-Q</a><a class="dot done" href="../19-file-dir/answers.html" title="19강 해설">19-A</a></div><div class="meta"><span>19강 p.24~26</span><span>OSTEP 39장 (한국어판 42.6 · 42.7 · 42.8절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-5-offset.html">19-5 write 와 offset</a> · <a href="../19-file-dir/19-3-permissions.html">19-3 권한 비트 (stat 의 Access 를 읽을 때)</a></div></div>
+<div class="band"><div class="where"><span class="g">19강 File and Directory</span><a class="dot done" href="../19-file-dir/overview.html" title="19강 개요">19-0</a><a class="dot done" href="../19-file-dir/19-1-storage-virt.html" title="저장장치의 가상화: file 과 directory">19-1</a><a class="dot done" href="../19-file-dir/19-2-path-tree.html" title="경로와 Unix 의 directory tree">19-2</a><a class="dot done" href="../19-file-dir/19-3-permissions.html" title="소유자와 권한 비트">19-3</a><a class="dot done" href="../19-file-dir/19-4-fd.html" title="file descriptor 와 open · close">19-4</a><a class="dot done" href="../19-file-dir/19-5-offset.html" title="read · write 와 offset, lseek">19-5</a><span class="dot here" title="rename 의 atomic update 와 stat">19-6</span><a class="dot done" href="../19-file-dir/19-7-dir-api.html" title="directory API: unlink · mkdir · readdir · rmdir">19-7</a><a class="dot done" href="../19-file-dir/19-8-links.html" title="hard link 와 symbolic link">19-8</a><a class="dot done" href="../19-file-dir/problems.html" title="19강 문제">19-Q</a><a class="dot done" href="../19-file-dir/answers.html" title="19강 해설">19-A</a></div><div class="meta"><span>19강 p.24~26</span><span>OSTEP 39장 (한국어판 42.6 · 42.7 · 42.8절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-5-offset.html">19-5 write 와 offset</a> · <a href="../19-file-dir/19-3-permissions.html">19-3 권한 비트 (stat 의 Access 를 읽을 때)</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">19강 3 「rename · stat · directory API」 <span class="n">6문항</span></span></div></div>
 <h1>rename 의 atomic update 와 stat: file 을 안전하게 바꾸고 정보를 읽는다</h1>
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p>새 내용을 임시 file 에 다 쓰고 <span class="term" data-term="fsync" tabindex="0">fsync</span> 한 뒤 <span class="term" data-term="rename" tabindex="0">rename</span> 으로 바꿔 끼운다.
-fsync 는 쓴 내용을 disk 로 내리는 호출이다. rename 은 이름을 한 번에 바꾸는 호출이다.
-file 의 <span class="term" data-term="metadata" tabindex="0">metadata</span> 는 <code>stat</code> 으로 읽는다. metadata 는 크기 · 권한처럼 file 에 관한 정보다.</p>
+fsync 는 쓴 내용을 disk 로 내리는 호출이다.
+rename 은 이름을 한 번에 바꾸는 호출이다.
+<code>stat</code> 은 크기 · 권한처럼 file 에 관한 정보인 <span class="term" data-term="metadata" tabindex="0">metadata</span> 를 읽는다.</p>
 </div>
 <h2 id="왜-필요한가-편집기가-저장하다-죽으면">왜 필요한가: 편집기가 저장하다 죽으면</h2>
-<p>file 을 읽고 쓸 수 있어도 저장 도중 crash 가 나면 문제가 생긴다.
-crash 는 실행 중인 시스템이 갑자기 멈추는 일이다. 전원이 나가는 경우가 한 예다.
-<code>foo.txt</code> 를 <code>O_TRUNC</code> 로 열면 옛 내용부터 사라진다.
-쓰다가 멈추면 새 내용의 일부만 남을 수 있다.
-임시 file 을 완성한 뒤 바꿔 끼우면 옛 버전이나 새 버전 중 온전한 하나를 남길 수 있다.</p>
+<p>편집기로 <code>foo.txt</code> 의 한 줄을 고친다고 하자.
+저장을 위해 원래 file 을 <code>O_TRUNC</code> 로 열면 옛 내용부터 사라진다.
+그 직후 전원이 나가면 빈 file 이 남을 수 있다.
+새 내용을 쓰다가 멈추면 일부만 남을 수 있다.
+이처럼 실행 중인 시스템이 갑자기 멈추는 일을 crash 라고 한다.</p>
+<p>내용을 순서대로 쓰는 것만으로는 온전한 저장을 보장하지 못한다.
+옛 file 은 두고 새 버전을 별개의 임시 file 에 쓰면 덜 완성된 내용으로 옛 내용을 망가뜨리지 않는다.
+새 data 가 disk 에 다 기록되었는지는 <code>fsync</code> 로 확인한다.</p>
+<p>그다음 <code>rename</code> 으로 원래 이름이 완성된 새 file 을 가리키게 한다.
+문제에서는 이름이 어느 inode 를 가리키는지와 그 내용이 disk 에 닿았는지를 따로 확인한다.</p>
 <h2 id="핵심-그림-atomic-update-다섯-줄">핵심 그림: atomic update 다섯 줄</h2>
-<p>그림에서 <code>foo.txt</code> 는 처음에 옛 inode 30 을 가리킨다.
-새 버전은 임시 file 의 inode 31 에 쓴다. 마지막에 이름이 가리키는 inode 만 바꾼다.</p>
+<p>그림의 코드 다섯 줄을 실행 순서대로 읽는다.
+임시 file 에 쓰는 동안 <code>foo.txt</code> 는 옛 inode 30 을 계속 가리킨다.
+<code>foo.txt.tmp</code> 는 새 inode 31 을 가리키는 별도 이름이다.
+<code>fsync</code> 는 새 내용을 disk 에 내리는 단계다.
+<code>close</code> 뒤의 <code>rename</code> 이 원래 이름을 새 inode 로 바꾼다.</p>
+<p>그림의 <code>rename 전</code> 표에는 이름 두 개와 inode 번호 30 · 31 이 있다.
+보라 숫자는 inode 번호이며 data 크기가 아니다.
+표 사이의 화살표는 이름 교체 전후를 잇는다.
+<code>rename 뒤</code> 표의 노란 테두리는 <code>foo.txt → 31</code> 로 바뀐 항목이다.</p>
 <table>
 <thead>
 <tr>
@@ -58,62 +71,76 @@ crash 는 실행 중인 시스템이 갑자기 멈추는 일이다. 전원이 �
 </tr>
 </tbody>
 </table>
-<p>atomicity 는 중간 상태 없이 전부 되거나 전혀 안 되는 성질이다.
-durability 는 끝났다고 알린 내용이 crash 뒤에도 남는 성질이다.</p>
+<p>atomicity 는 바꾸는 일이 전부 되거나 전혀 안 되어 중간 상태를 남기지 않는 성질이다.
+durability 는 끝났다고 알린 내용이 crash 뒤에도 남는 성질이다.
+이름 교체의 atomicity 와 data 의 durability 가 함께 필요하다.</p>
 <h2 id="어떻게-동작하나-이름만-바꾸는-rename-으로-file-을-바꿔-끼운다">어떻게 동작하나: 이름만 바꾸는 rename 으로 file 을 바꿔 끼운다</h2>
-<p>그림이 단계 번호에 맞춰 바뀐다.</p>
 <div class="step" id="step-1" data-panel-fig="ren-main" data-panel-scene="1"><div class="num">1</div><div class="st">rename: 이름만 바꾼다</div><ul>
-<li>그림의 <code>rename</code> 은 <code>foo</code> 라는 이름을 <code>bar</code> 로 바꾼다. inode 11 과 data 는 그대로다.</li>
-<li><code>mv foo bar</code> 가 이 호출을 쓴다. data 를 복사하지 않는다.</li>
-<li>rename 은 atomic 하다. crash 가 나면 옛 이름 상태나 새 이름 상태 중 하나다.</li>
-<li>새 이름이 이미 있으면 그 이름의 file 을 대신한다.</li>
+<li>그림의 <code>rename(&quot;foo&quot;, &quot;bar&quot;)</code> 는 <code>foo</code> 라는 이름을 <code>bar</code> 로 바꾼다.</li>
+<li>바뀌기 전과 뒤 모두 inode 번호는 11 이다. data 를 복사하는 과정이 아니다.</li>
+<li>같은 file 의 이름을 바꾸는 <code>mv foo bar</code> 가 이 호출을 쓴다.</li>
+<li><code>rename</code> 은 이름을 atomic 하게 교체한다. 이 강의의 crash 문제에서는 재부팅 뒤에도 옛 상태나 새 상태 중 하나가 남는다고 가정한다. OSTEP 한국어판 42.7절도 crash 에 대해 대체로 원자적으로 구현한다고 설명한다.</li>
+<li>새 이름이 이미 있으면 그 이름의 file 을 대신한다. 이 성질로 완성한 임시 file 을 원래 이름에 놓는다.</li>
+<li>atomic 하다는 말만으로 아직 메모리에 있는 새 data 까지 disk 에 쓴 것은 아니다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="ren-main" data-panel-scene="2"><div class="num">2</div><div class="st">제자리에 덮어쓰면 위험하다</div><ul>
-<li>그림처럼 <code>foo.txt</code> 를 <code>O_TRUNC</code> 로 열면 크기가 0 B 가 된다.</li>
-<li>바로 crash 가 나면 빈 file 이 남는다.</li>
-<li>새 내용을 쓰다가 crash 가 나면 앞부분만 남을 수 있다.</li>
-<li>이 장면은 쓰기가 차례대로 바로 disk 에 닿는다고 가정한다.</li>
+<li>그림은 쓰기가 순서대로 바로 disk 에 닿는다고 가정한다. crash 판정 전에 이 전제를 확인한다.</li>
+<li>처음 <code>foo.txt</code> 의 inode 30 에는 옛 내용이 있다.</li>
+<li>원래 file 을 <code>O_TRUNC</code> 로 열면 크기가 0 B 가 된다. 아직 새 내용을 쓰지 않았어도 옛 내용은 사라진다.</li>
+<li>바로 crash 가 나면 빈 file 이 남는다. 옛 버전을 복구할 별도 file 을 두지 않았기 때문이다.</li>
+<li><code>write</code> 도중 crash 가 나면 새 내용의 앞부분만 남을 수 있다.</li>
+<li>문제가 되는 것은 옛 버전도 완성된 새 버전도 아닌 상태다. 쓰는 대상을 분리해야 이 위험을 피할 수 있다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="ren-main" data-panel-scene="3"><div class="num">3</div><div class="st">atomic update: 임시 file 에 쓰고 rename</div><ul>
-<li>그림의 5단계는 임시 file 열기 → 쓰기 → <code>fsync</code> → 닫기 → <code>rename</code> 이다.</li>
-<li>쓰는 동안 <code>foo.txt</code> 는 옛 inode 30 을 가리킨다. 임시 file 이 망가져도 옛 내용은 남는다.</li>
-<li>마지막 <code>rename</code> 이 <code>foo.txt</code> 를 완성된 새 inode 31 로 바꿔 끼운다.</li>
-<li>⚠️ p.24 의 <code>open</code> 에도 <code>O_CREAT</code> 의 mode 인자가 빠졌다.</li>
+<li>임시 file <code>foo.txt.tmp</code> 를 열면 새 inode 31 에 쓸 수 있다. 원래 <code>foo.txt</code> 의 inode 30 은 그대로 둔다.</li>
+<li>새 내용은 inode 31 에 끝까지 쓴다. 이때 멈춰도 원래 이름은 옛 inode 를 가리킨다.</li>
+<li><code>fsync</code> 로 새 내용을 disk 에 내린다. 이름을 교체하기 전에 새 버전이 완성되어 있어야 하기 때문이다.</li>
+<li><code>close</code> 로 임시 file 의 fd 를 반납한다. 문제에서 닫은 뒤 바꾸라고 했으므로 이 순서를 따른다.</li>
+<li>마지막 <code>rename</code> 이 <code>foo.txt</code> 를 inode 31 로 한 번에 바꿔 끼운다. 내용 일부를 원래 inode 에 옮기는 방식이 아니다.</li>
+<li>⚠️ p.24 의 <code>open</code> 에는 <code>O_CREAT</code> 의 mode 인자가 빠졌다. 새 file 의 권한을 정할 세 번째 인자가 필요하다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="ren-main" data-panel-scene="4"><div class="num">4</div><div class="st">fsync: 지금 disk 에 내린다</div><ul>
-<li>그림에서 <code>write</code> 한 data 는 먼저 메모리에 머문다. OSTEP 은 5초나 30초마다 내리는 예를 든다.</li>
-<li><code>write</code> 가 돌아온 뒤에도 crash 로 data 를 잃을 수 있다.</li>
+<li><code>write</code> 한 data 는 성능을 위해 먼저 메모리에 머물 수 있다. 반환되었다는 사실과 disk 에 남았다는 사실을 구별한다.</li>
+<li>그림에서 메모리에만 있는 새 data 는 crash 가 나면 잃을 수 있다.</li>
 <li><code>fsync(fd)</code> 는 그 file 의 아직 disk 에 쓰지 않은 data 를 내린 뒤 돌아온다.</li>
-<li>새 file 의 이름까지 남기려면 그 directory 도 <code>fsync</code> 해야 한다.</li>
-<li><code>rename</code> 은 atomicity, <code>fsync</code> 는 durability 를 준다.</li>
+<li>따라서 새 내용에 <code>fsync</code> 를 한 뒤 이름을 바꾼다. 이름만 먼저 바꾸면 덜 기록된 새 file 을 가리킬 수 있다.</li>
+<li><code>rename</code> 은 이름 교체의 atomicity, <code>fsync</code> 는 기록한 내용의 durability 를 맡는다. <code>close</code> 만으로 disk 기록을 보장하지 않는다.</li>
+<li>새 file 의 이름까지 남기려면 그 directory 도 <code>fsync</code> 해야 한다. file 내용과 이름 항목은 따로 기록되기 때문이다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="ren-main" data-panel-scene="5"><div class="num">5</div><div class="st">stat: file 의 metadata</div><ul>
-<li>그림의 <code>stat()</code> 은 metadata 를 읽는다. 경로를 받는다.</li>
-<li><code>fstat()</code> 도 같은 정보를 읽지만 fd 를 받는다.</li>
-<li>p.25 에 나온 <code>struct stat</code> 에는 필드(정보를 담는 칸)가 13개 있다. <code>st_ino</code> 는 inode 번호, <code>st_mode</code> 는 권한이다.</li>
+<li><code>stat</code> 은 경로를 받아 file 의 metadata 를 읽는 호출이다. file 의 본문을 읽는 <code>read</code> 와 다르다.</li>
+<li><code>fstat</code> 은 같은 정보를 fd 로 지정해 읽는다. 이미 연 file 이라면 그 fd 를 줄 수 있다.</li>
+<li>결과는 <code>struct stat</code> 에 담긴다. struct 는 여러 정보를 필드라는 칸에 나눠 담는 구조체다.</li>
+<li>그림의 구조체에는 필드가 13개 있다. <code>st_ino</code> 는 inode 번호, <code>st_mode</code> 는 권한을 담는다.</li>
 <li><code>st_nlink</code> 는 hard link 수, <code>st_uid</code> 는 소유자 ID, <code>st_size</code> 는 file 크기다.</li>
+<li>큰 숫자가 나와도 필드 이름부터 읽는다. 번호인지 크기인지에 따라 같은 숫자의 뜻이 달라진다.</li>
 </ul>
 </div>
 <div class="step" id="step-6" data-panel-fig="ren-main" data-panel-scene="6"><div class="num">6</div><div class="st">stat 명령의 출력 읽기</div><ul>
-<li>그림의 <code>Size: 6</code> 은 <code>hello</code> 5 B 와 줄바꿈 1 B 를 합친 크기다.</li>
-<li><code>Inode: 67158084</code> 는 번호다. <code>Links: 1</code> 은 이 file 을 가리키는 이름이 1개라는 뜻이다.</li>
-<li><code>Access: (0640/-rw-r-----)</code> 은 소유자 읽기 · 쓰기, group 읽기, others 권한 없음이다.</li>
-<li>⚠️ p.26 의 <code>Uid: (30686/ root)</code> 는 잘못 옮겼다. OSTEP 원문은 <code>(30686/ remzi)</code> 다. root 의 uid 는 0 이다.</li>
+<li>그림의 <code>Size: 6</code> 은 file 내용의 바이트 수다. <code>hello</code> 5 B 에 줄바꿈 1 B 를 더한 크기다.</li>
+<li><code>Inode: 67158084</code> 는 inode 를 찾는 번호다. 큰 숫자라고 file 크기로 읽지 않는다.</li>
+<li><code>Links: 1</code> 은 이 inode 를 가리키는 이름이 1개라는 뜻이다. 열어 둔 프로세스 수가 아니다.</li>
+<li><code>Access: (0640/-rw-r-----)</code> 은 권한을 두 표기로 보여 준다. 앞의 0 은 8진수 표시다.</li>
+<li>user 는 <code>rw-</code>, group 은 <code>r--</code>, others 는 <code>---</code> 다. 소유자는 읽고 쓰며 group 은 읽기만 한다.</li>
+<li>⚠️ p.26 의 <code>Uid: (30686/ root)</code> 는 잘못 옮겼다. OSTEP 의 출력은 <code>(30686/ remzi)</code> 이며 root 의 uid 는 0 이다.</li>
 </ul>
 </div>
 <div class="step" id="step-7" data-panel-fig="ren-main" data-panel-scene="7"><div class="num">7</div><div class="st">inode 구조체 ≠ inode 번호</div><ul>
-<li>그림의 <span class="term" data-term="inode" tabindex="0">inode</span> 는 disk 에 metadata 를 담는 구조체다.</li>
-<li>inode 번호는 그 구조체를 찾는 번호다. 예를 들어 67158084 는 구조체의 크기가 아니다.</li>
-<li>file 이름은 inode 에 없고 directory 항목에 있다.</li>
-<li>같은 inode 를 가리키는 이름이 여럿일 수 있다.</li>
+<li><span class="term" data-term="inode" tabindex="0">inode</span> 는 disk 에 file 의 metadata 를 담는 구조체다. inode 번호와 구조체 자체는 다르다.</li>
+<li>그림의 번호 67158084 는 구조체를 찾는 데 쓴다. 구조체의 바이트 크기를 나타내지 않는다.</li>
+<li>크기 · 권한 · link 수 같은 정보는 그 구조체에 담긴다.</li>
+<li>사람이 쓰는 file 이름은 directory 항목에 있다. 번호로 inode 를 찾은 뒤 이름을 그 안에서 다시 찾는 것이 아니다.</li>
+<li>같은 inode 를 가리키는 이름이 여럿일 수 있다. 그 이름들은 같은 file 의 metadata 를 함께 가리킨다.</li>
+<li>이름의 위치와 metadata 의 위치를 나눠 보면 이름만 바꾸는 <code>rename</code> 도 이해할 수 있다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-crash-가-나면-무엇이-남나">손으로 해 보기: crash 가 나면 무엇이 남나</h2>
 <div class="card" id="card-ren-crash"><div class="head">절차 카드 · crash 뒤의 foo.txt 판정</div><p><strong>입력</strong> 코드 · crash 지점 · 쓰기가 disk 에 닿았다는 가정</p>
+<p>이 판정은 <code>rename</code> 이 crash 에 대해서도 atomic 하다는 문제의 가정을 따른다.</p>
 <ol>
 <li><code>foo.txt</code> 이름이 가리키는 inode 를 찾는다. <code>rename</code> 전이면 옛 inode 다.</li>
 <li>그 inode 의 내용을 확인한다. 옛 내용인지, 0 B 인지, 새 내용의 일부인지 구별한다.</li>
@@ -130,7 +157,6 @@ durability 는 끝났다고 알린 내용이 crash 뒤에도 남는 성질이다
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 3쪽의 요점 펼치기</summary><div class="fold-in">
 <div class="panel-anchor" data-panel-fig="ren-core" data-panel-scene="0"></div>
-<p>&quot;슬라이드 보기&quot;에서 원본을 확인할 수 있다.</p>
 <section class="slide" id="p24"><div class="sh"><span class="pg">p.24</span>Renaming Files</div><ul>
 <li>임시 file 열기 → <code>write → fsync → close → rename</code> 순서로 바꿔 쓴다.</li>
 <li>⚠️ p.24 의 <code>open</code> 에도 <code>O_CREAT</code> 의 mode 인자가 빠졌다.</li>
@@ -148,21 +174,16 @@ durability 는 끝났다고 알린 내용이 crash 뒤에도 남는 성질이다
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L19-26.webp" alt="19강 p.26"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li><code>rename</code> 은 data 를 복사하지 않고 이름을 바꾼다.</li>
-<li>atomic update 순서는 임시 file 열기 → 쓰기 → <code>fsync → close → rename</code> 이다.</li>
-<li><code>rename</code> 은 atomicity, <code>fsync</code> 는 durability 다. <code>close</code> 는 disk 기록을 보장하지 않는다.</li>
-<li>inode 번호는 구조체를 찾는 번호다. metadata 는 inode 구조체에 있다.</li>
-<li>이름은 directory 항목에 있다. directory 도 metadata 이므로 &quot;이름은 metadata 가 아니다&quot; 라고 쓰지 않는다.</li>
-<li>⚠️ p.26 의 Uid 사용자명 root 는 remzi 여야 한다. root 의 uid 는 0 이다.</li>
-</ul>
-</div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
-<li>ORDER 는 새 내용 완성 → disk 기록 → 이름 교체 순서를 확인한다.</li>
-<li>MC 는 <code>stat</code> 의 크기 · 번호 · 권한 · link 수를 구별한다.</li>
+<li><code>rename</code> 은 이름 항목을 바꾼다. data 를 새로 복사하는 일로 생각하면 inode 번호의 변화를 잘못 추적하므로 먼저 이름이 가리키는 번호를 적는다.</li>
+<li>임시 file 에 썼다는 이유만으로 새 버전이 안전하다고 판단하지 않는다. <code>fsync</code> 를 끝낸 뒤 <code>close → rename</code> 으로 이어지는지 확인한다.</li>
+<li>atomicity 와 durability 를 섞기 쉽다. 이름이 통째로 바뀌는지는 <code>rename</code>, data 가 disk 에 남았는지는 <code>fsync</code> 로 판단한다.</li>
+<li><code>rename</code> 이 반환되었다고 새 이름까지 disk 에 남았다고 단정하지 않는다. 이름 변경이 아직 기록되지 않았다면 crash 뒤 옛 상태일 수 있고, 이름까지 남기려면 directory 도 <code>fsync</code> 한다.</li>
+<li>inode 번호와 file 크기는 숫자가 커도 별개다. <code>Inode</code> 는 번호, <code>Size</code> 는 바이트 수로 읽는다.</li>
+<li>이름은 inode 에 없지만 directory 의 metadata 다. 이름의 저장 위치와 metadata 인지를 같은 질문으로 보지 않는다.</li>
+<li>⚠️ p.26 의 Uid 사용자명 root 는 remzi 여야 한다. OSTEP 출력의 uid 는 30686 이고 root 의 uid 는 0 이다.</li>
 </ul>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>시험처럼 영어 지문이다. 답은 값이나 용어만 쓰고, 해설은 펼쳐서 본다.</p>
 <div class="quiz"><div class="qt"><b>ORDER</b>순서 쓰기</div><p><strong>Q1.</strong> An editor wants to replace the contents of <code>foo.txt</code> so that, even if the system crashes at any time, <code>foo.txt</code> holds either the complete old version or the complete new version. The file is closed before it is renamed. Arrange the calls in order.</p>
 <ul>
 <li>(A) <code>close(fd);</code></li>
@@ -205,7 +226,9 @@ others 0 = ---
 </ul>
 </details>
 <h2 id="그런데-남는-문제-file-을-지우는-system-call-은-왜-unlink-일까">그런데 남는 문제: file 을 지우는 system call 은 왜 unlink 일까</h2>
-<p><code>rename</code> 이 이름 항목을 바꾼다면 file 을 지우는 일도 이름 항목을 바꾸는 일일까? directory 를 만들고 읽고 지우는 API 를 본다.</p>
+<p><code>rename</code> 과 <code>stat</code> 으로 이름을 바꾸고 file 정보를 읽을 수 있다.
+file 이름이 담긴 directory 자체를 만들고 읽고 지우는 방법은 아직 필요하다.
+다음에는 directory 전용 API 와 빈 directory 를 판정하는 규칙을 다룬다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=19-6" data-tag="19-6">이 주제 문제 풀기<span>6문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="19-6"> 이 페이지를 다 읽었다</label>

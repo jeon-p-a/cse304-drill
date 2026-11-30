@@ -13,53 +13,90 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details open><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class="active"><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림-directory-도-inode-와-data-가-있는-file-이다">핵심 그림</a><a href="#어떻게-동작하나-이름을-번호로-바꾼다">어떻게 동작하나</a><a href="#손으로-해-보기-보충-이름-공간과-남는-바이트를-센다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">20강 File System Implementation</span><a class="dot done" href="../20-fs-implementation/overview.html" title="20강 개요">20-0</a><a class="dot done" href="../20-fs-implementation/20-1-layout.html" title="파일 시스템의 전체 배치">20-1</a><a class="dot done" href="../20-fs-implementation/20-2-inode-address.html" title="inode 와 주소 계산">20-2</a><a class="dot done" href="../20-fs-implementation/20-3-multilevel-index.html" title="multi-level index">20-3</a><span class="dot here" title="directory 구조">20-4</span><a class="dot done" href="../20-fs-implementation/20-5-read-path.html" title="읽기 경로">20-5</a><a class="dot done" href="../20-fs-implementation/20-6-write-path.html" title="쓰기 경로">20-6</a><a class="dot done" href="../20-fs-implementation/20-7-cache-buffer.html" title="caching 과 buffering">20-7</a><a class="dot done" href="../20-fs-implementation/problems.html" title="20강 문제">20-Q</a><a class="dot done" href="../20-fs-implementation/answers.html" title="20강 해설">20-A</a></div><div class="meta"><span>20강 p.18</span><span>OSTEP 40.4절 (한국어판 43.4절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-2-path-tree.html">19-2 경로와 directory tree</a> · <a href="../19-file-dir/19-7-dir-api.html">19-7 directory API</a></div></div>
+<div class="band"><div class="where"><span class="g">20강 File System Implementation</span><a class="dot done" href="../20-fs-implementation/overview.html" title="20강 개요">20-0</a><a class="dot done" href="../20-fs-implementation/20-1-layout.html" title="파일 시스템의 전체 배치">20-1</a><a class="dot done" href="../20-fs-implementation/20-2-inode-address.html" title="inode 와 주소 계산">20-2</a><a class="dot done" href="../20-fs-implementation/20-3-multilevel-index.html" title="multi-level index">20-3</a><span class="dot here" title="directory 구조">20-4</span><a class="dot done" href="../20-fs-implementation/20-5-read-path.html" title="읽기 경로">20-5</a><a class="dot done" href="../20-fs-implementation/20-6-write-path.html" title="쓰기 경로">20-6</a><a class="dot done" href="../20-fs-implementation/20-7-cache-buffer.html" title="caching 과 buffering">20-7</a><a class="dot done" href="../20-fs-implementation/problems.html" title="20강 문제">20-Q</a><a class="dot done" href="../20-fs-implementation/answers.html" title="20강 해설">20-A</a></div><div class="meta"><span>20강 p.18</span><span>OSTEP 40.4절 (한국어판 43.4절)</span><span>약 10분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../19-file-dir/19-2-path-tree.html">19-2 경로와 directory tree</a> · <a href="../19-file-dir/19-7-dir-api.html">19-7 directory API</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">20강 2 「multi-level index 와 directory」 <span class="n">3문항</span></span></div></div>
 <h1>directory 구조: 이름을 inode 번호에 연결한다</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="directory" tabindex="0">directory</span> 는 <strong>이름과 inode 번호를 짝지어 저장하는 file</strong>이다. directory 의 data block 에서 이름을 찾으면, 그 file 의 inode 번호를 얻는다.</p>
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="directory" tabindex="0">directory</span> 는 <strong>이름과 inode 번호를 짝지어 저장하는 file</strong>이다.
+directory 의 data block 에서 이름을 찾으면 그 file 의 inode 번호를 얻는다.
+내용의 위치는 그 번호에 해당하는 inode 를 읽어 알아낸다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
 <p>사용자는 inode 번호 대신 <code>/foo/bar</code> 같은 경로를 건넨다.
-inode 에는 file 이름이 없다.
-directory 의 이름 목록에서 <code>bar</code> 를 찾아 inode 번호로 바꿔야 한다.
-그 번호로 inode 를 읽으면 metadata 와 data 위치를 알 수 있다.</p>
+inode 에는 이름이 없으므로 inode table 에서 <code>bar</code> 라는 글자를 찾을 수 없다.
+이름을 번호로 바꾸는 목록이 따로 필요하다.</p>
+<p>예를 들어 directory 에 <code>foo → 12</code> 가 있으면 <code>foo</code> 의 inode 번호는 12 다.
+12 는 foo 의 내용이 있는 data block 번호가 아니다.
+inode 12 를 읽어야 data pointer 를 얻는다.</p>
+<p>directory 도 file 이므로 자기 inode 와 data block 을 갖는다.
+자기 inode 는 목록의 위치를 알려 준다.
+data block 의 목록은 그 안에 들어 있는 이름들을 각각의 inode 번호와 연결한다.
+경로가 여러 이름으로 이어지면 directory 마다 이 변환을 반복한다.</p>
 <h2 id="핵심-그림-directory-도-inode-와-data-가-있는-file-이다">핵심 그림: directory 도 inode 와 data 가 있는 file 이다</h2>
-<ul>
-<li>그림의 directory inode 는 directory data block 을 가리킨다.</li>
-<li>그 block 의 <code>foo → 12</code> 는 이름과 <span class="term" data-term="inode number" tabindex="0">inode number</span> 의 대응이다. 대상 file 인 foo 의 내용은 별도 data block 에 있다.</li>
-<li>inode 12 를 읽어야 크기 · 권한 · data pointer 를 안다. 이름은 inode 12 안에 들어 있지 않다.</li>
-</ul>
+<p>그림의 보라색 <code>dir inode #5</code> 에서 시작한다.
+type 이 directory 라는 것은 이 file 의 내용이 이름 목록이라는 뜻이다.
+첫 화살표는 inode 의 pointer 로 갈색 directory data block 을 찾는 과정이다.
+그 안의 <code>foo → 12</code> 는 이름과 <span class="term" data-term="inode number" tabindex="0">inode number</span> 의 대응이다.
+두 번째 화살표는 이 번호로 대상 file 의 inode 12 를 찾는 과정이다.
+보라색 file inode 12 에서 크기 · 권한 · data pointer 를 읽는다.</p>
+<p><code>dir</code> 의 data block 에 foo 의 내용까지 함께 들어 있는 것은 아니다.
+그곳에는 foo 의 이름과 번호가 있다.
+foo 의 내용은 inode 12 가 가리키는 별도 data block 에 있다.
+<strong>directory 자신의 inode 와 항목이 가리키는 inode 를 구별하며 화살표를 따라간다.</strong></p>
 <h2 id="어떻게-동작하나-이름을-번호로-바꾼다">어떻게 동작하나: 이름을 번호로 바꾼다</h2>
 <div class="step" id="step-1" data-panel-fig="dirb-main" data-panel-scene="1"><div class="num">1</div><div class="st">directory inode로 항목 목록을 찾는다</div><ul>
-<li>그림의 directory <code>dir</code> 은 inode 5 를 갖는다. type 은 directory 다.</li>
-<li>inode 의 pointer 를 따라가면 이름 목록이 있는 data block 을 찾는다.</li>
-<li>목록에서 <code>foo</code>, <code>bar</code>, <code>foobar</code> 는 각각 inode 12, 13, 24 를 가리킨다.</li>
+<li>그림의 directory <code>dir</code> 은 inode 5 를 갖는다.
+이 inode 의 type 은 directory 다.</li>
+<li>inode 의 pointer 를 따라 이름 목록이 있는 data block 을 찾는다.
+directory inode 안에 이름 목록 전체가 들어 있는 것은 아니다.</li>
+<li>목록에서 <code>foo</code>, <code>bar</code>, <code>foobar</code> 는 각각 inode 12, 13, 24 를 가리킨다.
+이름과 같은 행의 번호를 짝지어 읽는다.</li>
+<li><code>foo</code> 를 찾았다면 다음 대상은 inode 12 다.
+directory inode 5 와 대상 inode 12 의 역할을 바꾸지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="dirb-main" data-panel-scene="2"><div class="num">2</div><div class="st">dot과 dot-dot, 문자열 길이를 읽는다</div><ul>
-<li>그림의 <code>.</code> 은 현재 directory 다. 여기서는 inode 5 다.</li>
-<li><code>..</code> 은 부모 directory 다. 여기서는 root inode 2 다.</li>
-<li>NUL 은 문자열 끝을 나타내는 1 B 문자다. <code>Bytes incl. NUL</code> 은 이 문자까지 센 길이다.</li>
-<li>ASCII 이름 <code>foobar</code> 는 6 B 다. NUL 을 더하면 7 B 다.</li>
+<li>그림의 <code>.</code> 은 현재 directory 를 가리키는 특별한 이름이다.
+따라서 번호 5 는 dir 자신의 inode 번호다.</li>
+<li><code>..</code> 은 부모 directory 를 가리키는 특별한 이름이다.
+이 예에서는 root inode 2 를 가리킨다.</li>
+<li>NUL 은 문자열 끝을 나타내는 1 B 문자다.
+<code>Bytes incl. NUL</code> 은 이 문자까지 센 저장 길이다.</li>
+<li>ASCII 는 이 예에서 문자 하나를 1 B 로 세는 문자 표현이다.
+<code>foobar</code> 의 여섯 글자는 6 B 다.
+NUL 을 더하면 7 B 다.</li>
+<li><code>.</code> 의 길이도 글자 1 B 에 NUL 1 B 를 더해 2 B 다.
+특별한 이름이라고 끝 문자를 빼지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="dirb-main" data-panel-scene="3"><div class="num">3</div><div class="st">보충 · strlen과 reclen을 구별해 빈칸을 재사용한다</div><ul>
-<li>교재의 <span class="term" data-term="directory entry" tabindex="0">directory entry</span> 는 이름 항목 하나다. <code>inum, reclen, strlen, name</code> 을 함께 보여 준다.</li>
-<li>이 표의 <span class="term" data-term="string length" tabindex="0">strlen</span> 은 NUL 포함 길이다. <code>bar</code> 는 4 B 다. C 함수 <code>strlen()</code> 과 다르다.</li>
-<li>이 표의 <span class="term" data-term="record length" tabindex="0">reclen</span> 은 예약한 이름 공간이다. strlen 을 빼면 남는 공간인 slack 이다.</li>
-<li>그림처럼 <code>bar</code> 를 지운 칸은 <code>inum = 0</code> 으로 표시할 수 있다. 같은 길이인 <code>baz</code> 가 재사용할 수 있다.</li>
-<li>이름 항목을 지워도 다른 hard link 나 열린 참조가 남으면 inode · data 를 바로 해제하지 않는다.</li>
+<li><span class="term" data-term="directory entry" tabindex="0">directory entry</span> 는 이름과 inode 번호를 연결하는 항목 하나다.
+간략한 이름 공간 표에서는 <code>inum, reclen, strlen, name</code> 을 함께 둔다.</li>
+<li>이 표의 <span class="term" data-term="string length" tabindex="0">strlen</span> 은 NUL 포함 길이다.
+<code>bar</code> 는 3 B 에 NUL 을 더해 4 B 다.
+NUL 을 빼는 C 함수 <code>strlen()</code> 과 구별한다.</li>
+<li>이 표의 <span class="term" data-term="record length" tabindex="0">reclen</span> 은 이름을 위해 예약한 공간이다.
+실제 쓴 strlen 을 빼면 아직 남은 이름 공간인 slack 이다.</li>
+<li>그림처럼 <code>bar</code> 를 지운 칸은 <code>inum = 0</code> 으로 표시할 수 있다.
+이름을 지워도 예약한 4 B 칸은 재사용할 수 있다.</li>
+<li><code>baz</code> 도 NUL 포함 4 B 이므로 그 칸에 들어간다.
+새 이름이 들어가는지는 글자 수가 아니라 NUL 포함 길이와 reclen 을 비교한다.</li>
+<li>이름 칸을 재사용하는 일과 대상 file 의 저장 공간을 해제하는 일은 다르다.
+다른 hard link 나 열린 참조가 남으면 inode · data 를 바로 해제하지 않는다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="dirb-main" data-panel-scene="4"><div class="num">4</div><div class="st">20-1 복습 · 이름 칸과 block 할당을 구별한다</div><ul>
-<li>그림의 이름 칸과 bitmap 은 서로 다른 자리를 관리한다.</li>
-<li>inode bitmap 은 inode 하나의 사용 여부를 bit 하나로 나타낸다.</li>
-<li>data bitmap 은 data block 하나의 사용 여부를 bit 하나로 나타낸다.</li>
-<li><code>0 = free</code>, <code>1 = allocated</code> 다. 새로 할당할 때 해당 bit 를 1 로 바꾼다.</li>
-<li>기존 file 을 열 때는 directory 에서 이름을 찾는다. 열린 file 을 읽기만 할 때는 이름 검색도 bitmap 접근도 필요 없다.</li>
+<li>그림의 bitmap 은 이름 칸의 빈자리를 찾는 표가 아니다.
+inode bitmap 은 inode 를, data bitmap 은 data block 을 관리한다.</li>
+<li>bit 번호는 0 부터 센다.
+문자열의 첫 글자를 bit 0 으로 읽는다.
+그림의 <code>11010010</code> 에서 첫 free bit 는 번호 2 다.
+할당하면 그 bit 를 0 에서 1 로 바꾸므로 <code>11110010</code> 이 된다.</li>
+<li>이름 칸이 비었다고 새 inode 나 data block 도 준비된 것은 아니다.
+file 생성에 필요한 자원은 각 bitmap 에서 따로 확인한다.</li>
+<li>기존 file 을 열 때는 directory 에서 이름을 찾는다.
+열린 file 을 읽기만 할 때는 새 이름 검색도 bitmap 접근도 필요 없다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-보충-이름-공간과-남는-바이트를-센다">손으로 해 보기: 보충 · 이름 공간과 남는 바이트를 센다</h2>
-<p>아래 계산은 OSTEP 의 간략한 이름 공간 표를 쓴다. 슬라이드에는 reclen 열이 없다.</p>
 <div class="card" id="card-dirb-entry"><div class="head">절차 카드 · 보충: directory entry의 이름 공간</div><p><strong>계산 범위</strong> ASCII 이름과 NUL 1 B 만 센다. 교재의 reclen 은 예약한 이름 공간이다. 고정 metadata 필드의 크기는 주어지지 않았다.</p>
 <ol>
 <li><code>inum</code> 은 이름이 가리키는 inode 번호다.</li>
@@ -136,20 +173,19 @@ slack = 24 B − 20 B = 4 B
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L20-18.webp" alt="20강 p.18"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li>directory entry 의 이름과 inode 번호는 서로 다른 필드다. inode 에는 metadata 와 data pointer 가 있다.</li>
-<li><code>foobar</code> 는 NUL 포함 7 B 다. C 함수 <code>strlen(&quot;foobar&quot;)</code> 는 6 이다.</li>
-<li>이름 칸이 비었다고 data block 도 free 인 것은 아니다. link 와 열린 참조를 확인해야 한다.</li>
-<li>inode bit 3 과 data bit 3 은 서로 다른 자원을 표시한다.</li>
-</ul>
-</div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
-<li>VOCAB: <code>(entry name, inode #)</code> 의 목록이라는 정의로 directory 를 묻는다.</li>
-<li>TRACE: NUL 포함 길이를 묻는다. <strong>보충(OSTEP 40.4)</strong> 예약 공간을 주면 slack · 재사용 여부도 계산한다.</li>
-<li>MC: 기존 file 의 읽기에서 bitmap 접근이 필요한지 묻는다.</li>
+<li>이름을 inode 안에서 찾으려 하면 경로 탐색이 막힌다.
+이름과 번호는 directory entry 에서 얻고 metadata 는 그 번호의 inode 에서 얻는다.</li>
+<li>표의 strlen 을 C 함수 결과로 계산하면 NUL 1 B 가 빠진다.
+<code>foobar</code> 는 표에서는 7 B 이고 <code>strlen(&quot;foobar&quot;)</code> 는 6 이다.</li>
+<li>이름 칸을 지우는 일과 data block 을 해제하는 일을 같게 보기 쉽다.
+inode · data 를 바로 해제할 수 있는지는 남은 link 와 열린 참조를 확인한다.</li>
+<li>같은 bit 번호를 보고 같은 자원이라고 판단하지 않는다.
+inode bit 3 과 data bit 3 은 각 bitmap 이 관리하는 서로 다른 자원이다.</li>
+<li>reclen 을 실제 전체 directory record 크기로 일반화하지 않는다.
+이 간략 표로는 이름 예약 공간만 계산하며 고정 metadata 크기는 주어지지 않았다.</li>
 </ul>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
-<p>Q1 은 이름 공간만 센다. Q2 는 빈 inode 를 찾는 구조를 묻는다.</p>
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Use the simplified name-storage convention in OSTEP 40.4. The entries are <code>.</code> with reclen 4, <code>..</code> with reclen 4, and <code>alpha</code> with reclen 8. Names are ASCII and each stored string includes one NUL byte. Do not count the fixed metadata fields. Find (a) the total reserved name space, (b) the total used string space including NUL, and (c) the total slack, all in bytes.</p>
 </div>
 <details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 16 B (b) 11 B (c) 5 B</p>
@@ -177,7 +213,9 @@ slack = 16 B − 11 B = 5 B
 <p>흔한 실수는 빈 inode 를 data bitmap 에서 찾는 것이다.</p>
 </details>
 <h2 id="그런데-남는-문제">그런데 남는 문제</h2>
-<p><code>/foo/bar</code> 를 열려면 directory 와 inode 를 번갈아 읽어야 한다. 이 순서를 펼쳐 disk read 수를 세어 보자.</p>
+<p>directory 하나에서 이름을 번호로 바꾸는 방법은 알았다.
+<code>/foo/bar</code> 를 열 때는 root 와 foo 에서 이 과정을 차례로 해야 한다.
+다음 쪽에서는 directory 와 inode 를 번갈아 읽는 순서를 펼쳐 disk read 수를 센다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=20-4" data-tag="20-4">이 주제 문제 풀기<span>3문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="20-4"> 이 페이지를 다 읽었다</label>

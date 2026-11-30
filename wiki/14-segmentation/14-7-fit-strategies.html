@@ -13,26 +13,35 @@
 <div class="layout has-calc">
 <nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details open><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class="active"><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나-예를-차례로-푼다">어떻게 동작하나</a><a href="#손으로-해-보기-요청열에-전략을-적용한다">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
 <main class="main">
-<div class="band"><div class="where"><span class="g">14강 Segmentation</span><a class="dot done" href="../14-segmentation/overview.html" title="14강 개요">14-0</a><a class="dot done" href="../14-segmentation/14-1-why-segments.html" title="base and bounds 의 낭비를 segment 로 줄인다">14-1</a><a class="dot done" href="../14-segmentation/14-2-segment-translation.html" title="segment 주소 변환: 위 2비트와 offset">14-2</a><a class="dot done" href="../14-segmentation/14-3-stack-segment.html" title="거꾸로 자라는 stack 을 변환한다">14-3</a><a class="dot done" href="../14-segmentation/14-4-sharing-protection.html" title="나눠 쓰고 지킨다: sharing 과 protection">14-4</a><a class="dot done" href="../14-segmentation/14-5-fragmentation.html" title="빈 틈이 생긴다: external fragmentation">14-5</a><a class="dot done" href="../14-segmentation/14-6-free-space.html" title="빈 공간 관리: free list 와 header">14-6</a><span class="dot here" title="어느 빈칸을 줄까: fit 전략">14-7</span><a class="dot done" href="../14-segmentation/problems.html" title="14강 문제">14-Q</a><a class="dot done" href="../14-segmentation/answers.html" title="14강 해설">14-A</a></div><div class="meta"><span>14강 p.37~39</span><span>OSTEP 17장 (한국어판 20장 「빈 공간 관리」 20.3절)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../14-segmentation/14-6-free-space.html">14-6 free list 와 splitting</a></div></div>
+<div class="band"><div class="where"><span class="g">14강 Segmentation</span><a class="dot done" href="../14-segmentation/overview.html" title="14강 개요">14-0</a><a class="dot done" href="../14-segmentation/14-1-why-segments.html" title="base and bounds 의 낭비를 segment 로 줄인다">14-1</a><a class="dot done" href="../14-segmentation/14-2-segment-translation.html" title="segment 주소 변환: 위 2비트와 offset">14-2</a><a class="dot done" href="../14-segmentation/14-3-stack-segment.html" title="거꾸로 자라는 stack 을 변환한다">14-3</a><a class="dot done" href="../14-segmentation/14-4-sharing-protection.html" title="나눠 쓰고 지킨다: sharing 과 protection">14-4</a><a class="dot done" href="../14-segmentation/14-5-fragmentation.html" title="빈 틈이 생긴다: external fragmentation">14-5</a><a class="dot done" href="../14-segmentation/14-6-free-space.html" title="빈 공간 관리: free list 와 header">14-6</a><span class="dot here" title="어느 빈칸을 줄까: fit 전략">14-7</span><a class="dot done" href="../14-segmentation/problems.html" title="14강 문제">14-Q</a><a class="dot done" href="../14-segmentation/answers.html" title="14강 해설">14-A</a></div><div class="meta"><span>14강 p.37~39</span><span>OSTEP 17장 (한국어판 20장 「빈 공간 관리」 20.3절)</span><span>약 15분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../14-segmentation/14-6-free-space.html">14-6 free list 와 splitting</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">14강 4 「fit 전략」 <span class="n">14문항</span></span></div></div>
 <h1>어느 빈칸을 줄까: best · worst · first · next fit</h1>
-<div class="oneline"><span class="lab">한 줄로 말하면</span><p>요청 15 를 줄 수 있는 칸이 30 과 20 이라면 어느 칸을 고를까?
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>fit 전략은 요청을 채울 수 있는 빈칸 중 어느 칸을 줄지 정한다.
+요청 15 를 채울 후보가 20 과 30 이라고 하자.
 <span class="term" data-term="best fit" tabindex="0">best fit</span> 은 작은 후보 20 을, <span class="term" data-term="worst fit" tabindex="0">worst fit</span> 은 큰 후보 30 을 고른다.
 <span class="term" data-term="first fit" tabindex="0">first fit</span> 은 맨 앞부터, <span class="term" data-term="next fit" tabindex="0">next fit</span> 은 지난번 자리부터 처음 맞는 칸을 고른다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
 <p>10 → 30 → 20 인 free list 에 크기 15 를 요청한다고 하자.
-30 을 고르면 15 가 남고, 20 을 고르면 5 가 남는다.
-어느 칸을 고르는지에 따라 다음 요청 때 쓸 빈칸이 달라진다.
-fit 전략은 이 선택을 정하는 규칙이다.</p>
+10 은 작고, 30 과 20 은 요청을 채울 수 있다.
+앞에서 본 splitting 은 고른 칸을 나누는 동작이다.
+그 동작만으로는 두 후보 중 어느 칸을 쓸지 정할 수 없다.
+30 을 고르면 그 칸에 15 가 남는다.
+20 을 고르면 그 칸에 5 가 남는다.
+이 선택에 따라 다음 요청에 쓸 수 있는 빈칸의 크기도 달라진다.
+fit 전략은 어느 빈칸을 고를지 정하는 규칙이다.
+best · worst fit 은 후보의 크기를 비교한다.
+first · next fit 은 정해진 시작점에서 찾다가 처음 맞는 칸을 쓴다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
-<p>그림은 10 → 30 → 20 에 요청 15 를 적용한다.
+<p>그림의 표는 같은 free list 10 → 30 → 20 과 요청 15 를 비교한다.
+각 행은 처음 리스트에서 시작하므로 앞 전략의 결과를 이어받지 않는다.
+고르는 기준을 먼저 읽고, 어디까지 찾아야 하는지와 결과를 함께 본다.
 크기 단위는 주어지지 않았으므로 모든 숫자를 같은 단위로 비교한다.
-이 페이지에서는 header 를 세지 않고 요청한 크기만 뺀다.</p>
+이 예에서는 header 를 세지 않고 요청한 크기만 뺀다.</p>
 <table>
 <thead>
 <tr>
 <th>전략</th>
-<th>고르는 칸</th>
+<th>고르는 규칙</th>
 <th>이 예의 결과</th>
 </tr>
 </thead>
@@ -60,38 +69,58 @@ fit 전략은 이 선택을 정하는 규칙이다.</p>
 </tbody>
 </table>
 <p>cursor 는 next fit 이 탐색을 시작할 위치다.
-best · worst fit 은 전체를 살펴본다.
+단계 그림의 cursor 표시는 그 시작 칸을 가리킨다.
+칸 사이 화살표는 free list 의 순서이고, 칸의 숫자는 주소가 아니라 크기다.
+회색은 살펴본 칸, 노란색은 고른 칸, 파란색은 남은 조각을 짚는다.
+할당 전과 후를 잇는 화살표의 뺄셈으로 고른 칸만 얼마나 줄었는지 읽는다.</p>
+<p>best · worst fit 은 가장 작은 후보나 가장 큰 칸을 알아야 하므로 전체를 살펴본다.
 first · next fit 은 맞는 칸을 찾으면 멈춘다.
-맞는 칸을 끝까지 찾지 못하면 전체를 살펴본 뒤 할당에 실패한다.</p>
+first · next fit 도 맞는 칸이 없으면 전체를 살펴본 뒤 실패한다.</p>
 <h2 id="어떻게-동작하나-예를-차례로-푼다">어떻게 동작하나: 예를 차례로 푼다</h2>
-<p>그림의 번호와 아래 단계 번호를 맞춰 읽는다.</p>
 <div class="step" id="step-1" data-panel-fig="fit-main" data-panel-scene="1"><div class="num">1</div><div class="st">후보가 둘이다</div><ul>
 <li>그림의 free list 는 10 → 30 → 20 이고 요청은 15 다.</li>
-<li>10 은 너무 작다. 후보는 30 과 20 이다.</li>
+<li>먼저 크기가 요청 이상인지 검사한다.</li>
+<li>10 은 작으므로 후보가 아니다.</li>
+<li>후보 30 과 20 중 어느 칸을 고를지는 fit 전략이 정한다.</li>
+<li>고른 칸이 요청보다 크면 splitting 으로 요청만큼 떼어 준다.</li>
+<li>크기가 요청과 같으면 나머지가 없으므로 그 칸을 리스트에서 지운다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="fit-main" data-panel-scene="2"><div class="num">2</div><div class="st">best fit: 후보 가운데 가장 작은 칸</div><ul>
 <li>그림은 후보 30 과 20 중 작은 20 을 고른다.</li>
-<li>15 를 빼고 5 를 남긴다. 결과는 10 → 30 → 5 다.</li>
-<li>가장 작은 후보를 찾으려면 리스트 전체를 본다.</li>
+<li>20 에서 요청 15 를 빼면 5 가 남는다.</li>
+<li>나머지는 그 칸의 자리에 두므로 결과는 10 → 30 → 5 다.</li>
+<li>리스트 전체의 최솟값 10 을 고르는 것이 아니라 요청을 채울 후보의 최솟값을 고른다.</li>
+<li>가장 작은 후보를 알려면 전체 리스트를 살펴본다.</li>
+<li>이 선택은 이번 나머지를 작게 하지만, 남은 5 는 큰 요청에 쓰기 어렵다.</li>
 </ul>
 </div>
 <div class="step" id="step-3" data-panel-fig="fit-main" data-panel-scene="3"><div class="num">3</div><div class="st">worst fit: 가장 큰 칸</div><ul>
 <li>그림은 가장 큰 칸 30 을 고른다.</li>
-<li>15 를 빼고 15 를 남긴다. 결과는 10 → 15 → 20 이다.</li>
-<li>가장 큰 칸을 찾으려면 리스트 전체를 본다.</li>
+<li>30 에서 요청 15 를 빼면 15 가 남는다.</li>
+<li>결과는 10 → 15 → 20 이다.</li>
+<li>큰 칸을 골라 할당 뒤에도 큰 조각을 남기려는 규칙이다.</li>
+<li>가장 큰 칸인지 알려면 뒤의 칸들까지 모두 살펴본다.</li>
+<li>이 예에서 나머지가 크다고 모든 요청열에서 더 좋은 결과를 보장하는 것은 아니다.</li>
 </ul>
 </div>
 <div class="step" id="step-4" data-panel-fig="fit-main" data-panel-scene="4"><div class="num">4</div><div class="st">first fit: 앞에서 처음 맞는 칸</div><ul>
-<li>그림은 맨 앞 10 부터 찾는다. 15 를 주기에는 작다.</li>
-<li>다음 30 은 충분하므로 여기서 멈춘다.</li>
-<li>결과는 10 → 15 → 20 이다. 이 예에서는 worst fit 과 같다.</li>
+<li>그림은 head 에서 첫 칸 10 부터 찾는다.</li>
+<li>요청 15 를 주기에 작으므로 다음 칸 30 을 본다.</li>
+<li>30 은 충분하므로 더 뒤의 20 을 비교하지 않고 멈춘다.</li>
+<li>30 에서 15 를 떼어 결과는 10 → 15 → 20 이다.</li>
+<li>이 예에서는 worst fit 과 결과가 같지만 선택 이유와 살펴본 칸 수가 다르다.</li>
+<li>다음 요청도 first fit 이면 바뀐 리스트의 맨 앞에서 다시 시작한다.</li>
 </ul>
 </div>
 <div class="step" id="step-5" data-panel-fig="fit-main" data-panel-scene="5"><div class="num">5</div><div class="st">next fit: 지난번 자리부터 찾는다</div><ul>
 <li>그림의 cursor 는 세 번째 칸인 20 에 있다.</li>
-<li>여기서 요청 15 를 채우고 5 를 남긴다.</li>
-<li>결과는 10 → 30 → 5 다. 맨 앞부터 찾는 first fit 과 다르다.</li>
+<li>그 칸은 요청 15 를 채우므로 앞의 10 과 30 을 먼저 보지 않는다.</li>
+<li>20 에서 15 를 빼면 5 가 남는다.</li>
+<li>결과는 10 → 30 → 5 다.</li>
+<li>best fit 과 결과는 같아도 가장 작은 후보를 찾으려고 전체를 본 것은 아니다.</li>
+<li>다음 요청의 시작점은 문제의 cursor 규칙을 따른다.</li>
+<li>방금 쓴 칸에서 다시 찾는 조건이면 남은 5 가 있는 그 칸부터 시작한다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-요청열에-전략을-적용한다">손으로 해 보기: 요청열에 전략을 적용한다</h2>
@@ -125,7 +154,7 @@ next 결과 = 10 → 30 → 5
 <p>흔한 실수는 best fit 에서 요청보다 작은 10 을 고르는 것이다. 먼저 요청을 채울 후보만 고른다.</p>
 <h3 id="예측하며-따라-하기">예측하며 따라 하기</h3>
 <div class="predict" data-calc="1" id="predict-fit-x" data-predict="fit-x" data-panel-fig="fit-x" data-panel-scene="q1"><div class="intro"><ul>
-<li>버튼을 눌러 고른다. 그림이 지금 단계를 보여 준다.</li>
+<li>버튼을 눌러 고른다.</li>
 </ul>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 3쪽의 요점 펼치기</summary><div class="fold-in">
@@ -141,16 +170,16 @@ best fit 은 10 → 30 → 5, worst fit 은 10 → 15 → 20 을 남긴다.</p>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L14-39.webp" alt="14강 p.39"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li><strong>best 와 worst 를 바꿔 쓰지 않는다.</strong> best 는 맞는 칸 중 가장 <strong>작은</strong> 칸, worst 는 가장 <strong>큰</strong> 칸이다.</li>
-<li><strong>&quot;전체 탐색&quot;은 best 와 worst 다.</strong> first 와 next 는 맞는 칸에서 멈춘다.</li>
-<li><strong>같은 결과가 나와도 규칙은 다를 수 있다.</strong> 10 → 30 → 20 에 요청 15 가 오면 first fit 과 worst fit 의 결과가 같다.</li>
-<li><strong>next fit 의 시작점을 확인한다.</strong> cursor 가 어디인지에 따라 답이 달라진다. 문제가 준 규칙을 그대로 따른다.</li>
+<li><strong>best fit 의 smallest 는 후보 안에서 비교한다.</strong> 요청 15 에 크기 10 은 너무 작다. 먼저 15 이상인 칸만 남긴 뒤 그중 작은 20 을 고른다.</li>
+<li><strong>같은 결과만 보고 전략을 단정하지 않는다.</strong> 이 예의 first 와 worst 는 둘 다 30 을 고른다. first 는 앞에서 처음 맞아서, worst 는 전체에서 가장 커서 고른 것이다.</li>
+<li><strong>first · next 도 실패할 때는 끝까지 찾는다.</strong> 맞는 칸을 찾으면 멈춘다는 규칙이지 전체를 절대로 보지 않는다는 뜻은 아니다.</li>
+<li><strong>next fit 의 cursor 조건을 먼저 읽는다.</strong> 시작 칸과 할당 뒤의 이동 규칙에 따라 다음 선택이 달라진다. 방금 쓴 칸부터 다시 찾으라는 조건이면 맨 앞이나 무조건 그다음 칸으로 옮기지 않는다.</li>
+<li><strong>다음 요청에는 갱신한 리스트를 쓴다.</strong> 한 요청 뒤 남은 크기를 적고 그 상태에서 다시 고른다. 다른 전략과 비교할 때는 각각 처음 리스트에서 따로 시작한다.</li>
 </ul>
 </div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><ul>
-<li>요청마다 바뀐 리스트를 적으며 네 전략을 적용한다.</li>
-<li>next fit 은 시작 cursor 와 다음 탐색 규칙을 먼저 확인한다.</li>
-</ul>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><p>선택한 칸과 남은 크기를 요청마다 적으면 정책 차이가 드러난다.
+문제에서 splitting 한 칸의 자리를 유지한다고 하면 리스트를 크기순으로 다시 정렬하지 않는다.
+나머지가 0 이 되면 그 칸을 삭제한다.</p>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> The free list is 20 → 50 → 30 → 10 (in this order). Two requests arrive in order: 25, then 9. Ignore headers; each request consumes exactly its stated size. A chunk keeps its position in the list when it is split. Write the final free list for each strategy.</p>
@@ -212,7 +241,9 @@ best fit 은 후보 중 가장 작은 칸을 찾으려고 전체를 본다.</p>
 <p>흔한 실수는 best fit 이 가장 큰 칸을 고른다고 기억하는 것이다.</p>
 </details>
 <h2 id="그런데-남는-문제">그런데 남는 문제</h2>
-<p>크기가 제각각이면 fit 전략만으로 external fragmentation 을 없애지는 못한다. 다음 강의의 paging 은 메모리를 같은 크기로 나누는 방법이다.</p>
+<p>fit 전략은 어느 빈칸을 쓸지 정하지만 크기가 다른 칸들 사이의 빈틈을 없애지는 못한다.
+작은 조각이 흩어지면 여전히 external fragmentation 으로 요청이 실패할 수 있다.
+다음 강의의 paging 은 메모리를 같은 크기로 나눠 이 문제에 접근한다.</p>
 
 <div class="practice"><a class="pbtn" href="../../index.html#tag=14-7" data-tag="14-7">이 주제 문제 풀기<span>14문항</span></a></div>
 <label class="done"><input type="checkbox" data-read="14-7"> 이 페이지를 다 읽었다</label>
