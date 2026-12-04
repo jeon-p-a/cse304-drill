@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문제 3. segment 주소 변환 · stack 경계 · 접근 권한 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="B14-1" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">문제 3. segment 주소 변환 · stack 경계 · 접근 권한</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details open><summary>벼락치기 문제</summary><ul><li data-id="B" class=""><a href="../cram/index.html">차례</a></li><li data-id="B13-1" class=""><a href="../cram/13-1.html">1 · 명령어 실행의 메모리 참조와 bounds 경계</a></li><li data-id="B13-2" class=""><a href="../cram/13-2.html">2 · 빈 칸 할당 · PCB 저장과 복원 추적</a></li><li data-id="B14-1" class="active"><a href="../cram/14-1.html">3 · segment 주소 변환 · stack 경계 · 접근 권한</a><div class="outline"><a href="#먼저-떠올릴-개념">먼저 떠올릴 개념</a><a href="#a-주소에서-두-필드-읽기">(a) 주소에서 두 필드 읽기</a><a href="#b-범위를-검사한-뒤-주소-더하기">(b) 범위를 검사한 뒤 주소 더하기</a><a href="#c-범위와-권한을-차례로-확인하기">(c) 범위와 권한을 차례로 확인하기</a><a href="#정답">정답</a><a href="#흔한-실수">흔한 실수</a></div></li><li data-id="B14-2" class=""><a href="../cram/14-2.html">4 · 빈칸 병합 · 네 fit 전략 · 후속 할당 판정</a></li><li data-id="B15-1" class=""><a href="../cram/15-1.html">5 · 주소 변환과 PTE 권한 판정</a></li><li data-id="B15-2" class=""><a href="../cram/15-2.html">6 · page 크기별 공간 비용과 TLB 비교</a></li><li data-id="B16-1" class=""><a href="../cram/16-1.html">7 · 2단계 주소 변환과 invalid entry 추적</a></li><li data-id="B16-2" class=""><a href="../cram/16-2.html">8 · 표 크기 · 최소 단계 수와 빈 하위 표 해제</a></li><li data-id="B17-1" class=""><a href="../cram/17-1.html">9 · Page fault 처리와 dirty page 의 평균 접근 시간</a></li><li data-id="B17-2" class=""><a href="../cram/17-2.html">10 · OPT · FIFO · LRU 비교와 Clock 손 추적</a></li><li data-id="B18-1" class=""><a href="../cram/18-1.html">11 · CPU 비용 비교와 DMA 주소 추적</a></li><li data-id="B18-2" class=""><a href="../cram/18-2.html">12 · HDD 접근 시간과 스케줄링 손 추적</a></li><li data-id="B19-1" class=""><a href="../cram/19-1.html">13 · fd 재사용과 read · lseek 추적</a></li><li data-id="B19-2" class=""><a href="../cram/19-2.html">14 · link 수와 끊어진 symbolic link 복구</a></li><li data-id="B20-1" class=""><a href="../cram/20-1.html">15 · inode 주소 · 다단계 index 와 cache 추적</a></li><li data-id="B20-2" class=""><a href="../cram/20-2.html">16 · create · append · overwrite 의 쓰기 순서와 비용</a></li><li data-id="B21-1" class=""><a href="../cram/21-1.html">17 · directory · file 배치와 group 상태 추적</a></li><li data-id="B21-2" class=""><a href="../cram/21-2.html">18 · 목표 성능에 맞는 chunk 와 indirect 배치</a></li><li data-id="B22-1" class=""><a href="../cram/22-1.html">19 · Crash 조합 판정과 fsck 복구 한계</a></li><li data-id="B22-2" class=""><a href="../cram/22-2.html">20 · Journal 완료 순서와 반복 복구</a></li><li data-id="Bx-1" class=""><a href="../cram/x-1.html">21 · per-CPU 할당과 bcache 재검색 추적</a></li><li data-id="Bx-2" class=""><a href="../cram/x-2.html">22 · COW 참조 수와 superpage offset 추적</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details></nav>
+<main class="main">
+
+<h1>문제 3. segment 주소 변환 · stack 경계 · 접근 권한</h1>
+<div class="cram-inline"><div class="kicker">문제</div><div class="cq"><p>Problem 3. Segmentation and Protection (18 points)</p>
+<p>Write only the requested values or full terms. No written explanations are required. All addresses are byte addresses. A 14-bit VA uses its top 2 bits as the segment number and its lower 12 bits as offset o. Segment 10 is unused.</p>
+<table>
+<thead>
+<tr>
+<th>Segment bits</th>
+<th>Base (B)</th>
+<th>Size (B)</th>
+<th>Growth</th>
+<th>Permission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code 00</td>
+<td>32768</td>
+<td>2048</td>
+<td>Positive</td>
+<td>R, X</td>
+</tr>
+<tr>
+<td>Heap 01</td>
+<td>34816</td>
+<td>2048</td>
+<td>Positive</td>
+<td>R, W</td>
+</tr>
+<tr>
+<td>Stack 11</td>
+<td>28672</td>
+<td>2048</td>
+<td>Negative</td>
+<td>R, W</td>
+</tr>
+</tbody>
+</table>
+<p>Positive: require o &lt; size; PA = base + o.
+Negative: d = o − 4096; require |d| ≤ size; PA = base + d.
+Check range, compute PA, then check permission. An unused segment or failed range check gives segmentation fault; a denied permission gives protection fault. Load requires R; store requires W.
+Each access independently reads or writes one byte. Continue to the next access after a fault.</p>
+<p>(a) For VA 0x1100, write the segment bits and decimal offset. [2 pts]</p>
+<p>(b) For loads from 0x1100, 0x1900, 0x3C00, 0x3800, 0x3500, 0x2100, in this order, write each decimal PA or the first fault. [12 pts]</p>
+<p>(c) For stores to code at offsets 1500 B and 2500 B, in this order, write each decimal PA or the first fault. [4 pts]</p>
+</div><div class="ctr"><div class="lab">번역</div><p>문제 3. Segmentation 과 Protection (18점)</p>
+<p>요청한 값이나 full term 만 쓰시오. 설명은 쓰지 않는다. 모든 주소는 바이트 주소다. 14비트 VA 의 위 2비트는 segment 번호이고 아래 12비트는 offset o 다. Segment 10 은 쓰지 않는다. 표는 위와 같다.</p>
+<p>Positive 는 o &lt; size 를 검사하고 PA = base + o 로 구한다. Negative 는 d = o − 4096 을 구해 |d| ≤ size 를 검사하고 PA = base + d 로 구한다.
+범위 검사 → PA 계산 → 권한 검사 순서로 처리한다. 미사용 segment 나 범위 초과는 segmentation fault 다. 권한이 없으면 protection fault 다. Load 는 R, store 는 W 가 필요하다.
+각 접근은 독립적으로 한 바이트를 읽거나 쓴다. fault 가 나도 다음 접근을 계속 푼다.</p>
+<p>(a) VA 0x1100 의 segment 비트와 10진수 offset 을 쓰시오. [2 pts]</p>
+<p>(b) 위에 나열한 여섯 VA 에서 차례로 load 한다. 각 10진수 PA 또는 처음 발생한 fault 를 쓰시오. [12 pts]</p>
+<p>(c) Code 의 offset 1500 B, 2500 B 에 차례로 store 한다. 각 10진수 PA 또는 처음 발생한 fault 를 쓰시오. [4 pts]</p>
+</div></div>
+
+
+<h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
+<div class="box cconcept"><p>segment 번호는 표에서 쓸 행을 고른다. offset 은 그 segment 안의 위치다.
+12비트 offset 은 0~4095 B 를 나타낸다. 따라서 segment 번호 하나가 고르는 가상 구간은 4096 B 다. 표의 size 는 그중 실제로 허용한 길이다.
+Positive 에서는 offset 을 0 부터 센다. offset = size 는 범위 밖이다.
+Stack 의 base 는 큰 주소 쪽 끝 경계다. offset 에서 최대 구간 크기를 빼서 음수로 바꾼다.
+이 문제의 stack 은 |d| = size 도 허용한다. base − size 는 첫 바이트이고 base 는 범위에 들어가지 않는다.
+범위 안이어도 동작에 맞는 권한이 필요하다. 먼저 실패한 검사에서 멈춘다.</p>
+</div>
+<h2 id="a-주소에서-두-필드-읽기">(a) 주소에서 두 필드 읽기</h2>
+<p>16진수 한 자리는 4비트다. 네 자리로 펼친 VA 의 맨 앞 두 비트 00 은 14비트 주소 밖에 덧붙인 값이다. 그 뒤 2비트가 segment 번호이고 나머지 세 자리가 offset 이다.</p>
+<pre><code class="language-text">VA 비트 = 0x1100 = 0001 0001 0000 0000
+14비트 VA = 01 | 0001 0000 0000
+segment 비트 = 01 → Heap
+offset = 0x100 = 1 × 16² B = 256 B
+</code></pre>
+<h2 id="b-범위를-검사한-뒤-주소-더하기">(b) 범위를 검사한 뒤 주소 더하기</h2>
+<p>먼저 표의 크기를 확인한다. 1 KB = 2¹⁰ B 다. 큰 수는 익숙한 32 KB 를 기준으로 나눈다.</p>
+<pre><code class="language-text">offset 비트 수 = 14 − 2 = 12
+최대 구간 = 2¹² B = 4096 B
+size = 2 KB = 2¹¹ B = 2048 B
+code base = 32 KB = 2¹⁵ B = 32768 B
+heap base = 32768 B + 2048 B = 34816 B
+stack base = 32768 B − 4096 B = 28672 B
+</code></pre>
+<p>각 주소는 독립적으로 처리한다. Load 에 필요한 R 은 표의 세 segment 모두에 있다.</p>
+<p>표의 offset 은 아래 세 자리만 읽은 값이다. C 는 10진수로 12 이고 뒤 두 자리가 모두 0 이므로 각 앞자리 값에 같은 자리값을 곱한다.</p>
+<pre><code class="language-text">앞자리의 자리값 = 16² B = 256 B
+0x100 = 1 × 256 B = 256 B
+0x900 = 9 × 256 B = 2304 B
+0xC00 = 12 × 256 B = 3072 B
+0x800 = 8 × 256 B = 2048 B
+0x500 = 5 × 256 B = 1280 B
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>VA</th>
+<th>segment 비트</th>
+<th>offset 비트</th>
+<th>offset (B)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x1100</td>
+<td>01 Heap</td>
+<td>0001 0000 0000</td>
+<td>256</td>
+</tr>
+<tr>
+<td>0x1900</td>
+<td>01 Heap</td>
+<td>1001 0000 0000</td>
+<td>2304</td>
+</tr>
+<tr>
+<td>0x3C00</td>
+<td>11 Stack</td>
+<td>1100 0000 0000</td>
+<td>3072</td>
+</tr>
+<tr>
+<td>0x3800</td>
+<td>11 Stack</td>
+<td>1000 0000 0000</td>
+<td>2048</td>
+</tr>
+<tr>
+<td>0x3500</td>
+<td>11 Stack</td>
+<td>0101 0000 0000</td>
+<td>1280</td>
+</tr>
+<tr>
+<td>0x2100</td>
+<td>10 없음</td>
+<td>0001 0000 0000</td>
+<td>256</td>
+</tr>
+</tbody>
+</table>
+<p>Heap 은 offset 을 그대로 더한다. Stack 은 d 로 바꿔 검사한다.</p>
+<pre><code class="language-text">0x1100 범위 = 256 B &lt; 2048 B → 통과
+0x1100 PA 먼저 더하기 = 34816 B + 200 B = 35016 B
+0x1100 PA 남은 값 더하기 = 35016 B + 56 B = 35072 B
+
+0x1900 offset = 2048 B + 256 B = 2304 B
+0x1900 범위 = 2304 B ≥ 2048 B → segmentation fault
+
+0x3C00 offset = 2048 B + 1024 B = 3072 B
+0x3C00 d = 3072 B − 4096 B = −1024 B
+0x3C00 범위 = |−1024 B| = 1024 B ≤ 2048 B → 통과
+0x3C00 PA = 28672 B − 1024 B = 27648 B
+
+0x3800 offset = 2¹¹ B = 2048 B
+0x3800 d = 2048 B − 4096 B = −2048 B
+0x3800 범위 = |−2048 B| = 2048 B ≤ 2048 B → 통과
+0x3800 PA = 28672 B − 2048 B = 26624 B
+
+0x3500 offset = 1024 B + 256 B = 1280 B
+0x3500 d = 1280 B − 4096 B = −2816 B
+0x3500 범위 = |−2816 B| = 2816 B &gt; 2048 B → segmentation fault
+
+0x2100 segment = 10 → 미사용 → segmentation fault
+</code></pre>
+<h2 id="c-범위와-권한을-차례로-확인하기">(c) 범위와 권한을 차례로 확인하기</h2>
+<p>Code 는 Positive 다. Store 에 필요한 W 가 없지만, 범위 검사부터 해야 한다.</p>
+<p>범위 안인 첫 요청의 PA 는 다음처럼 나눠 더한다.</p>
+<pre><code class="language-text">첫 요청 offset 분해 = 1000 B + 500 B = 1500 B
+Code PA 먼저 더하기 = 32768 B + 1000 B = 33768 B
+Code PA 남은 값 더하기 = 33768 B + 500 B = 34268 B
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>offset (B)</th>
+<th>범위 검사</th>
+<th>PA 계산 (B)</th>
+<th>권한 검사 · 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1500</td>
+<td>1500 &lt; 2048 → 통과</td>
+<td>32768 + 1500 = 34268</td>
+<td>W 없음 → protection fault</td>
+</tr>
+<tr>
+<td>2500</td>
+<td>2500 ≥ 2048 → 실패</td>
+<td>하지 않음</td>
+<td>하지 않음 → segmentation fault</td>
+</tr>
+</tbody>
+</table>
+<p>첫 행에서 PA 를 계산해도 실제 store 는 하지 않는다. 둘째 행은 PA 계산 전에 멈춘다.</p>
+<h2 id="정답">정답</h2>
+<div class="box canswer"><p>(a) 01, 256</p>
+<p>(b) 35072, segmentation fault, 27648, 26624, segmentation fault, segmentation fault</p>
+<p>(c) protection fault, segmentation fault</p>
+</div>
+<h2 id="흔한-실수">흔한 실수</h2>
+<ul>
+<li>Heap base 에 VA 전체를 더하지 않는다. 아래 12비트 offset 만 더한다.</li>
+<li>Stack 에서 빼는 값은 size 2048 B 가 아니라 최대 구간 크기 4096 B 다.</li>
+<li>Positive 는 offset &lt; size, Negative 는 |d| ≤ size 다. 경계의 등호를 구별한다.</li>
+<li>Code store 라고 곧바로 protection fault 를 쓰지 않는다. 범위가 먼저 실패하면 segmentation fault 다.</li>
+</ul>
+
+
+
+<div class="pager"><a data-pager="prev" href="../cram/13-2.html">← B13-2 2 · 빈 칸 할당 · PCB 저장과 복원 추적</a><a data-pager="next" href="../cram/14-2.html">B14-2 4 · 빈칸 병합 · 네 fit 전략 · 후속 할당 판정 →</a></div>
+</main>
+
+<aside class="panel cram" id="panel"><div class="kicker">문제</div><div class="cq"><p>Problem 3. Segmentation and Protection (18 points)</p>
+<p>Write only the requested values or full terms. No written explanations are required. All addresses are byte addresses. A 14-bit VA uses its top 2 bits as the segment number and its lower 12 bits as offset o. Segment 10 is unused.</p>
+<table>
+<thead>
+<tr>
+<th>Segment bits</th>
+<th>Base (B)</th>
+<th>Size (B)</th>
+<th>Growth</th>
+<th>Permission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code 00</td>
+<td>32768</td>
+<td>2048</td>
+<td>Positive</td>
+<td>R, X</td>
+</tr>
+<tr>
+<td>Heap 01</td>
+<td>34816</td>
+<td>2048</td>
+<td>Positive</td>
+<td>R, W</td>
+</tr>
+<tr>
+<td>Stack 11</td>
+<td>28672</td>
+<td>2048</td>
+<td>Negative</td>
+<td>R, W</td>
+</tr>
+</tbody>
+</table>
+<p>Positive: require o &lt; size; PA = base + o.
+Negative: d = o − 4096; require |d| ≤ size; PA = base + d.
+Check range, compute PA, then check permission. An unused segment or failed range check gives segmentation fault; a denied permission gives protection fault. Load requires R; store requires W.
+Each access independently reads or writes one byte. Continue to the next access after a fault.</p>
+<p>(a) For VA 0x1100, write the segment bits and decimal offset. [2 pts]</p>
+<p>(b) For loads from 0x1100, 0x1900, 0x3C00, 0x3800, 0x3500, 0x2100, in this order, write each decimal PA or the first fault. [12 pts]</p>
+<p>(c) For stores to code at offsets 1500 B and 2500 B, in this order, write each decimal PA or the first fault. [4 pts]</p>
+</div><div class="ctr"><div class="lab">번역</div><p>문제 3. Segmentation 과 Protection (18점)</p>
+<p>요청한 값이나 full term 만 쓰시오. 설명은 쓰지 않는다. 모든 주소는 바이트 주소다. 14비트 VA 의 위 2비트는 segment 번호이고 아래 12비트는 offset o 다. Segment 10 은 쓰지 않는다. 표는 위와 같다.</p>
+<p>Positive 는 o &lt; size 를 검사하고 PA = base + o 로 구한다. Negative 는 d = o − 4096 을 구해 |d| ≤ size 를 검사하고 PA = base + d 로 구한다.
+범위 검사 → PA 계산 → 권한 검사 순서로 처리한다. 미사용 segment 나 범위 초과는 segmentation fault 다. 권한이 없으면 protection fault 다. Load 는 R, store 는 W 가 필요하다.
+각 접근은 독립적으로 한 바이트를 읽거나 쓴다. fault 가 나도 다음 접근을 계속 푼다.</p>
+<p>(a) VA 0x1100 의 segment 비트와 10진수 offset 을 쓰시오. [2 pts]</p>
+<p>(b) 위에 나열한 여섯 VA 에서 차례로 load 한다. 각 10진수 PA 또는 처음 발생한 fault 를 쓰시오. [12 pts]</p>
+<p>(c) Code 의 offset 1500 B, 2500 B 에 차례로 store 한다. 각 10진수 PA 또는 처음 발생한 fault 를 쓰시오. [4 pts]</p>
+</div></aside>
+
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

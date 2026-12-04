@@ -15,7 +15,7 @@
   --hw: #6b665f; --hw-bg: #ebe7e0; --exc: #b9534f; --exc-bg: #f4e1de; --hl: #cf9f33; --hl-bg: #f5e8c4;
   --disk: #8b6a45; --disk-bg: #f0e6d8;
   --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-  --mono: "SF Mono", Menlo, Consolas, monospace;
+  --mono: "SF Mono", Menlo, Consolas, monospace, "Pretendard Variable";   /* 고정폭 글꼴에 없는 한글만 Pretendard 로 */
   --serif: "Charter", "Georgia", serif;
 }
 * { box-sizing: border-box; }
@@ -446,7 +446,7 @@ body.in-over .practice { display: none; }
   .predict, .quiz { padding: 14px 14px 6px; }
   .predict li.p { padding-left: 38px; }
   .predict .row { flex-wrap: wrap; }
-  .predict input { flex: 1 1 150px; width: auto; font-size: 16px; }   /* 16px 보다 작으면 아이폰이 입력할 때 화면을 확대한다 */
+  .predict input { flex: 1 1 150px; width: auto; min-width: 0; font-size: 16px; }   /* 16px 보다 작으면 아이폰이 입력할 때 화면을 확대한다 */
   details.answer { padding: 10px 14px; }
   pre { font-size: 13px; padding: 12px 14px; }
   table { font-size: 14px; }
@@ -456,4 +456,25 @@ body.in-over .practice { display: none; }
   .pager { flex-direction: column; gap: 10px; }
   .fold-in { padding: 6px 12px 4px; }
   .tip { max-width: calc(100vw - 24px); }
+}
+
+/* ── 벼락치기 문제 쪽(content/cram): 오른쪽 그림 자리에 문제, 본문에 해설. 폰에서는 문제가 본문 맨 위에 온다 */
+.panel.cram { font-size: 15px; line-height: 1.65; }
+.panel.cram .kicker, .cram-inline .kicker { font-size: 12px; font-weight: 700; color: var(--ink-3); letter-spacing: .03em; margin-bottom: 6px; }
+.cq > p:first-child { font-weight: 700; font-size: 16px; }
+.cq p { margin: 0 0 10px; }
+.cq table { font-size: 13.5px; margin-bottom: 12px; }
+.cq th, .cq td { padding: 5px 8px; border: 1px solid var(--line-2); }
+.cq pre { font-size: 13px; padding: 10px 12px; margin-bottom: 12px; }
+.ctr { background: #f3f0e9; border-radius: 10px; padding: 10px 14px 4px; margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+.ctr .lab { font-size: 12px; font-weight: 700; color: var(--ink-3); margin-bottom: 4px; }
+.ctr p { margin: 0 0 8px; }
+.cram-inline { display: none; }
+.box.cconcept { --c: #3b62a0; --tint: var(--accent-bg); }
+.box.canswer { --c: #2f7d4f; --tint: #e5f1e8; font-weight: 600; }
+.box.canswer p { margin-bottom: 8px; }
+.cramlink a { margin-right: 10px; }
+@media (max-width: 1139px) {
+  .cram-inline { display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 6px; margin: 0 0 18px; font-size: 15.5px; }
+  .cram-inline .cq table { display: block; overflow-x: auto; }
 }
