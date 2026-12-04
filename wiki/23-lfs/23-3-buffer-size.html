@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>얼마나 모아서 쓸까 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="23-3" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">23-3 얼마나 모아서 쓸까</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout has-calc">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details><summary>벼락치기 문제</summary><ul><li data-id="B" class=""><a href="../cram/index.html">차례</a></li><li data-id="B13-1" class=""><a href="../cram/13-1.html">1 · 명령어 실행의 메모리 참조와 bounds 경계</a></li><li data-id="B13-2" class=""><a href="../cram/13-2.html">2 · 빈 칸 할당 · PCB 저장과 복원 추적</a></li><li data-id="B14-1" class=""><a href="../cram/14-1.html">3 · segment 주소 변환 · stack 경계 · 접근 권한</a></li><li data-id="B14-2" class=""><a href="../cram/14-2.html">4 · 빈칸 병합 · 네 fit 전략 · 후속 할당 판정</a></li><li data-id="B15-1" class=""><a href="../cram/15-1.html">5 · 주소 변환과 PTE 권한 판정</a></li><li data-id="B15-2" class=""><a href="../cram/15-2.html">6 · page 크기별 공간 비용과 TLB 비교</a></li><li data-id="B16-1" class=""><a href="../cram/16-1.html">7 · 2단계 주소 변환과 invalid entry 추적</a></li><li data-id="B16-2" class=""><a href="../cram/16-2.html">8 · 표 크기 · 최소 단계 수와 빈 하위 표 해제</a></li><li data-id="B17-1" class=""><a href="../cram/17-1.html">9 · Page fault 처리와 dirty page 의 평균 접근 시간</a></li><li data-id="B17-2" class=""><a href="../cram/17-2.html">10 · OPT · FIFO · LRU 비교와 Clock 손 추적</a></li><li data-id="B18-1" class=""><a href="../cram/18-1.html">11 · CPU 비용 비교와 DMA 주소 추적</a></li><li data-id="B18-2" class=""><a href="../cram/18-2.html">12 · HDD 접근 시간과 스케줄링 손 추적</a></li><li data-id="B19-1" class=""><a href="../cram/19-1.html">13 · fd 재사용과 read · lseek 추적</a></li><li data-id="B19-2" class=""><a href="../cram/19-2.html">14 · link 수와 끊어진 symbolic link 복구</a></li><li data-id="B20-1" class=""><a href="../cram/20-1.html">15 · inode 주소 · 다단계 index 와 cache 추적</a></li><li data-id="B20-2" class=""><a href="../cram/20-2.html">16 · create · append · overwrite 의 쓰기 순서와 비용</a></li><li data-id="B21-1" class=""><a href="../cram/21-1.html">17 · directory · file 배치와 group 상태 추적</a></li><li data-id="B21-2" class=""><a href="../cram/21-2.html">18 · 목표 성능에 맞는 chunk 와 indirect 배치</a></li><li data-id="B22-1" class=""><a href="../cram/22-1.html">19 · Crash 조합 판정과 fsck 복구 한계</a></li><li data-id="B22-2" class=""><a href="../cram/22-2.html">20 · Journal 완료 순서와 반복 복구</a></li><li data-id="B23-1" class=""><a href="../cram/23-1.html">21 · segment 크기와 실제 쓰기 속도 계산</a></li><li data-id="B23-2" class=""><a href="../cram/23-2.html">22 · log 배치부터 garbage · liveness · 읽기까지</a></li><li data-id="Bx-1" class=""><a href="../cram/x-1.html">23 · per-CPU 할당과 bcache 재검색 추적</a></li><li data-id="Bx-2" class=""><a href="../cram/x-2.html">24 · COW 참조 수와 superpage offset 추적</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details><details open><summary>23강 Log-structured File System</summary><ul><li data-id="23-0" class=""><a href="../23-lfs/overview.html">23강 개요</a></li><li data-id="23-1" class=""><a href="../23-lfs/23-1-sequential.html">LFS 와 순차 쓰기</a></li><li data-id="23-2" class=""><a href="../23-lfs/23-2-segment.html">write buffering 과 segment</a></li><li data-id="23-3" class="active"><a href="../23-lfs/23-3-buffer-size.html">얼마나 모아서 쓸까</a><div class="outline"><a href="#왜-필요한가">왜 필요한가</a><a href="#핵심-그림">핵심 그림</a><a href="#어떻게-동작하나">어떻게 동작하나</a><a href="#손으로-해-보기">손으로 해 보기</a><a href="#세부-개념">세부 개념</a><a href="#함정과-출제-포인트">함정과 출제 포인트</a><a href="#확인-문제">확인 문제</a><a href="#그런데-남는-문제">그런데 남는 문제</a></div></li><li data-id="23-4" class=""><a href="../23-lfs/23-4-imap-cr.html">inode map 과 checkpoint region</a></li><li data-id="23-5" class=""><a href="../23-lfs/23-5-read-dir.html">파일 읽기와 directory</a></li><li data-id="23-6" class=""><a href="../23-lfs/23-6-garbage.html">garbage 와 garbage collection</a></li><li data-id="23-7" class=""><a href="../23-lfs/23-7-liveness.html">block liveness 와 cleaning 정책</a></li><li data-id="23-8" class=""><a href="../23-lfs/23-8-crash-recovery.html">crash recovery 와 roll forward</a></li><li data-id="23-Q" class=""><a href="../23-lfs/problems.html">23강 문제</a></li><li data-id="23-A" class=""><a href="../23-lfs/answers.html">23강 해설</a></li></ul></details></nav>
+<main class="main">
+<div class="band"><div class="where"><span class="g">23강 Log-structured File System</span><a class="dot done" href="../23-lfs/overview.html" title="23강 개요">23-0</a><a class="dot done" href="../23-lfs/23-1-sequential.html" title="LFS 와 순차 쓰기">23-1</a><a class="dot done" href="../23-lfs/23-2-segment.html" title="write buffering 과 segment">23-2</a><span class="dot here" title="얼마나 모아서 쓸까">23-3</span><a class="dot done" href="../23-lfs/23-4-imap-cr.html" title="inode map 과 checkpoint region">23-4</a><a class="dot done" href="../23-lfs/23-5-read-dir.html" title="파일 읽기와 directory">23-5</a><a class="dot done" href="../23-lfs/23-6-garbage.html" title="garbage 와 garbage collection">23-6</a><a class="dot done" href="../23-lfs/23-7-liveness.html" title="block liveness 와 cleaning 정책">23-7</a><a class="dot done" href="../23-lfs/23-8-crash-recovery.html" title="crash recovery 와 roll forward">23-8</a><a class="dot done" href="../23-lfs/problems.html" title="23강 문제">23-Q</a><a class="dot done" href="../23-lfs/answers.html" title="23강 해설">23-A</a></div><div class="meta"><span>23강 p.7~8</span><span>OSTEP 43.3절 (한국어판 46.3절)</span><span>약 19분</span></div><div class="pre">먼저 알면 좋은 것: <a href="../21-ffs/21-5-large-file.html">21-5 positioning 비용과 chunk 크기 계산</a> · <a href="../23-lfs/23-2-segment.html">23-2 segment 하나로 모아 쓰기</a></div><div class="applink"><span class="lab">앱 레슨</span><span class="al">23강 2 「segment 크기 계산」 <span class="n">11문항</span></span></div><div class="applink cramlink"><span class="lab">벼락치기</span><a href="../cram/23-1.html">문제 21 · segment 크기와 실제 쓰기 속도 계산</a></div></div>
+<h1>얼마나 모아서 쓸까</h1>
+
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>segment 를 크게 쓰면 한 번의 positioning 비용을 더 많은 전송량이 나누어 부담한다. peak 속도의 F 배를 얻으려면 <strong>D = F / (1 − F) × R_peak × T_position</strong> 만큼 모은다. D 는 MB, R_peak 는 MB/s, T_position 은 초로 맞춘다. 반대로 D 가 주어지면 전체 시간을 먼저 구해 실제 속도와 비율 F 를 구한다.</p>
+</div>
+<h2 id="왜-필요한가">왜 필요한가</h2>
+<p>위치를 잡는 데 10 ms, 전송 속도는 100 MB/s 인 disk 를 생각하자.
+1 MB 를 쓰는 데 전송만 10 ms 가 든다.
+위치를 잡는 시간까지 더하면 총 20 ms 이므로 실제 속도는 50 MB/s 다.
+segment 로 묶었어도 peak 의 절반밖에 쓰지 못한 셈이다.
+위치 잡기를 더 빠르게 할 수 없다면 한 번에 쓰는 양을 늘릴 수 있다.
+10 ms 를 들여 위치를 잡고 90 ms 동안 전송하면 전체 100 ms 중 90% 를 전송에 쓴다.
+이때 실제 속도도 peak 의 90% 가 된다.
+21강의 <a href="../21-ffs/21-5-large-file.html">large-file chunk 계산</a> 과 같은 생각이다.
+그때는 chunk 사이의 이동 비용을 큰 전송량에 나눴고, 여기서는 segment 쓰기마다 드는 비용을 나눈다.
+구할 값이 크기인지 속도인지부터 가르면 식을 잘못 뒤집는 실수를 줄일 수 있다.</p>
+<h2 id="핵심-그림">핵심 그림</h2>
+<p>그림의 보라색 구간은 T_position, 갈색 구간은 순수 전송 시간이다.
+두 구간을 합친 것이 segment 하나를 쓰는 전체 시간 T_write 다.
+작은 segment 와 큰 segment 에서 보라색 시간은 같다. 갈색 시간만 길어진다.
+초록 상자는 전체 시간으로 나눈 실제 속도 R_effective 를 나타낸다.
+F 는 이 실제 속도가 peak 에서 차지하는 비율이다. 단위가 없는 수이며 90% 는 0.9 다.
+노란 테두리는 해당 단계에서 구하는 값이나 바뀐 segment 크기를 강조한다.
+그림의 시간 띠는 두 시간을 비교하는 개념도다. 식에 넣을 때는 반드시 초로 환산한다.
+여기서 D 는 data block 이름이 아니라 <strong>한 번에 쓰는 크기(MB)</strong> 를 나타내는 변수다.</p>
+<h2 id="어떻게-동작하나">어떻게 동작하나</h2>
+<div class="step" id="step-1" data-panel-fig="bsz-main" data-panel-scene="1"><div class="num">1</div><div class="st">positioning 과 전송 시간을 더한다</div><ul>
+<li><span class="term" data-term="positioning cost" tabindex="0">positioning cost</span> 는 쓰기 시작 위치를 잡는 비용이다. 이 식에서는 seek 와 회전 대기 등을 합친 T_position 을 입력으로 준다.</li>
+<li><span class="term" data-term="peak transfer rate" tabindex="0">peak transfer rate</span> R_peak 는 위치를 잡은 뒤 연속 전송할 때의 최대 속도다. 예에서는 100 MB/s 다.</li>
+<li>D MB 를 전송하는 데는 <code>D / R_peak</code> 초가 든다. MB 를 MB/s 로 나누면 s 만 남는다.</li>
+<li>segment 하나의 시간은 <code>T_write = T_position + D / R_peak</code> 다. 한 번의 positioning 을 더한다.</li>
+<li>이 모형은 주어진 두 비용만 센다. cleaning 등 다른 I/O 비용을 임의로 더하지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-2" data-panel-fig="bsz-main" data-panel-scene="2"><div class="num">2</div><div class="st">쓴 양을 전체 시간으로 나눈다</div><ul>
+<li><span class="term" data-term="effective write rate" tabindex="0">effective write rate</span> R_effective 는 위치 잡기까지 포함한 실제 쓰기 속도다. <code>D / T_write</code> 로 구한다.</li>
+<li>이를 peak 와 비교한 비율이 <code>F = R_effective / R_peak</code> 다. 같은 식을 <code>R_effective = F × R_peak</code> 로도 쓴다.</li>
+<li>D = 1 MB 이면 전송은 0.01 s 다. positioning 0.01 s 를 더한 전체 시간은 0.02 s 다.</li>
+<li>실제 속도는 50 MB/s 이고 F 는 0.5 다. peak 100 MB/s 자체가 50 MB/s 로 바뀐 것이 아니다.</li>
+<li>순수 전송 시간만 분모로 쓰면 언제나 R_peak 가 나온다. 실제 속도를 물으면 positioning 을 빼지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-3" data-panel-fig="bsz-main" data-panel-scene="3"><div class="num">3</div><div class="st">목표 F 를 넣고 D 에 대해 푼다</div><ul>
+<li>목표는 <code>D / (T_position + D / R_peak) = F × R_peak</code> 다. 분모에도 D 가 있으므로 D 를 바로 곱하기 한 번으로 구할 수 없다.</li>
+<li>전체 시간을 양변에 곱한 뒤 괄호를 푼다. 전송 항의 R_peak 가 약분되어 F × D 가 남는다.</li>
+<li>D 항을 모으면 <code>(1 − F) × D = F × R_peak × T_position</code> 이다.</li>
+<li>1 − F 로 나누면 <code>D = F / (1 − F) × R_peak × T_position</code> 이다. 손 풀이에서는 아래 유도처럼 한 줄씩 옮긴다.</li>
+<li>T_position &gt; 0 인 이 모형에서 유한한 D 를 구하려면 <code>0 &lt; F &lt; 1</code> 이다. F = 1 을 넣으면 분모가 0 이 된다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="bsz-main" data-panel-scene="4"><div class="num">4</div><div class="st">9 MB 를 대입해 목표를 다시 확인한다</div><ul>
+<li>10 ms 를 0.01 s 로 먼저 바꾼다. F = 0.9 이면 <code>F / (1 − F)</code> 는 9 다.</li>
+<li>R_peak × T_position 은 1 MB 다. 여기에 9 를 곱해 D = 9 MB 를 얻는다.</li>
+<li>9 MB 전송에는 0.09 s 가 들고 positioning 을 더하면 0.10 s 다.</li>
+<li>실제 속도는 90 MB/s 이므로 목표 F = 0.9 와 맞는다. 이 역대입까지 하면 단위 오류를 찾기 쉽다.</li>
+<li>“적어도 9 MB” 는 <strong>이 장치 조건에서 peak 의 90% 이상</strong>을 얻는 기준이다. 모든 disk 에 공통인 segment 최소 크기가 아니다.</li>
+</ul>
+</div>
+<h2 id="손으로-해-보기">손으로 해 보기</h2>
+<div class="card" id="card-bsz-size"><div class="head">절차 카드 · 크기 정방향과 속도 역방향</div><p><strong>모형</strong> segment 하나당 positioning 한 번과 연속 전송만 센다. D 는 쓰는 전체 양(MB), R_peak 는 MB/s 다. T_position &gt; 0 이고 목표 비율은 0 &lt; F &lt; 1 이다. block 개수로 올림하는 조건은 없으며 중간값을 반올림하지 않는다.</p>
+<ol>
+<li>ms 로 준 T_position 을 1000 으로 나눠 s 로 바꾼다. percent 로 준 F 는 100 으로 나눈다.</li>
+<li><strong>크기 질문</strong>이면 <code>1 − F</code> 를 먼저 구한다. <code>F / (1 − F)</code> 를 그다음 구한다.</li>
+<li><code>R_peak × T_position</code> 을 MB 로 구하고 위 배수를 곱한다.</li>
+<li><strong>역방향 질문</strong>이면 주어진 D 를 R_peak 로 나눠 전송 시간을 구한다.</li>
+<li>T_position 을 더해 T_write 를 구한다. D 를 이 전체 시간으로 나눠 R_effective 를 구한다.</li>
+<li>R_effective 를 R_peak 로 나눠 F 를 구한다. 목표 이상인지 이 비율로 검사한다.</li>
+</ol>
+</div>
+<h3 id="식-유도-d-가-들어간-항을-한쪽에-모은다">식 유도: D 가 들어간 항을 한쪽에 모은다</h3>
+<pre><code class="language-text">D / (T_position + D / R_peak) = F × R_peak
+D = F × R_peak × (T_position + D / R_peak)
+D = F × R_peak × T_position + F × D
+D − F × D = F × R_peak × T_position
+(1 − F) × D = F × R_peak × T_position
+D = F / (1 − F) × R_peak × T_position
+</code></pre>
+<p>F 는 “전체 시간 중 전송 시간의 비율”로도 읽을 수 있다.
+<code>R_effective / R_peak</code> 에 <code>D / T_write</code> 를 넣으면 <code>(D / R_peak) / T_write</code> 가 되기 때문이다.
+전송이 90%, positioning 이 10% 라면 두 시간의 비는 9 대 1 이다.</p>
+<h3 id="풀이-예제-90-에-필요한-양과-검산">풀이 예제: 90% 에 필요한 양과 검산</h3>
+<p>입력은 F = 0.9, T_position = 10 ms, R_peak = 100 MB/s 다.
+다른 비용은 없고 segment 하나를 쓴다.</p>
+<pre><code class="language-text">초 환산 = 10 ms ÷ 1000 ms/s = 0.01 s
+남는 비율 = 1 − 0.9 = 0.1
+시간 배수 = 0.9 ÷ 0.1 = 9
+기준 전송량 = 100 MB/s × 0.01 s = 1 MB
+필요한 크기 = 9 × 1 MB = 9 MB
+검산 전송 시간 = 9 MB ÷ 100 MB/s = 0.09 s
+검산 전체 시간 = 0.01 s + 0.09 s = 0.10 s
+검산 실제 속도 = 9 MB ÷ 0.10 s = 90 MB/s
+검산 F = 90 MB/s ÷ 100 MB/s = 0.9
+</code></pre>
+<p><strong>답</strong> (a) 9 MB (b) 0.10 s (c) 90 MB/s (d) 0.9</p>
+<h3 id="목표를-높이면-얼마나-커지는가">목표를 높이면 얼마나 커지는가</h3>
+<p>같은 장치라서 <code>R_peak × T_position = 1 MB</code> 는 그대로다.
+바뀌는 것은 <code>F / (1 − F)</code> 뿐이다.</p>
+<table>
+<thead>
+<tr>
+<th>목표 F</th>
+<th>F / (1 − F)</th>
+<th>필요한 D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5</td>
+<td>1</td>
+<td>1 MB</td>
+</tr>
+<tr>
+<td>0.75</td>
+<td>3</td>
+<td>3 MB</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>9</td>
+<td>9 MB</td>
+</tr>
+<tr>
+<td>0.95</td>
+<td>19</td>
+<td>19 MB</td>
+</tr>
+<tr>
+<td>0.99</td>
+<td>99</td>
+<td>99 MB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>답</strong> F=[0.5,0.75,0.9,0.95,0.99] → D=[1,3,9,19,99] MB</p>
+<p>목표 F 는 0.95 에서 0.99 로 0.04 늘지만 크기는 19 MB 에서 99 MB 로 크게 늘어난다.
+남는 positioning 비율이 5% 에서 1% 로 작아지기 때문이다.
+F 를 두 배로 하면 D 도 두 배라는 비례식은 성립하지 않는다.</p>
+<h3 id="역방향-예제-4-mb-만-모았다면">역방향 예제: 4 MB 만 모았다면</h3>
+<p>초기 조건은 D = 4 MB, T_position = 10 ms, R_peak = 100 MB/s 다.
+이번에는 F 를 모르므로 전체 시간부터 구한다.</p>
+<pre><code class="language-text">초 환산 = 10 ms ÷ 1000 ms/s = 0.01 s
+전송 시간 = 4 MB ÷ 100 MB/s = 0.04 s
+전체 시간 = 0.01 s + 0.04 s = 0.05 s
+실제 속도 = 4 MB ÷ 0.05 s = 80 MB/s
+peak 대비 비율 = 80 MB/s ÷ 100 MB/s = 0.8
+</code></pre>
+<p><strong>답</strong> (a) 0.05 s (b) 80 MB/s (c) 0.8</p>
+<p>4 MB 를 0.04 s 로 나누면 peak 가 나올 뿐이다.
+물은 속도에 positioning 을 넣었는지 분모에서 확인한다.</p>
+<div class="predict" data-calc="1" id="predict-bsz-x" data-predict="bsz-x" data-panel-fig="bsz-x" data-panel-scene="q1"><div class="intro"><p>정방향 크기, 역방향 실제 속도, 비율, ms 환산을 차례로 푼다. 각 단계는 새 장치 조건을 가진 독립 문제다. 묻는 단위의 수만 입력한다.</p>
+</div><ol class="ps"></ol><div class="sum"></div></div>
+<h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 2쪽의 요점 펼치기</summary><div class="fold-in">
+<div class="panel-anchor" data-panel-fig="bsz-core" data-panel-scene="0"></div>
+<section class="slide" id="p7"><div class="sh"><span class="pg">p.7</span>How Much to Buffer?</div><ul>
+<li><code>T_write = T_position + D / R_peak</code>, <code>R_effective = D / T_write</code> 다. T_position 은 초로 넣는다.</li>
+<li>한 번의 위치 잡기 비용을 충분한 전송량에 나누는 문제다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L23-07.webp" alt="23강 p.7"></details></section>
+<section class="slide" id="p8"><div class="sh"><span class="pg">p.8</span>목표 비율에서 D 구하기</div><ul>
+<li><code>D = F / (1 − F) × R_peak × T_position</code> 이다. 주어진 90% · 10 ms · 100 MB/s 에서는 9 MB 다.</li>
+<li>슬라이드의 <code>R_effecitve</code> 는 <code>R_effective</code> 의 철자 오타다.</li>
+</ul>
+<details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L23-08.webp" alt="23강 p.8"></details></section>
+</div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
+<div class="box trap"><div class="lab">⚠️ 함정</div><ul>
+<li>10 ms 를 숫자 10 으로 곱하면 1000배 큰 D 가 나온다. MB/s 를 쓰는 식에서는 0.01 s 로 바꾼 뒤 넣는다.</li>
+<li>F = 90 을 넣기 쉽다. 90% 는 0.9 이고 1 − F 는 0.1 이다. 분모가 음수라면 percent 입력부터 확인한다.</li>
+<li><code>F × R_peak × T_position</code> 으로 끝내면 1 − F 를 놓친다. D 는 전송 시간 안에도 있으므로 D 항을 모으는 단계를 생략하지 않는다.</li>
+<li><code>1 − F</code> 는 dead block 비율이나 빈 공간 비율이 아니다. 이 식에서는 전체 시간 중 positioning 이 차지하는 비율이다.</li>
+<li>9 MB 를 외워서 다른 disk 에 쓰지 않는다. R_peak 나 T_position 이 바뀌면 기준량부터 다시 구한다.</li>
+<li>F = 1 에서 D = 0 으로 두지 않는다. T_position 이 양수라면 유한한 크기로 peak 100% 에 정확히 닿지 못한다.</li>
+</ul>
+</div>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">예상</span></div><p>이 강의의 중심 계산이다. F · T_position · R_peak 에서 최소 D 를 구하는 방향과, 주어진 D 에서 T_write · R_effective · F 를 구하는 방향을 모두 연습한다. 단위 변환을 첫 줄에 쓰고 마지막에 실제 속도로 역대입한다.</p>
+</div>
+<h2 id="확인-문제">확인 문제</h2>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> One segment costs 20 ms for positioning. Peak transfer rate is 50 MB/s. Ignore all other costs. For 75% of peak, find (a) the minimum theoretical segment size in MB and (b) the total write time in seconds. Do not round intermediate results.</p>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 3 MB (b) 0.08 s</p>
+<pre><code class="language-text">초 환산 = 20 ms ÷ 1000 ms/s = 0.02 s
+남는 비율 = 1 − 0.75 = 0.25
+시간 배수 = 0.75 ÷ 0.25 = 3
+기준량 = 50 MB/s × 0.02 s = 1 MB
+크기 = 3 × 1 MB = 3 MB
+전송 시간 = 3 MB ÷ 50 MB/s = 0.06 s
+전체 시간 = 0.02 s + 0.06 s = 0.08 s
+</code></pre>
+</details>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q2.</strong> A segment contains 1 MB. Positioning costs 10 ms per segment and peak rate is 100 MB/s. Ignore all other costs. Find (a) total write time in seconds, (b) effective rate in MB/s, and (c) F as a fraction of peak.</p>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 0.02 s (b) 50 MB/s (c) 0.5</p>
+<pre><code class="language-text">초 환산 = 10 ms ÷ 1000 ms/s = 0.01 s
+전송 시간 = 1 MB ÷ 100 MB/s = 0.01 s
+전체 시간 = 0.01 s + 0.01 s = 0.02 s
+실제 속도 = 1 MB ÷ 0.02 s = 50 MB/s
+비율 = 50 MB/s ÷ 100 MB/s = 0.5
+</code></pre>
+</details>
+<div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q3.</strong> Peak rate is 200 MB/s and positioning costs 5 ms per segment. Ignore other costs. Find (a) the minimum size in MB for F = 0.95 and (b) the effective rate at that size in MB/s. Can any finite size attain F = 1 when positioning time is positive? Answer (c) YES or NO.</p>
+</div>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 19 MB (b) 190 MB/s (c) NO</p>
+<pre><code class="language-text">초 환산 = 5 ms ÷ 1000 ms/s = 0.005 s
+남는 비율 = 1 − 0.95 = 0.05
+시간 배수 = 0.95 ÷ 0.05 = 19
+기준량 = 200 MB/s × 0.005 s = 1 MB
+크기 = 19 × 1 MB = 19 MB
+실제 속도 = 0.95 × 200 MB/s = 190 MB/s
+</code></pre>
+<p>100% 를 얻으려면 전체 시간이 전송 시간과 같아야 한다.
+양수인 positioning 시간이 남는 동안 유한한 전송량으로는 같아질 수 없다.</p>
+</details>
+<h2 id="그런데-남는-문제">그런데 남는 문제</h2>
+<p>크기를 정해 순차 쓰기 성능을 얻어도 inode 는 갱신할 때마다 새 위치로 옮겨 간다.
+inode 번호만으로는 고정 table 의 offset 을 계산하던 방법을 쓸 수 없다.
+다음에는 <a href="23-4-imap-cr.html">inode map 과 checkpoint region</a> 으로 최신 위치를 찾는다.</p>
+
+<div class="practice"><a class="pbtn" href="../../index.html#tag=23-3" data-tag="23-3">이 주제 문제 풀기<span>11문항</span></a></div>
+<label class="done"><input type="checkbox" data-read="23-3"> 이 페이지를 다 읽었다</label>
+<div class="pager"><a data-pager="prev" href="../23-lfs/23-2-segment.html">← 23-2 write buffering 과 segment</a><a data-pager="next" href="../23-lfs/23-4-imap-cr.html">23-4 inode map 과 checkpoint region →</a></div>
+</main>
+<div class="calc-rail">
+<aside class="panel" id="panel" data-default-fig="bsz-main" data-intro-fig="bsz-core"></aside>
+<section class="calculator" id="calculator" aria-label="OS 계산기" hidden><div class="calc-head"><span class="calc-title">OS 계산기</span><button class="calc-toggle" type="button" aria-expanded="true" aria-controls="calc-body">접기</button></div><div class="calc-body" id="calc-body"><form><label for="calc-input">계산식</label><div class="calc-entry"><input id="calc-input" type="text" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="calc-help"><button type="submit">계산</button></div></form><div class="calc-help" id="calc-help">Enter로 계산 · 0x / 0b · K/M/G는 2의 10/20/30승 배수<br>+ − * / ( ) · % 나머지 · ^ 또는 ** 거듭제곱 · &lt;&lt; &gt;&gt; &amp; | · log2(식)</div><output class="calc-output" aria-live="polite" aria-atomic="true"></output><ol class="calc-history" aria-label="최근 계산 4개"></ol></div></section></div>
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/figures/bsz.js"></script>
+<script src="../assets/calculator.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

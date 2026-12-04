@@ -45,7 +45,7 @@
     var META = window.GLOSSARY_META || {}, keys = Object.keys(G);
     if (!keys.length) return null;
     var REL = document.body.getAttribute("data-rel") || "";
-    var LECS = ["13", "14", "15", "16", "17", "18", "19", "20", "21", "22"];
+    var LECS = ["13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23"];
     var escA = function (s) { return esc(s).replace(/"/g, "&quot;"); };
     var fold = function (s) { return String(s || "").toLowerCase().replace(/[\s\-_.·]+/g, ""); };
     var lecOf = function (k) { return (META[k] && META[k].lec) || "기타"; };

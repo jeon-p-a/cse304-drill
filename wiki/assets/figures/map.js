@@ -1,9 +1,10 @@
-/* 전체 지도의 관통 그림 두 장 (계획 5-2 절). 본문 폭을 쓰는 넓은 그림이다(figure 지시어의 wide=1).
+/* 전체 지도의 관통 그림 세 장. 본문 폭을 쓰는 넓은 그림이다(figure 지시어의 wide=1).
  * mem  메모리 접근 한 번이 거치는 길. 갈래의 순서는 OSTEP 그림 21.2 를 따른다(17-2 에 옮겨 두었다)
  *      TLB hit → 권한 검사. miss → page table walk → valid → 권한 → present. present 0 이면 page fault
  *      page fault 뒤 재실행은 TLB miss 를 한 번 더 겪고 hit 한다(OSTEP 21.3)
  * file file 읽기 한 번이 거치는 길. 프로그램 · OS · 장치 세 줄로 나눈다
- *      offset → logical block → disk block 은 20-3 · 20-5, page cache 는 20-7 로 연결한다 */
+ *      offset → logical block → disk block 은 20-3 · 20-5, page cache 는 20-7 로 연결한다
+ * lfs  23강 CR → imap → 최신 inode → data 와 GC · crash recovery 를 연결한다 */
 (function (g) {
   var L = g.FIGLIB, F = (g.FIGS = g.FIGS || {});
   var W = 800;
@@ -120,12 +121,42 @@
     return o;
   }
 
+  // 23강: 기존 file 읽기에서 inode 위치를 얻는 부분이 바뀐다.
+  function lfs() {
+    var o = L.text(16, 30, "23강 LFS · 움직이는 inode 를 찾는 길", B, "start");
+    o += L.text(16, 58, "처음에는 CR 에서 출발한다. imap 을 cache 한 뒤에는 최신 inode 주소를 메모리에서 찾는다.", T);
+    var cells = [
+      [16, "fg-os", "CR", "최신 imap 조각 주소"],
+      [252, "fg-pa", "imap", "inode 번호 → inode 주소"],
+      [488, "fg-va", "inode", "blk[] → data 주소"],
+      [724, "fg-disk", "data", "file · directory 내용"]
+    ];
+    cells.forEach(function (c, i) {
+      o += box(c[0], 88, 200, 76, c[1], [[c[2], B], [c[3], T]]);
+      if (i < 3) o += arrow([[c[0] + 200, 126], [c[0] + 234, 126]]);
+    });
+    o += L.text(16, 198, "쓰기는 메모리에 모아 segment 로 이어 쓴다. 옛 version 과 crash 는 별도 규칙으로 처리한다.", T);
+    o += box(16, 224, 438, 100, "fg-os", [
+      ["crash recovery (23-8)", B],
+      ["양끝 timestamp 가 맞는 최신 CR 선택", T],
+      ["checkpoint tail 에서 다음 segment 를 따라 복구", T]
+    ]);
+    o += box(486, 224, 438, 100, "fg-disk", [
+      ["garbage collection (23-6 · 23-7)", B],
+      ["SS 의 소유 정보 → 최신 inode 의 주소와 비교", T],
+      ["live 를 남기고 옛 dead version 을 청소", T]
+    ]);
+    o += L.text(16, 360, "21강 큰 chunk 와 23강 큰 segment 는 한 번의 positioning 비용을 많은 전송량에 나누어 부담한다.", T);
+    return o;
+  }
+
   F["map"] = {
     title: "전체 지도의 관통 그림",
-    legend: [["hw", "하드웨어(MMU)"], ["os", "OS 코드"], ["exc", "exception"], ["disk", "disk I/O"]],
+    legend: [["hw", "하드웨어(MMU)"], ["os", "OS 코드 · CR"], ["exc", "exception"], ["disk", "disk I/O · data"], ["pa", "imap"], ["va", "inode"]],
     scenes: [
       { id: "mem", caption: "메모리 접근 한 번은 TLB(속도)를 먼저 본다. miss 일 때만 page table(크기)을 걷고, present 가 0 일 때만 swapping(용량)으로 간다. ⑤ 의 네 갈래는 왼쪽부터 검사한다 (OSTEP 그림 21.2).", svg: L.svg(W, MEM_H, mem(), "메모리 접근 한 번이 거치는 길") },
-      { id: "file", caption: "open 의 inode 탐색은 20-5, read 의 direct · indirect 경로는 20-3 · 20-5, page cache 는 20-7 로 이어진다. HDD · DMA · 완료 interrupt 를 쓰는 cache miss 의 data 읽기 흐름이며, uncached index 읽기와 atime 쓰기는 별도다.", svg: L.svg(FILE_W, FILE_H, file(), "file 읽기 한 번이 거치는 길") }
+      { id: "file", caption: "open 의 inode 탐색은 20-5, read 의 direct · indirect 경로는 20-3 · 20-5, page cache 는 20-7 로 이어진다. HDD · DMA · 완료 interrupt 를 쓰는 cache miss 의 data 읽기 흐름이며, uncached index 읽기와 atime 쓰기는 별도다.", svg: L.svg(FILE_W, FILE_H, file(), "file 읽기 한 번이 거치는 길") },
+      { id: "lfs", caption: "LFS 는 CR → imap → 최신 inode → data 로 찾는다. segment 크기로 쓰기 비용을 줄이고, GC 로 옛 version 을 치우며, crash 뒤에는 유효한 CR 이후의 log 를 복구한다.", svg: L.svg(FILE_W, 390, lfs(), "LFS 의 읽기 경로와 남은 문제") }
     ]
   };
 })(typeof window !== "undefined" ? window : globalThis);
