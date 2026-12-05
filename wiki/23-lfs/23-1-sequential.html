@@ -19,47 +19,68 @@
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="log-structured file system" tabindex="0">log-structured file system</span> (LFS) 은 저장 공간을 큰 log 로 보고 갱신 내용을 빈 곳에 이어 쓰는 file system 이다. data 만 이어 쓰는 것이 아니라 그 data 를 가리키는 inode 도 함께 새로 쓴다. <strong>새 data 의 주소를 정한 뒤 새 inode 의 blk[] 에 그 주소를 적는다.</strong></p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p>block 하나를 고쳤는데 data 위치와 inode 위치가 멀리 떨어져 있다고 하자.
-20강의 방식은 data 를 쓰고, 고정 inode table 에 있는 inode 도 고친다.
-inode 는 file 크기와 data block 주소 등을 담는 metadata 다.
-예를 들어 <code>blk[0]:A0</code> 은 file 의 첫 data block 이 disk 주소 A0 에 있다는 뜻이다.
-이처럼 서로 다른 위치를 고치다 crash 가 나면 일부만 새 내용인 상태가 남을 수 있다.
-22강의 data journaling 은 data 와 metadata 의 사본을 log 에 먼저 쓰고, 나중에 원래 위치에도 썼다.
-LFS 는 쓰기 위치를 고르는 규칙부터 바꾼다.
-D 를 빈 A0 에 쓰면 이를 가리키는 새 I 도 바로 다음 A1 에 쓴다.
-옛 위치로 돌아가 덮어쓰는 대신 새 내용과 새 주소를 log 에 함께 남긴다.
-이 방식이 줄이는 비용과 여전히 남기는 문제를 구분하는 것이 출발점이다.</p>
+<ul>
+<li>block 하나를 고치면 내용뿐 아니라 그 내용을 찾는 주소도 맞아야 한다. inode 는 file 크기와 data 주소 등을 담는 metadata 다. <code>blk[0]:A0</code> 은 첫 data block 의 주소가 A0 라는 뜻이다.</li>
+<li>고정 inode table 을 쓰는 방식에서는 data 를 쓴 뒤 떨어진 inode 위치로 돌아가 고친다. 서로 다른 위치의 갱신 중 crash 가 나면 일부만 새 내용일 수 있다.</li>
+<li>data journaling 은 data 와 metadata 의 사본을 log 에 먼저 쓰고 나중에 원래 위치에도 썼다. log 는 기록을 순서대로 덧붙이는 저장 영역이다.</li>
+</ul>
+<p>LFS 는 새 data 와 새 inode 를 모두 빈 곳에 이어 쓴다. D 를 A0 에 쓰고 이를 가리키는 I 를 A1 에 쓰는 작은 예로 배치 규칙부터 살펴본다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
-<p>그림의 갈색 D 는 data block, 파란 I 는 inode 다.
-A0 · A1 은 disk 주소다. 칸의 이름과 주소를 따로 읽는다.
-<code>blk[0]:A0</code> 은 I 안의 내용이고, I 자체가 있는 곳은 A1 이다.
-검은 화살표는 log 를 채우는 방향이다. 파란 화살표는 inode 가 data 를 가리키는 관계다.
-쓰기 방향은 D → I 이지만 pointer 를 따라 읽는 방향은 I → D 다.
-노란 테두리는 이번에 새로 쓴 칸을 나타낸다.
-단계 그림에서는 두 번째 갱신도 뒤의 빈 칸으로 이어 간다.
-주소 A0 는 file block 번호 0 과 다르다. 다른 file 의 첫 block 도 <code>blk[0]</code> 으로 표시할 수 있다.</p>
+<ul>
+<li>① 갈색 D 는 data block 이다. file 에 저장할 실제 내용이 들어간다.</li>
+<li>② 파란 I 는 inode 다. 이 그림에서는 첫 data 를 찾는 pointer 를 보여 준다.</li>
+<li>③ 검은 화살표는 log 를 쓰는 순서다. D 다음에 I 를 쓴다.</li>
+<li>상자 밑 A0 · A1 은 각각 그 상자가 놓인 disk 주소다. 상자 안의 내용과 구분한다.</li>
+<li><code>blk[0]</code> 의 0 은 file 안에서 첫 block 을 고르는 번호다. disk 주소 번호가 아니다.</li>
+<li><code>blk[0]:A0</code> 의 콜론 뒤 A0 는 그 첫 block 이 놓인 주소다.</li>
+<li>파란 화살표는 I 에서 D 로 향한다. pointer 를 따라 읽는 방향은 쓰기 순서와 반대다.</li>
+<li>노란 테두리는 이번에 쓴 칸이다. 점선 칸은 아직 쓰지 않은 빈 주소다.</li>
+<li>작은 예를 끝까지 읽으면 I 자체는 A1 에 있고, I 의 pointer 를 따라가면 A0 의 D 를 얻는다.</li>
+<li>단계 그림의 두 번째 갱신은 A2 · A3 을 쓴다. A0 · A1 을 지우거나 제자리에서 고치지 않는다.</li>
+<li>보충: 칸 하나는 이 추적의 주소 단위다. 실제 data 와 inode 의 byte 크기가 같다는 뜻은 아니다(OSTEP 43.1절).</li>
+</ul>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
-<div class="step" id="step-1" data-panel-fig="lfs-main" data-panel-scene="1"><div class="num">1</div><div class="st">새 data 를 다음 빈 주소에 쓴다</div><ul>
-<li>다음 빈 주소가 A0 이라고 하자. 갱신할 data D 를 A0 에 둔다.</li>
-<li>log 는 갱신을 순서대로 덧붙이는 저장 영역이다. 여기서는 file 내용과 metadata 가 함께 들어간다.</li>
-<li>기존 file 의 수정이어도 옛 D 의 위치로 돌아가지 않는다. 이번에 쓸 빈 주소를 먼저 정한다.</li>
-<li>data 를 새로 썼다는 사실만으로 file 의 주소 정보까지 고쳐진 것은 아니다. 새 D 를 가리키는 inode 가 필요하다.</li>
+<p>같은 file 의 첫 block 을 두 번 고치는 예를 따라간다. 초기 다음 빈 주소는 A0 이며, data 와 inode 가 각각 주소 한 칸을 쓰는 모형이다.</p>
+<div class="step" id="step-1" data-panel-fig="lfs-main" data-panel-scene="1"><div class="num">1</div><div class="st">새 data 를 A0 에 쓴다</div><ul>
+<li>갱신할 data D 를 다음 빈 주소 A0 에 쓴다. log 에서는 옛 data 의 자리로 돌아가지 않고 빈 곳에 새 내용을 덧붙인다.</li>
+<li>이번에는 data 한 칸만 기록했다. file 내용을 새로 썼어도 그 주소를 알려 줄 inode 는 아직 쓰지 않은 상태다.</li>
+<li>그림의 노란 D 와 그 밑 A0 를 함께 읽는다. D 는 내용의 종류이고 A0 는 그 내용이 놓인 disk 주소다.</li>
+<li>A1 의 점선 칸은 다음 빈 곳이다. 빈 칸을 가리킬 pointer 를 미리 완성된 inode 로 읽지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="lfs-main" data-panel-scene="2"><div class="num">2</div><div class="st">새 주소를 담은 inode 를 바로 뒤에 쓴다</div><ul>
-<li>D 를 A0 에 두었으므로 새 I 에 <code>blk[0]:A0</code> 을 적는다. 이 pointer 는 data 의 주소다.</li>
-<li>새 I 자체는 바로 다음 빈 주소 A1 에 쓴다. metadata 도 같은 순차 쓰기에 넣는 것이다.</li>
-<li>고정 inode table 의 한 자리에 I 를 계속 덮어쓰는 20강의 배치와 다르다. LFS 에서는 inode 의 위치도 바뀐다.</li>
-<li>I 가 A1 에 있다고 <code>blk[0]:A1</code> 로 적으면 안 된다. 그 값은 I 자신을 가리켜 data 의 위치를 잃는다.</li>
-<li>보충: 그림의 한 칸은 이 추적에서 쓰는 주소 단위다. data 와 inode 의 실제 byte 크기가 같다는 뜻은 아니다(OSTEP 43.1절).</li>
+<div class="step" id="step-2" data-panel-fig="lfs-main" data-panel-scene="2"><div class="num">2</div><div class="st">새 inode 안에 data 주소를 적는다</div><ul>
+<li>이제 메모리에서 새 inode I 의 첫 pointer 를 채운다. 읽을 때 새 data 를 찾으려면 D 를 둔 주소를 기억해야 한다.</li>
+<li>이번에 정할 값은 <code>blk[0]:A0</code> 이다. 0 은 file 의 첫 block 번호이고 A0 는 직전 단계에서 정한 disk 주소다.</li>
+<li>그림의 메모리 상자에서 노란 pointer 값을 읽는다. 파란 화살표가 disk 의 A0 로 이어지는지 확인한다.</li>
+<li>아직 I 를 disk 에 기록한 단계는 아니다. pointer 의 값과 I 자신을 쓸 위치를 따로 정한다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="lfs-main" data-panel-scene="3"><div class="num">3</div><div class="st">다음 갱신도 뒤의 빈 곳으로 이어 쓴다</div><ul>
-<li>같은 file 의 첫 block 을 또 고친다고 하자. 새 D 를 A2 에 두고 새 I 를 A3 에 둔다.</li>
-<li>새 I 의 내용은 <code>blk[0]:A2</code> 다. 앞서 썼던 A1 의 I 를 제자리에서 고치지 않는다.</li>
-<li>A0 · A1 의 옛 내용은 disk 에 남아 있다. 최신 내용을 찾으려면 새 inode 의 위치를 알아야 한다.</li>
-<li>inode 번호는 그대로여도 최신 inode 의 주소는 A1 에서 A3 으로 바뀐다. <a href="23-4-imap-cr.html">inode map 과 CR</a> 로 그 주소를 찾는다.</li>
-<li>data 와 inode 를 이어 쓴다고 두 칸이 한 번에 atomic 하게 저장된다는 뜻은 아니다. crash 처리 규칙은 별도로 필요하다.</li>
+<div class="step" id="step-3" data-panel-fig="lfs-main" data-panel-scene="3"><div class="num">3</div><div class="st">준비한 inode 를 A1 에 쓴다</div><ul>
+<li>메모리에서 준비한 I 를 다음 빈 주소 A1 에 쓴다. metadata 도 data 와 같은 log 에 이어 넣어 쓰기 위치를 모은다.</li>
+<li>새 inode 의 위치는 A1 이고 그 안의 값은 <code>blk[0]:A0</code> 이다. 다음 빈 주소는 A2 가 된다.</li>
+<li>그림의 노란 I 밑 A1 을 먼저 읽고, 상자 안 A0 에서 파란 화살표를 따라 D 를 찾는다.</li>
+<li>I 가 A1 에 있다고 pointer 를 A1 로 바꾸면 안 된다. 그 값은 I 자신이 아니라 data 를 가리켜야 한다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="lfs-main" data-panel-scene="4"><div class="num">4</div><div class="st">두 번째 data 를 A2 에 쓴다</div><ul>
+<li>같은 첫 block 을 다시 고친다. 새 data 를 다음 빈 주소 A2 에 쓰며 앞서 기록한 A0 의 내용을 덮어쓰지 않는다.</li>
+<li>이번에도 먼저 data 의 새 주소만 정한다. 새 inode 에 넣을 주소는 A2 이고 그 inode 를 쓸 빈 칸은 A3 이다.</li>
+<li>그림의 두 번째 줄에서 노란 D 와 A2 를 읽는다. 첫 줄의 A0 · A1 은 앞 갱신의 기록으로 그대로 남아 있다.</li>
+<li>data 를 쓴 시점과 새 inode 를 쓴 시점은 다르다. 인접한 칸이라는 이유만으로 두 쓰기를 atomic 하다고 판단하지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="lfs-main" data-panel-scene="5"><div class="num">5</div><div class="st">두 번째 inode 의 pointer 를 바꾼다</div><ul>
+<li>두 번째 갱신을 위한 새 inode 를 메모리에서 준비한다. 같은 첫 block 을 바꿨으므로 첫 pointer 만 새 data 주소로 맞춘다.</li>
+<li>새 값은 <code>blk[0]:A2</code> 다. block 번호 0 은 유지하고 주소 값만 A0 에서 A2 로 바뀐다.</li>
+<li>그림의 메모리 상자에서 노란 A2 를 읽고 두 번째 D 로 향하는 화살표를 확인한다. A3 은 아직 빈 칸이다.</li>
+<li>A1 의 옛 I 를 고치는 단계가 아니다. inode 번호가 같더라도 새 사본의 내용과 새 위치를 따로 준비한다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="lfs-main" data-panel-scene="6"><div class="num">6</div><div class="st">두 번째 inode 를 A3 에 쓴다</div><ul>
+<li>준비한 두 번째 I 를 빈 A3 에 쓴다. 두 번째 갱신도 data 다음 inode 를 기록하는 같은 규칙으로 끝난다.</li>
+<li>최신 I 의 위치는 A3 이고 첫 data 주소는 A2 다. 그림의 노란 I 에서 파란 화살표를 따라가면 새 D 에 닿는다.</li>
+<li>A0 · A1 의 옛 내용은 disk 에 남는다. 최신 inode 의 주소는 A1 에서 A3 으로 바뀌었으므로 별도로 찾아야 한다.</li>
+<li>이 주소는 <a href="23-4-imap-cr.html">inode map 과 CR</a> 로 찾는다. 순차 배치만으로 crash 처리까지 끝나지는 않는다.</li>
 </ul>
 </div>
 <h3 id="장점-셋을-읽는-범위">장점 셋을 읽는 범위</h3>
@@ -113,16 +134,42 @@ D 와 I 는 서로 다른 내용을 가진 두 구조다. 둘을 쓰는 일을 �
 그다음 <code>D[j,1]</code> 을 append 하고 새 <code>I[j]</code> 를 쓴다.
 append 는 file 끝에 새 block 을 덧붙이는 갱신이다.
 절차 카드의 한 칸 모형을 쓰며 imap 등은 제외한다.</p>
-<pre><code class="language-text">첫 data 배치 = A0 에 D[j,0]
-첫 inode 배치 = A1 에 I[j]
-첫 inode 의 내용 = blk[0]:A0
-다음 빈 주소 = A2
-append data 배치 = A2 에 D[j,1]
-새 inode 배치 = A3 에 I[j]
-새 inode 의 첫 pointer = blk[0]:A0
-새 inode 의 둘째 pointer = blk[1]:A2
-마지막 다음 빈 주소 = A4
-</code></pre>
+<table>
+<thead>
+<tr>
+<th>끝낸 변화</th>
+<th>새로 쓴 주소</th>
+<th>새 inode 에 적을 data 주소</th>
+<th>다음 빈 주소</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>첫 data 기록</td>
+<td>A0 에 D[j,0]</td>
+<td>blk[0]:A0</td>
+<td>A1</td>
+</tr>
+<tr>
+<td>첫 inode 기록</td>
+<td>A1 에 I[j]</td>
+<td>blk[0]:A0</td>
+<td>A2</td>
+</tr>
+<tr>
+<td>append data 기록</td>
+<td>A2 에 D[j,1]</td>
+<td>blk[0]:A0, blk[1]:A2</td>
+<td>A3</td>
+</tr>
+<tr>
+<td>새 inode 기록</td>
+<td>A3 에 I[j]</td>
+<td>blk[0]:A0, blk[1]:A2</td>
+<td>A4</td>
+</tr>
+</tbody>
+</table>
 <p><strong>답</strong> (a) A0:D[j,0], A1:I[j], A2:D[j,1], A3:I[j] (b) blk[0]:A0, blk[1]:A2 (c) A4</p>
 <p>새 inode 가 A3 에 있어도 <code>blk[0]</code> 은 A0 이다.
 첫 data 는 고치지 않았기 때문이다. inode 를 새로 쓴다고 모든 data 를 다시 쓰지는 않는다.

@@ -19,96 +19,80 @@
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p>file 에 1 block 을 붙여도 inode · data bitmap · 새 data 를 따로 써야 한다. <span class="term" data-term="crash consistency" tabindex="0">crash consistency</span> 는 그 쓰기 도중 crash 가 나도 disk 구조의 일관성을 지키는 문제다. file 이 가리키는 block 과 사용 중인 block 의 표시를 함께 맞춰야 한다.</p>
 </div>
 <h2 id="왜-필요한가-빠른-쓰기가-남긴-영속화-문제">왜 필요한가: 빠른 쓰기가 남긴 영속화 문제</h2>
-<p>기존 file 은 block 4 하나를 쓰고 있다.
-여기에 4 KB 를 붙여 block 5 도 쓰려 한다.
-append 는 file 끝에 새 내용을 덧붙이는 연산이다.
-inode 와 bitmap 처럼 file system 이 내용을 관리하는 데 쓰는 정보를 metadata 라고 한다.
-inode 는 file 의 크기와 data block 위치를 담는 구조다.
-data bitmap 은 각 data block 이 사용 중인지 bit 로 표시하는 구조다.
-inode 에 5 를 넣었다면 bitmap 도 5 를 사용 중으로 표시해야 한다.
-block 5 에는 사용자가 덧붙인 내용도 있어야 한다.
-메모리에서 셋을 바꾸어도 disk 에는 서로 다른 쓰기로 남긴다.
-전원이 그 사이에 꺼지면 일부만 새 값이 될 수 있다.
-빠르게 쓰려고 변경을 메모리에 모으는 것만으로는 이 문제를 풀지 못한다.
-먼저 함께 바뀌어야 할 세 block 을 찾고, 어느 정보끼리 맞아야 하는지 정한다.</p>
+<ul>
+<li>기존 file 은 block 4 하나를 쓴다. 여기에 4 KB 를 붙여 block 5 도 쓰려 한다. append 는 file 끝에 새 내용을 덧붙이는 연산이다.</li>
+<li>inode 와 bitmap 처럼 file system 이 내용을 관리하는 데 쓰는 정보를 metadata 라고 한다. inode 는 file 크기와 data block 위치를 담는다. 이 예에서는 크기와 새 위치 5 를 바꿔야 한다.</li>
+<li>data bitmap 은 data block 마다 사용 여부를 bit 로 표시한다. inode 에 5 를 넣었다면 bitmap 도 5 를 사용 중으로 표시해야 한다. block 5 에는 새 사용자 내용도 있어야 한다.</li>
+<li><code>open()</code> → <code>lseek()</code> → <code>write()</code> → <code>close()</code> 로 file 끝에 1 block 을 붙인다. 호출 순서가 끝났다는 사실과 각 block 이 disk 에 남았다는 사실은 따로 확인한다.</li>
+<li>메모리에서 셋을 준비해도 disk 에는 서로 다른 쓰기로 남긴다. 중간에 전원이 꺼지면 일부만 새 값이 된다. 쓰기를 메모리에 모으는 것만으로는 막을 수 없어, 함께 맞아야 할 세 block 부터 찾는다.</li>
+</ul>
 <h2 id="핵심-그림-file-하나를-늘려도-갱신-대상은-셋이다">핵심 그림: file 하나를 늘려도 갱신 대상은 셋이다</h2>
-<p>그림은 append 가 끝났을 때의 <strong>목표 disk 상태</strong>다.
-갈색 칸은 disk 에 남겨야 할 내용을 나타낸다.
-<code>I[v2]</code> 에서 size 와 direct pointer 를 먼저 읽는다.
-direct pointer 는 data block 번호를 직접 담는 inode 의 항목이다.
-이 예에서는 <code>[4, 5, null, null]</code> 이므로 block 4 와 5 를 file 에 연결한다.
-<code>null</code> 은 그 pointer 로 연결한 block 이 없다는 뜻이다.
-다음으로 <code>B[v2]</code> 에서 두 block 의 사용 중 표시를 확인한다.
-마지막으로 <code>Db</code> 에서 block 5 에 남겨야 할 새 사용자 내용을 확인한다.</p>
-<table>
-<thead>
-<tr>
-<th>대상</th>
-<th>append 가 바꾸는 내용</th>
-<th>바꾸지 않는 것</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>inode 가 든 block <code>I[v2]</code></td>
-<td>size 증가, 두 번째 direct pointer 설정</td>
-<td>owner (소유자) · permissions (접근 권한)</td>
-</tr>
-<tr>
-<td>data bitmap block <code>B[v2]</code></td>
-<td>새 data block 5 를 사용 중으로 표시</td>
-<td>기존 block 4 의 할당 표시</td>
-</tr>
-<tr>
-<td>새 data block <code>Db</code></td>
-<td>block 5 에 사용자 내용 저장</td>
-<td>기존 data <code>Da</code></td>
-</tr>
-</tbody>
-</table>
-<p>inode 2 는 이미 할당되어 있다. <strong>inode bitmap 은 바꾸지 않는다.</strong>
-inode bitmap 은 data block 대신 inode 의 사용 여부를 표시한다.
-<code>v1</code>, <code>v2</code> 는 설명을 위한 전후 상태 이름이다.
-실제 inode 에 버전 필드가 있다는 뜻은 아니다.
-단계 그림에서는 보라색 칸이 메모리에서 바뀌어 아직 disk 에 쓰지 않은 내용을 나타낸다.
-노란색은 새로 반영한 곳을, 붉은색은 부분 반영으로 문제가 생긴 곳을 짚는다.</p>
+<ul>
+<li>① inode 칸은 file 의 크기와 data 위치를 담는다. inode 2 는 이미 할당되어 있어 이번에도 같은 inode 를 쓴다.</li>
+<li><code>I</code> 는 inode 가 든 block 이다. <code>v1</code> 은 변경 전, <code>v2</code> 는 변경 후라는 설명용 이름이며 실제 version field 가 아니다.</li>
+<li><code>size = 2 blocks</code> 는 byte 수가 아니라 block 수다. block 하나가 4 KB 이므로 목표 file 크기는 8 KB 다.</li>
+<li><code>direct</code> 의 숫자 하나는 data block 번호다. <code>[4, 5, null, null]</code> 은 4 와 5 를 연결하며 <code>null</code> 은 아직 연결하지 않은 자리다.</li>
+<li>② bitmap 칸의 <code>B</code> 는 data bitmap block 이다. 칸 하나가 data block 하나를 맡고 1 은 사용 중, 0 은 free 를 뜻한다.</li>
+<li>bitmap 의 번호는 왼쪽부터 0 ~ 7 이다. <code>00001100</code> 에서는 번호 4 와 5 의 bit 만 1 이다. inode bitmap 과 구별한다.</li>
+<li>③ data 칸의 <code>Da</code> 는 block 4 의 기존 내용, <code>Db</code> 는 block 5 에 붙일 새 사용자 내용이다. 기존 Da 는 바꾸지 않는다.</li>
+<li>번호 ① → ② → ③ 으로 목표 상태를 읽는다. inode 의 5, bitmap 의 bit 5, block 5 의 Db 가 서로 맞아야 한다. 이 번호는 쓰기 완료 순서가 아니다.</li>
+<li>갈색은 disk 값, 보라색은 메모리의 dirty 값이다. dirty 는 바뀌었으나 아직 disk 에 남기지 않은 상태다. 노란 테두리는 이번에 볼 칸이다.</li>
+<li>단계 그림의 붉은 칸은 일부만 반영해 어긋난 곳이다. inode 만 새 값이면 5 를 가리켜도 bit 5 는 0 이고 새 Db 도 없다.</li>
+</ul>
 <h2 id="어떻게-동작하나-기존-file-에-한-block-을-붙인다">어떻게 동작하나: 기존 file 에 한 block 을 붙인다</h2>
+<p>기존 file 에 4 KB 를 붙이는 예다. 메모리에서 size · pointer · bitmap · data 를 하나씩 준비한 뒤, 세 쓰기 중 inode 만 disk 에 남으면 어떤 문제가 생기는지 따라간다.</p>
 <p><strong>단위</strong> block 은 4 KB (= 4096 B) 로 가정한다. 1 KB = 1024 B 다.
 size 는 block 수다. block 4 · 5 는 data region 안의 번호다.</p>
 <p>cache 는 disk 의 block 내용을 메모리에 보관해 두는 공간이다.
 dirty block 은 메모리에서 바뀌었지만 아직 disk 에 반영하지 않은 block 이다.</p>
 <p><strong>초기 상태 · 세는 대상</strong>: cache 에 이 연산의 dirty 변경은 없다. 필요한 읽기는 끝났다고 보고 읽기 I/O 는 세지 않는다. 갱신된 block 하나를 disk 에 완전히 기록하는 것을 block 쓰기 1회로 센다. timestamp 등 예제 밖 변경은 제외한다.</p>
-<div class="step" id="step-1" data-panel-fig="cc3-main" data-panel-scene="1"><div class="num">1</div><div class="st">disk 에는 I[v1] 과 Da 가 있다</div><ul>
-<li>그림의 inode 2 는 block 4 를 가리킨다. file 은 1 block 이므로 크기는 4 KB 다.</li>
-<li>나머지 direct pointer 3개는 <code>null</code> 이다. 두 번째 pointer 에 새 block 을 연결할 자리가 있다.</li>
-<li>bitmap 도 block 4 만 사용 중으로 표시한다. 아직 쓰지 않는 block 5 는 free, 즉 새로 할당할 수 있는 빈 block 이다.</li>
-<li>block 4 의 내용은 <code>Da</code> 다. append 는 기존 내용을 유지하고 그 뒤에 새 내용을 붙인다.</li>
-<li><code>open()</code> → <code>lseek()</code> → <code>write()</code> → <code>close()</code> 로 끝에 1 block 을 붙이려 한다. 이 호출 수를 block 쓰기 수로 세지는 않는다.</li>
+<div class="step" id="step-1" data-panel-fig="cc3-main" data-panel-scene="1"><div class="num">1</div><div class="st">disk 에 남은 초기 상태를 읽는다</div><ul>
+<li>기존 file 은 inode 2 와 block 4 를 쓴다. append 는 기존 내용을 유지한 채 file 끝에 새 내용을 붙이는 연산이다.</li>
+<li>size 는 1 block 이고 크기는 4 KB 다. 나머지 direct pointer 세 자리는 <code>null</code> 이라 data 를 연결하지 않았다.</li>
+<li>bitmap 은 4 만 사용 중이고 5 는 free 다. 새 내용은 빈 block 5 에 놓을 예정이다.</li>
+<li>그림의 갈색 세 칸에서 size 1, bit 5 의 0, 기존 내용 Da 를 읽는다. 아직 disk 를 바꾸지 않았다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="cc3-main" data-panel-scene="2"><div class="num">2</div><div class="st">메모리에서 I[v2], B[v2], Db 를 준비한다</div><ul>
-<li>그림에서 새로 쓸 곳은 block 5 다. 기존 file 을 늘리므로 inode number 는 여전히 2 다.</li>
-<li>size 는 1 block 에 1 block 을 더해 2 blocks 가 된다. block 크기는 그대로이고 file 의 block 수가 늘어난다.</li>
-<li>두 번째 direct pointer 에 5 를 넣는다. 새 내용을 file 에서 찾으려면 그 위치를 inode 에 남겨야 한다.</li>
-<li>data bitmap 의 bit 5 를 1 로 바꾼다. 다른 file 에 같은 block 을 다시 주지 않으려는 표시다.</li>
-<li>block 5 에 쓸 새 내용 <code>Db</code> 는 4 KB 다. 이 변경들을 먼저 메모리에서 준비한다.</li>
-<li>보라색 칸은 아직 메모리에 있는 dirty block 이다. 이 순간 전원이 꺼지면 준비한 변경을 잃는다.</li>
+<div class="step" id="step-2" data-panel-fig="cc3-main" data-panel-scene="2"><div class="num">2</div><div class="st">메모리에서 size 를 늘린다</div><ul>
+<li>메모리의 inode 에 새 크기를 준비한다. 추가한 1 block 도 file 의 일부로 읽도록 size 를 늘려야 한다.</li>
+<li>새 size 는 1 block + 1 block = 2 blocks 다. block 크기는 4 KB 그대로이고 file 크기는 8 KB 가 된다.</li>
+<li>그림의 노란 size 줄만 비교한다. 두 번째 pointer 는 아직 <code>null</code> 이며 다음 단계에서 채운다.</li>
+<li>보라색은 메모리의 준비 과정이다. disk 는 아직 size 1 이므로 중간 메모리 상태를 완성된 append 로 읽지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="cc3-main" data-panel-scene="3"><div class="num">3</div><div class="st">세 block 을 각각 disk 에 써야 한다</div><ul>
-<li>그림의 세 갱신 대상은 서로 다른 block 이다. 한 file 의 변경이어도 저장 위치 셋을 각각 써야 한다.</li>
-<li><code>I[v2]</code> 쓰기는 새 size 와 pointer 를 남긴다. 이것만 남아도 file 은 block 5 를 가리키게 된다.</li>
-<li><code>B[v2]</code> 쓰기는 block 5 의 사용 중 표시를 남긴다. bitmap 만 바꾸어서는 file 에 새 block 이 연결되지 않는다.</li>
-<li><code>Db</code> 쓰기는 새 사용자 내용을 남긴다. metadata 두 block 과 합쳐 필요한 block 쓰기는 3회다.</li>
-<li>dirty block 은 cache 에 머물 수 있다. 이 목록만으로 완료 순서를 알 수는 없다.</li>
+<div class="step" id="step-3" data-panel-fig="cc3-main" data-panel-scene="3"><div class="num">3</div><div class="st">두 번째 direct pointer 에 5 를 넣는다</div><ul>
+<li>메모리의 두 번째 direct pointer 를 5 로 바꾼다. 새 부분을 어느 data block 에서 찾을지 정하는 변화다.</li>
+<li>pointer 는 <code>[4, 5, null, null]</code> 이 된다. 첫 번째 4 는 기존 내용의 위치라 그대로 둔다.</li>
+<li>그림의 노란 pointer 줄을 본다. 새 size 와 pointer 를 담은 inode 를 이제 <code>I[v2]</code> 라고 부른다.</li>
+<li>inode number 는 계속 2 다. 새 file 생성이 아니므로 inode bitmap 은 그대로이며 disk 쓰기도 아직 세지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="cc3-main" data-panel-scene="4"><div class="num">4</div><div class="st">일부만 도달한 뒤 crash 나면 약속이 깨진다</div><ul>
-<li>그림처럼 inode 만 새 값이면 size 는 2 blocks 이고 두 번째 pointer 는 5 다. disk 의 나머지 두 곳은 아직 옛 상태다.</li>
-<li>bitmap 은 아직 5 를 free 라고 표시한다. inode 가 쓰는 곳을 bitmap 은 빈 곳이라고 하므로 두 정보가 어긋난다.</li>
-<li>Db 도 안 썼다면 block 5 에서는 그 주소의 옛 내용을 읽는다. 새 사용자 내용은 pointer 만으로 만들 수 없다.</li>
-<li>crash 는 메모리의 변경을 없앤다. 메모리에 준비했던 B[v2] 와 Db 를 복구 근거로 쓸 수 없다.</li>
-<li>이후 판단에는 disk 에 남은 상태만 쓴다. 원했던 최종 상태와 실제로 남은 상태를 나누어 적는다.</li>
+<div class="step" id="step-4" data-panel-fig="cc3-main" data-panel-scene="4"><div class="num">4</div><div class="st">data bitmap 의 bit 5 를 1 로 둔다</div><ul>
+<li>메모리의 data bitmap 에서 5 를 사용 중으로 표시한다. 다른 file 에 같은 block 을 다시 주지 않으려는 표시다.</li>
+<li>번호 0 ~ 7 을 왼쪽부터 붙이면 기존 값은 <code>00001000</code> 이다. bit 5 만 0 에서 1 로 바꿔 <code>00001100</code> 을 만든다.</li>
+<li>그림의 노란 칸에서 번호 5 와 값 1 을 짝지어 읽는다. 새 bitmap block 의 이름은 <code>B[v2]</code> 다.</li>
+<li>기존 block 4 의 bit 는 계속 1 이다. 바꾼 것은 data bitmap 이며 inode 2 의 할당 표시는 그대로다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="cc3-main" data-panel-scene="5"><div class="num">5</div><div class="st">block 5 에 쓸 새 내용 Db 를 준비한다</div><ul>
+<li>메모리에서 새 사용자 내용 4 KB 를 준비한다. 위치만 inode 에 적어 두어서는 그곳에서 읽을 바이트가 생기지 않는다.</li>
+<li>이 내용이 <code>Db</code> 다. block 4 의 <code>Da</code> 다음에 붙이며 기존 Da 는 다시 쓰지 않는다.</li>
+<li>그림의 노란 data 줄을 본다. I[v2] · B[v2] · Db 가 준비되었지만 disk 에 남았다는 뜻은 아니다.</li>
+<li>cache 는 disk 내용을 보관하는 메모리 공간이다. 세 dirty block 이 여기만 있는 동안 crash 가 나면 변경을 잃는다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="cc3-main" data-panel-scene="6"><div class="num">6</div><div class="st">서로 다른 세 block 의 쓰기를 센다</div><ul>
+<li>이번에는 disk 에 써야 할 block 수만 센다. inode 가 든 block · data bitmap block · 새 data block 은 저장 위치가 다르다.</li>
+<li>metadata 는 inode 와 bitmap 처럼 file 을 관리하는 정보다. metadata 쓰기는 2회, 새 data 쓰기는 1회다.</li>
+<li>전체 쓰기는 2회 + 1회 = 3회다. 그림의 ① I[v2], ② B[v2], ③ Db 를 하나씩 센다.</li>
+<li>아직 세 쓰기가 모두 완료된 상태는 아니다. 번호는 세는 순서이며 system call 수와 읽기 I/O 는 더하지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="cc3-main" data-panel-scene="7"><div class="num">7</div><div class="st">inode 만 disk 에 남은 뒤 crash 를 본다</div><ul>
+<li>I[v2] 만 disk 에 닿고 crash 가 났다고 하자. 메모리의 B[v2] 와 Db 는 사라져 복구 근거로 쓸 수 없다.</li>
+<li>disk 의 inode 는 size 2 이고 5 를 가리킨다. bitmap 은 bit 5 가 0 이라 같은 block 을 free 라고 한다.</li>
+<li>그림에서 노란 pointer 5 와 붉은 bit 5 의 0 을 비교한다. 참조와 할당 표시가 어긋난 곳이 block 5 다.</li>
+<li>data 칸에도 Db 가 없다. file 의 새 부분에서 그 주소의 옛 내용을 읽으므로 내용 오류도 따로 확인한다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-바뀌는-block-만-추린다">손으로 해 보기: 바뀌는 block 만 추린다</h2>

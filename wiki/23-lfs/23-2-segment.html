@@ -19,56 +19,76 @@
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p>연속 주소에 한 block 씩 따로 쓰면 요청 사이에 원판이 돌아 다음 위치를 놓칠 수 있다. <span class="term" data-term="write buffer" tabindex="0">write buffer</span> 는 갱신을 disk 에 보내기 전에 메모리에 모아 두는 곳이다. 모인 갱신을 <span class="term" data-term="LFS segment" tabindex="0">segment</span> 하나로 한 번에 쓰면 한 번의 positioning 뒤에 길게 전송할 수 있다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p>앞 쪽은 D 를 A0 에, I 를 바로 뒤 A1 에 놓았다.
-주소가 붙어 있다는 것은 좋은 출발점이다.
-하지만 A0 를 쓴 뒤 다음 쓰기를 준비하는 동안 disk 는 계속 돈다.
-6000 RPM 인 disk 는 1분에 6000번 회전한다.
-한 바퀴가 10 ms 이므로 짧은 요청 간격도 회전 위치를 바꾼다.
-다음 위치를 놓쳤다면 주소가 붙어 있어도 거의 한 바퀴를 더 기다릴 수 있다.
-21강의 positioning cost 는 head 의 위치를 잡는 데 드는 비용이었다.
-작은 쓰기마다 이 비용을 내면 순차 전송 속도를 충분히 쓰지 못한다.
-LFS 는 쓰기 전에 여러 갱신을 메모리에 모아 둔다.
-이를 한 덩어리로 내보내 요청 사이의 틈을 줄이고 한 번 위치를 잡은 뒤 계속 쓴다.</p>
+<ul>
+<li>D 를 A0 에 쓰고 I 를 A1 에 놓아도 두 요청 사이에는 시간이 흐른다. disk 의 원판은 그동안 계속 돈다.</li>
+<li>6000 RPM 은 1분에 6000번 회전한다는 뜻이다. 한 바퀴가 10 ms 이므로 다음 요청을 준비하는 사이 목표 위치가 head 를 지나갈 수 있다.</li>
+<li>rotational latency 는 원하는 위치가 head 에 올 때까지 기다리는 시간이다. 다음 주소가 바로 옆이어도 놓쳤다면 다시 기다린다.</li>
+<li>positioning cost 는 쓰기 위치를 잡는 데 드는 비용이다. 작은 요청마다 이 비용을 내면 연속 전송 속도를 충분히 쓰기 어렵다.</li>
+</ul>
+<p>write buffer 에 갱신을 미리 모으면 한 번 위치를 잡은 뒤 길게 전송할 수 있다. 메모리에서 준비하는 과정과 disk 에 쓰는 과정을 나누어 따라가자.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
-<p>그림은 두 상태를 비교한다.
-회전 그림의 검은 표시는 head 와 목표 위치의 관계다.
-δ 는 첫 쓰기 뒤 다음 요청까지 흐른 시간이다. <code>T_rotate − δ</code> 는 슬라이드의 예에서 다시 기다리는 시간이다.
-buffer 그림의 갈색 칸은 data, 파란 칸은 inode 다.
-회색 외곽 상자는 메모리의 write buffer 를 뜻하고, disk 의 가로 띠는 쓰기 순서를 뜻한다.
-노란 테두리는 이번에 한 번에 내보내는 segment 전체를 묶는다.
-주소는 A0 부터 A6 까지 계속된다. 그림을 두 줄로 접어도 중간 주소를 건너뛰지 않는다.
-특히 A4 는 <code>I[j]</code>, A6 은 <code>I[k]</code> 의 주소다. 원본 그림에서 이름표가 생략된 두 칸도 세어야 한다.</p>
+<ul>
+<li>①은 작은 요청을 따로 보내면 요청 사이에 회전 대기가 생길 수 있다는 문제를 적은 줄이다. 자세한 회전 그림은 첫 단계에서 본다.</li>
+<li>단계 그림의 head 는 disk 표면을 읽고 쓰는 부분이다. T 는 첫 쓰기 시각이고 δ 는 다음 요청까지 흐른 시간이다.</li>
+<li><code>T_rotate</code> 는 한 바퀴 시간이다. T + δ 에 두 번째 요청이 와 목표를 놓친 이 예에서는 <code>T_rotate − δ</code> 만큼 더 기다린다.</li>
+<li>② 회색 상자는 메모리의 write buffer 다. data 5칸과 inode 2칸을 모았으며 아직 disk 에 쓰기를 마친 상태는 아니다.</li>
+<li>갈색 <code>D[j,0]</code> 은 file j 의 첫 data block 이다. j 는 file 구분, 0 은 file 안의 block 번호다.</li>
+<li>파란 <code>I[j]</code> 는 file j 의 inode 다. <code>blk[0]:A0</code> 처럼 자기 file 의 data 주소를 담는다.</li>
+<li>③ disk log 의 한 칸은 이 추적에서 항목 하나를 쓸 주소다. A0 부터 A6 까지 빠짐없이 센다.</li>
+<li>가로 띠는 두 줄로 접었다. 검은 화살표를 따라 첫 줄 A0~A3 뒤에 둘째 줄 A4~A6 을 읽는다.</li>
+<li>노란 테두리는 이번에 모으거나 내보내는 부분이다. 점선 칸은 아직 이번 묶음에 채우지 않은 곳이다.</li>
+<li>작은 예에서 j 의 data 는 A0~A3, I[j] 는 A4 다. 그다음 k 의 첫 data 가 A5, I[k] 가 A6 에 온다.</li>
+<li>I[k] 안의 <code>blk[0]:A5</code> 까지 읽으면 k 의 data 를 찾을 수 있다. 7칸 전체를 segment 하나로 쓸 때 positioning 은 한 번이다.</li>
+</ul>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
-<div class="step" id="step-1" data-panel-fig="wbuf-main" data-panel-scene="1"><div class="num">1</div><div class="st">한 block 을 쓴 뒤 다음 위치를 놓친다</div><ul>
-<li>시간 T 에 <code>D[j,0]</code> 을 A0 에 쓴다. 다음 <code>D[j,1]</code> 의 목적지는 A1 이다.</li>
-<li>다음 요청은 T + δ 에 온다. 그 사이 원판은 계속 돌아 A1 이 head 를 지나갈 수 있다.</li>
-<li><span class="term" data-term="rotational latency" tabindex="0">rotational latency</span> 는 원하는 위치가 head 에 올 때까지 기다리는 시간이다. 목적지가 옆 주소여도 이 기다림은 생긴다.</li>
-<li>이 예는 <code>0 &lt; δ &lt; T_rotate</code> 이고 다음 위치를 놓친 단순 회전 모형이다. 모든 요청 간격에 무조건 같은 뺄셈을 적용하지 않는다.</li>
+<p>먼저 6000 RPM disk 에서 다음 요청이 2 ms 늦게 와 목표를 놓친 경우를 본다. 이어 file j · k 의 data 와 inode 를 7칸 segment 로 모아 쓰는 예를 따라간다.</p>
+<div class="step" id="step-1" data-panel-fig="wbuf-main" data-panel-scene="1"><div class="num">1</div><div class="st">다음 요청 사이에 목표 위치를 놓친다</div><ul>
+<li>시간 T 에 <code>D[j,0]</code> 을 A0 에 썼다. 다음 목적지는 A1 이지만 다음 요청은 δ 만큼 뒤인 T + δ 에 온다.</li>
+<li>요청을 준비하는 동안 원판이 돌아 A1 이 head 를 지나갔다고 하자. 연속 주소를 골라도 요청 사이의 틈은 남는다.</li>
+<li>그림의 head 와 이미 지나간 A1 표식을 읽는다. δ 는 주소 간 거리가 아니라 두 요청 사이에 흐른 시간이다.</li>
+<li>이 예는 <code>0 &lt; δ &lt; T_rotate</code> 이고 목표를 놓친 모형이다. 아무 요청 간격에나 같은 대기 식을 적용하지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="wbuf-main" data-panel-scene="2"><div class="num">2</div><div class="st">놓친 위치가 한 바퀴 돌아오기를 기다린다</div><ul>
-<li>예의 disk 는 6000 RPM 이다. RPM 은 1분 동안의 회전 수다.</li>
-<li>1초에 100번 도니 한 바퀴는 0.01 s, 곧 10 ms 다.</li>
-<li>슬라이드 모형에서 δ = 2 ms 라면 다시 기다리는 시간은 <code>10 ms − 2 ms</code> 로 8 ms 다.</li>
-<li>이 8 ms 는 data 를 전송하는 시간이 아니다. 목표 위치가 돌아오기를 기다리는 시간이다.</li>
-<li>주소 순서만 A0 → A1 로 맞춰서는 이 빈 시간을 없애지 못한다. 여러 쓰기를 함께 준비해야 한다.</li>
+<div class="step" id="step-2" data-panel-fig="wbuf-main" data-panel-scene="2"><div class="num">2</div><div class="st">한 바퀴 시간을 구한다</div><ul>
+<li>대기를 계산하려면 한 바퀴 시간을 먼저 알아야 한다. RPM 은 분 단위이므로 바로 ms 와 빼지 않는다.</li>
+<li>먼저 <code>6000 ÷ 60 = 100 회/s</code> 로 바꾼다. 다음으로 <code>1회 ÷ 100 회/s = 0.01 s</code> 를 구하면 한 바퀴는 10 ms 다.</li>
+<li>그림의 회전 수 환산을 한 줄씩 읽는다. 노란 한 바퀴 시간 10 ms 가 다음 단계의 기준이 된다.</li>
+<li>여기서는 아직 추가 대기를 구하지 않았다. 한 바퀴 전체 시간과 요청이 늦게 온 시간을 구분한다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="wbuf-main" data-panel-scene="3"><div class="num">3</div><div class="st">여러 file 의 data 와 inode 를 buffer 에 모은다</div><ul>
-<li>write buffer 에 file j 의 data 4 blocks 와 이를 가리키는 <code>I[j]</code> 를 넣는다.</li>
-<li>file k 의 data 1 block 과 <code>I[k]</code> 도 같은 buffer 에 넣는다. 서로 다른 file 이어도 한 묶음에 들어갈 수 있다.</li>
-<li>최종 배치 순서를 <code>D[j,0] · D[j,1] · D[j,2] · D[j,3] · I[j] · D[k,0] · I[k]</code> 로 잡는다.</li>
-<li>inode 도 함께 있어야 한다. data 만 모으고 metadata 를 먼 고정 위치에 따로 쓰면 순차 쓰기의 이점을 잃는다.</li>
-<li>아직 메모리에만 모은 상태와 disk 에 쓰기를 끝낸 상태는 다르다. buffer 에 넣었다는 말만으로 영속 완료라고 판단하지 않는다.</li>
+<div class="step" id="step-3" data-panel-fig="wbuf-main" data-panel-scene="3"><div class="num">3</div><div class="st">남은 회전 대기를 구한다</div><ul>
+<li>다음 요청이 2 ms 뒤에 왔으므로 목표가 돌아올 때까지 남은 시간을 구한다. 한 바퀴 중 이미 흐른 부분을 뺀다.</li>
+<li>추가 대기는 <code>10 ms − 2 ms = 8 ms</code> 다. 이 값은 data 를 전송하는 시간이 아니라 기다리는 시간이다.</li>
+<li>그림에서 회색 2 ms 다음의 노란 8 ms 를 읽는다. 두 구간을 합치면 앞 단계의 한 바퀴 10 ms 가 된다.</li>
+<li>주소를 A0 → A1 로 정하는 것만으로 이 대기를 없애지 못했다. 다음부터는 여러 요청을 함께 준비한다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="wbuf-main" data-panel-scene="4"><div class="num">4</div><div class="st">7칸을 segment 하나로 이어 쓴다</div><ul>
-<li>충분히 모이면 한 번에 disk 로 내보낸다. 이처럼 함께 쓰는 큰 덩어리가 LFS segment 다.</li>
-<li>A0~A3 에 j 의 data 를 놓는다. A4 의 <code>I[j]</code> 는 <code>blk[0]:A0</code> 부터 <code>blk[3]:A3</code> 까지를 담는다.</li>
-<li>A5 에 k 의 첫 data 를 놓는다. A6 의 <code>I[k]</code> 는 <code>blk[0]:A5</code> 를 담는다.</li>
-<li>k 의 file block 번호도 0 부터 시작한다. disk 주소를 file block 번호처럼 이어서 세지 않는다.</li>
-<li>이 단순 비용 모형은 segment 하나당 positioning 을 한 번 센다. data 5개와 inode 2개를 7번 따로 위치 잡는 모형이 아니다.</li>
-<li>7칸은 배치 설명용 크기다. 이 크기가 peak 성능에 충분한지는 다음 쪽의 시간 계산으로 따진다.</li>
+<div class="step" id="step-4" data-panel-fig="wbuf-main" data-panel-scene="4"><div class="num">4</div><div class="st">file j 의 갱신을 메모리에 모은다</div><ul>
+<li>write buffer 는 disk 로 보내기 전 갱신을 메모리에 모아 두는 곳이다. 먼저 file j 의 data 와 inode 를 함께 준비한다.</li>
+<li>순서는 <code>D[j,0] · D[j,1] · D[j,2] · D[j,3] · I[j]</code> 다. inode 에도 칸 하나가 필요하다.</li>
+<li>그림의 회색 buffer 안에서 갈색 네 칸과 파란 I[j] 를 읽는다. A0~A4 는 내보낼 때 사용할 예정 주소다.</li>
+<li>buffer 에 넣은 상태는 disk 에 저장을 끝낸 상태와 다르다. 이 단계에서는 아직 k 의 두 칸도 비어 있다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="wbuf-main" data-panel-scene="5"><div class="num">5</div><div class="st">file k 의 갱신도 같은 buffer 에 모은다</div><ul>
+<li>같은 buffer 에 file k 의 첫 data 와 inode 를 추가한다. segment 는 file 하나가 아니라 함께 쓰는 묶음이다.</li>
+<li>j 의 다섯 칸 뒤에 <code>D[k,0] · I[k]</code> 를 놓는다. 예정 주소는 A5 · A6 이고 전체는 일곱 칸이다.</li>
+<li>그림의 노란 두 칸을 읽는다. I[k] 의 <code>blk[0]:A5</code> 는 k 의 첫 block 이 A5 에 놓일 예정이라는 뜻이다.</li>
+<li>k 의 block 번호도 0 부터 시작한다. j 의 네 block 뒤에 온다고 k 의 첫 block 을 4번으로 세지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="wbuf-main" data-panel-scene="6"><div class="num">6</div><div class="st">모은 7칸을 한 segment 로 내보낸다</div><ul>
+<li>메모리에서 준비한 묶음을 disk 에 한 번에 내보낸다. 이처럼 충분히 모아 함께 쓰는 큰 덩어리가 LFS segment 다.</li>
+<li>지정 순서를 유지해 A0~A6 을 채운다. A4 의 I[j] 는 A0~A3 을, A6 의 I[k] 는 A5 를 가리킨다.</li>
+<li>그림의 노란 테두리 전체와 검은 쓰기 화살표를 본다. 줄이 바뀌어도 A3 다음은 A4 이며 주소를 건너뛰지 않는다.</li>
+<li>이번 비용 모형은 segment 하나당 positioning 한 번이다. data 와 inode 일곱 개를 각각 따로 위치 잡아 쓰는 경우와 구분한다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="wbuf-main" data-panel-scene="7"><div class="num">7</div><div class="st">disk 에 쓴 inode 로 data 를 확인한다</div><ul>
+<li>이제 disk 에 기록한 inode 에서 data 주소를 읽어 배치를 확인한다. 쓰기 완료 뒤에도 file 별 pointer 를 따로 해석한다.</li>
+<li>A4 의 I[j] 에는 <code>blk[0]:A0</code> 부터 <code>blk[3]:A3</code> 까지가 있다. A6 의 I[k] 에는 <code>blk[0]:A5</code> 가 있다.</li>
+<li>그림의 노란 inode 두 칸을 읽는다. inode 자신이 있는 A4 · A6 을 data pointer 목록에 섞지 않는다.</li>
+<li>7칸은 배치 설명용이다. peak 속도에 충분한 크기인지는 다음 쪽에서 계산한다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기">손으로 해 보기</h2>

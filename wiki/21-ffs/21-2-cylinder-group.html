@@ -29,81 +29,75 @@ FFS 는 disk 전체를 여러 group 으로 나눈다.
 응용 프로그램은 기존 <code>open()</code> · <code>read()</code> · <code>write()</code> 를 그대로 쓴다.
 바꾸는 것은 file 을 사용하는 방법이 아니라 저장장치 내부의 구조와 공간 선택 규칙이다.</p>
 <h2 id="핵심-그림-각-group-의-다섯-영역">핵심 그림: 각 group 의 다섯 영역</h2>
-<p>그림은 한 group 안의 영역을 S → ib → db → inodes → data 순서로 보여 준다.
-보라색은 관리 구조와 inode 다. 갈색은 file 내용과 directory 항목을 담는 data 영역이다.
-먼저 각 영역이 무엇을 담는지 구별한 뒤, 복사한 정보인지 이 group 의 자원인지 확인한다.</p>
-<table>
-<thead>
-<tr>
-<th>영역</th>
-<th>담는 것</th>
-<th>group 과의 관계</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>S: <span class="term" data-term="superblock" tabindex="0">superblock</span></td>
-<td>file system 전체 정보</td>
-<td>신뢰성을 위한 사본</td>
-</tr>
-<tr>
-<td>ib: <span class="term" data-term="inode bitmap" tabindex="0">inode bitmap</span></td>
-<td>inode 별 사용 여부를 나타내는 bit</td>
-<td>이 group 의 inode 상태</td>
-</tr>
-<tr>
-<td>db: <span class="term" data-term="data bitmap" tabindex="0">data bitmap</span></td>
-<td>data block 별 사용 여부를 나타내는 bit</td>
-<td>이 group 의 data 상태</td>
-</tr>
-<tr>
-<td>inodes</td>
-<td>크기 · 권한 · data 위치 같은 metadata</td>
-<td>전체 inode 를 나눠 담음</td>
-</tr>
-<tr>
-<td>data</td>
-<td>file 내용 · directory 항목</td>
-<td>전체 data 를 나눠 담음</td>
-</tr>
-</tbody>
-</table>
-<p>inode table 은 inode 들을 담는 영역이다. bitmap 은 그중 빈자리를 찾는 데 쓴다.
-ib 의 bit 하나는 inode 하나를, db 의 bit 하나는 data block 하나를 나타낸다.
-superblock 을 복사한다고 file 내용까지 group 마다 복사하는 것은 아니다.
-그림의 상자 크기는 실제 영역의 크기 비율을 나타내지 않는다.</p>
+<ul>
+<li>그림은 group 하나를 ① 관리 정보 → ② inode 기록 → ③ data 내용 순서로 읽게 한다. 각 상자의 이름과 용도를 함께 본다.</li>
+<li>S 는 superblock 사본이다. file system 전체 정보를 복사해 두는 영역이며 같은 내용의 file data 를 복사한 것은 아니다.</li>
+<li>ib 는 inode bitmap 이다. bit 하나가 이 group 의 inode 하나를 나타내며 빈 inode 를 찾는 데 쓴다.</li>
+<li>db 는 data bitmap 이다. bit 하나가 이 group 의 data block 하나를 나타내며 ib 와 가리키는 자원이 다르다.</li>
+<li>보라색 inodes 는 file 의 크기 · 권한 · data 위치 같은 metadata 를 담는다. inode table 은 이 기록들을 담는 영역이다.</li>
+<li>갈색 data 는 file 내용과 directory 항목을 담는다. directory 도 inode 하나와 내용을 담을 data 공간이 필요하다.</li>
+<li>② 의 inode 에서 ③ 의 data 로 읽으면 관리 기록과 실제 내용의 관계가 보인다. 같은 group 안에 두 영역의 자리를 함께 마련한다.</li>
+<li>단계 그림의 G3 는 group 번호 3 이라는 뜻이다. G3 에서 block 행으로 내려가는 화살표는 그 안을 확대한다는 뜻이다.</li>
+<li>확대도의 칸 하나는 4 KB block 이며 0~7 은 그 예의 block 번호다. 8-block 확대도와 16-block 계산 연습은 별개다.</li>
+<li>작은 예로 16-block group 을 읽으면 S · ib · db · inode table 이 6 blocks 를 쓰고 data 가 10 blocks 를 쓴다. table 3 blocks 에는 inode 12개가 들어간다.</li>
+<li>노란색은 이번에 보는 영역이나 값, 빈색은 미사용 자원이다. 회색 track 은 다른 반지름이며 상자 크기는 실제 용량 비율이 아니다.</li>
+</ul>
 <h2 id="어떻게-동작하나-cylinder-에서-group-내부까지">어떻게 동작하나: cylinder 에서 group 내부까지</h2>
-<div class="step" id="step-1" data-panel-fig="cgr-main" data-panel-scene="1"><div class="num">1</div><div class="st">API 는 그대로, 내부 구현을 바꾼다</div><ul>
-<li>API 는 응용 프로그램이 file system 을 쓰는 호출 방법이다. <code>open()</code> · <code>read()</code> · <code>write()</code> 가 그 예다.</li>
-<li>그림의 API 상자에서 FFS 내부 구현으로 향하는 화살표를 따라 읽는다. 같은 호출을 받아도 내부 배치는 달라질 수 있다.</li>
-<li>FFS 는 HDD 의 positioning 비용을 고려해 구조와 할당 정책을 바꾼다. 주소를 찾는 기능에 가까운 자리를 고르는 규칙을 더한다.</li>
-<li>group 을 도입했다고 응용 프로그램이 직접 group 번호를 골라야 하는 것은 아니다. 공간 배치는 file system 내부에서 처리한다.</li>
+<p>같은 file 호출을 유지하면서 disk 내부를 group 으로 나누는 과정을 본다. surface 의 track 에서 출발해 group 내부로 확대하고, 마지막에 기존 16-block 연습의 용량을 계산한다.</p>
+<div class="step" id="step-1" data-panel-fig="cgr-main" data-panel-scene="1"><div class="num">1</div><div class="st">응용 프로그램의 API 를 유지한다</div><ul>
+<li>FFS 는 open() · read() · write() 를 그대로 받아 내부 배치와 공간 선택 규칙을 바꾼다.</li>
+<li>API (Application Programming Interface) 는 프로그램이 기능을 부르는 방법이다. read() 를 쓰는 프로그램이 직접 group 번호를 고를 필요는 없다.</li>
+<li>그림의 첫 상자에서 FFS 구현으로 화살표를 따라간다. Fast File System 이라는 이름의 FFS 가 내부 배치를 맡는다.</li>
+<li>HDD 의 위치 잡기 비용을 줄이려면 가까운 공간을 고르는 allocation policy 가 필요하다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="cgr-main" data-panel-scene="2"><div class="num">2</div><div class="st">이웃 cylinder 들을 묶는다</div><ul>
-<li>track 은 HDD surface 에서 같은 반지름을 따라 놓인 고리다. <span class="term" data-term="cylinder" tabindex="0">cylinder</span> 는 여러 surface 의 같은 반지름 track 들을 묶은 것이다.</li>
-<li>surface 는 data 를 기록하는 disk 의 표면이다. 그림의 surface 0 · 1 · 2 에서 k 로 표시한 track 3개가 cylinder k 를 이룬다.</li>
-<li>k−1 · k · k+1 은 반지름이 다른 이웃 cylinder 를 보여 준다. 연속 N개 cylinder 를 묶으면 cylinder group 이 된다.</li>
-<li>surface 개수와 group 에 묶는 cylinder 개수를 혼동하지 않는다. 그림의 surface 3개를 group 3개로 세지 않는다.</li>
-<li>같은 cylinder 에서도 원하는 부분이 돌아올 때까지 기다릴 수 있다. 이 rotational latency 는 회전 대기 시간이다.</li>
-<li>현대 file system 에서는 대응 개념을 <span class="term" data-term="block group" tabindex="0">block group</span> 이라고 부른다. 관련 block 을 가까운 범위에 모으는 관점은 이어진다.</li>
+<div class="step" id="step-2" data-panel-fig="cgr-main" data-panel-scene="2"><div class="num">2</div><div class="st">같은 반지름의 track 을 묶는다</div><ul>
+<li>track 은 disk 표면의 고리 모양 저장 구간이다. 여러 surface 의 같은 반지름 track 을 묶어 cylinder 하나로 본다. surface 는 data 를 기록하는 disk 표면이다.</li>
+<li>그림의 surface 0 · 1 · 2 에서 가운데 track 세 개를 고른다. 노란 세로 범위 전체가 cylinder k 다.</li>
+<li>k 는 cylinder 번호다. k−1 과 k+1 은 다른 반지름의 이웃이므로 이 묶음에는 넣지 않는다.</li>
+<li>같은 cylinder 에도 회전 대기는 남을 수 있다. surface 3개를 group 3개로 세지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="cgr-main" data-panel-scene="3"><div class="num">3</div><div class="st">group 을 가까운 block 들의 묶음으로 본다</div><ul>
-<li>원래 group 배치 예는 G0~G9 다. 단계 그림은 그중 G0~G4 를 보여 주고 G3 를 강조한다.</li>
-<li>화살표는 G3 의 내부를 block 단위로 확대한다는 뜻이다. 다른 group 으로 data 를 이동시키는 화살표가 아니다.</li>
-<li>확대도에는 번호 0~7 의 block 8개가 있다. block 하나는 4 KB 로 그렸다.</li>
-<li>8개는 구조를 보여 주는 예시 크기다. 모든 group 이 반드시 8개 block 으로 이루어진다는 규칙은 아니다.</li>
-<li>관련 file 을 같은 group 에 놓으면 긴 seek 를 줄일 수 있다. 다만 group 안의 모든 block 이 서로 바로 이웃하는 것은 아니다.</li>
+<div class="step" id="step-3" data-panel-fig="cgr-main" data-panel-scene="3"><div class="num">3</div><div class="st">이웃 cylinder 를 group 으로 묶는다</div><ul>
+<li>FFS 는 연속한 N개 cylinder 를 group 하나로 묶는다. 관련 항목을 가까운 범위에 담을 공간을 마련한다.</li>
+<li>N 은 묶는 cylinder 개수다. 앞 단계에서 여러 surface 의 같은 반지름 track 을 묶던 방향과 다르다.</li>
+<li>그림의 k−1 · k · k+1 을 둘러싼 범위를 본다. 이웃을 묶는 예이며 group 크기를 고정한 규칙은 아니다.</li>
+<li>현대 file system 의 대응 개념은 block group 이다. 가까이 놓아 disk 를 가로지르는 긴 seek 를 줄인다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="cgr-main" data-panel-scene="4"><div class="num">4</div><div class="st">각 group 이 자기 inode 와 data 를 관리한다</div><ul>
-<li>S 는 <span class="term" data-term="superblock" tabindex="0">superblock</span> 사본이다. file system 전체 정보를 여러 group 에 복사해 신뢰성을 높인다.</li>
-<li>ib 와 db 는 이 group 의 빈자리를 찾는다. inode 주소나 file 내용 자체를 저장하는 표가 아니다.</li>
-<li>inodes 영역은 file 의 크기 · 권한 · data 위치를 담는다. 실제 내용과 directory 항목은 data 영역에 둔다.</li>
-<li>directory 도 inode 1개가 필요하다. directory 라는 이유로 inode 영역을 건너뛰지 않는다.</li>
-<li>계산 연습의 inode table 은 3 blocks 다. block 당 inode 4개가 들어가면 전체 inode 는 12개다.</li>
-<li>inode 12개와 inode table 12 blocks 는 다르다. group 에 남은 data 공간을 구할 때는 table 이 차지하는 3 blocks 를 뺀다.</li>
+<div class="step" id="step-4" data-panel-fig="cgr-main" data-panel-scene="4"><div class="num">4</div><div class="st">선택한 G3 안을 block 으로 확대한다</div><ul>
+<li>이제 cylinder 대신 group 번호로 disk 를 본다. 원래 예는 G0~G9 이며 그림은 G0~G4 를 보여 준다.</li>
+<li>G3 를 선택해 내부를 확대한다. 화살표는 data 이동이 아니라 같은 공간을 더 자세히 본다는 뜻이다.</li>
+<li>확대 행에는 0~7 의 8개 block 이 있다. 칸 하나는 4 KB 이며 실제 group 크기가 8 로 고정되지는 않는다.</li>
+<li>그림의 노란 G3 와 확대 행을 번갈아 본다. 같은 group 의 모든 block 이 서로 바로 이웃하는 것은 아니다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="cgr-main" data-panel-scene="5"><div class="num">5</div><div class="st">각 group 에 superblock 사본을 둔다</div><ul>
+<li>먼저 S 를 본다. S 는 전체 정보를 담는 superblock 사본이며 신뢰성을 위해 group 마다 복사해 둔다.</li>
+<li>같은 종류의 영역이 있어도 모든 file 내용을 복사한 것은 아니다. inode 와 data 는 group 별로 나눠 담는다.</li>
+<li>그림의 다섯 영역 중 노란 S 만 이번에 살핀다. 나머지는 이어서 용도를 구별할 대상이다.</li>
+<li>16-block 연습에서 S 는 1 block 이다. 이 수는 계산 모형의 조건이며 실제 모든 group 의 크기 규칙은 아니다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="cgr-main" data-panel-scene="6"><div class="num">6</div><div class="st">두 bitmap 으로 빈자리를 구별한다</div><ul>
+<li>ib 와 db 로 이 group 의 빈자리를 찾는다. bitmap 은 자원마다 사용 여부를 bit 하나로 표시한 표다.</li>
+<li>ib 의 bit 는 inode 하나, db 의 bit 는 data block 하나를 가리킨다. data 주소나 내용 자체를 담지 않는다.</li>
+<li>이 예는 1 이 사용 중, 0 이 빈자리다. ib 의 110000000000 을 왼쪽부터 번호 0 으로 읽으면 0 · 1 은 사용 중이고 2 가 첫 빈 inode 다.</li>
+<li>그림의 노란 ib · db 를 보고 대상을 구별한다. 16-block 모형에서 두 표는 각각 1 block 을 차지한다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="cgr-main" data-panel-scene="7"><div class="num">7</div><div class="st">16-block group 에서 data 공간을 구한다</div><ul>
+<li>이제 별개의 16-block 연습으로 바꾼다. S · ib · db 는 각 1 block, inode table 은 3 blocks 다.</li>
+<li>inode table 은 크기 · 권한 · data 위치를 담는 기록 영역이다. 이 공간까지 빼야 내용을 담을 data 공간이 남는다.</li>
+<li>관리 영역과 table 이 쓰는 공간은 6 blocks 다. 전체 16 blocks 에서 빼면 data 는 10 blocks 다.</li>
+<li>그림의 크기와 노란 식을 읽는다. directory 도 inode 1개가 필요하므로 data 만 보고 할당을 끝내지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-8" data-panel-fig="cgr-main" data-panel-scene="8"><div class="num">8</div><div class="st">inode table 에 담을 기록 수를 구한다</div><ul>
+<li>앞 단계의 inode table 3 blocks 를 이번에는 기록 개수로 바꾼다. block 크기는 4 KB 이고 block 당 inode 는 4개다.</li>
+<li>table 크기에 block 당 기록 수를 곱해야 한다. 전체 group 의 16 blocks 나 data 영역의 10 blocks 를 곱하지 않는다.</li>
+<li>3 blocks 에 4 inodes/block 을 곱하면 inode 12개다. data block 12개라는 뜻은 아니다.</li>
+<li>그림의 table 세 상자와 노란 식을 읽는다. inode 개수와 table 의 block 수를 구별한다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-group-의-크기와-bitmap-을-구별한다">손으로 해 보기: group 의 크기와 bitmap 을 구별한다</h2>
@@ -132,10 +126,38 @@ data 영역 = 16 blocks − 6 blocks = 10 blocks
 </code></pre>
 <p>bitmap 은 왼쪽부터 번호 0 이다. 1 은 사용 중, 0 은 빈자리다.
 새 file 에 inode 1개와 data 2 blocks 를 낮은 빈 번호부터 준다.</p>
-<pre><code class="language-text">inode 배정 = 번호 2, ib 가 111000000000 으로 바뀜
-data 첫 배정 = 번호 1, db 가 1110000000 으로 바뀜
-data 둘째 배정 = 번호 3, db 가 1111000000 으로 바뀜
-사용 중 inode 수 = 2 inodes + 1 inode = 3 inodes
+<table>
+<thead>
+<tr>
+<th>상태</th>
+<th>ib (inode 번호 순서)</th>
+<th>db (data 번호 순서)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>할당 전</td>
+<td>110000000000</td>
+<td>1010000000</td>
+</tr>
+<tr>
+<td>inode 2 배정</td>
+<td>111000000000</td>
+<td>1010000000</td>
+</tr>
+<tr>
+<td>data 1 배정</td>
+<td>111000000000</td>
+<td>1110000000</td>
+</tr>
+<tr>
+<td>data 3 배정</td>
+<td>111000000000</td>
+<td>1111000000</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">사용 중 inode 수 = 2 inodes + 1 inode = 3 inodes
 빈 inode 수 = 12 inodes − 3 inodes = 9 inodes
 사용 중 data 수 = 2 blocks + 2 blocks = 4 blocks
 빈 data 수 = 10 blocks − 4 blocks = 6 blocks

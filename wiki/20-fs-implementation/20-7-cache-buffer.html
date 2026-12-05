@@ -17,7 +17,7 @@
 <h1>caching 과 buffering: I/O를 줄이고 영속성 시점을 정한다</h1>
 
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="cache" tabindex="0">cache</span> 는 읽은 block 을 메모리에 남겨 다음 disk read 를 줄인다. <span class="term" data-term="write buffering" tabindex="0">write buffering</span> 은 갱신을 모아 disk write 를 줄인다. <span class="term" data-term="durability" tabindex="0">durability</span> 는 내용이 crash 뒤에도 남는 성질이다.
-이 성질이 필요하면 갱신의 storage 반영을 기다리는 <code>fsync</code> 의 성공을 확인한다.</p>
+이 성질이 필요하면 갱신을 storage 에 반영하도록 요청하고 완료를 기다리는 <code>fsync</code> 를 쓴다. 성공 여부도 확인한다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
 <p><code>/foo/bar</code> 를 열 때 root 부터 같은 block 5개를 읽는다고 하자.
@@ -31,85 +31,77 @@
 전원 차단처럼 실행이 갑자기 중단되는 crash 가 나면 아직 저장하지 않은 갱신을 잃을 수 있다.
 I/O 절약과 durability 를 함께 판단하려면 메모리의 값과 storage 의 값을 따로 추적해야 한다.</p>
 <h2 id="핵심-그림-메모리의-값과-storage-의-값">핵심 그림: 메모리의 값과 storage 의 값</h2>
-<p>그림의 application 은 file 을 읽고 쓰는 프로그램이다.
-application 의 요청에서 화살표를 따라 보라색 page cache 로 간다.
-DRAM 은 이 cache 를 두는 메모리다.
-갈색 persistent storage 는 전원이 꺼져도 내용을 남겨 두는 저장 장치다.</p>
-<p>cache hit 는 필요한 block 을 메모리에서 찾은 경우다.
-이때 read 는 storage 까지 가지 않아 disk read 를 세지 않는다.
-cache miss 는 필요한 block 이 없어 storage 에서 가져오는 경우다.
-그림의 cache 와 storage 사이 화살표에는 miss 와 write-back 이 표시되어 있다.
-write-back 은 메모리의 갱신을 storage 에 쓰는 일이다.</p>
-<p>cache 상자의 clean 은 storage 와 내용이 같은 상태다.
-dirty 는 메모리에서 바꾼 내용이 아직 storage 에 반영되지 않은 상태다.
-dirty 내용을 storage 에 쓰는 일을 flush 라고 한다.
-단계 그림의 강조색은 dirty 내용이나 이번 갱신을 가리킨다.
-<strong>hit/miss 는 block 이 있는지를, clean/dirty 는 갱신을 저장했는지를 구별한다.</strong>
-dirty block 도 cache 에 있으므로 읽을 때 hit 가 될 수 있다.</p>
+<ul>
+<li>① application 은 file 을 읽고 쓰는 프로그램이다. read 나 write 요청을 보내면 먼저 cache 를 살핀다.</li>
+<li>② 보라색 page cache 는 가져온 file 내용을 보관하는 메모리 공간이다. DRAM 은 이 공간을 두는 메모리다.</li>
+<li>cache 의 칸 하나는 이 예에서 추적하는 data[0] block 하나다. 대괄호 안 0 은 file 의 첫 block 이라는 뜻이다.</li>
+<li>③ 갈색 persistent storage 는 전원이 꺼져도 내용을 남겨 두는 저장 장치다. 메모리에 최신 값이 있어도 여기의 값은 옛것일 수 있다.</li>
+<li>application → cache → storage 의 ①②③ 순서로 읽는다. 화살표는 요청이나 내용이 이동하는 길이며 모든 read 가 storage 까지 가는 것은 아니다.</li>
+<li>cache hit 는 필요한 block 이 cache 에 있는 경우다. miss 는 없어서 storage 에서 가져와야 하는 경우다. hit 인 read 는 disk read 를 더하지 않는다.</li>
+<li>clean 은 cache 와 storage 의 내용이 같은 상태다. dirty 는 메모리의 갱신을 아직 storage 에 쓰지 않은 상태다. dirty block 도 읽을 때 hit 일 수 있다.</li>
+<li>노란 테두리는 이번에 바뀐 칸이나 살펴볼 값을 가리킨다. dirty 여부는 칸에 적힌 dirty · clean 글자로 확인한다.</li>
+<li>old 는 갱신 전 값이고 v1 · v2 · v3 는 같은 block 을 고친 차례다. block 세 개가 아니라 한 block 의 내용이 차례로 달라진다.</li>
+<li>write-back 은 cache 의 갱신을 storage 에 쓰는 일이다. dirty 내용을 내보내는 flush 가 끝나면 이 예에서는 두 값이 같아져 clean 이 된다.</li>
+<li>그림의 cache v3 · dirty 와 storage old 를 읽어 보자. read 는 v3 를 얻어도 아직 저장은 끝나지 않았다. fsync 가 성공한 뒤 storage v3 를 확인한다.</li>
+</ul>
+<p>첫 두 단계는 <code>/foo/bar</code> 의 경로 block 을 재사용하는 예다.
+쓰기 단계는 할당된 data block 하나가 이미 cache 에 있는 별도 초기 상태에서 시작한다.
+atime 은 마지막 접근 시각이고 read-ahead 는 요청에 앞서 내용을 미리 읽는 일이다.
+중간 flush · eviction · 동시 쓰기는 없으며 쓰기 수는 metadata · journal 을 뺀 file data 만 센다.</p>
 <h2 id="어떻게-동작하나-read-cache-와-write-buffering">어떻게 동작하나: read cache 와 write buffering</h2>
-<div class="step" id="step-1" data-panel-fig="pgc-main" data-panel-scene="1"><div class="num">1</div><div class="st">첫 open은 miss, 반복 open은 hit가 될 수 있다</div><ul>
-<li>처음에는 superblock 만 메모리에 있다.
-필요한 block 을 모두 담을 만큼 cache 가 크고, block 을 내보내는 eviction 은 없다.
-atime 갱신과 미리 읽어 두는 read-ahead 는 끈다.</li>
-<li>그림의 <code>/foo/bar</code> 를 처음 열면 경로 block 5개가 모두 miss 다.
-각각 disk 에서 읽고 cache 에 넣는다.</li>
-<li>root · foo · bar inode 는 서로 다른 inode-table block 에 있다.
-directory data 둘과 file data 도 모두 별개 block 이다.
-이 조건이므로 inode 요청 세 번을 별도 block read 로 센다.</li>
-<li>같은 경로를 다시 열 때는 필요한 5개 block 이 모두 hit 다.
-추가 disk read 는 0회다.</li>
-<li>hit 여도 이름 해석 · 권한 확인 · fd 할당은 한다.
-줄어든 것은 disk I/O 이며 open 의 나머지 작업이 사라지는 것은 아니다.</li>
-<li>open 은 file data 를 읽지 않는다.
-뒤에 처음 data 를 요청할 때는 그 block 이 cache 에 있는지 따로 확인한다.</li>
+<p>먼저 <code>/foo/bar</code> 를 두 번 열며 disk read 가 언제 줄어드는지 본다.
+그다음 이미 cache 에 있는 같은 block 을 v1 · v2 · v3 로 고치고 fsync 하는 예에서 메모리와 storage 를 따로 추적한다.</p>
+<div class="step" id="step-1" data-panel-fig="pgc-main" data-panel-scene="1"><div class="num">1</div><div class="st">첫 open 의 block 을 cache 에 남긴다</div><ul>
+<li>경로 block 을 읽어 cache 에 둔다. 초기 메모리에는 superblock 만 있다.</li>
+<li>root · foo · bar inode 는 서로 다른 block 이다. directory data 둘과 file data 도 별개다.</li>
+<li>그림의 ①부터 ⑤는 root inode 부터 bar inode 까지다. 모두 miss 라 5 reads 다.</li>
+<li>노란 칸에 file data 는 없다. cache 는 충분하며 atime · read-ahead 는 없다. eviction 은 block 을 내보내는 일이며 여기서는 없다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="pgc-main" data-panel-scene="2"><div class="num">2</div><div class="st">unified page cache로 메모리를 동적으로 나눈다</div><ul>
-<li><span class="term" data-term="unified page cache" tabindex="0">unified page cache</span> 는 file cache 와 VM 의 메모리 관리를 통합한다.
-VM 은 virtual memory 로 프로그램의 메모리를 관리하는 체계다.
-page 는 VM 이 메모리를 나누어 관리하는 단위다.</li>
-<li>file cache 크기를 고정하면 file 접근이 적을 때도 그 공간이 남을 수 있다.
-다른 메모리 수요가 커도 비워 둔 cache 공간을 쓰지 못하면 낭비다.</li>
-<li>그림의 두 영역 사이 화살표는 수요에 따라 공간을 조절함을 뜻한다.
-메모리를 고정 비율로 나누어 두지 않는다.</li>
-<li>앞 단계의 5개 block 처럼 file 접근이 늘면 file page 에 더 많은 공간을 줄 수 있다.
-다른 메모리 수요가 커지면 그쪽에 공간을 줄 수 있다.</li>
-<li>공간을 어떻게 나누는지와 내용이 dirty 인지는 다른 질문이다.
-읽어 와서 그대로 둔 page 는 clean 이므로 cached page 가 모두 dirty 인 것은 아니다.</li>
+<div class="step" id="step-2" data-panel-fig="pgc-main" data-panel-scene="2"><div class="num">2</div><div class="st">반복 open 은 cache 에서 찾는다</div><ul>
+<li>같은 경로를 다시 open 한다. 앞서 읽은 다섯 block 이 cache 에 남아 있으므로 모두 hit 다.</li>
+<li>메모리의 사본을 쓸 수 있어 disk 에서 다시 가져오지 않는다.</li>
+<li>첫 open 은 5 reads 였지만 반복 open 의 추가 disk read 는 0회다. file data 의 첫 접근은 따로 확인한다.</li>
+<li>그림의 노란 hit 칸을 본다. 이름 해석 · 권한 확인 · fd 할당은 여전히 한다. 줄어든 것은 disk I/O 다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="pgc-main" data-panel-scene="3"><div class="num">3</div><div class="st">write buffering은 덮어쓴 중간 내용을 병합한다</div><ul>
-<li>그림에서 같은 기존 block 을 v1 → v2 → v3 로 고친다.
-v1 · v2 · v3 는 서로 다른 block 세 개가 아니라 같은 block 의 세 값이다.</li>
-<li>중간 flush 가 없으면 메모리에는 최신 v3 를 남기면 된다.
-storage 는 아직 옛 값이므로 이 block 은 dirty 다.</li>
-<li>즉시 쓸 때의 3 writes 를 마지막 v3 의 1 write 로 줄인다.
-write 호출 수와 실제 storage write 수가 달라진다.</li>
-<li>같은 bitmap block 의 갱신도 모을 수 있다.
-서로 다른 bit 를 고쳐도 마지막 bitmap 사본에 함께 담을 수 있다.</li>
-<li>쓰기를 모으면 storage 에 보낼 I/O 순서도 조절할 수 있다.
-중간 flush 가 있었다면 그때 이미 나간 write 까지 없앨 수는 없다.</li>
-<li>flush 전 crash 가 나면 storage 에 닿지 않은 갱신은 잃을 수 있다.
-메모리에 최신 값이 보인다는 이유만으로 저장이 끝났다고 판단하지 않는다.</li>
+<div class="step" id="step-3" data-panel-fig="pgc-main" data-panel-scene="3"><div class="num">3</div><div class="st">unified page cache 는 공간을 수요에 맞춘다</div><ul>
+<li>unified page cache 는 file cache 와 VM 의 메모리 관리를 통합한다. VM 은 virtual memory 로 프로그램 메모리를 관리한다.</li>
+<li>page 는 VM 의 관리 단위다. file cache 를 고정 크기로 떼면 file 접근이 적을 때 공간이 남을 수 있다.</li>
+<li>앞 예의 경로 block 5개처럼 file page 가 더 필요하면 그쪽에 공간을 준다. 다른 수요가 커지면 그쪽으로 조절한다.</li>
+<li>그림의 두 화살표는 공간 조절이다. 고정 비율이 아니며 page 의 dirty 여부와 별개다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="pgc-main" data-panel-scene="4"><div class="num">4</div><div class="st">fsync는 갱신의 storage 반영을 기다린다</div><ul>
-<li>그림의 <span class="term" data-term="fsync" tabindex="0">fsync</span> 는 file 의 갱신을 storage 에 반영하도록 요청하고 완료를 기다리는 연산이다.
-돌아왔다는 사실뿐 아니라 성공 여부를 확인한다.</li>
-<li>v3 가 메모리에만 있을 때 <code>write</code> 가 성공했어도 durability 를 보장하지 않는다.
-이 예에서는 fsync 성공 뒤 storage 도 v3 가 된다.</li>
-<li>동시 갱신이 없는 이 예에서 flush 가 끝나면 cache 와 storage 의 값이 같아진다.
-따라서 해당 block 은 clean 이다.</li>
-<li><code>close</code> 는 fd 를 해제한다.
-flush 를 보장하지 않으므로 fsync 대신 세지 않는다.</li>
-<li>direct I/O 는 cache 를 우회하는 접근이다.
-우회했다는 사실만으로 durability 가 자동으로 보장되지는 않는다.</li>
-<li><strong>보충(19-6, OSTEP 39.6 / 한국어판 42.6절)</strong> 새 file 의 이름까지 영속화하려면 부모 directory 동기화도 고려한다.
-file 내용과 그 file 을 찾는 이름은 서로 다른 곳에 저장되기 때문이다.</li>
+<div class="step" id="step-4" data-panel-fig="pgc-main" data-panel-scene="4"><div class="num">4</div><div class="st">첫 overwrite 로 v1 을 메모리에 둔다</div><ul>
+<li>할당된 data[0] 하나가 cached 인 쓰기 예다. overwrite 는 기존 block 을 덮어쓰는 요청이다.</li>
+<li>첫 overwrite 는 old 를 v1 으로 바꾼다. storage 반영 전이므로 dirty 다.</li>
+<li>storage 는 old 다. file data write 는 아직 0회이며 write 성공만으로 durability 를 판단하지 않는다.</li>
+<li>그림의 노란 v1 과 갈색 old 를 비교한다. 중간 flush · eviction · 동시 쓰기는 없고 file data write 만 센다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="pgc-main" data-panel-scene="5"><div class="num">5</div><div class="st">둘째 overwrite 로 v1 을 v2 로 바꾼다</div><ul>
+<li>둘째 overwrite 는 같은 data[0] 의 값을 v2 로 바꾼다. 새 block 을 더 만드는 작업은 아니다.</li>
+<li>중간 flush 가 없으므로 최신 v2 만 남긴다. 이전 v1 을 따로 쓰지 않는다.</li>
+<li>cache 는 v2 · dirty 이고 storage 는 old 다. 아직 file data write 는 0회다.</li>
+<li>그림의 노란 v2 칸을 본다. hit 는 block 이 있는지, dirty 는 갱신을 저장했는지를 말한다. dirty block 도 cache 에 있으므로 읽을 때 hit 일 수 있다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="pgc-main" data-panel-scene="6"><div class="num">6</div><div class="st">셋째 overwrite 뒤 최신 v3 만 남긴다</div><ul>
+<li>셋째 overwrite 는 같은 block 의 값을 v3 로 바꾼다. v1 · v2 · v3 는 내용이 바뀐 차례다.</li>
+<li>중간 flush 가 없어 v3 만 쓰면 된다. 즉시 저장할 때의 3 writes 를 마지막 1 write 로 모을 수 있다.</li>
+<li>그림의 cache 는 v3 · dirty 이고 storage 는 old 다. 아직 data write 는 0회다.</li>
+<li>같은 bitmap block 의 여러 bit 갱신도 모으고 I/O 순서도 조절할 수 있다. 이미 flush 한 write 는 없앨 수 없다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="pgc-main" data-panel-scene="7"><div class="num">7</div><div class="st">fsync 성공 뒤 storage 의 v3 를 확인한다</div><ul>
+<li>fsync 는 storage 반영 완료를 기다린다. 성공 여부도 확인한다.</li>
+<li>최신 v3 를 한 번 쓴다. 동시 갱신이 없어 cache 와 storage 가 같아져 clean 이 된다.</li>
+<li>그림의 노란 storage v3 와 clean 을 본다. 1 write 는 data 비용이며 fsync 전체 비용이 아니다.</li>
+<li>flush 전 crash 에는 갱신을 잃을 수 있다. close 는 fd 를 해제하며 flush 는 보장하지 않는다. cache 를 우회하는 direct I/O 만으로도 durability 는 보장하지 않는다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-cache-상태와-dirty-상태를-따로-기록한다">손으로 해 보기: cache 상태와 dirty 상태를 따로 기록한다</h2>
-<div class="card" id="card-pgc-count"><div class="head">절차 카드 · cache와 buffering 비용</div><p><strong>먼저 확인</strong> cache 의 초기 내용 · 용량 · 교체 여부 · atime · flush 시점. 각 예제에 적힌 초기 상태를 쓴다. 예제 2 는 data block 이 이미 cache 에 있다.</p>
+<div class="card" id="card-pgc-count"><div class="head">절차 카드 · cache 와 buffering 비용</div><p><strong>먼저 확인</strong> cache 의 초기 내용 · 용량 · 교체 여부 · atime · flush 시점. 각 예제에 적힌 초기 상태를 쓴다. 예제 2 는 data block 이 이미 cache 에 있다.</p>
 <ol>
 <li>경로 해석에 필요한 inode 와 directory data block 을 시간순으로 나열한다.</li>
 <li>cache 에 있으면 hit 로 표시한다. 없으면 disk read 를 세고 넣는다.</li>
@@ -133,16 +125,56 @@ directory 읽기 합계 = 101회 + 101회 = 202회
 <p>흔한 실수는 root 를 빼거나 마지막 file inode 를 빼는 것이다. file data 는 open 때 읽지 않는다.</p>
 <h3 id="풀이-예제-2-같은-block-을-세-번-바꾸기">풀이 예제 2: 같은 block 을 세 번 바꾸기</h3>
 <p><strong>가정</strong> 할당된 data block 하나가 cache 에 있다. 세 갱신 사이에 flush · eviction · 동시 쓰기는 없다. 마지막에 fsync 를 호출한다. metadata · journal 을 빼고 file data write 만 센다.</p>
-<pre><code class="language-text">첫 overwrite 뒤 = cache v1, dirty, storage 는 옛 값
-둘째 overwrite 뒤 = cache v2, dirty, storage 는 옛 값
-셋째 overwrite 뒤 = cache v3, dirty, storage 는 옛 값
-fsync 성공 뒤 = cache v3, clean, storage v3; 1 write
-즉시 반영 비용 = 3 × 1회 = 3회
+<table>
+<thead>
+<tr>
+<th>완료한 요청</th>
+<th>cache 의 값 · 상태</th>
+<th>storage 의 값</th>
+<th>이번 data write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>초기</td>
+<td>old · clean</td>
+<td>old</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>첫 overwrite</td>
+<td>v1 · dirty</td>
+<td>old</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>둘째 overwrite</td>
+<td>v2 · dirty</td>
+<td>old</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>셋째 overwrite</td>
+<td>v3 · dirty</td>
+<td>old</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>fsync 성공</td>
+<td>v3 · clean</td>
+<td>v3</td>
+<td>1회</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">즉시 반영 비용 = 3 × 1회 = 3회
 병합 비용 = 1 × 1회 = 1회
 줄인 data write = 3회 − 1회 = 2회
 </code></pre>
 <p>흔한 실수는 write 호출 3회를 실제 data block write 3회로 세는 것이다.</p>
 <p><strong>답</strong> 즉시 쓰기 = 3회, 병합 쓰기 = 1회, 절감 = 2회</p>
+<p><strong>보충(19-6, OSTEP 39.6 / 한국어판 42.6절)</strong> 새 file 의 이름까지 영속화하려면 부모 directory 동기화도 고려한다.
+file 내용과 그 file 을 찾는 이름은 서로 다른 곳에 저장되기 때문이다.</p>
 <div class="predict" data-calc="1" id="predict-pgc-x" data-predict="pgc-x" data-panel-fig="pgc-x" data-panel-scene="q1"><div class="intro"><p>처음에는 superblock 만 메모리에 있다. <code>/foo/bar</code> 를 두 번 열고 같은 file data block 을 두 번 읽는다. 경로의 inode 3개, directory data 2개, file data 1개는 모두 서로 다른 block 이다. pointer 는 direct 다. cache 는 충분하며 eviction · atime · read-ahead 는 없다. 이어서 cached data block 하나를 세 번 고치고 fsync 한다. 쓰기는 file data 만 센다.</p>
 </div><ol class="ps"></ol><div class="sum"></div></div>
 <h2 id="세부-개념">세부 개념</h2><details class="fold"><summary>슬라이드 2쪽의 요점 펼치기</summary><div class="fold-in">

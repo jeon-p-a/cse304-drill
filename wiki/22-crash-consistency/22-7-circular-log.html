@@ -19,81 +19,76 @@
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="circular log" tabindex="0">circular log</span> 는 끝에 도달하면 앞쪽 공간을 다시 쓰는 log 다. log 가 가득 차면 새 기록을 넣지 못하므로 끝난 기록의 공간을 해제해야 한다. <strong>checkpoint 완료 → free → 재사용</strong> 순서를 지켜 복구 사본을 보존한다.</p>
 </div>
 <h2 id="왜-필요한가-복구-기록도-언젠가는-가득-찬다">왜 필요한가: 복구 기록도 언젠가는 가득 찬다</h2>
-<p>commit 된 기록이 있으면 crash 뒤 replay 할 수 있다.
-하지만 journal 에 쓸 수 있는 공간은 유한하다.
-예를 들어 처음에 비어 있는 6칸 log 를 생각하자.
-한 칸에 같은 크기의 transaction 하나를 담는다고 가정한다.
-중간에 해제하지 않고 하나씩 넣으면 여섯 번째 기록 뒤에는 빈칸이 없다.
-이 상태에서 일곱 번째 transaction 을 기록하고 commit 할 수는 없다.
-기록을 남기기만 하면 복구 때 읽어 볼 log 도 계속 커진다.
-반대로 오래된 기록이라고 무조건 덮어써서도 안 된다.
-아직 checkpoint 가 덜 끝났다면 그 기록은 home 을 완성할 복구 사본이다.
-최종 위치에 모두 반영한 기록이라야 사본을 버려도 된다.
-free 는 journal 에서 해당 기록을 유효 범위 밖으로 빼는 일이다.
-free 가 완료된 공간은 다음 transaction 에 다시 줄 수 있다.
-circular log 는 끝에서 처음으로 돌아가며 이 공간을 반복 사용한다.</p>
+<ul>
+<li>journal 에 쓸 수 있는 공간은 유한하다. 비어 있는 6칸에 같은 크기의 transaction 을 하나씩 넣고 해제하지 않으면 여섯 번째 뒤에 빈칸이 없다.</li>
+<li>이때 일곱 번째 transaction 을 기록하고 commit 할 수 없다. 남겨 둔 log 가 커지면 복구 때 읽을 기록도 늘어난다.</li>
+<li>오래된 기록이라고 바로 덮어쓰지는 못한다. checkpoint 가 덜 끝났다면 home 을 완성할 유일한 복구 사본일 수 있다.</li>
+<li>free 는 기록을 journal 의 유효 범위에서 빼는 일이다. checkpoint 를 모두 완료한 뒤 free 하고, 해제가 끝난 공간에 다음 기록을 넣는다.</li>
+<li>circular log 는 끝에 도달하면 앞쪽으로 돌아가는 log 다. 돌아가기만 해서 빈칸이 생기는 것은 아니며 유효 기록을 보호하는 규칙이 필요하다.</li>
+</ul>
 <h2 id="핵심-그림-언제-log-를-버려도-되는가">핵심 그림: 언제 log 를 버려도 되는가</h2>
-<p>그림의 갈색 journal 칸에는 commit 된 갱신 내용이 있다.
-첫 화살표는 그 내용을 최종 위치에 모두 쓰는 checkpoint 로 이어진다.
-가운데 칸의 “완료”가 중요하다.
-일부만 쓴 상태에서는 journal 사본을 버릴 수 없다.
-다음 화살표는 보라색 free 칸으로 이어진다.
-여기서는 journal superblock 을 갱신한다.
-journal superblock 은 어떤 log 기록이 유효한지 관리하는 정보다.
-바깥을 돌아 journal 로 가는 화살표는 해제한 공간에 뒤 transaction 을 넣는다는 뜻이다.
-이 순환은 사용자 file 의 data block 을 삭제하는 연산과 다르다.</p>
-<p>단계 그림은 0~5번 슬롯을 화살표로 연결한 6칸 log 다.
-이 모형에서 slot 은 같은 크기의 transaction 하나를 담는 추상적인 칸이다.
-갈색 칸은 유효 기록, 회색 빈칸은 재사용 가능한 공간이다.
-노란 칸은 이번 단계에서 살펴보는 곳이다.
-보라색 journal superblock 칸에서 <code>oldest · next · used</code> 를 함께 읽는다.
-칸 번호만 보면 끝을 돌아간 뒤의 점유량을 놓칠 수 있으므로 used 도 확인한다.</p>
+<ul>
+<li>① 갈색 journal 상자는 commit 된 새 내용 사본이다. 아직 home 에 덜 썼다면 crash 복구에 필요한 기록이다.</li>
+<li>② checkpoint 완료 상자는 payload 가 가리키는 최종 위치 쓰기를 모두 끝냈다는 뜻이다. 일부만 쓴 상태에서는 다음 화살표를 건너지 못한다.</li>
+<li>③ 보라색 free 상자는 journal superblock 갱신이다. 어떤 기록이 유효한지 관리하는 정보를 바꿔, 끝난 기록을 복구 대상에서 뺀다.</li>
+<li>journal superblock 은 유효 log 의 오래된 쪽과 최신 쪽 경계를 기록한다. file system 전체의 superblock 과 구별한다.</li>
+<li>바깥 순환 화살표는 free 한 공간을 뒤 transaction 에 다시 준다는 뜻이다. 사용자 file 의 data block 을 삭제하는 동작이 아니다.</li>
+<li>단계 그림의 slot 한 칸은 같은 크기 transaction 하나를 담는 추상 슬롯이다. TxB · payload · TxE 를 각각 한 칸씩 세는 그림이 아니다.</li>
+<li>slot 번호는 <code>0 → 1 → 2 → 3 → 4 → 5 → 0</code> 순서다. Tx1 같은 이름은 그 칸을 차지하는 transaction 번호다.</li>
+<li>갈색은 아직 유효한 기록, 점선 빈칸은 재사용 가능한 공간이다. 노란 테두리는 이번에 기록하거나 해제할 슬롯을 가리킨다.</li>
+<li>보라색 상자의 oldest 는 가장 오래된 유효 칸, next 는 다음 기록 칸, used 는 점유 칸 수다. 이 셋은 손계산용 이름이며 실제 ext 필드명이 아니다.</li>
+<li>예를 들어 Tx1 · Tx2 가 4 · 5번에 있으면 <code>(oldest 4, next 0, used 2)</code> 다. 0번에 Tx3 을 넣으면 <code>(4,1,3)</code> 이다.</li>
+<li>Tx1 checkpoint 만 끝나면 <code>(4,1,3)</code> 그대로다. free 까지 완료하면 <code>(5,1,2)</code> 가 되어 4번을 다시 쓸 수 있다.</li>
+</ul>
 <h2 id="어떻게-동작하나-유한-log-에-free-를-더한다">어떻게 동작하나: 유한 log 에 free 를 더한다</h2>
-<p>단계 ②부터의 그림은 이해를 위한 6칸 log 다. 한 칸은 크기가 같은 transaction 하나를 담는 추상 슬롯이다. 실제 TxB · 내용 · TxE 각각의 disk block 을 세는 그림은 아니다.</p>
-<div class="step" id="step-1" data-panel-fig="clog-main" data-panel-scene="1"><div class="num">1</div><div class="st">가득 찬 log 에는 다음 transaction 을 넣을 수 없다</div><ul>
-<li>그림처럼 Tx1 부터 기록만 쌓으면 log 가 가득 찬다. 6칸 모두에 유효 기록이 있으면 used 는 6 이다.</li>
-<li>빈칸은 6칸에서 점유한 6칸을 빼므로 0칸이다. 새 transaction 을 기록하고 commit 할 자리가 없다.</li>
-<li>끝에 도달해 0번으로 돌아가도 그 칸의 유효 기록을 덮어쓸 수 없다. 순환 자체가 빈칸을 만드는 것은 아니다.</li>
-<li>checkpoint 가 끝난 기록의 공간을 free 해야 한다. checkpoint 완료만으로 해제됐다고 세지는 않는다.</li>
+<p>첫 장면에서 가득 찬 log 의 문제를 본 뒤, 별도의 6칸 log 에서 Tx1 · Tx2 에 Tx3 을 추가한다. 한 칸은 transaction 하나이며 Tx1 의 checkpoint 와 free 를 따로 추적한다.</p>
+<div class="step" id="step-1" data-panel-fig="clog-main" data-panel-scene="1"><div class="num">1</div><div class="st">가득 찬 log 는 다음 기록을 받지 못한다</div><ul>
+<li>Tx1 부터 Tx6 까지 기록만 쌓이면 6칸이 모두 유효 기록으로 찬다. 새 transaction 을 넣을 공간이 없다.</li>
+<li>빈칸은 전체 용량에서 점유 칸을 뺀다. 이 예는 <code>6 − 6 = 0칸</code> 이므로 다음 commit 이 막힌다.</li>
+<li>그림의 갈색 여섯 칸과 used 6 을 본다. oldest 와 next 가 모두 0 이어도 빈 상태라는 뜻은 아니다.</li>
+<li>끝에서 0번으로 돌아가는 화살표는 번호 순서일 뿐이다. checkpoint 가 끝난 기록을 free 해야 실제로 빈칸이 생긴다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="clog-main" data-panel-scene="2"><div class="num">2</div><div class="st">원형으로 연결하고 유효 범위를 기억한다</div><ul>
-<li>그림의 6칸은 <code>0 → 1 → 2 → 3 → 4 → 5 → 0</code> 으로 돈다. 5번 다음 번호는 6 이 아니라 0 이다.</li>
-<li>journal superblock 은 유효 log 의 오래된 쪽과 최신 쪽 경계를 기록한다. 재사용 가능한 곳과 복구할 기록을 구별하기 위해서다.</li>
-<li><code>oldest</code> 는 가장 오래된 유효 칸, <code>next</code> 는 다음에 기록할 칸이다. 그림에서 Tx1 은 4번, Tx2 는 5번이므로 oldest 는 4, next 는 0 이다.</li>
-<li><code>used</code> 는 점유 칸 수다. 여기서는 2칸이므로 6칸 중 4칸을 다시 쓸 수 있다.</li>
-<li>oldest 와 next 가 같아도 빈 상태와 full 상태가 모두 가능하다. used 가 0 인지 6 인지 함께 보아 구별한다.</li>
-<li>이 세 이름은 손계산용 모형이다. 실제 ext 필드명을 뜻하지 않는다.</li>
+<div class="step" id="step-2" data-panel-fig="clog-main" data-panel-scene="2"><div class="num">2</div><div class="st">별도의 두 기록 예에서 경계를 읽는다</div><ul>
+<li>이제 Tx1 · Tx2 만 있는 별도의 log 를 시작한다. Tx1 은 4번, Tx2 는 5번 칸에 있고 나머지 네 칸은 비어 있다.</li>
+<li>복구할 기록과 다시 쓸 공간을 구별하려고 journal superblock 에 유효 범위를 기억한다. oldest 는 4, next 는 0, used 는 2 다.</li>
+<li>그림에서 4 → 5 → 0 화살표를 따라간다. 5번 다음 기록 위치는 6번이 아니라 0번이다.</li>
+<li>oldest 와 next 가 같을 때에는 used 도 본다. 0 이면 빈 상태, 용량과 같은 6 이면 full 상태다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="clog-main" data-panel-scene="3"><div class="num">3</div><div class="st">journal write: TxB 와 내용을 먼저 기록한다</div><ul>
-<li>그림의 Tx1 은 4번, Tx2 는 5번 칸에 있다. Tx3 은 next 인 0번 칸으로 돌아가 기록한다.</li>
-<li>Tx3 의 TxB 와 내용을 journal 에 쓰고 모두 완료될 때까지 기다린다. 슬롯 하나 안에도 여러 journal block 이 있다는 점을 구별한다.</li>
-<li>Tx3 이 차지한 뒤 used 는 3 이고 next 는 1 이다. 가장 오래된 Tx1 은 그대로이므로 oldest 는 4 다.</li>
-<li>아직 TxE 가 없다. 여기서 crash 가 나면 Tx3 은 replay 하지 않으며 commit 전의 home 상태를 유지한다.</li>
+<div class="step" id="step-3" data-panel-fig="clog-main" data-panel-scene="3"><div class="num">3</div><div class="st">0번 슬롯에 Tx3 의 선행 기록을 쓴다</div><ul>
+<li>다음 기록 위치 next 인 0번 칸에 Tx3 을 넣는다. TxB 와 data · metadata 내용을 journal 에 쓰고 전부 완료되기를 기다린다.</li>
+<li>TxE 가 앞서지 못하도록 아직 요청하지 않는다. 슬롯 하나 안에는 여러 journal block 이 있다.</li>
+<li>그림의 노란 0번에 Tx3 이 들어가 next 는 1, used 는 3 이 되고 oldest 는 4 그대로다.</li>
+<li>여기서 crash 가 나면 Tx3 은 commit 전이므로 replay 하지 않는다. 슬롯 점유와 transaction 완료 여부를 구별한다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="clog-main" data-panel-scene="4"><div class="num">4</div><div class="st">journal commit: TxE 를 따로 기록한다</div><ul>
-<li>그림의 Tx3 에 TxE 를 따로 기록하고 완료를 기다린다. 앞의 TxB 와 내용이 모두 남은 뒤여야 한다.</li>
-<li>이제 Tx3 은 commit 됐다. 원래 위치에 덜 반영됐어도 복구 사본이 있다.</li>
-<li>TxE 는 Tx3 이 이미 차지한 슬롯 안에 들어간다. commit 때 별도 슬롯을 하나 더 차지한다고 세지 않는다.</li>
-<li>commit 만으로 0번 칸을 free 하지는 못한다. home 을 완성하기 전에는 사본이 필요하므로 checkpoint 완료가 먼저다.</li>
+<div class="step" id="step-4" data-panel-fig="clog-main" data-panel-scene="4"><div class="num">4</div><div class="st">Tx3 의 TxE 를 기록하여 commit 한다</div><ul>
+<li>Tx3 의 TxB 와 내용이 모두 영속 완료된 뒤 TxE 를 따로 요청한다. TxE 도 완료되면 Tx3 이 commit 된다.</li>
+<li>이제 home 에 덜 반영됐어도 새 내용을 다시 쓸 사본이 있다. 그림의 노란 0번 칸에서 TxE 완료 표시를 확인한다.</li>
+<li>TxE 는 Tx3 의 슬롯 안에 들어간다. 추가 슬롯 없이 <code>(oldest 4, next 1, used 3)</code> 이 유지된다.</li>
+<li>commit 만으로 이 공간을 free 할 수는 없다. 복구 사본을 버리려면 최종 위치 쓰기인 checkpoint 부터 완료해야 한다.</li>
 </ul>
 </div>
-<div class="step" id="step-5" data-panel-fig="clog-main" data-panel-scene="5"><div class="num">5</div><div class="st">checkpoint: 오래된 transaction 을 최종 위치에 반영한다</div><ul>
-<li>그림에서는 가장 오래된 Tx1 을 원래 위치에 모두 반영한다. 대상은 log 의 칸 자체가 아니라 그 안의 payload 가 가리키는 최종 위치다.</li>
-<li>checkpoint 는 요청만 해서는 부족하다. 모든 최종 위치 쓰기의 영속 완료를 기다린다.</li>
-<li>완료 뒤에는 Tx1 의 새 내용이 home 에 모두 있다. 이제 복구 사본을 free 할 조건을 갖췄다.</li>
-<li>그래도 free 전에는 점유량에서 1칸을 빼지 않는다. oldest 는 4, next 는 1, used 는 3 으로 유지한다.</li>
+<div class="step" id="step-5" data-panel-fig="clog-main" data-panel-scene="5"><div class="num">5</div><div class="st">가장 오래된 Tx1 의 checkpoint 를 마친다</div><ul>
+<li>이번에는 가장 오래된 Tx1 의 payload 를 최종 위치에 모두 쓴다. 슬롯 자체를 home 으로 복사하는 것이 아니다.</li>
+<li>요청만으로는 부족하고 모든 쓰기의 영속 완료를 기다린다. 그래야 journal 사본 없이도 Tx1 의 새 내용이 home 에 남는다.</li>
+<li>그림의 노란 4번 칸과 checkpoint 완료 표시를 본다. 이제 free 할 조건을 갖췄지만 아직 유효 기록이다.</li>
+<li>경계는 <code>(oldest 4, next 1, used 3)</code> 그대로다. checkpoint 가 끝났다고 점유량에서 한 칸을 먼저 빼지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-6" data-panel-fig="clog-main" data-panel-scene="6"><div class="num">6</div><div class="st">free: superblock 을 갱신한 뒤 공간을 다시 쓴다</div><ul>
-<li>그림의 Tx1 을 free 하려고 journal superblock 을 갱신한다. 유효 범위에서 Tx1 을 제외한다는 표시를 영속적으로 남긴다.</li>
-<li>완료되면 oldest 가 4 에서 5 로 간다. used 는 3 에서 2 로 줄고 4번 칸을 재사용할 수 있다.</li>
-<li>free 는 새 기록을 추가하는 일이 아니므로 next 는 1 그대로다. 해제와 append 가 바꾸는 경계를 나누어 적는다.</li>
-<li>옛 Tx1 바이트를 0 으로 지울 필요는 없다. 유효 범위 밖이라는 표시가 기준이다.</li>
-<li>checkpoint 뒤 free 전에 crash 가 나면 다시 replay 할 수 있다. 같은 내용의 복사는 최종 결과를 바꾸지 않는다.</li>
-<li>free 전에 유효 슬롯을 덮어쓰지 않는다. 이 순서를 어기면 복구가 여전히 참조하는 기록을 없애게 된다.</li>
+<div class="step" id="step-6" data-panel-fig="clog-main" data-panel-scene="6"><div class="num">6</div><div class="st">free 를 요청하고 갱신 완료를 기다린다</div><ul>
+<li>Tx1 을 유효 범위에서 빼려고 journal superblock 의 free 갱신을 요청한다. checkpoint 완료 뒤에만 할 수 있다.</li>
+<li>해제 표시도 crash 뒤에 남아야 하므로 완료를 기다린다. 요청만 했다면 슬롯을 다시 쓸 수 없다.</li>
+<li>그림의 노란 superblock 을 본다. 완료 전에는 oldest 4, next 1, used 3 으로 취급한다.</li>
+<li>이때 crash 가 나서 기존 범위가 남으면 Tx1 도 replay 할 수 있다. 같은 새 내용을 복사하므로 home 의 최종 결과는 같다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="clog-main" data-panel-scene="7"><div class="num">7</div><div class="st">free 완료 뒤 4번 칸을 재사용할 수 있다</div><ul>
+<li>free 의 superblock 갱신이 영속 완료되면 Tx1 을 유효 범위에서 뺀다. 이제 4번 슬롯은 재사용할 수 있다.</li>
+<li>그림의 점선 4번과 노란 경계를 본다. oldest 는 4 에서 5, used 는 3 에서 2 로 바뀌고 next 는 1 그대로다.</li>
+<li>free 는 기록 추가가 아니므로 next 를 옮기지 않는다. 다음 append 는 next 를 따라가며, 4번을 당장 쓰는 것은 아니다.</li>
+<li>옛 Tx1 바이트를 0 으로 지울 필요는 없다. 유효 범위 밖이라는 영속 표시가 기준이다. free 전에는 덮어쓰지 않는다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-oldest-next-used-를-따로-추적한다">손으로 해 보기: oldest · next · used 를 따로 추적한다</h2>
@@ -119,8 +114,7 @@ journal superblock 은 어떤 log 기록이 유효한지 관리하는 정보다.
 </ul>
 <p>먼저 두 기록을 해제한다. checkpoint 만 끝난 동안에는 경계가 그대로다.
 칸 번호는 0~7 이다. 7번 칸 다음에는 0번 칸으로 돌아간다.</p>
-<pre><code class="language-text">checkpoint 뒤 상태 = (oldest 6, next 3, used 5칸)
-free 때 이동 거리 = 2칸
+<pre><code class="language-text">free 때 이동 거리 = 2칸
 순환 전 oldest 경계값 = 6 + 2 = 8
 free 뒤 oldest 번호 = 8 mod 8 = 0
 free 뒤 used = 5칸 − 2칸 = 3칸
@@ -131,8 +125,48 @@ free 뒤 빈칸 = 8칸 − 3칸 = 5칸
 append 뒤 next 번호 = 4 mod 8 = 4
 append 뒤 used = 3칸 + 1칸 = 4칸
 최종 빈칸 = 8칸 − 4칸 = 4칸
-최종 상태 = (oldest 0, next 4, used 4칸)
 </code></pre>
+<table>
+<thead>
+<tr>
+<th>완료한 일</th>
+<th>oldest</th>
+<th>next</th>
+<th>used</th>
+<th>빈칸</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>초기 상태</td>
+<td>6</td>
+<td>3</td>
+<td>5칸</td>
+<td>아직 계산하지 않음</td>
+</tr>
+<tr>
+<td>Tx1 · Tx2 checkpoint</td>
+<td>6</td>
+<td>3</td>
+<td>5칸</td>
+<td>초기와 같음</td>
+</tr>
+<tr>
+<td>Tx1 · Tx2 free</td>
+<td>0</td>
+<td>3</td>
+<td>3칸</td>
+<td>5칸</td>
+</tr>
+<tr>
+<td>Tx6 append · commit</td>
+<td>0</td>
+<td>4</td>
+<td>4칸</td>
+<td>4칸</td>
+</tr>
+</tbody>
+</table>
 <p><strong>답</strong> (a) 0 (b) 5칸 (c) 4 (d) 4칸</p>
 <p>흔한 실수는 free 할 때 next 도 옮기는 것이다. free 는 oldest 와 used 만 바꾼다.</p>
 <h3 id="예측하며-따라-하기-checkpoint-와-free-사이를-구별한다">예측하며 따라 하기: checkpoint 와 free 사이를 구별한다</h3>

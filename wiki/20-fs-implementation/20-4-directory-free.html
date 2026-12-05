@@ -32,73 +32,73 @@ inode 12 를 읽어야 data pointer 를 얻는다.</p>
 data block 의 목록은 그 안에 들어 있는 이름들을 각각의 inode 번호와 연결한다.
 경로가 여러 이름으로 이어지면 directory 마다 이 변환을 반복한다.</p>
 <h2 id="핵심-그림-directory-도-inode-와-data-가-있는-file-이다">핵심 그림: directory 도 inode 와 data 가 있는 file 이다</h2>
-<p>그림의 보라색 <code>dir inode #5</code> 에서 시작한다.
-type 이 directory 라는 것은 이 file 의 내용이 이름 목록이라는 뜻이다.
-첫 화살표는 inode 의 pointer 로 갈색 directory data block 을 찾는 과정이다.
-그 안의 <code>foo → 12</code> 는 이름과 <span class="term" data-term="inode number" tabindex="0">inode number</span> 의 대응이다.
-두 번째 화살표는 이 번호로 대상 file 의 inode 12 를 찾는 과정이다.
-보라색 file inode 12 에서 크기 · 권한 · data pointer 를 읽는다.</p>
-<p><code>dir</code> 의 data block 에 foo 의 내용까지 함께 들어 있는 것은 아니다.
-그곳에는 foo 의 이름과 번호가 있다.
-foo 의 내용은 inode 12 가 가리키는 별도 data block 에 있다.
-<strong>directory 자신의 inode 와 항목이 가리키는 inode 를 구별하며 화살표를 따라간다.</strong></p>
+<ul>
+<li>그림의 ① 은 directory 자신의 inode 5 다. inode 는 file 종류와 내용의 위치를 담으며 directory 도 이 칸을 갖는다.</li>
+<li>type = directory 는 그 file 의 내용이 이름 목록이라는 뜻이다. inode 5 는 목록을 가진 directory 자신의 번호다.</li>
+<li>첫 화살표는 inode 의 data pointer 를 따른다. pointer 는 directory 의 내용이 저장된 block 의 위치다.</li>
+<li>② 의 갈색 상자는 directory data block 이다. 여기에 들어 있는 이름과 inode 번호의 짝 하나를 directory entry 라고 한다.</li>
+<li><code>foo → 12</code> 에서 foo 는 찾는 이름, 12 는 그 이름이 가리키는 inode 번호다. 화살표는 이름과 번호의 대응을 나타낸다.</li>
+<li>두 번째 화살표는 얻은 번호 12 로 대상 inode 를 찾는 과정이다. directory 자신의 inode 5 와 다른 칸이다.</li>
+<li>③ 의 보라색 file inode 12 에서 크기 · 권한 · data pointer 를 읽는다. 이곳을 찾아야 foo 내용의 위치를 알 수 있다.</li>
+<li>directory data 에 foo 의 내용까지 들어 있지는 않다. 목록에서 이름을 찾고, 번호로 inode 를 찾고, 그 pointer 로 내용을 찾는 순서다.</li>
+<li>단계 그림의 표 한 행은 entry 하나다. NUL 은 문자열 끝을 나타내는 1 B 문자이며 이름 길이 열은 이 문자도 포함한다.</li>
+<li>노란 행은 이번에 읽거나 바꾼 entry 다. <code>.</code> 은 자기 inode 5, <code>..</code> 은 부모 inode 2 를 가리킨다.</li>
+<li>보충 그림의 inum 은 inode 번호, reclen 은 예약한 이름 공간, strlen 은 NUL 포함 사용량이다. 실제 전체 record 크기를 나타내는 표는 아니다.</li>
+<li>예를 들어 foo 행에서 번호 12 를 읽으면 inode 12 를 찾는다. 빈 inode 를 찾고 싶다면 이 이름 표가 아니라 inode bitmap 을 살펴야 한다.</li>
+</ul>
 <h2 id="어떻게-동작하나-이름을-번호로-바꾼다">어떻게 동작하나: 이름을 번호로 바꾼다</h2>
-<div class="step" id="step-1" data-panel-fig="dirb-main" data-panel-scene="1"><div class="num">1</div><div class="st">directory inode로 항목 목록을 찾는다</div><ul>
-<li>그림의 directory <code>dir</code> 은 inode 5 를 갖는다.
-이 inode 의 type 은 directory 다.</li>
-<li>inode 의 pointer 를 따라 이름 목록이 있는 data block 을 찾는다.
-directory inode 안에 이름 목록 전체가 들어 있는 것은 아니다.</li>
-<li>목록에서 <code>foo</code>, <code>bar</code>, <code>foobar</code> 는 각각 inode 12, 13, 24 를 가리킨다.
-이름과 같은 행의 번호를 짝지어 읽는다.</li>
-<li><code>foo</code> 를 찾았다면 다음 대상은 inode 12 다.
-directory inode 5 와 대상 inode 12 의 역할을 바꾸지 않는다.</li>
+<p>directory dir 의 inode 번호는 5 다. 그 data block 에서 이름을 읽은 뒤, 보충 예제로 bar 의 이름 칸을 지우고 재사용할 수 있는지 확인한다.</p>
+<div class="step" id="step-1" data-panel-fig="dirb-main" data-panel-scene="1"><div class="num">1</div><div class="st">directory inode 로 항목 목록을 찾는다</div><ul>
+<li>dir 자신의 inode 5 에서 pointer 를 읽는다. directory 도 file 이므로 내용의 위치부터 찾아야 한다.</li>
+<li>그림의 type = directory 상자에서 화살표를 따라가면 이름과 inode 번호의 목록에 닿는다.</li>
+<li>directory entry 는 목록의 항목 하나다. 예를 들어 foo 와 12 가 한 짝이며 12 는 inode 번호다.</li>
+<li>dir 의 inode 5 와 foo 의 inode 12 를 구별한다. 목록을 찾았어도 foo 내용까지 읽은 것은 아니다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="dirb-main" data-panel-scene="2"><div class="num">2</div><div class="st">dot과 dot-dot, 문자열 길이를 읽는다</div><ul>
-<li>그림의 <code>.</code> 은 현재 directory 를 가리키는 특별한 이름이다.
-따라서 번호 5 는 dir 자신의 inode 번호다.</li>
-<li><code>..</code> 은 부모 directory 를 가리키는 특별한 이름이다.
-이 예에서는 root inode 2 를 가리킨다.</li>
-<li>NUL 은 문자열 끝을 나타내는 1 B 문자다.
-<code>Bytes incl. NUL</code> 은 이 문자까지 센 저장 길이다.</li>
-<li>ASCII 는 이 예에서 문자 하나를 1 B 로 세는 문자 표현이다.
-<code>foobar</code> 의 여섯 글자는 6 B 다.
-NUL 을 더하면 7 B 다.</li>
-<li><code>.</code> 의 길이도 글자 1 B 에 NUL 1 B 를 더해 2 B 다.
-특별한 이름이라고 끝 문자를 빼지 않는다.</li>
+<div class="step" id="step-2" data-panel-fig="dirb-main" data-panel-scene="2"><div class="num">2</div><div class="st">이름 foo 를 찾아 inode 번호를 읽는다</div><ul>
+<li>목록에서 이름 foo 가 있는 행을 고른다. file 정보를 읽으려면 이름을 inode 번호로 바꿔야 한다.</li>
+<li>그림의 노란 foo 행에서 12 를 읽는다. inode 12 에서 pointer 를 얻어야 내용 block 을 찾는다.</li>
+<li>Inode number 는 inode 번호, Name 은 이름이다. Bytes incl. NUL 은 끝 문자까지 센 이름 길이다.</li>
+<li>12 를 data block 번호로 사용하지 않는다. 이 값은 대상 inode 를 고르는 번호다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="dirb-main" data-panel-scene="3"><div class="num">3</div><div class="st">보충 · strlen과 reclen을 구별해 빈칸을 재사용한다</div><ul>
-<li><span class="term" data-term="directory entry" tabindex="0">directory entry</span> 는 이름과 inode 번호를 연결하는 항목 하나다.
-간략한 이름 공간 표에서는 <code>inum, reclen, strlen, name</code> 을 함께 둔다.</li>
-<li>이 표의 <span class="term" data-term="string length" tabindex="0">strlen</span> 은 NUL 포함 길이다.
-<code>bar</code> 는 3 B 에 NUL 을 더해 4 B 다.
-NUL 을 빼는 C 함수 <code>strlen()</code> 과 구별한다.</li>
-<li>이 표의 <span class="term" data-term="record length" tabindex="0">reclen</span> 은 이름을 위해 예약한 공간이다.
-실제 쓴 strlen 을 빼면 아직 남은 이름 공간인 slack 이다.</li>
-<li>그림처럼 <code>bar</code> 를 지운 칸은 <code>inum = 0</code> 으로 표시할 수 있다.
-이름을 지워도 예약한 4 B 칸은 재사용할 수 있다.</li>
-<li><code>baz</code> 도 NUL 포함 4 B 이므로 그 칸에 들어간다.
-새 이름이 들어가는지는 글자 수가 아니라 NUL 포함 길이와 reclen 을 비교한다.</li>
-<li>이름 칸을 재사용하는 일과 대상 file 의 저장 공간을 해제하는 일은 다르다.
-다른 hard link 나 열린 참조가 남으면 inode · data 를 바로 해제하지 않는다.</li>
+<div class="step" id="step-3" data-panel-fig="dirb-main" data-panel-scene="3"><div class="num">3</div><div class="st">특별한 이름 dot 과 dot-dot 을 읽는다</div><ul>
+<li>처음 두 entry 의 <code>.</code> 과 <code>..</code> 을 읽는다. 이 이름도 다른 entry 처럼 inode 번호와 짝을 이룬다.</li>
+<li><code>.</code> 은 현재 directory 자신이다. 이 예의 번호 5 는 dir 의 inode 번호와 같다.</li>
+<li><code>..</code> 은 부모 directory 다. 이 예에서는 root inode 2 를 가리키며 자기 번호 5 와 다르다.</li>
+<li>그림의 노란 두 행에서 이름과 번호를 번갈아 본다. 점 하나와 점 두 개는 길이만 다르지 않고 가리키는 대상도 다르다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="dirb-main" data-panel-scene="4"><div class="num">4</div><div class="st">20-1 복습 · 이름 칸과 block 할당을 구별한다</div><ul>
-<li>그림의 bitmap 은 이름 칸의 빈자리를 찾는 표가 아니다.
-inode bitmap 은 inode 를, data bitmap 은 data block 을 관리한다.</li>
-<li>bit 번호는 0 부터 센다.
-문자열의 첫 글자를 bit 0 으로 읽는다.
-그림의 <code>11010010</code> 에서 첫 free bit 는 번호 2 다.
-할당하면 그 bit 를 0 에서 1 로 바꾸므로 <code>11110010</code> 이 된다.</li>
-<li>이름 칸이 비었다고 새 inode 나 data block 도 준비된 것은 아니다.
-file 생성에 필요한 자원은 각 bitmap 에서 따로 확인한다.</li>
-<li>기존 file 을 열 때는 directory 에서 이름을 찾는다.
-열린 file 을 읽기만 할 때는 새 이름 검색도 bitmap 접근도 필요 없다.</li>
+<div class="step" id="step-4" data-panel-fig="dirb-main" data-panel-scene="4"><div class="num">4</div><div class="st">이름 끝의 NUL 도 길이에 넣는다</div><ul>
+<li>이름 길이에는 끝의 NUL 1 B 를 넣는다. NUL 은 문자열의 끝을 표시하며 눈에 보이는 이름 글자는 아니다.</li>
+<li>ASCII 는 여기서 문자당 1 B 인 표현이다. foobar 는 6 B 에 NUL 을 더해 7 B 다.</li>
+<li>그림의 확대도에서 글자 여섯 칸과 NUL 칸을 센다. 표의 Bytes incl. NUL 값 7 과 맞는다.</li>
+<li><code>.</code> 도 NUL 을 합쳐 2 B 다. C 함수 strlen() 은 NUL 을 빼므로 표와 구별한다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="dirb-main" data-panel-scene="5"><div class="num">5</div><div class="st">보충 · bar 를 지운 이름 칸을 표시한다</div><ul>
+<li>보충 예제에서 bar 를 지워 inum = 0 으로 표시한다. inum 은 inode 번호를 줄인 표기다.</li>
+<li>reclen 은 예약한 이름 공간, strlen 은 NUL 포함 사용량이다. bar 는 4 B 를 예약해 4 B 를 쓰던 이름이다.</li>
+<li>그림의 노란 행은 삭제 후에도 reclen 4 B 가 남는다. 그 이름 칸을 새 이름에 다시 쓸 수 있다.</li>
+<li>이 표는 이름 공간만 센다. 고정 metadata 크기가 없어 전체 record 크기나 block 내 offset 은 구하지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="dirb-main" data-panel-scene="6"><div class="num">6</div><div class="st">보충 · baz 가 빈 이름 칸에 들어가는지 확인한다</div><ul>
+<li>빈칸과 새 이름 baz 의 길이를 비교한다. 예약 공간보다 길면 같은 칸에 넣을 수 없기 때문이다.</li>
+<li>baz 세 글자와 NUL 을 합치면 4 B 다. 빈칸의 reclen 도 4 B 이므로 이름 칸을 재사용할 수 있다.</li>
+<li>그림의 노란 행은 길이 비교다. 새 inode 번호를 정하거나 bitmap 을 바꾼 장면은 아니다.</li>
+<li>이름 칸 재사용과 file 공간 해제는 다르다. 다른 hard link 나 열린 참조가 남으면 inode · data 를 바로 해제하지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="dirb-main" data-panel-scene="7"><div class="num">7</div><div class="st">복습 · 빈 자원은 bitmap 에서 찾는다</div><ul>
+<li>빈 inode 나 data block 은 각 bitmap 에서 찾는다. 이름 검색과 자원 할당은 서로 다른 일이다.</li>
+<li>그림의 한 bit 는 data block 하나다. 왼쪽 0 부터 세면 11010010 의 첫 free bit 는 2 다.</li>
+<li>할당하면 bit 2 만 0 에서 1 로 바뀌어 11110010 이 된다. 노란 칸에서 바뀐 한 자리를 확인한다.</li>
+<li>새 inode 는 inode bitmap 에서 따로 찾는다. 열린 file 을 읽기만 할 때는 이름 검색이나 bitmap 접근이 필요 없다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-보충-이름-공간과-남는-바이트를-센다">손으로 해 보기: 보충 · 이름 공간과 남는 바이트를 센다</h2>
-<div class="card" id="card-dirb-entry"><div class="head">절차 카드 · 보충: directory entry의 이름 공간</div><p><strong>계산 범위</strong> ASCII 이름과 NUL 1 B 만 센다. 교재의 reclen 은 예약한 이름 공간이다. 고정 metadata 필드의 크기는 주어지지 않았다.</p>
+<div class="card" id="card-dirb-entry"><div class="head">절차 카드 · 보충: directory entry 의 이름 공간</div><p><strong>계산 범위</strong> ASCII 이름과 NUL 1 B 만 센다. 교재의 reclen 은 예약한 이름 공간이다. 고정 metadata 필드의 크기는 주어지지 않았다.</p>
 <ol>
 <li><code>inum</code> 은 이름이 가리키는 inode 번호다.</li>
 <li>이 표의 <code>strlen = 이름 바이트 수 + 1</code> 이다.</li>

@@ -32,108 +32,78 @@
 마지막으로 block 크기나 sector 크기로 나누면 실제로 어느 저장 단위에 들어 있는지 알 수 있다.
 계산마다 기준점과 단위를 적으면 inode 번호를 disk 번호로 잘못 쓰는 일을 피할 수 있다.</p>
 <h2 id="핵심-그림-table-시작에서-얼마나-떨어졌나">핵심 그림: table 시작에서 얼마나 떨어졌나</h2>
-<p>그림의 첫 상자는 입력인 inode number 32 다.
-file descriptor 는 프로세스가 열린 file 을 가리킬 때 쓰는 번호이므로 이 계산의 입력과 구별한다.
-화살표를 따라 inode table 의 inode 32 를 찾는다.
-갈색 상자는 disk 에 저장된 inode 자리를 뜻한다.
-그다음 metadata 상자에서 크기와 권한, data pointer 를 읽는다.
-metadata 는 file 내용이 아니라 file 을 설명하는 정보다.
-마지막의 data pointer 화살표가 file 내용으로 이어진다.
-<strong>inode 자체의 위치를 찾는 일과 그 inode 가 가리키는 내용을 찾는 일은 두 단계다.</strong></p>
-<table>
-<thead>
-<tr>
-<th>구할 값</th>
-<th>기준과 단위</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>table 내 offset</td>
-<td>table 처음부터의 거리, B</td>
-</tr>
-<tr>
-<td>byte 주소</td>
-<td>파티션 처음부터의 거리, B</td>
-</tr>
-<tr>
-<td>absolute block 번호</td>
-<td>파티션 처음부터 센 block 번호</td>
-</tr>
-<tr>
-<td>sector 번호</td>
-<td>파티션 처음부터 센 sector 번호</td>
-</tr>
-</tbody>
-</table>
-<p>단계 그림의 표에서는 absolute block 3~7 과 inode 번호 범위를 맞춰 읽는다.
-강조된 행에는 inode 32~47 이 들어 있다.
-inode 32 는 그 행의 첫 inode 이므로 block 내부 위치가 0 B 다.</p>
+<ul>
+<li>그림의 ① 은 입력인 inode number 32 다. inode number 는 같은 크기의 inode 배열에서 0 부터 센 자리 번호다.</li>
+<li>file descriptor 는 프로세스가 열린 file 을 가리키는 번호다. inode number 와 역할이 다르므로 이 주소 계산에 대신 넣지 않는다.</li>
+<li>② 는 inode table 이다. 갈색 상자는 disk 에 저장한 inode 자리들을 뜻한다. 노란 테두리 안에서 inode 32 의 주소 계산을 읽는다.</li>
+<li>table 시작 주소는 파티션 처음부터 12288 B 다. 파티션은 여기서 file system 을 놓은 disk 영역이다.</li>
+<li>table 내 offset 은 table 처음부터의 거리다. inode 32 앞의 32칸을 건너뛴 거리는 8192 B 다.</li>
+<li>byte 주소는 파티션 처음부터의 거리다. table 시작에 이 거리를 더하면 inode 32 의 주소 20480 B 를 얻는다.</li>
+<li>첫 화살표는 번호로 inode 자리를 찾는 계산이다. 그 자체로 file 내용까지 읽었다는 뜻은 아니다.</li>
+<li>③ 은 찾은 inode 에서 읽을 metadata 다. metadata 는 크기 · 권한처럼 file 을 설명하는 정보이며 내용 bytes 와 구별한다.</li>
+<li>data pointer 는 file 내용이 있는 block 의 위치를 담은 값이다. inode 를 찾은 뒤 이 값을 따라가야 내용에 닿는다.</li>
+<li>단계 그림의 표 한 행은 4096 B block 하나다. absolute block 은 파티션 기준 번호, iblock 은 table 내부에서 센 번호다.</li>
+<li>노란 행의 inode 범위 32~47 을 읽어 본다. inode 32 는 첫 칸이므로 block 내 offset 은 0 B 다. 따라서 absolute block 5 의 첫 byte 에서 inode 를 꺼낸다.</li>
+</ul>
 <h2 id="어떻게-동작하나-inode-32-를-찾는다">어떻게 동작하나: inode 32 를 찾는다</h2>
-<p><strong>계산 전제</strong> inode 는 256 B, block 은 4096 B, sector 는 512 B 다. table 시작은 12288 B 다. 파티션 시작을 0 으로 보고 번호도 0 부터 센다. 여기서는 위치를 계산한다.</p>
+<p>inode 32 의 첫 byte 를 찾는 계산을 따라간다. 같은 byte 주소에서 block 번호와 sector 번호를 각각 구한 뒤 찾은 inode 의 정보를 읽는다.</p>
+<p><strong>계산 전제</strong> inode 는 256 B, block 은 4096 B, sector 는 512 B 다. table 시작은 12288 B 다. 파티션 시작을 0 으로 보고 번호도 0 부터 센다.</p>
 <p>1 KB = 1024 B 다. floor 는 나눗셈의 정수 몫, mod 는 나머지를 구하는 표기다.</p>
 <div class="step" id="step-1" data-panel-fig="inum-main" data-panel-scene="1"><div class="num">1</div><div class="st">table 안의 byte offset 을 구한다</div><ul>
-<li>번호는 0 부터 센다.
-inode 0 앞에는 건너뛸 칸이 없고 inode 32 앞에는 32칸이 있다.</li>
-<li>그림에서 그 32칸의 크기를 곱한다.
-<code>R = 32 × 256 B = 8192 B</code> 다.</li>
-<li>R 은 table 안의 거리다.
-파티션 기준 주소를 구하기 위해 필요한 중간 결과다.</li>
-<li>inode 32 자신까지 더해서 33칸을 건너뛰지 않는다.
-원하는 것은 inode 끝이 아니라 첫 byte 의 위치다.</li>
+<li>inode 32 앞의 32칸 크기를 구한다. 번호는 0 부터 세므로 inode 자신은 건너뛸 칸에 넣지 않는다.</li>
+<li>table 내 offset 을 R 이라고 쓰면 <code>R = 32 × 256 B = 8192 B</code> 다.</li>
+<li>그림의 노란 행은 inode 32~47 이 있는 block 이다. table 시작부터 이 행까지의 거리를 읽는다.</li>
+<li>R 은 table 처음부터의 거리다. 파티션 기준 주소를 구하려면 다음 단계에서 table 시작 주소도 더해야 한다.</li>
 </ul>
 </div>
 <div class="step" id="step-2" data-panel-fig="inum-main" data-panel-scene="2"><div class="num">2</div><div class="st">table 시작 주소를 더한다</div><ul>
-<li>그림의 table 시작 주소는 12288 B 다.
-table 앞에도 superblock 과 bitmap 이 있으므로 0 B 에서 시작하지 않는다.</li>
-<li>byte 주소는 <code>A = 12288 B + 8192 B = 20480 B</code> 다.
-A 는 파티션 시작부터 잰 거리다.</li>
-<li>KB 로 바꾸면 <code>20480 B ÷ 1024 B/KB = 20 KB</code> 다.
-단위만 바뀌고 가리키는 위치는 같다.</li>
-<li>8192 B 를 최종 주소로 쓰면 table 시작을 빠뜨린다.
-답을 적을 때 table 내 offset 인지 파티션 기준인지 함께 적는다.</li>
-<li><strong>답</strong> inode 32: table 내 offset = 8,192 B, byte 주소 = 20,480 B</li>
+<li>table 내 거리를 파티션 기준 주소로 바꾼다. table 앞의 superblock 과 bitmap 공간도 포함해야 한다.</li>
+<li>byte 주소를 A 라고 쓰면 <code>A = 12288 B + 8192 B = 20480 B</code> 다.</li>
+<li>그림의 table 시작 T 와 노란 행 시작 A 를 비교한다. <code>20480 B ÷ 1024 B/KB = 20 KB</code> 다.</li>
+<li>R 을 최종 주소로 쓰면 table 시작을 빠뜨린다.</li>
+<li><strong>답</strong> inode 32: table 내 offset = 8192 B, byte 주소 = 20480 B</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="inum-main" data-panel-scene="3"><div class="num">3</div><div class="st">절대 block 번호와 block 안의 위치를 나눈다</div><ul>
-<li>absolute block 은 파티션 처음부터 센 block 번호다.
-<code>20480 B ÷ 4096 B/block = 5 blocks</code> 이므로 번호는 5 다.</li>
-<li>나머지 0 B 는 그 block 안에서의 위치다.
-inode 32 는 block 시작에 놓인다.</li>
-<li>table 안에서는 <code>8192 B ÷ 4096 B/block = 2 blocks</code> 만큼 뒤다.
-그림의 iblock 2 는 table 의 세 번째 block 이다.</li>
-<li>table 시작 block 3 에 내부 index 2 를 더해도 5 가 된다.
-두 기준으로 계산한 결과가 같으므로 주소 계산을 검산할 수 있다.</li>
-<li>몫 5 는 block 의 개수가 아니라 찾을 block 의 번호로 쓴다.
-그 block 안의 inode 를 고르는 값은 나머지다.</li>
+<div class="step" id="step-3" data-panel-fig="inum-main" data-panel-scene="3"><div class="num">3</div><div class="st">주소에서 absolute block 번호를 구한다</div><ul>
+<li>A 를 block 크기로 나눠 어느 block 인지 고른다. absolute block 은 파티션 처음부터 센 번호다.</li>
+<li><code>floor(20480 B ÷ 4096 B/block) = 5</code> 다. floor 는 소수점 아래를 버려 몫만 취한다.</li>
+<li>그림에서 absolute block 열의 5 와 노란 행을 맞춰 본다. inode 32~47 이 이 행에 있다.</li>
+<li>5 는 읽을 block 번호다. inode number 32 와 구별하며, block 안의 byte 위치는 다음 단계에서 구한다.</li>
+</ul>
+</div>
+<div class="step" id="step-4" data-panel-fig="inum-main" data-panel-scene="4"><div class="num">4</div><div class="st">block 안의 byte 위치를 구한다</div><ul>
+<li>block 내부 위치를 구한다. inode 가 여러 개 들어가므로 나머지도 필요하다.</li>
+<li><code>20480 B mod 4096 B = 0 B</code> 다. 그림의 노란 행 첫 칸에 inode 32 가 있다.</li>
+<li>iblock 은 table 내 block index 다. <code>8192 B ÷ 4096 B/block = 2</code> 로 구한다. 시작 block 3 에 2 를 더하면 absolute block 5 와 맞는다.</li>
 <li><strong>답</strong> inode 32: table block index = 2, absolute block = 5, block 내 offset = 0 B</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="inum-main" data-panel-scene="4"><div class="num">4</div><div class="st">sector 번호로 바꾼다</div><ul>
-<li>sector 번호도 같은 byte 주소 A 에서 구한다.
-<code>20480 B ÷ 512 B/sector = 40 sectors</code> 이므로 첫 byte 의 sector 는 40 이다.</li>
-<li>나머지 0 B 는 sector 안에서의 위치다.
-sector 번호와 sector 내부 위치를 한 쌍으로 적는다.</li>
-<li>inode 32 는 block 시작에 있으므로 block 시작 sector 도 40 이다.
-이 예에서는 inode 첫 byte 와 block 첫 byte 가 같다.</li>
-<li>block 중간의 inode 는 첫 byte 의 sector 와 block 시작 sector 가 다를 수 있다.
-block 전체를 읽는 문제라면 inode 가 속한 block 의 시작 주소를 써야 한다.</li>
+<div class="step" id="step-5" data-panel-fig="inum-main" data-panel-scene="5"><div class="num">5</div><div class="st">같은 주소를 sector 번호로 바꾼다</div><ul>
+<li>같은 A 를 sector 크기로 나눈다. 단위를 바꿔도 파티션 시작이라는 기준점은 그대로다.</li>
+<li><code>floor(20480 B ÷ 512 B/sector) = 40</code> 이므로 첫 byte 가 속한 sector 번호는 40 이다.</li>
+<li>그림의 sector 40 확대도를 본다. block 5 의 첫 sector 와 같은 위치를 가리킨다.</li>
+<li>block 번호 5 와 sector 번호 40 은 크기가 다른 칸의 번호다. sector 를 구할 때 table 내 거리 R 로 되돌아가지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="inum-main" data-panel-scene="6"><div class="num">6</div><div class="st">sector 내부 위치와 block 시작을 확인한다</div><ul>
+<li>sector 내부 byte 위치도 나머지로 구한다. 번호만으로는 시작 byte 를 알 수 없다.</li>
+<li><code>20480 B mod 512 B = 0 B</code> 다. 그림의 inode 32 는 sector 40 의 첫 절반에 있다.</li>
+<li>이 예는 block 내부 위치도 0 B 라서 block 시작 sector 도 40 이다. 뒤에서 계산할 inode 45 는 첫 byte 의 sector 가 46 이고 block 시작 sector 는 40 이다.</li>
 <li><strong>답</strong> inode 32: sector = 40, sector 내 offset = 0 B, inode block 시작 sector = 40</li>
 </ul>
 </div>
-<div class="step" id="step-5" data-panel-fig="inum-main" data-panel-scene="5"><div class="num">5</div><div class="st">찾은 inode 에서 metadata 를 읽는다</div><ul>
-<li>찾은 inode 의 file type 은 file 의 종류를 알려 준다.
-regular file 인지 directory 인지 여기서 확인한다.</li>
-<li>size 는 논리적인 file 크기다.
-file 처음부터 끝까지의 byte 수이며, index block 같은 관리 공간은 포함하지 않는다.
-data pointer 는 그 내용을 담은 block 의 위치다.</li>
-<li>소유자 · 권한은 누가 접근할 수 있는지 알려 준다.
-주소를 찾았다고 곧바로 접근이 허용되는 것은 아니다.</li>
-<li>atime 은 마지막 접근 시각이다.
-mtime 은 내용 수정 시각이다.
-ctime 은 inode 상태 변경 시각이다.</li>
-<li>이름은 directory 에 있다.
-inode 의 metadata 에서 file 이름을 찾으려고 하지 않는다.</li>
+<div class="step" id="step-7" data-panel-fig="inum-main" data-panel-scene="7"><div class="num">7</div><div class="st">찾은 inode 에서 file 정보를 읽는다</div><ul>
+<li>찾은 inode 32 에서 metadata 를 읽는다. 주소 계산은 이 칸을 찾기 위한 과정이었다.</li>
+<li>type 은 regular file · directory 같은 종류다. size 는 논리적 byte 수이며 index 공간은 제외한다.</li>
+<li>그림의 노란 data pointer 는 내용 block 의 위치다. 이 값을 따라가야 내용에 닿으며 권한은 접근 허용 여부를 알려 준다.</li>
+<li>atime 은 마지막 접근, mtime 은 내용 수정, ctime 은 inode 상태 변경 시각이다. 이름은 directory 에 있다.</li>
+</ul>
+</div>
+<div class="step" id="step-8" data-panel-fig="inum-main" data-panel-scene="8"><div class="num">8</div><div class="st">EXT2 표의 단위를 따로 읽는다</div><ul>
+<li>EXT2 표는 필드의 단위부터 읽는다. 앞의 주소 계산 조건과 섞지 않기 위해서다.</li>
+<li>block 필드는 60 B 에 pointer 15개를 담는다. 그림의 노란 배열에서 pointer 한 칸이 4 B 인 관계를 본다.</li>
+<li>blocks 필드는 할당량을 512 B 단위로 센다. 논리적 크기를 byte 로 적는 size 와 다르다.</li>
+<li>필드 크기 합은 128 B 다. 앞의 inode 주소 계산에서는 주어진 칸 크기 256 B 를 그대로 사용한다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-나눗셈의-몫과-나머지를-함께-적는다">손으로 해 보기: 나눗셈의 몫과 나머지를 함께 적는다</h2>
@@ -165,7 +135,7 @@ block 내 offset = 23808 B − 20480 B = 3328 B
 sector 내 offset = 23808 B − 23552 B = 256 B
 block 시작 sector 번호 = 20480 B ÷ 512 B/sector = 40
 </code></pre>
-<p><strong>답</strong> inode 45: byte 주소 = 23,808 B, block = 5, block 내 offset = 3,328 B, sector = 46, sector 내 offset = 256 B, inode block 시작 sector = 40</p>
+<p><strong>답</strong> inode 45: byte 주소 = 23808 B, block = 5, block 내 offset = 3328 B, sector = 46, sector 내 offset = 256 B, inode block 시작 sector = 40</p>
 <p>3328 B 는 block 하나보다 작고, 256 B 는 sector 하나보다 작다. 각각 나머지로 쓸 수 있다.</p>
 <p>흔한 실수는 첫 byte 의 sector 46 을 block 전체의 시작 sector 40 과 혼동하는 것이다.</p>
 <div class="predict" data-calc="1" id="predict-inum-x" data-predict="inum-x" data-panel-fig="inum-x" data-panel-scene="q1"><div class="intro"><p>inode 45 에 대해 table 내 offset → byte 주소 → absolute block → 첫 byte 가 속한 sector 를 예측한다. block 5 전체를 읽는 시작 sector 를 묻는 단계는 아니다. 단위 없는 정수를 쓴다.</p>
@@ -226,7 +196,7 @@ inode 상태 변경 시각으로 판단한다.</li>
 <h2 id="확인-문제">확인 문제</h2>
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Use 256-byte inodes, 4096-byte blocks, and 512-byte sectors. The inode table starts at byte 12288 and has 80 inodes numbered from 0. For inode 79, find (a) its byte address, (b) its absolute block number, (c) its byte offset within that block, (d) the sector containing its first byte, (e) its byte offset within that sector, and (f) the starting sector for reading its entire inode block. All addresses are relative to the partition start.</p>
 </div>
-<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 32,512 B (b) 7 (c) 3,840 B (d) 63 (e) 256 B (f) 56</p>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 32512 B (b) 7 (c) 3840 B (d) 63 (e) 256 B (f) 56</p>
 <pre><code class="language-text">80칸 크기 = 80 × 256 B = 20480 B
 79칸 크기 = 20480 B − 256 B = 20224 B
 byte 주소 A = 12288 B + 20224 B = 32512 B
@@ -243,7 +213,7 @@ block 시작 sector 번호 = 28672 B ÷ 512 B/sector = 56
 </details>
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q2.</strong> The EXT2 inode table in slide 11 uses 60 bytes for 15 disk pointers. An inode's <code>blocks</code> field is 24, counted in 512-byte units. Find (a) bytes per pointer and (b) allocated bytes. (c) Does (b) necessarily equal the logical file size?</p>
 </div>
-<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 4 B (b) 12,288 B (c) No</p>
+<details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 4 B (b) 12288 B (c) No</p>
 <pre><code class="language-text">pointer 크기 = 60 B ÷ 15 pointers = 4 B/pointer
 20단위 할당량 = 20 × 512 B = 10240 B
 4단위 할당량 = 4 × 512 B = 2048 B

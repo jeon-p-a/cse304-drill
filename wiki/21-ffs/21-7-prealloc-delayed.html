@@ -19,65 +19,82 @@
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="preallocation" tabindex="0">preallocation</span> 은 앞으로 쓸 file 공간을 미리 확보하는 방법이다. <span class="term" data-term="delayed allocation" tabindex="0">delayed allocation</span> 은 여러 write 를 모아 page flush 때 block 을 고르는 방법이다. 두 방법 모두 긴 연속 구간을 얻도록 돕지만 공간 확보와 data 저장 완료는 따로 판단한다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p>같은 file 에 새 block 하나씩을 쓰는 write 3번이 들어온다고 하자.
-write 마다 빈자리를 고르면 첫 write 때는 뒤에 얼마나 더 쓸지 알기 어렵다.
-그사이에 다른 file 도 공간을 받아 가면 한 file 의 block 이 흩어질 수 있다.
-extent 는 흩어진 매핑을 기록할 수 있지만, 그 기록만으로 연속 공간을 만들어 주지는 않는다.
-필요량을 미리 아는 응용은 쓰기 전에 공간을 확보할 수 있다.
-이 preallocation 은 앞으로 쓸 범위의 자리를 가능한 한 함께 잡으려는 방법이다.
-필요량을 모르면 write 를 잠시 모은 뒤 모인 양을 보고 자리를 고를 수 있다.
-delayed allocation 은 이 선택을 page flush 때까지 미룬다.
-page flush 는 메모리에서 바뀐 data 를 저장장치로 내리는 writeback 이다.
-세 write 를 모아 한 번에 할당하면 요청을 줄이고 더 큰 연속 구간을 고를 기회가 생긴다.
-하지만 data 가 메모리에만 있는 동안에는 crash 뒤 저장을 보장하지 못한다.</p>
+<ul>
+<li>같은 file 에 새 block 하나씩 쓰는 write 3번이 들어온다고 하자. 첫 write 때는 뒤에 얼마나 더 쓸지 알기 어렵다.</li>
+<li>그사이에 다른 file 도 공간을 받아 가면 한 file 의 block 이 흩어질 수 있다. extent 는 그 매핑을 적을 뿐 연속 공간을 만들어 주지는 않는다.</li>
+<li>필요량을 아는 응용은 쓰기 전에 공간을 확보할 수 있다. preallocation 은 앞으로 쓸 범위의 자리를 가능한 한 함께 잡는다.</li>
+<li>필요량을 모르면 write 를 잠시 모은 뒤 양을 보고 자리를 고를 수 있다. delayed allocation 은 이 선택을 page flush 때까지 미룬다.</li>
+<li>page flush 는 메모리에서 바뀐 data 를 저장장치로 내리는 writeback 이다. 세 write 를 모아 할당하면 요청을 줄이고 큰 연속 구간을 고를 기회가 생긴다.</li>
+<li>data 가 메모리에만 있는 동안에는 crash 뒤 저장을 보장하지 못한다. 공간을 확보한 시점과 내용을 저장한 시점을 따로 따라가야 한다.</li>
+</ul>
 <h2 id="핵심-그림">핵심 그림</h2>
-<p>보라색 preallocation 상자는 <code>미리 공간 확보 → 나중에 write</code> 순서다.
-상자 안 화살표는 시간 순서다. 공간을 고르는 일이 내용을 쓰는 일보다 먼저다.
-파란색 delayed allocation 상자는 <code>write → 모으기 → flush 때 할당</code> 순서다.
-여기서 dirty data 는 메모리에서 바뀌었지만 저장장치에는 아직 쓰지 않은 내용이다.
-갈색 공통 목표 상자는 두 정책 모두 큰 연속 구간을 얻으려 한다는 뜻이다.
-두 순서를 비교할 때는 block 을 <strong>언제 고르는지</strong>부터 찾는다.
-그다음에는 data 를 저장장치에 실제로 내렸는지 확인한다.
-영속화는 crash 뒤에도 내용을 다시 읽을 수 있도록 저장을 마치는 것이다.
-공간을 골랐다는 사실만으로 영속화까지 끝났다고 판단하지 않는다.</p>
+<ul>
+<li>① 보라색 preallocation 줄부터 읽는다. <code>미리 공간 확보 → 나중에 write</code> 순서로 진행한다.</li>
+<li><code>fallocate()</code> 는 file 에 쓸 공간을 미리 확보하는 system call 이다. 먼저 8 blocks 를 확보하는 예를 쓴다.</li>
+<li>보라색은 공간을 고르거나 확보한 상태다. 내용을 써서 저장까지 마쳤다는 뜻은 아니다.</li>
+<li>② 파란색 delayed allocation 줄은 write 에서 출발한다. 필요한 양을 모은 뒤 flush 때 device block 을 고른다.</li>
+<li>dirty data 는 메모리에서 바뀌었지만 저장장치에는 아직 쓰지 않은 내용이다. 파란색은 이 data 를 뜻한다.</li>
+<li>A · B · C 는 같은 file 의 인접한 새 block 에 쓰는 내용의 이름이다. 한 칸은 data block 하나이며 세 write 는 모두 3 blocks 다.</li>
+<li>③ 갈색 writeback 상자는 선택한 block 에 data 를 내리는 단계다. 화살표는 시간 순서이며 할당 뒤에 기록한다.</li>
+<li>노란 칸과 테두리는 이번에 바뀐 상태다. 단계별로 확보량 · dirty 양 · 할당 요청 수 중 무엇이 바뀌었는지 확인한다.</li>
+<li>작은 예로 A · B · C 를 dirty memory 에 모으면 flush 전 할당량은 0 이다. flush 때 요청 1회로 3 blocks 를 고른 뒤 내용을 내린다.</li>
+<li>빨간 crash 표시는 data 가 메모리에만 있을 때 저장을 보장하지 못함을 뜻한다. 영속화는 crash 뒤에도 내용을 다시 읽도록 저장을 마치는 것이다.</li>
+<li>두 정책의 공통 목표는 큰 연속 구간을 얻을 기회를 늘리는 것이다. 공간 확보만으로 data 의 영속화까지 끝났다고 판단하지 않는다.</li>
+</ul>
 <h2 id="어떻게-동작하나-공간-확보-모으기-crash">어떻게 동작하나: 공간 확보 · 모으기 · crash</h2>
-<div class="step" id="step-1" data-panel-fig="dal-main" data-panel-scene="1"><div class="num">1</div><div class="st">preallocation 은 공간을 먼저 잡는다</div><ul>
-<li>그림은 <code>fallocate()</code> → <code>write()</code> → <code>flush</code> 순서다. <code>fallocate()</code> 는 file 에 쓸 공간을 미리 확보하는 system call 이다.</li>
-<li>DB · streaming media server 처럼 필요량을 예상할 수 있는 응용이 이 방법을 쓴다. write 마다 새 공간을 조금씩 고르기 전에 필요한 범위를 잡는다.</li>
-<li>예제처럼 8 data blocks 를 확보하고 2 blocks 에만 내용을 쓰면 확보량은 여전히 8 blocks 다. 그중 6 blocks 는 아직 내용을 쓰지 않은 공간이다.</li>
-<li>가능한 한 연속 공간을 골라 extent 수를 줄이려 한다. 빈 공간 자체가 흩어져 있으면 extent 1개를 보장하지는 않는다.</li>
-<li><code>fallocate()</code> 성공은 공간 확보를 뜻한다. 앞으로 쓸 data 내용을 미리 저장했다는 뜻은 아니다.</li>
+<p>먼저 8 blocks 를 미리 확보하고 2 blocks 에 쓰는 예를 본다. 이어 새 file 에 A · B · C 를 한 block 씩 쓰는 지연 모형에서 모으기 → 할당 → 기록을 따라가고, 삭제와 crash 를 별도로 살핀다.</p>
+<div class="step" id="step-1" data-panel-fig="dal-main" data-panel-scene="1"><div class="num">1</div><div class="st">쓸 공간 8 blocks 를 먼저 확보한다</div><ul>
+<li>preallocation 은 쓰기 전에 file 공간을 확보한다. <code>fallocate()</code> 는 이를 요청하는 system call 이다.</li>
+<li>DB · streaming media server 처럼 필요량을 아는 응용이 쓴다. 조금씩 고르기 전에 큰 범위를 함께 잡으려는 방법이다.</li>
+<li>8 data blocks 를 확보했다. 보라색 한 칸은 block 하나이며 아직 내용을 쓰지 않았다.</li>
+<li>노란 테두리의 확보량 8 을 확인한다. 빈 공간이 흩어져 있으면 extent 하나를 보장하지 않는다. 공간 확보는 data 저장과 다르다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="dal-main" data-panel-scene="2"><div class="num">2</div><div class="st">delayed allocation 은 flush 까지 기다린다</div><ul>
-<li>그림에서 여러 write 는 우선 data 를 dirty memory 에 모은다. 이때 file 에 쓴 내용이 있어도 구체적인 device block 은 아직 고르지 않을 수 있다.</li>
-<li>page flush 때 모인 data 의 위치와 양을 보고 block 을 고른다. 그림은 할당한 뒤 선택한 block 에 data 를 내리는 순서다.</li>
-<li>file offset 은 file 시작부터 떨어진 위치다. 인접한 offset 의 write 가 모이면 더 큰 범위를 함께 할당할 기회가 생긴다.</li>
-<li>write buffering 은 data 기록을 미루는 것이다. delayed allocation 은 그뿐 아니라 block 선택도 미룬다.</li>
-<li>할당 data block 이 없는 새 file 에 write 3번을 모으는 예에서는 flush 전 할당량이 0 이다. dirty data 가 없다는 뜻은 아니다.</li>
-<li>기다리는 기준은 page flush 다. file 을 닫을 때까지 무조건 할당하지 않는 규칙으로 외우지 않는다.</li>
+<div class="step" id="step-2" data-panel-fig="dal-main" data-panel-scene="2"><div class="num">2</div><div class="st">확보한 공간 중 2 blocks 에 내용을 쓴다</div><ul>
+<li>미리 확보한 범위 안에서 2 blocks 에만 내용을 쓴다. 새 공간을 더 고르는 사건이 아니므로 전체 확보량은 바뀌지 않는다.</li>
+<li>확보한 8 blocks 중 내용을 쓴 곳은 2 blocks 다. 아직 내용을 쓰지 않은 확보 공간은 8 − 2 = 6 blocks 다.</li>
+<li>그림에서 노란 두 칸이 이번에 내용을 쓴 부분이다. 나머지 보라색 여섯 칸도 여전히 이 file 이 확보한 공간이다.</li>
+<li>확보량을 실제 쓴 양인 2 로 줄여 세지 않는다. 이 장면은 메모리 쓰기 상태를 보여 주며 data 를 저장장치에 내렸다는 뜻은 아니다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="dal-main" data-panel-scene="3"><div class="num">3</div><div class="st">요청을 합쳐 fragmentation 과 CPU 비용을 줄인다</div><ul>
-<li>allocator 는 빈 block 을 골라 주는 할당 담당 코드다. 이 코드에 보내는 요청 횟수와 요청한 block 수를 따로 센다.</li>
-<li>즉시 할당 비교 모형에서는 새 block 하나씩을 쓰는 write 3번이 요청 3번을 낸다. 요청 하나마다 1 block 을 고른다.</li>
-<li>지연 모형은 flush 때 모인 3 blocks 를 요청 1번으로 할당한다. 요청 수는 줄어도 data 양은 3 blocks 그대로다.</li>
-<li>큰 요청을 함께 처리하면 fragmentation 과 할당 처리의 CPU 비용을 줄일 수 있다. 다만 실제 연속성은 빈 공간에도 달려 있다.</li>
-<li>flush 전에 file 을 닫고 지워 열린 참조도 없어지면 그 data 를 버릴 수 있다. 지연 모형에서는 불필요한 data block 할당을 아예 생략한다.</li>
-<li>닫기만 한 file 과 더 이상 참조가 없어 사라진 file 을 구별한다. 임시 file 의 할당을 생략할 때는 삭제와 참조 조건을 확인한다.</li>
+<div class="step" id="step-3" data-panel-fig="dal-main" data-panel-scene="3"><div class="num">3</div><div class="st">새 file 의 write 를 dirty memory 에 모은다</div><ul>
+<li>별도의 새 file 에 delayed allocation 을 적용한다. A · B · C 는 인접한 새 block 에 쓰는 세 내용이다.</li>
+<li>file offset 은 시작부터 떨어진 위치다. 인접한 write 를 모으면 양을 보고 더 큰 범위를 함께 고를 기회가 생긴다.</li>
+<li>세 write 뒤 dirty data 는 3 blocks 이고 할당 data block 은 0 이다. 파란 칸과 노란 할당량을 비교한다.</li>
+<li>write buffering 은 data 기록을 미룬다. 여기서는 block 선택도 page flush 까지 미룬다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="dal-main" data-panel-scene="4"><div class="num">4</div><div class="st">performance 와 reliability 를 함께 본다</div><ul>
-<li>그림의 파란 상자는 아직 메모리에만 있는 dirty data 다. 빨간 화살표와 crash 상자는 이 상태에서 새 내용을 잃을 수 있음을 보여 준다.</li>
-<li>write 가 성공해서 반환해도 저장장치 기록까지 마쳤다는 뜻은 아니다. 문제에서 data 가 메모리에만 있다고 했으면 최신 내용의 저장을 보장할 수 없다.</li>
-<li>즉시 할당도 data 의 영속화를 보장하지 않는다. 쓸 block 을 고르는 일과 그 block 에 내용을 기록하는 일은 별개다.</li>
-<li>preallocation 역시 공간 확보만 앞당긴다. 8 blocks 를 확보했더라도 아직 쓰지 않은 내용을 crash 뒤 복원할 수 있다는 뜻은 아니다.</li>
-<li>reliability 는 crash 뒤에도 필요한 내용을 유지할 수 있는지와 관련된다. 성능을 비교할 때의 요청 수와 별도로 저장 완료 조건을 확인한다.</li>
+<div class="step" id="step-4" data-panel-fig="dal-main" data-panel-scene="4"><div class="num">4</div><div class="st">flush 때 3 blocks 를 한 요청으로 할당한다</div><ul>
+<li>page flush 를 시작하면 모아 둔 3 blocks 의 자리를 고른다. allocator 는 빈 block 을 고르는 코드다.</li>
+<li>이 모형은 세 block 을 요청 1회로 할당한다. 즉시 모형은 새 block 을 쓰는 write 마다 요청해 3회가 된다.</li>
+<li>노란 요청 수 1 과 할당량 3 을 따로 본다. 요청을 합쳐 fragmentation 과 할당 처리의 CPU 비용을 줄이려는 것이다.</li>
+<li>연속성은 빈 공간에 달려 있다. 요청 수는 block 수나 device I/O 수와 다르다. 아직 data 기록은 시작 전이다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="dal-main" data-panel-scene="5"><div class="num">5</div><div class="st">선택한 block 에 data 를 내린다</div><ul>
+<li>할당 뒤 선택한 device block 에 dirty data 를 내린다. writeback 은 메모리에서 바뀐 내용을 저장장치에 기록하는 과정이다.</li>
+<li>앞 단계의 할당은 어디에 쓸지 고른 사건이다. 이번 단계의 기록과 구별해야 공간 확보를 저장 완료로 오해하지 않는다.</li>
+<li>A · B · C 의 3 blocks 를 모두 내린 뒤 dirty 양이 0 이 된다. data block 수와 할당 요청 수는 그대로다.</li>
+<li>화살표는 파란 메모리에서 갈색 장치로 이어진다. 노란 dirty 0 은 이 기록 단계를 마친 상태를 뜻한다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="dal-main" data-panel-scene="6"><div class="num">6</div><div class="st">flush 전에 사라진 임시 file 은 할당을 생략한다</div><ul>
+<li>이번에는 세 write 뒤 flush 대신 임시 file 을 닫고 unlink 한다. unlink 는 directory 에서 file 이름을 없애는 일이다.</li>
+<li>다른 참조도 없어 file 이 사라졌다고 가정한다. 필요가 없어진 dirty data 를 버리므로 block 을 고를 이유가 없다.</li>
+<li>지연 모형의 할당 요청은 끝까지 0회다. 노란 생략 칸은 정상 flush 와 다른 갈래임을 보여 준다.</li>
+<li>close 만으로 이 결론을 내리지 않는다. 삭제와 참조 없음이 모두 필요하며 이미 쓴 할당 비용을 되돌려 세는 예도 아니다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="dal-main" data-panel-scene="7"><div class="num">7</div><div class="st">기록 전 crash 의 내구성을 따로 판정한다</div><ul>
+<li>세 write 가 반환했지만 data 는 dirty memory 에만 있는 시점이다. flush · fsync 완료 전에 crash 가 발생한다.</li>
+<li>메모리에만 있는 최신 내용은 crash 뒤 저장을 보장할 수 없다. 빨간 경로는 정상 writeback 전에 끊긴 상황이다.</li>
+<li>새 data 3 blocks 가 아직 메모리에 있다. 노란 판정 칸에서 할당과 data 저장을 따로 확인한다.</li>
+<li>즉시 할당이나 preallocation 도 공간 선택만으로 data 를 보호하지 않는다. 성능과 reliability 를 함께 본다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-할당과-data-기록을-따로-센다">손으로 해 보기: 할당과 data 기록을 따로 센다</h2>
 <div class="card" id="card-dal-timing"><div class="head">절차 카드 · 할당 시점 추적</div><p><strong>입력</strong> 할당된 data block 이 없는 새 file 에서 시작한다. 각 write 는 새 data block 하나를 추가한다. 빈 공간과 메모리는 충분하다. 따로 주지 않으면 사전 예약 · 자동 writeback · fsync 는 없다.
-allocator 는 빈 block 을 골라 주는 할당 담당 코드다. 이 코드에 보내는 할당 요청 수를 센다.</p>
+allocator 는 빈 block 을 고르는 코드다. 이 코드에 보내는 할당 요청 수를 센다.</p>
 <ol>
 <li>preallocation 이 주어지면 먼저 확보한 block 수를 적는다.</li>
 <li>즉시 할당은 새 block 을 쓰는 write 마다 요청 수를 1 늘린다.</li>
@@ -99,6 +116,12 @@ allocator 는 빈 block 을 골라 주는 할당 담당 코드다. 이 코드에
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>시작</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
 <tr>
 <td>write A</td>
 <td style="text-align:right">1</td>
@@ -164,7 +187,7 @@ flush 뒤 지연 할당량 = 3 blocks
 <li>throughput 30% 개선은 기준값에 그 30% 를 더하는 것이다. 새 throughput 은 기준값의 130% 이고 CPU 50% 감소는 기준 사용량의 절반이다.</li>
 </ul>
 </div>
-<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">교수 강조</span></div><p>할당 시점, 요청을 모아 아끼는 비용, crash 로 잃을 수 있는 data 를 구별한다. 성능과 reliability 를 함께 판단한다.</p>
+<div class="box exam"><div class="lab">🎯 출제 포인트<span class="tag">교수 강조</span></div><p>할당 시점, 요청을 모아 아끼는 비용, crash 로 잃을 수 있는 data 를 구별한다. 성능과 reliability 를 함께 본다.</p>
 </div>
 <h2 id="확인-문제">확인 문제</h2>
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Start with a new file and no allocated data blocks. Three writes add one new block each; then one flush occurs. In the immediate model, each write makes one allocation request. In the delayed model, the flush combines all three blocks into one request. Find (a) immediate allocation requests, (b) delayed allocation requests, and (c) delayed requests if instead the file is closed and unlinked before any flush, leaving no references.</p>

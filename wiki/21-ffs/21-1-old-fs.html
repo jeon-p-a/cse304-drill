@@ -31,54 +31,75 @@ data 가 두 구간에 나뉘면 E2 를 읽은 뒤 E3 쪽으로 다시 위치를
 단순히 빈 block 을 골라 주는 방식은 이런 거리를 고려하지 않는다.
 관련 inode 와 data 를 가까이 놓을 구조와 배치 규칙이 필요하다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
-<p>보라색 <code>E 의 inode</code> 상자부터 읽는다. 여기에는 E 의 data 를 찾을 정보가 있다.
-파란색 두 상자는 같은 file E 의 data 다.
-<code>E1 · E2</code> 는 한 구간이고 <code>E3 · E4</code> 는 다른 구간이다.
-inode 에서 첫 data 로 가는 빨간 화살표는 먼 data 를 찾아가는 이동을 나타낸다.
-두 data 상자를 잇는 빨간 화살표는 E2 다음에 떨어진 E3 쪽으로 가는 이동이다.
-E2 와 E3 사이에는 다른 file 의 block 이 있다.
-논리적 순서는 file 안에서 읽는 순서이고, 물리적 배치는 disk 에 놓인 위치다.
-그림은 두 순서가 다를 수 있음을 보여 준다.
-화살표는 이동의 필요를 나타낸다. 화살표 길이나 block 번호 차이로 실제 ms 를 구하지 않는다.</p>
+<ul>
+<li>① 보라색 <code>E 의 inode</code> 는 file E 의 크기 · 권한 · data 위치를 담는 기록이다. 여기서 읽기를 시작한다.</li>
+<li>② 파란색 <code>E1 · E2</code> 는 E 의 앞 두 data blocks 다. E1 은 E 안에서 첫째로 읽는 block 이라는 뜻이다.</li>
+<li>③ 파란색 <code>E3 · E4</code> 는 같은 file 의 뒤 두 blocks 다. 두 파란 상자는 서로 떨어진 구간이다.</li>
+<li>각 상자 안의 설명은 무엇을 담는지 알려 준다. 상자 하나가 항상 block 하나를 뜻하는 것은 아니다.</li>
+<li>inode 에서 ② 로 가는 빨간 화살표는 첫 data 를 읽으러 가는 이동이다. 주소를 알아도 HDD 의 위치를 잡아야 한다.</li>
+<li>② 에서 ③ 으로 가는 빨간 화살표는 E2 다음 E3 를 읽을 때의 이동이다. 그 사이에는 다른 file 의 block 이 있다.</li>
+<li>논리적 순서는 file 안에서 읽는 순서다. 그림의 논리적 순서 줄을 E1 → E2 → E3 → E4 로 읽는다.</li>
+<li>물리적 배치는 disk 에 놓인 위치다. 단계 그림의 칸 아래 0~7 은 물리 block 번호이며 칸 하나는 4 KB 다.</li>
+<li>갈색은 기존 file 의 data, 파란색은 새 file E, 빈색은 미사용 block 이다. 노란 테두리는 이번에 달라진 칸이나 계산을 가리킨다.</li>
+<li>작은 예를 끝까지 읽으면 inode → E1 · E2 → E3 · E4 다. 내용은 순서대로 읽지만 중간에 떨어진 구간으로 이동한다.</li>
+<li>화살표는 이동이 필요하다는 뜻이다. 선 길이나 block 번호 차이만으로 실제 seek 시간이나 회전 대기 시간을 구하지 않는다.</li>
+</ul>
 <h2 id="어떻게-동작하나-단순한-구조에서-단편화까지">어떻게 동작하나: 단순한 구조에서 단편화까지</h2>
-<div class="step" id="step-1" data-panel-fig="ufs-main" data-panel-scene="1"><div class="num">1</div><div class="st">추상화는 유지되지만 disk 배치는 단순하다</div><ul>
-<li>그림은 superblock → inode bitmap → data bitmap → inodes → data 순서다.</li>
-<li>superblock 은 file system 전체 정보를 담는다. bitmap 은 inode 나 data block 의 사용 여부를 bit 로 적는다.</li>
-<li>inodes 에는 file 의 크기 · 권한 · data 위치 같은 metadata 가 모인다. metadata 는 file 내용을 관리하는 정보다.</li>
-<li>구조가 단순해 file 과 directory 를 구현하기 쉽다. 하지만 inode 영역과 data 영역을 나누기만 해서는 둘 사이의 거리를 줄이지 못한다.</li>
-<li>그림의 block 은 4 KB 다. 작은 요청 비용을 비교할 때 쓰는 별도 비교 조건인 512 B block 과 구별한다.</li>
+<p>기존 file B · D 를 지우고 4-block file E 를 빈자리에 넣는 과정을 따라간다. E 는 4 KB block 4개로 16 KB 다. 배치를 읽은 뒤에는 별도의 8 KB file 로 요청 크기에 따른 시간을 비교한다.</p>
+<div class="step" id="step-1" data-panel-fig="ufs-main" data-panel-scene="1"><div class="num">1</div><div class="st">영역을 나누기만 해서는 거리가 줄지 않는다</div><ul>
+<li>old Unix file system 은 관리 구조, inode 영역, data 영역을 따로 둔다. file 과 directory 를 구현하기 쉬운 구조다.</li>
+<li>superblock 은 전체 정보, bitmap 은 사용 여부를 담는다. inode 는 크기 · 권한 · data 위치 같은 metadata 를 담는다.</li>
+<li>그림의 data block 하나는 4 KB 다. 영역을 나누기만 해서는 관련 inode 와 data 가 가까워지지 않는다.</li>
+<li>보라색 관리 영역부터 갈색 data 까지 읽는다. 상자 높이는 실제 용량 비율이 아니다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="ufs-main" data-panel-scene="2"><div class="num">2</div><div class="st">inode 에서 data 로 갈 때 멀리 움직인다</div><ul>
-<li>그림의 첫 빨간 화살표를 따라 inode 에서 E1 · E2 로 간다. data 주소를 알아낸 뒤에도 실제 읽을 위치를 잡아야 한다.</li>
-<li>두 번째 빨간 화살표에서는 E2 다음 E3 를 읽는다. file 안에서는 다음 block 이지만 disk 에서는 바로 이웃하지 않는다.</li>
-<li>block 1개를 읽는 요청을 I/O 1번으로 센다. I/O 는 저장장치에 읽기나 쓰기를 요청하는 일이다.</li>
-<li>positioning 은 요청에서 위치를 잡는 데 드는 시간이다. data 를 옮기는 전송 시간과 따로 더한다.</li>
-<li>위치를 잡는 동작 자체를 별도의 block 읽기 1회로 세지 않는다. 같은 I/O 횟수에서도 배치에 따라 걸리는 시간은 달라진다.</li>
+<div class="step" id="step-2" data-panel-fig="ufs-main" data-panel-scene="2"><div class="num">2</div><div class="st">inode 에서 첫 data 로 이동한다</div><ul>
+<li>E 의 inode 를 읽은 뒤 첫 data 인 E1 · E2 쪽으로 간다. inode 에 있는 주소는 어디로 가야 하는지 알려 준다.</li>
+<li>HDD 는 그 위치에 head 를 맞춰야 읽을 수 있다. seek 와 회전 대기를 합친 positioning cost 를 전송 시간과 따로 센다.</li>
+<li>그림의 ① 에서 ② 로 가는 빨간 화살표가 이번 이동이다. 두 구간이 멀수록 위치 잡기 비용이 커질 수 있다.</li>
+<li>I/O 는 장치에 읽기나 쓰기를 요청하는 일이다. 위치를 잡는 동작만 따로 block 읽기 1회로 더하지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="ufs-main" data-panel-scene="3"><div class="num">3</div><div class="st">B · D 를 삭제하면 빈 공간이 둘로 나뉜다</div><ul>
-<li>처음 배치는 <code>A1 A2 B1 B2 C1 C2 D1 D2</code> 다. block 번호는 왼쪽부터 0 으로 센다.</li>
-<li>B 를 지우면 번호 2 · 3 이 빈다. D 를 지우면 번호 6 · 7 도 빈다.</li>
-<li>A 와 C 는 그대로 둔다. 삭제했다고 남은 file 을 한쪽으로 모으는 과정은 이 예에 없다.</li>
-<li>빈 block 은 모두 4개다. 하지만 C 의 4 · 5 가 사이에 있어 4개가 연속한 빈 구간은 없다.</li>
-<li>빈 공간의 총량을 셀 때와 연속 구간의 길이를 셀 때는 답이 다르다. 다음 file 을 배치할 때 두 값을 구별해야 한다.</li>
+<div class="step" id="step-3" data-panel-fig="ufs-main" data-panel-scene="3"><div class="num">3</div><div class="st">B · D 를 지워 빈 구간을 만든다</div><ul>
+<li>초기 배치는 A1 A2 B1 B2 C1 C2 D1 D2 다. B · D 를 지우면 두 file 이 쓰던 자리만 빈다.</li>
+<li>기존 A · C 는 그대로 둔다. 삭제할 때 남은 file 을 한쪽으로 옮겨 모으는 과정은 이 예에 없다.</li>
+<li>빈 물리 번호는 2 · 3 · 6 · 7 이다. 총 4개지만 C 의 4 · 5 때문에 길이 4 의 연속 빈 구간은 없다.</li>
+<li>그림의 삭제 전후 행을 같은 열끼리 비교한다. 노란 테두리를 두른 빈 칸이 이번에 돌려받은 공간이다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="ufs-main" data-panel-scene="4"><div class="num">4</div><div class="st">E 를 만들 수는 있지만 block 이 흩어진다</div><ul>
-<li>낮은 빈 번호부터 E1 · E2 를 2 · 3 에 둔다. 아직 필요한 E3 · E4 는 다음 빈 번호 6 · 7 에 둔다.</li>
-<li>C 는 그대로이므로 E 의 물리 번호는 <code>2 → 3 → 6 → 7</code> 이 된다. file 의 논리적 순서는 계속 E1 → E2 → E3 → E4 다.</li>
-<li><span class="term" data-term="file fragmentation" tabindex="0">file fragmentation</span> 은 한 file 의 block 이 여러 물리 구간에 나뉜 상태다. 이 예에서 E 는 저장에 성공했지만 두 구간에 나뉜다.</li>
-<li>run 은 물리 번호가 1씩 이어지는 구간이다. <code>[2,3]</code> 과 <code>[6,7]</code> 을 각각 한 run 으로 센다.</li>
-<li>E2 에서 E3 로 갈 때 비연속 전환이 한 번 생긴다. 처음 E1 의 위치를 잡는 일은 이 전환 수에 넣지 않는다.</li>
+<div class="step" id="step-4" data-panel-fig="ufs-main" data-panel-scene="4"><div class="num">4</div><div class="st">E 의 앞 두 blocks 를 넣는다</div><ul>
+<li>새 file E 는 data 4 blocks 가 필요하다. 이 연습은 낮은 빈 물리 번호부터 골라 쓰는 규칙을 따른다.</li>
+<li>먼저 E1 을 2 에, E2 를 3 에 넣는다. 같은 빈 구간의 두 자리를 썼으므로 아직 필요한 뒤 두 blocks 는 남아 있다.</li>
+<li>그림의 노란 E1 · E2 칸을 보고 남은 빈 번호 6 · 7 을 확인한다. 기존 C 의 4 · 5 는 건드리지 않는다.</li>
+<li>E1 의 1 은 file 안의 순서다. 칸 아래 2 는 disk 의 물리 번호다. 두 번호를 서로 바꿔 읽지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-5" data-panel-fig="ufs-main" data-panel-scene="5"><div class="num">5</div><div class="st">보충 · 작은 block 은 positioning 비용을 자주 낸다</div><ul>
-<li>그림은 같은 8 KB 를 512 B 씩 읽을 때와 4 KB 씩 읽을 때를 비교한다. 매 요청이 positioning 을 새로 내는 모형이다.</li>
-<li><span class="term" data-term="internal fragmentation" tabindex="0">internal fragmentation</span> 은 할당한 block 안에서 쓰지 않고 남긴 공간이다. 작은 block 은 이 낭비를 줄일 수 있다.</li>
-<li>512 B 는 0.5 KB 이므로 8 KB 를 읽는 데 요청 16회가 필요하다. 4 KB 씩 읽으면 요청은 2회다.</li>
-<li>전송하는 양은 양쪽 모두 8 KB 다. 전송 시간은 같지만 요청마다 내는 고정 비용의 합계가 달라진다.</li>
-<li>여기서는 작은 요청이 더 느리다. 이 결론을 적용하기 전에 문제의 요청 병합 여부와 positioning 조건을 확인한다.</li>
+<div class="step" id="step-5" data-panel-fig="ufs-main" data-panel-scene="5"><div class="num">5</div><div class="st">E 의 뒤 두 blocks 를 넣는다</div><ul>
+<li>남은 E3 · E4 를 다음 빈 구간에 넣는다. 앞 구간은 이미 찼고 C 의 자리는 사용할 수 없기 때문이다.</li>
+<li>E3 는 물리 번호 6 에, E4 는 7 에 놓인다. 앞서 넣은 E1 · E2 는 그대로 두므로 E 전체가 두 곳에 나뉜다.</li>
+<li>그림에서 이번에 노랗게 표시한 6 · 7 을 먼저 본다. 이어 파란 칸만 E1 부터 E4 까지 순서대로 짚는다.</li>
+<li>file fragmentation 은 한 file 의 blocks 가 여러 물리 구간에 나뉜 상태다. 저장에 성공했어도 E 에는 이 문제가 남는다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="ufs-main" data-panel-scene="6"><div class="num">6</div><div class="st">연속 구간과 끊기는 지점을 센다</div><ul>
+<li>완성한 E 를 논리적 순서로 읽으며 물리 번호를 나열한다. 순차 읽기가 disk 에서도 연속하는지 확인하는 과정이다.</li>
+<li>E 의 물리 순서는 2 → 3 → 6 → 7 이다. run 은 번호가 1씩 이어지는 구간이므로 [2,3] 과 [6,7] 로 묶는다.</li>
+<li>그림의 두 노란 묶음 사이를 보면 3 다음 6 으로 건너뛴다. 비연속 전환은 1회이고 첫 E1 위치 잡기는 여기서 제외한다.</li>
+<li>run 수와 I/O 수를 바로 같게 놓지 않는다. 요청을 block 단위로 내는지 run 단위로 내는지는 지문 조건을 따른다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="ufs-main" data-panel-scene="7"><div class="num">7</div><div class="st">보충 · 512 B 요청의 시간을 구한다</div><ul>
+<li>배치 예의 E 와 별개인 8 KB file 을 512 B 요청으로 읽는다. cache 는 비어 있고 요청 병합과 read-ahead 는 없다.</li>
+<li>요청마다 positioning 1 ms 를 새로 내며 전송률은 1 KB/ms 다. 작은 요청이 고정 비용을 얼마나 반복하는지 본다.</li>
+<li>512 B 는 0.5 KB 이므로 요청은 16회다. positioning 16 ms 에 전송 8 ms 를 더하면 총 24 ms 다.</li>
+<li>그림의 계산을 요청 수 → positioning → 전송 → 총시간 순서로 읽는다. 각 줄에서는 연산 하나만 한다.</li>
+</ul>
+</div>
+<div class="step" id="step-8" data-panel-fig="ufs-main" data-panel-scene="8"><div class="num">8</div><div class="st">보충 · 4 KB 요청과 비교한다</div><ul>
+<li>요청 크기만 4 KB 로 바꾼다. file 8 KB, positioning 1 ms/요청, 전송률 1 KB/ms 는 그대로다.</li>
+<li>요청은 2회라 positioning 은 2 ms 다. 같은 양을 전송하므로 전송 8 ms 를 더해 총 10 ms 가 된다.</li>
+<li>그림의 합계와 앞의 24 ms 를 비교한다. 차이는 전송량이 아니라 위치 잡기를 반복한 횟수에서 생긴다.</li>
+<li>internal fragmentation 은 할당 block 안의 미사용 공간이다. 작은 block 은 이 낭비를 줄여도 이 모형에서는 더 느리다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기">손으로 해 보기</h2>
@@ -146,12 +167,43 @@ positioning 합계 = 2회 × 1 ms/회 = 2 ms
 <div class="quiz" data-calc="1"><div class="qt"><b>TRACE</b>규칙대로 손 추적</div><p><strong>Q1.</strong> Data blocks 0 through 7 initially contain <code>A1 A2 B1 B2 C1 C2 D1 D2</code>. Delete B and D, then allocate a four-block file E using the lowest free block numbers first. (a) List E's physical block numbers in logical order. (b) Count its contiguous runs. (c) Count transitions between non-adjacent blocks, excluding the initial positioning.</p>
 </div>
 <details class="answer"><summary>답과 해설 보기</summary><p><strong>답</strong> (a) 2, 3, 6, 7 (b) 2구간 (c) 1회</p>
-<pre><code class="language-text">삭제 뒤 빈 번호 = 2, 3, 6, 7
-E1 배치 = block 2, 남은 빈 번호 3, 6, 7
-E2 배치 = block 3, 남은 빈 번호 6, 7
-E3 배치 = block 6, 남은 빈 번호 7
-E4 배치 = block 7, 남은 빈 번호 없음
-연속 구간 = [2,3], [6,7]
+<table>
+<thead>
+<tr>
+<th>상태</th>
+<th>이번에 넣은 block</th>
+<th>남은 빈 물리 번호</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B · D 삭제 후</td>
+<td>없음</td>
+<td>2, 3, 6, 7</td>
+</tr>
+<tr>
+<td>E1 배치 후</td>
+<td>물리 2</td>
+<td>3, 6, 7</td>
+</tr>
+<tr>
+<td>E2 배치 후</td>
+<td>물리 3</td>
+<td>6, 7</td>
+</tr>
+<tr>
+<td>E3 배치 후</td>
+<td>물리 6</td>
+<td>7</td>
+</tr>
+<tr>
+<td>E4 배치 후</td>
+<td>물리 7</td>
+<td>없음</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">연속 구간 = [2,3], [6,7]
 구간 수 = 2구간
 비연속 전환 수 = 2구간 − 1구간 = 1회
 </code></pre>

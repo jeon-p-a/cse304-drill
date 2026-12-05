@@ -19,63 +19,84 @@
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p>LFS 에서는 inode 가 새 위치로 옮겨 가므로 inode 번호만으로 최신 주소를 계산할 수 없다. <span class="term" data-term="inode map" tabindex="0">inode map</span> (imap) 은 inode 번호를 최신 inode 주소로 바꾸는 표다. imap 조각도 log 에 함께 쓰고, 고정 위치의 <span class="term" data-term="checkpoint region" tabindex="0">checkpoint region</span> (CR) 에 그 조각의 주소를 주기적으로 남긴다. 찾는 순서는 <strong>CR → imap 조각 → inode → data</strong> 다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p>20강의 inode table 은 고정 위치에 있었다.
-단순한 배열 모형에서는 시작 byte 주소에 <code>inode 번호 × inode 크기</code> 를 더해 inode 를 찾았다.
-inode 번호가 3 이면 네 번째 entry 를 읽는 식이다.
-LFS 는 이 계산에 필요한 고정 위치라는 전제를 바꾼다.
-같은 file k 의 inode 가 처음에는 A1, 다음에는 A4 에 쓰일 수 있다.
-번호 k 는 같아도 그 inode 를 읽어야 할 주소는 바뀐다.
-imap 에 <code>map[k]:A4</code> 를 적으면 번호에서 최신 주소로 갈 수 있다.
-imap 을 고정 위치에 두면 찾기는 쉽지만 매 갱신마다 그곳으로 돌아가야 한다.
-LFS 는 imap 도 새 data · inode 와 함께 log 에 쓰는 방법을 택한다.
-그 대신 흩어진 imap 조각을 찾을 고정 출발점 CR 을 하나 더 둔다.</p>
+<ul>
+<li>고정 inode table 에서는 시작 byte 주소에 <code>inode 번호 × inode 크기</code> 를 더했다. 번호 3 이면 네 번째 entry 를 읽는 식이다.</li>
+<li>LFS 에서는 같은 file k 의 inode 가 A1 에서 A4 로 옮겨 갈 수 있다. 번호는 같아도 읽을 주소가 바뀌므로 고정 table 계산을 그대로 쓸 수 없다.</li>
+<li>inode map 인 imap 은 inode 번호를 최신 inode 주소로 바꾸는 표다. <code>map[k]:A4</code> 라면 k 의 inode 를 A4 에서 읽는다.</li>
+<li>imap 을 고정하면 찾기는 쉽지만 갱신할 때마다 그곳으로 돌아가야 한다. imap 조각을 새 data · inode 옆에 쓰면 이 이동을 줄인다.</li>
+</ul>
+<p>이제 조각도 움직이므로 찾기를 시작할 고정 장소가 필요하다. checkpoint region 인 CR 은 그 장소에 imap 조각들의 주소를 남기는 구조다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
-<p>그림은 세 종류의 pointer 를 구별한다.
-보라색 CR 은 고정 위치의 출발점이다. <code>imap[k…k+N]:A2</code> 는 그 번호 범위를 맡는 imap 조각이 A2 에 있다는 뜻이다.
-초록 imap 은 <code>map[k]:A1</code> 을 담고 파란 <code>I[k]</code> 를 가리킨다.
-파란 inode 는 <code>blk[0]:A0</code> 을 담고 갈색 D 를 가리킨다.
-각 pointer 는 서로 다른 구조의 주소를 담는다. k 는 주소가 아니라 inode 번호다.
-검은 화살표는 log 를 채우는 순서, 색 화살표는 주소를 따라 찾는 관계다.
-노란 테두리는 새로 썼거나 갱신한 부분이다.
-CR 그림의 고정 위치는 A0 와 구별한다. 이 예에서 A0 는 log 에 있는 data 의 주소다.</p>
+<ul>
+<li>① 보라색 CR 은 고정된 찾기 출발점이다. 이 예의 A0~A2 log 칸 밖에 있다.</li>
+<li><code>imap[k…k+N]:A2</code> 는 inode 번호 k 부터 k+N 까지를 맡는 조각이 A2 에 있다는 뜻이다. N 은 표시한 번호 범위의 차이다.</li>
+<li>② 초록 imap 은 inode 번호별 최신 주소를 담는 표다. 그림은 그중 k 의 항목을 보여 준다.</li>
+<li><code>map[k]:A1</code> 에서 k 는 inode 번호이고 A1 은 해당 inode 가 놓인 disk 주소다.</li>
+<li>③ 파란 <code>I[k]</code> 는 번호 k 의 inode 다. 상자 밑 A1 은 I[k] 자신의 위치다.</li>
+<li><code>blk[0]:A0</code> 은 이 inode 가 관리하는 첫 data block 의 주소가 A0 라는 뜻이다.</li>
+<li>④ 갈색 D 는 file 내용인 data block 이다. 앞의 pointer 를 따라 A0 에서 찾은 결과다.</li>
+<li>보라색 · 초록색 · 파란색 화살표는 각각 CR · imap · inode 에서 다음 주소를 따라가는 방향이다.</li>
+<li>검은 화살표는 log 쓰기 순서다. data → inode → imap 이므로 찾는 순서와 반대다.</li>
+<li>노란 테두리는 이번에 쓰거나 갱신한 구조다. 회색 설명 상자는 주소의 뜻과 읽는 순서를 풀어 준다.</li>
+<li>작은 예를 끝까지 읽으면 CR 에서 A2 를 얻고, A2 의 map[k] 에서 A1 을 얻고, A1 의 blk[0] 에서 A0 를 얻는다.</li>
+<li>새 조각을 쓰는 일과 disk 의 CR 을 바꾸는 일은 다르다. 마지막 두 장면에서 CR 갱신 전과 후를 따로 읽는다.</li>
+</ul>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
-<div class="step" id="step-1" data-panel-fig="imap-main" data-panel-scene="1"><div class="num">1</div><div class="st">고정 table 의 계산만으로는 새 inode 를 못 찾는다</div><ul>
-<li>일반적인 고정 table 은 같은 inode 번호를 같은 위치에 대응시킨다. 시작 위치와 entry 크기가 주소 계산의 기준이다.</li>
-<li>LFS 에서 D 를 A0 에, <code>I[k]</code> 를 A1 에 썼다고 하자. I[k] 의 <code>blk[0]</code> 은 A0 다.</li>
-<li>다음 갱신에서 새 I[k] 는 다른 빈 곳으로 이동한다. inode 번호 k 를 table 의 고정 offset 처럼 써서는 최신 inode 를 못 찾는다.</li>
-<li>필요한 것은 번호 k 는 유지하면서 최신 disk 주소만 바꾸는 간접 표다. 그 역할이 inode map 이다.</li>
+<p>먼저 D · I[k] · imap 을 A0 · A1 · A2 에 놓는 예로 세 종류의 주소를 구분한다. 이어 다음 갱신의 새 사본과 disk CR 의 갱신 시점을 따로 따라간다.</p>
+<div class="step" id="step-1" data-panel-fig="imap-main" data-panel-scene="1"><div class="num">1</div><div class="st">고정 table 계산의 전제가 달라진다</div><ul>
+<li>첫 data 를 A0 에, I[k] 를 A1 에 썼다고 하자. 다음 갱신은 빈 곳에 쓰므로 같은 번호 k 의 inode 도 이동한다.</li>
+<li>번호 k 만으로 최신 주소를 계산할 수 없다. 고정 table 에서 썼던 시작 주소와 고정 offset 의 전제가 사라졌기 때문이다.</li>
+<li>그림에서 I[k] 밑 A1 과 그 안 <code>blk[0]:A0</code> 을 읽는다. inode 의 위치와 data 의 위치부터 구분한다.</li>
+<li>번호가 바뀌는 문제가 아니다. 같은 번호에서 현재 inode 주소를 찾는 표가 필요하며 이것이 inode map 이다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="imap-main" data-panel-scene="2"><div class="num">2</div><div class="st">Option #1 은 imap 을 고정 위치에 둔다</div><ul>
-<li>고정 위치 imap 에 <code>map[k]:A1</code> 을 적으면 inode k 를 A1 에서 찾을 수 있다.</li>
-<li>여기서 map[k] 의 k 는 검색할 inode 번호다. 표에 저장하는 값 A1 은 inode 자체의 주소다.</li>
-<li>새 inode 를 쓸 때마다 이 항목도 고쳐야 한다. data 를 쓰는 log 끝과 고정 imap 사이를 오가게 된다.</li>
-<li>슬라이드는 이때 긴 disk arm 이동이 필요하다는 점을 문제로 든다. data · inode 를 모아 썼던 순차 쓰기의 이점이 줄어든다.</li>
-<li>잘못된 주소를 주는 방식이라서 버리는 것이 아니다. <strong>빈번한 갱신의 이동 비용</strong> 때문에 다른 배치를 택한다.</li>
+<div class="step" id="step-2" data-panel-fig="imap-main" data-panel-scene="2"><div class="num">2</div><div class="st">고정 imap 에 번호와 주소를 잇는다</div><ul>
+<li>Option #1 은 imap 을 고정 위치에 두는 방법이다. 번호 k 의 항목에 최신 inode 가 놓인 주소를 저장한다.</li>
+<li>예의 <code>map[k]:A1</code> 을 읽으면 I[k] 를 A1 에서 찾는다. 그 inode 의 <code>blk[0]:A0</code> 을 읽으면 data 까지 갈 수 있다.</li>
+<li>그림의 노란 고정 imap 상자에서 A1 을 읽고 초록 화살표를 따라 I[k] 로 이동한다. k 는 검색 번호다.</li>
+<li>이 방법으로 주소를 찾을 수는 있다. 다음 단계에서는 올바른 주소를 주는지와 별개로 갱신 비용을 따진다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="imap-main" data-panel-scene="3"><div class="num">3</div><div class="st">Option #2 는 imap 조각도 log 에 함께 쓴다</div><ul>
-<li>imap 전체를 매번 한꺼번에 쓰지 않고 갱신한 번호를 포함하는 조각을 쓴다. 조각 하나는 여러 inode 번호의 항목을 담을 수 있다.</li>
-<li>예에서는 A0 에 D, A1 에 I[k], A2 에 imap 조각을 순서대로 쓴다.</li>
-<li>A1 의 내용은 <code>blk[0]:A0</code>, A2 의 내용은 <code>map[k]:A1</code> 이다. 두 pointer 에 같은 주소를 넣지 않는다.</li>
-<li>imap 도 새 내용 옆에 쓸 수 있어 갱신마다 먼 고정 imap 으로 이동할 필요가 없다.</li>
-<li>이제 imap 조각 자체의 위치가 바뀐다. 번호 → inode 주소 문제를 풀었지만 그 표를 찾는 문제가 남았다.</li>
+<div class="step" id="step-3" data-panel-fig="imap-main" data-panel-scene="3"><div class="num">3</div><div class="st">고정 imap 갱신에 드는 이동을 본다</div><ul>
+<li>새 inode 를 쓸 때마다 imap 의 같은 번호 항목도 고쳐야 한다. 새 주소를 남기지 않으면 다음 읽기에서 옛 inode 를 찾기 때문이다.</li>
+<li>고정 imap 을 택하면 log 끝과 그 고정 위치를 오간다. 슬라이드는 이때의 긴 disk arm 이동을 성능 문제로 든다.</li>
+<li>그림의 노란 꼬리표와 검은 이동 경로를 읽는다. data · inode 는 붙여 썼어도 imap 하나를 고치려고 먼 곳에 다시 접근한다.</li>
+<li>Option #1 을 주소를 못 찾는 방법으로 설명하지 않는다. 잦은 갱신의 이동 비용이 다음 배치를 택하는 이유다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="imap-main" data-panel-scene="4"><div class="num">4</div><div class="st">고정 CR 에 imap 조각의 주소를 남긴다</div><ul>
-<li>CR 은 찾기를 시작할 수 있도록 약속된 고정 위치에 둔다. 여기에 imap 조각들의 disk 주소를 담는다.</li>
-<li>예의 CR entry 는 <code>imap[k…k+N]:A2</code> 다. 그 조각을 읽어 <code>map[k]:A1</code> 을 얻는다.</li>
-<li>A1 의 inode 에서 <code>blk[0]:A0</code> 을 얻으면 첫 data 의 주소까지 도달한다.</li>
-<li>imap 을 찾으려고 또 다른 이동 표를 끝없이 만들지 않는다. 마지막 출발점 하나를 고정한다.</li>
-<li>예의 전체 경로는 A2 의 imap → A1 의 inode → A0 의 data 다. CR 에는 이 경로의 첫 주소 A2 를 적는다.</li>
+<div class="step" id="step-4" data-panel-fig="imap-main" data-panel-scene="4"><div class="num">4</div><div class="st">imap 조각도 A2 에 이어 쓴다</div><ul>
+<li>Option #2 는 갱신한 번호가 들어 있는 imap 조각을 log 에 함께 쓴다. 조각은 여러 inode 번호의 항목을 담는 표의 일부분이다.</li>
+<li>D 는 A0, I[k] 는 A1, 새 조각은 A2 에 온다. A2 에 담을 값은 inode 주소인 <code>map[k]:A1</code> 이다.</li>
+<li>그림의 노란 초록 칸과 그 밑 A2 를 본다. 상자 안 A1 을 따라가면 파란 inode 에 닿는다.</li>
+<li>imap 전체를 매번 쓰는 것은 아니다. 이 배치로 먼 고정 imap 갱신을 피하지만 이제 조각 자체의 주소를 찾는 일이 남는다.</li>
 </ul>
 </div>
-<div class="step" id="step-5" data-panel-fig="imap-main" data-panel-scene="5"><div class="num">5</div><div class="st">CR 은 매 갱신 대신 주기적으로 바꾼다</div><ul>
-<li>새 data · inode · imap 은 log 에 계속 이어 쓴다. CR 은 이들 갱신 때마다 즉시 고쳐 쓰지 않는다.</li>
-<li>슬라이드의 주기 예는 30초다. CR 이 고정 위치에 있어도 그곳으로 이동하는 빈도를 줄인다.</li>
-<li>새 조각을 쓴 직후에는 메모리의 imap 이 최신 inode 를 가리킨다. disk 의 CR pointer 는 다음 CR 갱신 전까지 앞선 조각을 가리킬 수 있다.</li>
-<li>그림에서 새 D · I[k] · imap 을 A3 · A4 · A5 에 썼다. CR 갱신을 끝내면 해당 조각 pointer 는 A2 에서 A5 로 바뀐다.</li>
-<li>두 갱신 사이의 crash 에서 최신 내용을 어떻게 찾을지는 <a href="23-8-crash-recovery.html#p23">roll forward</a> 의 문제다. CR 만 보고 최신 쓰기가 없었다고 단정하지 않는다.</li>
+<div class="step" id="step-5" data-panel-fig="imap-main" data-panel-scene="5"><div class="num">5</div><div class="st">CR 에서 imap 조각을 찾는다</div><ul>
+<li>고정 위치 CR 에 imap 조각의 주소를 남긴다. 움직이는 표를 찾으려고 또 다른 표를 끝없이 만들지 않고 출발점 하나를 고정한다.</li>
+<li>예의 CR 항목은 <code>imap[k…k+N]:A2</code> 다. 해당 번호 범위의 조각을 찾으려면 우선 disk 주소 A2 를 읽는다.</li>
+<li>그림의 노란 CR 에서 보라색 화살표를 따라 초록 조각으로 간다. CR 자체는 log 의 A0 칸과 별도 위치에 있다.</li>
+<li>CR 에 넣는 값은 inode 주소 A1 이나 data 주소 A0 가 아니다. 다음에 읽을 imap 조각의 주소 A2 다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="imap-main" data-panel-scene="6"><div class="num">6</div><div class="st">조각에서 inode 와 data 를 따라 읽는다</div><ul>
+<li>CR 로 조각을 찾은 뒤에는 그 안에서 필요한 번호 k 의 항목을 읽는다. imap 의 값은 다음에 읽을 inode 의 주소다.</li>
+<li>A2 의 <code>map[k]:A1</code> 을 읽어 A1 로 간다. 그곳의 <code>blk[0]:A0</code> 을 읽으면 첫 data 가 있는 A0 에 닿는다.</li>
+<li>그림의 ① CR → ② imap → ③ inode → ④ data 를 따른다. 상자 밑 주소와 안의 pointer 를 나누어 읽는다.</li>
+<li>이 장면은 이미 기록한 주소를 따라 읽는다. data → inode → imap 순서로 새 내용을 쓰는 과정과 방향이 다르다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="imap-main" data-panel-scene="7"><div class="num">7</div><div class="st">새 조각을 써도 disk CR 은 유지된다</div><ul>
+<li>다음 갱신의 data · inode · imap 을 A3 · A4 · A5 에 썼다. 메모리 imap 은 최신 inode 를 가리킨다.</li>
+<li>새 A5 조각의 값은 <code>map[k]:A4</code> 다. CR 갱신 전 disk CR 의 조각 pointer 는 A2 다.</li>
+<li>그림의 노란 조각과 보라색 CR 의 A2 를 읽는다. 조각 기록과 CR 기록은 서로 다른 쓰기다.</li>
+<li>사이의 crash 는 <a href="23-8-crash-recovery.html#p23">roll forward</a> 에서 본다. CR 만 보고 최신 쓰기가 없었다고 단정하지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-8" data-panel-fig="imap-main" data-panel-scene="8"><div class="num">8</div><div class="st">CR 갱신을 끝내 새 조각 주소를 남긴다</div><ul>
+<li>주기적인 CR 갱신을 끝내면 고정 출발점의 pointer 를 최신 조각 주소로 바꾼다. 이번 변화는 새 log 쓰기가 아니라 CR 의 값이다.</li>
+<li>조각 pointer 는 A2 에서 A5 로 바뀐다. CR 이 A5 를 가리키면 map[k] 는 A4, 그 inode 의 blk[0] 은 A3 으로 이어진다.</li>
+<li>그림의 노란 CR 과 새 경로를 읽는다. A4 를 넣으면 imap 을 건너뛰므로 대상이 조각인지 확인한다.</li>
+<li>30초는 갱신 주기의 예다. 매 file 갱신마다 고정 CR 로 돌아가지 않도록 쓰기 빈도를 줄인다는 뜻이다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기">손으로 해 보기</h2>
@@ -96,15 +117,52 @@ A1 의 I[j] 는 <code>blk[0]:A0</code> 을 담고, k 는 이번 예에서 바뀌
 다음 빈 주소는 A10 이다. j 의 첫 block 을 overwrite 한다.
 overwrite 는 기존 file block 의 내용을 새 내용으로 바꾸는 갱신이다.
 위 카드처럼 data → inode → G 의 새 사본을 쓴 뒤 CR 을 갱신한다.</p>
-<pre><code class="language-text">새 data 배치 = A10 에 D[j,0]
-새 inode 배치 = A11 에 I[j]
-새 inode 내용 = blk[0]:A10
-G 의 j 항목 갱신 = map[j]:A11
-G 의 k 항목 유지 = map[k]:A8
-새 G 배치 = A12 에 imap 조각
-CR 갱신 전 = G:A2
-CR 갱신 후 = G:A12
-</code></pre>
+<table>
+<thead>
+<tr>
+<th>끝낸 변화</th>
+<th>새 기록이나 준비한 값</th>
+<th>disk CR 의 G pointer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>초기 상태</td>
+<td>A2 의 G 에 map[j]:A1, map[k]:A8</td>
+<td>A2</td>
+</tr>
+<tr>
+<td>새 data 기록</td>
+<td>A10 에 D[j,0]</td>
+<td>A2</td>
+</tr>
+<tr>
+<td>새 inode 기록</td>
+<td>A11 에 I[j], blk[0]:A10</td>
+<td>A2</td>
+</tr>
+<tr>
+<td>G 의 j 항목 준비</td>
+<td>map[j]:A11</td>
+<td>A2</td>
+</tr>
+<tr>
+<td>G 의 k 항목 복사</td>
+<td>map[k]:A8 유지</td>
+<td>A2</td>
+</tr>
+<tr>
+<td>새 G 기록</td>
+<td>A12 에 두 항목을 담은 조각</td>
+<td>A2</td>
+</tr>
+<tr>
+<td>CR 갱신 완료</td>
+<td>G 의 새 주소를 CR 에 남김</td>
+<td>A12</td>
+</tr>
+</tbody>
+</table>
 <p><strong>답</strong> (a) blk[0]:A10 (b) map[j]:A11, map[k]:A8 (c) G:A2 (d) G:A12</p>
 <p>갱신 전 CR 이 A2 를 가리켜도 새 G 는 A12 에 쓰였다.
 두 문장은 동시에 참이다. 어느 시점의 어느 구조를 묻는지 구분한다.

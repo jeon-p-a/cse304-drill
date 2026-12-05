@@ -19,55 +19,74 @@
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p>journaling 은 crash 뒤 다시 반영할 변경 내용을 미리 기록하는 방법이다. 원래 위치를 덮어쓰기 전에 복구 기록을 journal 에 안전하게 남긴다. 이것이 <span class="term" data-term="write-ahead logging" tabindex="0">write-ahead logging</span> (WAL) 의 순서다.</p>
 </div>
 <h2 id="왜-필요한가-fsck-는-무엇을-고칠지-처음부터-찾아야-한다">왜 필요한가: fsck 는 무엇을 고칠지 처음부터 찾아야 한다</h2>
-<p>inode · bitmap · data 의 세 block 만 바꾸다 crash 가 났다고 하자.
-fsck 는 그 세 곳이 어디인지 몰라 넓은 metadata 를 검사한다.
-바꾸려던 위치와 새 내용을 미리 적어 두었다면 그 기록부터 읽을 수 있다.
-<span class="term" data-term="journaling" tabindex="0">journaling</span> 은 이렇게 변경 내용을 미리 기록하는 방법이다.
-<span class="term" data-term="journal" tabindex="0">journal</span> 은 crash 뒤 읽을 복구 기록을 저장하는 공간이다.
-기록에는 무엇을 어디에 쓸지 알아낼 정보가 필요하다.
-예를 들어 inode 와 bitmap 의 새 내용을 남겨 두면 최종 위치 쓰기가 일부만 끝나도 다시 반영할 수 있다.
-다만 기록을 RAM 에만 두면 전원이 꺼질 때 함께 사라진다.
-원래 위치를 먼저 덮어쓴 뒤 기록해도 그 사이의 crash 에 대비할 수 없다.
-그래서 복구 기록의 영속 완료가 먼저라는 WAL 규칙을 지킨다.</p>
+<ul>
+<li>세 block 만 바꾸다 crash 가 나도 fsck 는 그 세 곳의 위치를 몰라 넓은 metadata 를 검사한다. 변경 위치와 새 내용을 미리 적었다면 그 기록부터 읽을 수 있다.</li>
+<li><span class="term" data-term="journaling" tabindex="0">journaling</span> 은 변경을 미리 기록하는 방법이다. <span class="term" data-term="journal" tabindex="0">journal</span> 은 crash 뒤 읽을 복구 기록의 저장 공간이다. 기록에는 무엇을 어디에 쓸지 알아낼 정보가 필요하다.</li>
+<li>예를 들어 inode 와 bitmap 의 새 내용을 남겨 두면 최종 위치 쓰기가 일부만 끝나도 다시 반영할 근거가 된다. 원래 위치와 기록 사본의 역할을 구별한다.</li>
+<li>RAM 은 실행 중인 내용을 두는 메모리다. 여기에만 기록하면 전원이 꺼질 때 사라진다. 원래 위치를 먼저 덮고 기록해도 그 사이의 crash 를 막지 못한다. 그래서 복구 기록의 영속 완료가 먼저라는 WAL 규칙을 지킨다.</li>
+</ul>
 <h2 id="핵심-그림-기록할-곳과-최종-위치를-구별한다">핵심 그림: 기록할 곳과 최종 위치를 구별한다</h2>
-<p>그림의 보라색 journal 칸부터 읽는다.
-이 칸에는 변경할 곳과 내용을 복구에 쓸 수 있도록 저장한다.
-home location 은 inode · bitmap · data block 의 최종 저장 위치다.
-갈색 home locations 칸은 journal 사본과 별개의 저장 위치를 나타낸다.
-화살표는 기록을 안전하게 남긴 뒤 최종 위치를 덮어쓰는 선후 관계다.
-칸 사이의 거리가 실제 disk 주소 차이를 뜻하지는 않는다.
-WAL 의 ahead 는 <strong>최종 위치를 덮어쓰기 전에 기록을 남긴다</strong>는 뜻이다.
-예를 들어 inode 의 최종 위치를 쓰기 전에 복구 기록이 전원 손실을 견딜 상태여야 한다.
-기록 쓰기를 요청한 시점과 완료된 시점을 나누어 읽는다.</p>
+<ul>
+<li>① 보라색 journal 칸은 crash 뒤 읽을 변경 기록을 저장한다. journal 은 기록을 두는 공간이며 log 도 같은 기록을 가리키는 말이다.</li>
+<li>journal 에는 어디를 어떻게 바꿀지 알아낼 정보가 필요하다. 예의 inode 2 와 data bitmap 을 다시 반영할 수 있도록 위치와 새 내용을 기록한다.</li>
+<li>② 갈색 home locations 칸은 block 의 최종 저장 위치다. journal 의 사본과 inode · bitmap 의 원래 자리를 구별한다.</li>
+<li>예에서 I 는 inode block, B 는 data bitmap block, Db 는 block 5 의 새 사용자 내용이다. v1 은 변경 전, v2 는 변경 후라는 설명용 이름이다.</li>
+<li>① → ② 화살표는 기록을 안전하게 남긴 뒤 최종 위치를 덮어쓰는 순서다. 화살표 길이나 상자 간격이 실제 disk 주소 차이는 아니다.</li>
+<li>WAL 은 write-ahead logging 이다. ahead 의 기준은 home location 쓰기이므로 journal 쓰기를 요청한 것만으로 ② 를 시작할 수 없다.</li>
+<li>③ 복구 칸은 home location 일부 갱신 뒤 crash 가 나면 기록으로 돌아가는 과정이다. 완료된 기록에서 고칠 곳과 내용을 찾는다.</li>
+<li>transaction 은 여러 block 의 변경을 묶어 완료 여부를 판단하는 단위다. commit 은 그 묶음의 journal 기록이 안전하게 완료됐다는 표시이며 미완료 기록은 적용하지 않는다.</li>
+<li>노란 테두리는 이번에 읽을 대상이고 밝은 바탕은 대기 중인 상태나 설명이다. journal 의 보라색도 RAM 이라는 뜻은 아니며 영속 저장 공간이다.</li>
+<li>작은 예로 inode 만 최종 위치에 쓰고 crash 가 났다고 하자. data journaling 의 안전한 기록이 있으면 bitmap 과 Db 도 다시 반영할 근거가 있다. metadata 만 기록하는 모드에는 Db 사본이 없다.</li>
+</ul>
 <h2 id="어떻게-동작하나-disk-에-journal-을-더하고-먼저-쓴다">어떻게 동작하나: disk 에 journal 을 더하고 먼저 쓴다</h2>
-<div class="step" id="step-1" data-panel-fig="jnl-main" data-panel-scene="1"><div class="num">1</div><div class="st">ext2 의 배치에 journal 을 더한다</div><ul>
-<li>그림의 ext2 는 <code>Super → Group 0 → … → Group N</code> 으로 이어진다. Super 는 file system 전체의 기본 정보를 담는 superblock 이다.</li>
-<li>block group 은 inode 와 data 등을 나누어 배치한 단위다. ext3 는 이 group 구조에 <code>Journal</code> 칸 1개를 더한다.</li>
-<li>추가한 공간에는 복구할 변경 기록을 둔다. inode 와 bitmap 의 최종 위치를 journal 로 대체하는 것은 아니다.</li>
-<li>그림에서 찾을 차이는 journal 의 존재다. 칸의 순서나 폭을 고정 물리 주소와 크기로 외우지 않는다.</li>
+<p>ext2 배치에 journal 을 더한 뒤, 기록 요청 → 영속 완료 → 최종 위치 갱신을 나누어 본다. 같은 append 예에서 inode 만 최종 위치에 쓴 순간 crash 가 나는 상황까지 따라간다.</p>
+<div class="step" id="step-1" data-panel-fig="jnl-main" data-panel-scene="1"><div class="num">1</div><div class="st">ext2 의 기본 배치를 읽는다</div><ul>
+<li>journal 을 더하기 전 ext2 의 배치를 읽는다. 추가할 구조를 알려면 기존 저장 위치부터 구별해야 한다.</li>
+<li>그림의 Super 는 크기 같은 기본 정보를 담는 superblock 이다. Group 은 inode 와 data 등을 나누어 둔 block group 이다.</li>
+<li>inode 2 와 data block 5 도 이 구조 안에 최종 위치를 갖는다. journal 을 더해도 그 자리가 없어지지는 않는다.</li>
+<li>그림의 ① Super → ② Group 0 → ③ 나머지 group 순서로 본다. 칸 폭은 실제 크기가 아니다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="jnl-main" data-panel-scene="2"><div class="num">2</div><div class="st">journal 은 같은 partition 안이나 다른 장치에 둔다</div><ul>
-<li>그림의 journal 은 전원이 꺼져도 남는 저장 공간이다. crash 뒤 기록을 읽어야 하므로 이 성질이 필요하다.</li>
-<li>같은 partition 안에도, 다른 partition · 장치에도 둘 수 있다. partition 은 저장 장치를 나누어 사용하는 영역이다.</li>
-<li>RAM 에만 기록하면 crash 뒤 읽을 수 없다. 저장 위치가 외부인지보다 기록이 영속적으로 남았는지가 먼저다.</li>
-<li>이 단계는 허용되는 저장 위치를 비교한다. block 쓰기 횟수는 세지 않는다.</li>
+<div class="step" id="step-2" data-panel-fig="jnl-main" data-panel-scene="2"><div class="num">2</div><div class="st">ext3 배치에 journal 을 더한다</div><ul>
+<li>ext3 는 기존 group 구조에 journal 을 더한다. 최종 위치를 쓰다 crash 가 나도 다시 읽을 별도의 기록이 필요하기 때문이다.</li>
+<li>그림에서 ext2 에 없던 보라색 Journal 을 찾는다. 새 공간을 더해도 Super 와 Group 0 ~ N 은 남아 있다.</li>
+<li>inode 2 와 bitmap 의 새 내용을 기록해도 journal 이 새 최종 주소가 되지는 않는다. 기록 사본과 원래 위치를 구별한다.</li>
+<li>노란 테두리는 추가한 journal 을 짚는다. 도식의 순서를 고정된 물리 주소 규칙으로 외우지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="jnl-main" data-panel-scene="3"><div class="num">3</div><div class="st">최종 위치를 덮어쓰기 전에 기록을 안전하게 남긴다</div><ul>
-<li>그림의 선후 관계는 기록부터 안전하게 남기라는 뜻이다. home location 은 block 의 원래 위치다.</li>
-<li>예를 들어 inode block 의 새 내용을 journal 에 준비했어도 RAM 에만 있다면 home 쓰기를 기다린다.</li>
-<li>복구 기록이 영속 완료된 뒤 이 위치를 덮어쓴다. 그 뒤 crash 가 나면 기록을 다시 읽을 수 있기 때문이다.</li>
-<li>영속 완료는 전원이 꺼져도 내용이 남는 완료다. RAM 에 복사하거나 쓰기를 요청한 것만으로는 부족하다.</li>
-<li>같은 partition 에 journal 이 있더라도 이 순서는 지켜야 한다. 위치 선택이 쓰기 순서를 대신하지 않는다.</li>
+<div class="step" id="step-3" data-panel-fig="jnl-main" data-panel-scene="3"><div class="num">3</div><div class="st">기록을 둘 영속 저장 공간을 고른다</div><ul>
+<li>journal 은 같은 partition 안이나 다른 partition · 장치에 둘 수 있다. partition 은 장치를 나누어 사용하는 영역이다.</li>
+<li>crash 뒤 읽어야 하므로 어느 배치든 기록이 영속해야 한다. RAM 에만 두면 crash 때 사라진다.</li>
+<li>두 배치는 대안이다. 그림의 같은 partition 안 journal, 또는 장치 B 의 기록을 각각 읽는다.</li>
+<li>고르는 것은 기록 위치다. 내부 journal 이라고 영속 완료된 것은 아니며 이 단계는 I/O 횟수를 세지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="jnl-main" data-panel-scene="4"><div class="num">4</div><div class="st">crash 뒤 기록을 보고 다시 반영한다</div><ul>
-<li>그림처럼 원래 위치를 일부만 바꾸고 crash 가 날 수 있다. journal 은 이때 사용할 별도의 복구 근거다.</li>
-<li>data journaling 예에서 inode 만 바뀌었다면 남은 기록에서 bitmap 과 data 도 반영할 곳과 내용을 찾는다. metadata 만 기록하는 모드에서는 journal 에 사용자 data 사본이 없다.</li>
-<li>복구는 journal 에서 완료된 변경을 찾아 다시 반영한다. file system 전체에서 바뀐 곳을 처음부터 찾는 부담을 줄인다.</li>
-<li>미완료 기록은 적용하지 않는다. 기록 자체도 일부만 남을 수 있으므로 완료된 기록인지 확인해야 한다.</li>
-<li>여러 block 의 변경을 묶어 완료 여부를 판단하는 단위를 transaction 이라고 한다. commit 은 그 transaction 의 journal 기록이 안전하게 완료됐다는 표시다. 다음 과정에서 commit 의 조건을 구체화한다.</li>
+<div class="step" id="step-4" data-panel-fig="jnl-main" data-panel-scene="4"><div class="num">4</div><div class="st">기록 쓰기를 요청하고 최종 위치는 기다린다</div><ul>
+<li>변경을 journal 에 쓰도록 요청한다. 아직 RAM 에만 있다면 crash 뒤 읽을 기록이 없어 home location 쓰기를 기다린다.</li>
+<li>inode 2 와 bitmap 의 새 값을 준비해도 요청만으로는 안전하지 않다. 영속 완료는 전원이 꺼져도 내용이 남는 완료다.</li>
+<li>그림의 journal 에서 요청됨과 미완료를 읽는다. 밝은 home 칸은 옛 값이며 이번 단계에서는 덮어쓰지 않는다.</li>
+<li>WAL 의 순서는 저장 위치와 별개다. 같은 partition 의 journal 도 완료 확인을 건너뛸 수 없다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="jnl-main" data-panel-scene="5"><div class="num">5</div><div class="st">필요한 복구 기록의 영속 완료를 확인한다</div><ul>
+<li>필요한 기록이 안전하게 남았는지 확인한다. 최종 위치를 바꾼 뒤 crash 가 나도 그 기록을 다시 읽을 수 있어야 한다.</li>
+<li>완전한 복구 기록을 한 항목으로 본다. inode 2 와 bitmap 의 위치와 새 내용을 다시 찾을 수 있는 상태가 기준이다.</li>
+<li>그림의 노란 journal 에서 완료 표시를 본다. home 은 아직 옛 값이지만 이제 덮어쓸 조건을 갖췄다.</li>
+<li>RAM 복사와 구별한다. transaction 은 변경 묶음이며 commit 은 그 묶음의 journal 기록이 안전하게 완료됐다는 표시다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="jnl-main" data-panel-scene="6"><div class="num">6</div><div class="st">기록이 안전해진 뒤 최종 위치를 쓴다</div><ul>
+<li>안전한 기록 뒤 home location 을 덮어쓴다. write-ahead logging 의 ahead 는 이 최종 위치 쓰기보다 먼저라는 뜻이다.</li>
+<li>data journaling 기록이 남고 inode 만 최종 위치에 썼다고 하자. bitmap 과 data 는 아직 옛 값일 수 있다.</li>
+<li>그림의 노란 home 칸을 본다. journal 은 계속 남아 중간 crash 때도 복구 기록으로 쓸 수 있다.</li>
+<li>inode 를 먼저 쓰는 고정 순서는 아니다. metadata 만 기록하는 모드에는 사용자 data 사본이 없다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="jnl-main" data-panel-scene="7"><div class="num">7</div><div class="st">crash 뒤 완료된 기록으로 다시 반영한다</div><ul>
+<li>일부 갱신 뒤 crash 가 나면 journal 의 완료된 기록을 찾는다. 바뀐 곳을 전체 disk 에서 다시 찾는 부담을 줄이기 위해서다.</li>
+<li>data journaling 예는 inode · bitmap · Db 를 기록에서 읽어 다시 반영한다. 메모리를 잃어도 영속 기록은 남는다.</li>
+<li>그림의 ③ 복구 칸으로 향하는 화살표를 따른다. 이미 바뀐 inode 와 아직 옛 값인 곳을 완성된 변경으로 맞추는 과정이다.</li>
+<li>미완료 기록은 적용하지 않는다. 기록 자체도 일부만 남을 수 있어 다음 과정에서 commit 의 조건을 확인한다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-위치와-선후-관계를-나눠-판정한다">손으로 해 보기: 위치와 선후 관계를 나눠 판정한다</h2>
@@ -83,10 +102,32 @@ WAL 의 ahead 는 <strong>최종 위치를 덮어쓰기 전에 기록을 남긴�
 <h3 id="풀이-예제-요청과-영속-완료는-다르다">풀이 예제: 요청과 영속 완료는 다르다</h3>
 <p>전제: 초기 home location 은 옛 상태다. 복구에 필요한 완전한 기록을 하나의 항목으로 추상화한다.
 다음은 시간순 사건이다. 이 예제는 I/O 수를 세지 않는다.</p>
-<pre><code class="language-text">(a) journal 쓰기를 요청했으나 RAM 에만 있다 → 기록 미완료, home 갱신 대기
-(b) 필요한 기록이 영속 저장소에 안전하게 남았다 → 기록 완료, home 갱신 허용
-(c) home location 일부 갱신 뒤 crash → log 가 남음, log 에서 복구 대상 검색
-</code></pre>
+<table>
+<thead>
+<tr>
+<th>시간순 사건</th>
+<th>기록의 상태</th>
+<th>home location 과 다음 행동</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) journal 쓰기를 요청했으나 RAM 에만 있다</td>
+<td>영속 미완료</td>
+<td>옛 값 유지 · 갱신 대기</td>
+</tr>
+<tr>
+<td>(b) 필요한 기록이 영속 저장소에 안전하게 남았다</td>
+<td>영속 완료</td>
+<td>아직 옛 값 · 이제 갱신 허용</td>
+</tr>
+<tr>
+<td>(c) home location 일부 갱신 뒤 crash</td>
+<td>log 가 남음</td>
+<td>일부만 새 값 · log 에서 복구 대상 검색</td>
+</tr>
+</tbody>
+</table>
 <p><strong>답</strong> (a) 대기 (b) 허용 (c) log</p>
 <p>흔한 실수는 (a)의 요청을 완료로 보는 것이다. 전원이 꺼져도 기록이 남는지 확인한다.</p>
 <div class="predict" id="predict-jnl-x" data-predict="jnl-x" data-panel-fig="jnl-x" data-panel-scene="q1"><div class="intro"><p>네 장면에서 배치 → 외부 저장 → 기록의 영속 여부 → 복구 검색 대상을 판정한다. 각 장면의 전제만으로 답한다.</p>

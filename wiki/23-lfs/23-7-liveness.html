@@ -19,53 +19,69 @@
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="block liveness" tabindex="0">block liveness</span> 는 청소할 data block 이 아직 최신 상태에 필요한지 가리는 판정이다. <span class="term" data-term="segment summary block" tabindex="0">SS</span> 에서 <code>(inode 번호, offset)</code> 을 얻고, imap 으로 찾은 최신 inode 의 해당 pointer 를 확인한다. <strong>최신 pointer 의 주소와 검사 중인 주소가 같으면 live, 다르면 dead</strong> 다. 청소 정책은 hot segment 를 더 기다리고 cold segment 를 먼저 청소한다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p><a href="23-6-garbage.html">앞 쪽</a> 에서는 마지막 inode 의 pointer 목록을 보고 garbage 를 골랐다.
-실제 cleaner 가 옛 segment 를 읽으면 A0 에 data 가 있다는 것만 먼저 보인다.
-이 block 이 file k 의 block 0 인지, file j 의 block 1 인지 알아야 최신 상태와 비교할 수 있다.
-그래서 segment 머리에 각 data block 의 소속을 적어 둔다.
-이 요약 구조가 segment summary block 이며 줄여서 SS 라고 부른다.
-SS 의 <code>A0:(k,0)</code> 은 A0 이 k 의 file block 0 으로 쓰였다는 뜻이다.
-그 뒤 overwrite 가 일어났다면 k 의 block 0 은 이미 A4 로 바뀌었을 수 있다.
-SS 는 과거에 쓴 block 의 소속을 알려 줄 뿐 현재 살아 있다는 보장은 주지 않는다.
-imap 에서 최신 inode 를 찾고 같은 offset 의 pointer 와 비교해야 한다.
-이 비교가 끝나면 live 만 옮기고 dead 는 버릴 수 있다.
-무엇이 live 인지 아는 일과 어느 segment 를 먼저 청소할지 정하는 일은 별개다.</p>
+<ul>
+<li><a href="23-6-garbage.html">앞 쪽</a> 에서는 최신 inode 의 pointer 목록을 보고 garbage 를 골랐다. 실제 cleaner 는 옛 segment 의 A0 에 data 가 있다는 것부터 확인한다.</li>
+<li>이 block 이 file k 의 block 0 인지 file j 의 block 1 인지 알아야 한다. segment summary block (SS) 은 segment 머리에서 각 data block 의 소속을 알려 주는 요약 구조다.</li>
+<li>SS 의 <code>A0:(k,0)</code> 은 A0 이 k 의 file block 0 으로 쓰였다는 뜻이다. 그 뒤 overwrite 됐다면 지금 k 의 block 0 은 A4 에 있을 수 있다.</li>
+<li>imap 으로 최신 inode 를 찾고 같은 offset 의 pointer 를 비교한다. 비교가 끝나야 live 만 옮기고 dead 는 버릴 수 있다.</li>
+</ul>
+<p>SS 는 기록 당시 소속을 알려 준다. 현재도 쓰는 주소인지는 최신 inode 가 결정한다. 이 판정과 어느 segment 를 먼저 청소할지 정하는 정책은 별개다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
 <ul>
-<li>보라색 SS 는 segment 머리의 요약 block 이다. <code>A0:(k,0)</code> 을 읽어 검사 주소 A0 의 inode 번호 k 와 file offset 0 을 얻는다.</li>
-<li>갈색 D @ A0 은 검사 대상 data 다. SS 에 나오는 A0 은 disk 주소이고 괄호 안 0 은 file 안 block 번호다.</li>
-<li>초록색 imap 의 <code>map[k]:A1</code> 은 최신 I[k] 가 A1 에 있음을 알려 준다. imap 은 메모리에 cache 되어 있다고 가정한다.</li>
-<li>파란색 I[k] 의 <code>blk[0]:A0</code> 이 마지막 비교값이다. SS 로 얻은 offset 0 을 넣고, 나온 주소 A0 을 검사 주소와 비교한다.</li>
-<li>화살표는 SS → imap → 최신 inode → 대상 주소의 판정 순서다. 노란 테두리는 그 장면에서 확인하는 칸이다.</li>
+<li>① 갈색 D @ A0 은 검사할 data block 이다. D 는 data, <code>@ A0</code> 은 disk 주소 A0 에 저장됐다는 뜻이다.</li>
+<li>검사 주소는 A 라고 부른다. 이 예에서는 A=A0 으로 고정한 채 나머지 표를 따라간다.</li>
+<li>② 보라색 SS 는 segment summary block 이다. segment 머리에서 각 data block 의 기록 당시 소속을 알려 준다.</li>
+<li><code>A0:(k,0)</code> 은 A0 이 file k 의 block 0 으로 쓰였다는 뜻이다. 이 행이 남아 있다는 사실만으로 live 가 되지는 않는다.</li>
+<li><code>(N,T)</code> 의 N 은 inode 번호이고 T 는 file 안 block 번호인 offset 이다. 이 행에서는 N=k, T=0 을 얻는다.</li>
+<li>③ 초록색 imap 은 inode map 이며 메모리에 cache 되어 있다. <code>map[k]:A1</code> 은 최신 I[k] 의 주소가 A1 이라는 뜻이다.</li>
+<li>④ 파란 I[k] 는 file k 의 최신 inode 다. I 는 inode 이며 옛 segment 에 함께 있는 inode 대신 imap 이 고른 A1 의 inode 를 사용한다.</li>
+<li>⑤ <code>blk[0]:A0</code> 은 최신 inode 의 0번 data pointer 가 A0 이라는 뜻이다. T=0 을 골라 이 값을 꺼낸다.</li>
+<li>⑥ 마지막 비교 칸에는 최신 pointer 값과 처음 고정한 검사 주소가 나란히 있다. A0 = A0 이므로 검사 block 은 live 다.</li>
+<li>검은 화살표는 ① → ② → ③ → ④ → ⑤ → ⑥ 순서로 값을 얻는 흐름이다. 노란 테두리는 main 장면에서 이번에 확인하는 칸이다.</li>
+<li>live 는 현재 상태에 필요한 block, dead 는 더 이상 쓰지 않는 block 이다. 최신 <code>blk[0]</code> 이 A4 라면 같은 검사 주소 A0 은 dead 로 바뀐다.</li>
 </ul>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
-<div class="step" id="step-1" data-panel-fig="live-main" data-panel-scene="1"><div class="num">1</div><div class="st">SS 에서 inode 번호와 offset 을 읽는다</div><ul>
-<li>청소하려는 block 주소를 A 라고 적는다. 그림의 검사 대상은 A0 이다.</li>
-<li>SS 의 A0 항목에서 <code>(N,T)=(k,0)</code> 을 얻는다. N 은 inode 번호이고 T 는 그 file 안 block 번호다.</li>
-<li>offset 은 file 처음부터 몇 번째 block 인지 나타내는 번호다. 예를 들어 T=1 은 두 번째 file block 이며 disk 주소 A1 을 뜻하지 않는다.</li>
-<li>SS 에 항목이 있다는 사실만으로 live 를 고르지 않는다. 옛 data 에도 기록 당시의 SS 항목은 남아 있다.</li>
+<p>검사 대상 data 의 주소를 A0 으로 고정하고 SS → imap → 최신 inode 순서로 비교값을 구한다. imap 은 cache 되어 있고 검사 중 갱신은 없으며, 예제는 direct pointer 를 사용한다.</p>
+<div class="step" id="step-1" data-panel-fig="live-main" data-panel-scene="1"><div class="num">1</div><div class="st">검사할 disk 주소를 A0 으로 고정한다</div><ul>
+<li>cleaner 가 청소할 segment 에서 data block 하나를 고른다. cleaner 는 아직 필요한 block 을 보존하고 옛 공간을 되찾는 작업을 한다.</li>
+<li>어느 주소가 현재도 필요한지 판정하려면 검사 대상을 먼저 고정해야 한다.</li>
+<li>그림에서는 D @ A0 을 고르고 검사 주소를 A=A0 으로 적는다. D 는 data, A0 은 그 block 의 disk 위치다.</li>
+<li>노란 검사 주소 칸을 본다. data 내용이 같아 보이는지나 주소가 오래됐는지만으로 live 를 정하지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="live-main" data-panel-scene="2"><div class="num">2</div><div class="st">imap 에서 최신 inode 를 찾아 읽는다</div><ul>
-<li>cache 된 imap 에 N 을 넣는다. N=k 이므로 <code>map[k]:A1</code> 을 찾는다.</li>
-<li>A1 의 I[k] 를 disk 에서 읽는다. inode 까지 cache 되어 있다면 그 사본을 사용할 수 있지만, 최신 inode 라는 조건은 같아야 한다.</li>
-<li>SS 와 같은 segment 에 옛 inode 가 있더라도 그것을 바로 사용하지 않는다. 최신 inode 는 imap 이 알려 주는 위치에 있다.</li>
-<li>imap 은 inode 번호를 inode 주소로 바꾼다. SS 의 offset T 를 imap 의 index 로 넣지 않는다.</li>
+<div class="step" id="step-2" data-panel-fig="live-main" data-panel-scene="2"><div class="num">2</div><div class="st">SS 에서 inode 번호와 offset 을 얻는다</div><ul>
+<li>segment summary block (SS) 의 A0 행을 읽는다. SS 는 segment 머리에 둔 data 소속 기록이다.</li>
+<li>file 번호와 file 안 위치를 알아야 최신 상태에서 같은 block 을 찾아 비교할 수 있다.</li>
+<li><code>A0:(k,0)</code> 에서 <code>(N,T)=(k,0)</code> 을 얻는다. N 은 inode 번호이고 offset T 는 file 안 block 번호다.</li>
+<li>노란 SS 행을 본다. T=0 은 첫 file block 이라는 뜻이며 disk 주소 A0 을 뜻하지 않는다. 옛 data 의 SS 항목도 남는다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="live-main" data-panel-scene="3"><div class="num">3</div><div class="st">최신 inode 에서 T 번째 pointer 를 꺼낸다</div><ul>
-<li>I[k] 의 <code>blk[T]</code> 를 확인한다. T=0 이므로 <code>blk[0]</code> 을 읽고 A0 을 얻는다.</li>
-<li>이 주소는 현재 file k 가 block 0 으로 사용하는 data 의 위치다. SS 는 과거 소속, 최신 inode 는 현재 위치를 알려 준다.</li>
-<li>예제는 direct pointer 다. 보충 (OSTEP 43.10절): indirect 영역의 offset 이면 필요한 indirect block 을 따라가서 해당 data 주소를 얻는다.</li>
-<li>inode 자신의 주소 A1 과 비교하지 않는다. 꺼내야 하는 값은 inode 안의 data pointer 다.</li>
+<div class="step" id="step-3" data-panel-fig="live-main" data-panel-scene="3"><div class="num">3</div><div class="st">imap 에서 최신 inode 주소를 얻는다</div><ul>
+<li>cache 된 imap 에 SS 에서 얻은 N 을 넣는다. inode map 은 inode 번호를 최신 inode 의 disk 주소로 바꾸는 표다.</li>
+<li>같은 segment 에 옛 inode 가 남아 있어도 현재 쓰는 inode 는 따로 있을 수 있다.</li>
+<li>N=k 이므로 <code>map[k]:A1</code> 에서 A1 을 얻는다. 이번에는 메모리 표를 조회했으므로 disk 읽기를 더하지 않는다.</li>
+<li>노란 imap 칸과 조회 결과 A1 을 본다. offset T=0 을 imap 의 index 로 넣으면 다른 정보를 찾게 된다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="live-main" data-panel-scene="4"><div class="num">4</div><div class="st">검사 주소와 정확히 같은지 비교한다</div><ul>
-<li>검사 대상 주소 A=A0 과 최신 pointer 값 A0 을 비교한다. 두 주소가 같으므로 A0 은 live 다.</li>
-<li>만약 최신 <code>blk[0]</code> 이 A4 라면 A0 은 dead 다. k 의 block 0 이 다른 곳으로 옮겨 쓰였다는 뜻이다.</li>
-<li>data 내용이 같아 보이는지는 판정 기준이 아니다. 최신 inode 가 정확히 그 disk 주소를 사용하는지가 기준이다.</li>
-<li>live block 은 청소할 때 보존해 옮긴다. dead block 은 최신 상태에 필요하지 않으므로 옮길 대상에서 뺀다.</li>
-<li>여러 block 을 검사할 때는 각 주소마다 <code>(N,T)</code> 와 최신 pointer 를 표 한 행에 적는다. 한 inode 의 판정 결과를 다른 offset 에 그대로 적용하지 않는다.</li>
+<div class="step" id="step-4" data-panel-fig="live-main" data-panel-scene="4"><div class="num">4</div><div class="st">A1 의 최신 inode 를 읽는다</div><ul>
+<li>imap 이 알려 준 A1 에서 I[k] 를 읽는다. inode 는 file 의 metadata 와 data pointer 를 담는 구조다.</li>
+<li>SS 의 과거 소속을 현재 상태와 비교하려면 최신 inode 의 pointer 가 필요하다.</li>
+<li>이 예의 I[k] 는 <code>blk[0]:A0</code> 을 담는다. inode 가 cache 에 없으면 disk 에서 읽고, 이미 최신 사본이 있으면 그 사본을 쓴다.</li>
+<li>노란 I[k] 칸의 저장 주소 A1 을 본다. A1 은 inode 의 위치이며 아직 data 주소와 비교할 값이 아니다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="live-main" data-panel-scene="5"><div class="num">5</div><div class="st">T 번째 data pointer 를 꺼낸다</div><ul>
+<li>최신 I[k] 에서 <code>blk[T]</code> 를 고른다. blk 는 file 안 block 번호를 data 의 disk 주소로 바꾸는 pointer 표기다.</li>
+<li>T 로 같은 file 위치를 골라야 과거와 현재 block 을 비교할 수 있다.</li>
+<li>T=0 이므로 <code>blk[0]:A0</code> 에서 A0 을 얻는다. 그림의 노란 pointer 결과를 본다.</li>
+<li>보충 (OSTEP 43.10절): indirect 영역이면 필요한 indirect block 을 따라가 data 주소를 얻는다. inode 주소 A1 을 대신 비교하지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="live-main" data-panel-scene="6"><div class="num">6</div><div class="st">처음 주소와 최신 pointer 를 비교한다</div><ul>
+<li>처음 검사 주소 A0 과 방금 얻은 최신 pointer 값 A0 을 비교한다. 정확히 같으면 live, 다르면 dead 다.</li>
+<li>현재 file 이 그 disk 위치를 사용하는지가 기준이다. 같은 내용의 옛 사본이 남아 있다는 사실은 기준이 아니다.</li>
+<li>이 예에서는 A0 = A0 이므로 live 다. 최신 <code>blk[0]</code> 이 A4 라면 검사 대상 A0 은 dead 다.</li>
+<li>그림의 노란 비교 칸을 본다. live 는 청소할 때 보존해 옮기고 dead 는 뺀다. 다음 block 은 새 행에서 <code>(N,T)</code> 부터 다시 확인한다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기">손으로 해 보기</h2>
@@ -119,29 +135,15 @@ A0 의 T = 0
 imap[k] = A9
 A9 의 blk[0] = A8
 A0 비교 = A8 ≠ A0, dead
-A4 의 N = k
-A4 의 T = 1
-imap[k] = A9
-A9 의 blk[1] = A4
-A4 비교 = A4 = A4, live
-A8 의 N = k
-A8 의 T = 0
-imap[k] = A9
-A9 의 blk[0] = A8
-A8 비교 = A8 = A8, live
-A12 의 N = j
-A12 의 T = 0
-imap[j] = A13
-A13 의 blk[0] = A16
-A12 비교 = A16 ≠ A12, dead
 </code></pre>
-<p>각 행에서 최신 inode 의 pointer 와 검사 주소를 비교하면 다음과 같다.</p>
+<p>나머지 주소도 같은 순서로 채운다. A4 와 A8 은 같은 I[k] 의 서로 다른 pointer 를 고르고, A12 는 I[j] 로 바꿔 찾아간다.</p>
 <table>
 <thead>
 <tr>
 <th>검사 주소 · SS</th>
 <th>최신 inode 에서 확인한 값</th>
 <th>판정</th>
+<th>최신 pointer 와 검사 주소 비교</th>
 </tr>
 </thead>
 <tbody>
@@ -149,21 +151,25 @@ A12 비교 = A16 ≠ A12, dead
 <td>A0 · (k,0)</td>
 <td>A9 의 <code>blk[0]:A8</code></td>
 <td>dead</td>
+<td>A8 ≠ A0</td>
 </tr>
 <tr>
 <td>A4 · (k,1)</td>
 <td>A9 의 <code>blk[1]:A4</code></td>
 <td>live</td>
+<td>A4 = A4</td>
 </tr>
 <tr>
 <td>A8 · (k,0)</td>
 <td>A9 의 <code>blk[0]:A8</code></td>
 <td>live</td>
+<td>A8 = A8</td>
 </tr>
 <tr>
 <td>A12 · (j,0)</td>
 <td>A13 의 <code>blk[0]:A16</code></td>
 <td>dead</td>
+<td>A16 ≠ A12</td>
 </tr>
 </tbody>
 </table>

@@ -164,6 +164,8 @@ details.box[open] > summary { margin-bottom: 10px; }
 .panel .kicker { font-size: 12px; font-weight: 700; color: var(--ink-3); letter-spacing: .03em; }
 .panel h3 { font-size: 16.5px; margin: 4px 0 12px; line-height: 1.5; }
 .panel .svgbox svg { width: 100%; height: auto; display: block; }
+/* 키가 큰 그림(20강 이후 600 ~ 800)도 caption · 이전/다음 · 범례와 함께 한 화면에 들어오게, 넓은 화면에서는 창 높이에 맞춰 줄인다 */
+@media (min-width: 1140px) { .panel .svgbox svg { max-height: calc(100vh - 410px); } }
 .panel .caption { font-size: 15px; line-height: 1.7; margin: 12px 0 10px; min-height: 3.4em; color: var(--ink); }
 .panel .pnav { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; }
 .panel .pnav button { font: inherit; font-size: 13.5px; border: 1px solid var(--line-2); background: #f3efe7; color: var(--ink-2); border-radius: 8px; padding: 3px 14px; cursor: pointer; }

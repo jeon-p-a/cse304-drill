@@ -19,56 +19,82 @@
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p>segment 를 크게 쓰면 한 번의 positioning 비용을 더 많은 전송량이 나누어 부담한다. peak 속도의 F 배를 얻으려면 <strong>D = F / (1 − F) × R_peak × T_position</strong> 만큼 모은다. D 는 MB, R_peak 는 MB/s, T_position 은 초로 맞춘다. 반대로 D 가 주어지면 전체 시간을 먼저 구해 실제 속도와 비율 F 를 구한다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p>위치를 잡는 데 10 ms, 전송 속도는 100 MB/s 인 disk 를 생각하자.
-1 MB 를 쓰는 데 전송만 10 ms 가 든다.
-위치를 잡는 시간까지 더하면 총 20 ms 이므로 실제 속도는 50 MB/s 다.
-segment 로 묶었어도 peak 의 절반밖에 쓰지 못한 셈이다.
-위치 잡기를 더 빠르게 할 수 없다면 한 번에 쓰는 양을 늘릴 수 있다.
-10 ms 를 들여 위치를 잡고 90 ms 동안 전송하면 전체 100 ms 중 90% 를 전송에 쓴다.
-이때 실제 속도도 peak 의 90% 가 된다.
-21강의 <a href="../21-ffs/21-5-large-file.html">large-file chunk 계산</a> 과 같은 생각이다.
-그때는 chunk 사이의 이동 비용을 큰 전송량에 나눴고, 여기서는 segment 쓰기마다 드는 비용을 나눈다.
-구할 값이 크기인지 속도인지부터 가르면 식을 잘못 뒤집는 실수를 줄일 수 있다.</p>
+<ul>
+<li>positioning cost 는 쓰기 위치를 잡는 비용이다. 여기서는 segment 마다 10 ms 가 든다. peak transfer rate 는 위치를 잡은 뒤 연속 전송할 때의 최대 속도이며 100 MB/s 로 준다.</li>
+<li>1 MB 를 쓰는 데 전송만 10 ms 가 든다. positioning 을 더하면 총 20 ms 이므로 실제 속도는 50 MB/s 다. peak 의 절반이다.</li>
+<li>한 번에 쓰는 양을 늘리면 같은 10 ms 뒤에 더 오래 전송할 수 있다. 전송 시간이 전체 시간의 90% 라면 실제 속도도 peak 의 90% 가 된다.</li>
+</ul>
+<p><a href="../21-ffs/21-5-large-file.html">large-file chunk 계산</a> 과 같은 생각이다. 먼저 작은 segment 의 손실을 구하고 목표 비율에서 필요한 전송량을 거꾸로 찾는다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
-<p>그림의 보라색 구간은 T_position, 갈색 구간은 순수 전송 시간이다.
-두 구간을 합친 것이 segment 하나를 쓰는 전체 시간 T_write 다.
-작은 segment 와 큰 segment 에서 보라색 시간은 같다. 갈색 시간만 길어진다.
-초록 상자는 전체 시간으로 나눈 실제 속도 R_effective 를 나타낸다.
-F 는 이 실제 속도가 peak 에서 차지하는 비율이다. 단위가 없는 수이며 90% 는 0.9 다.
-노란 테두리는 해당 단계에서 구하는 값이나 바뀐 segment 크기를 강조한다.
-그림의 시간 띠는 두 시간을 비교하는 개념도다. 식에 넣을 때는 반드시 초로 환산한다.
-여기서 D 는 data block 이름이 아니라 <strong>한 번에 쓰는 크기(MB)</strong> 를 나타내는 변수다.</p>
+<ul>
+<li>① 회색 조건 상자에서 크기 D, 속도 R_peak, 위치 잡기 시간 T_position 을 먼저 읽는다.</li>
+<li>보라색 구간은 T_position 이다. 이 예에서는 segment 마다 10 ms 가 든다. 갈색 구간은 D 를 R_peak 로 나눈 순수 전송 시간이다.</li>
+<li>② 시간 띠의 두 구간을 더하면 전체 시간 T_write 다. 위치를 잡는 시간에도 전체 쓰기 시간은 흐른다.</li>
+<li>D 는 한 번에 쓰는 전체 크기이며 단위는 MB 다. 앞 그림의 data block 이름 D 와 구분한다.</li>
+<li>R_peak 는 순수 전송 속도다. 예의 100 MB/s 는 실제 속도를 구해도 바뀌지 않는 장치 조건이다.</li>
+<li>③ 초록 상자는 effective write rate 인 R_effective 다. D 를 전체 T_write 로 나눈 실제 속도다.</li>
+<li>F 는 실제 속도를 R_peak 로 나눈 비율이다. 단위가 없으며 90% 는 0.9 다.</li>
+<li>노란 테두리는 이번 단계에서 구한 값이다. 회색 상자는 조건이나 읽는 법을 담는다.</li>
+<li>시간 띠에는 ms 를 쓴다. 각 장면의 전체 시간을 같은 폭에 그렸으므로 장면 사이의 길이만으로 시간을 비교하지 않는다. MB/s 와 계산할 때는 s 로 맞추며 10 ms 는 0.01 s 다.</li>
+<li>작은 예를 읽으면 1 MB 전송 10 ms 에 positioning 10 ms 를 더한다. 총 20 ms 에 1 MB 를 써 50 MB/s, F = 0.5 다.</li>
+<li>목표 예에서는 보라색 10 ms 를 유지하고 갈색을 90 ms 로 늘린다. 100 MB/s 로 0.09 s 전송하므로 필요한 크기는 9 MB 다.</li>
+</ul>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
-<div class="step" id="step-1" data-panel-fig="bsz-main" data-panel-scene="1"><div class="num">1</div><div class="st">positioning 과 전송 시간을 더한다</div><ul>
-<li><span class="term" data-term="positioning cost" tabindex="0">positioning cost</span> 는 쓰기 시작 위치를 잡는 비용이다. 이 식에서는 seek 와 회전 대기 등을 합친 T_position 을 입력으로 준다.</li>
-<li><span class="term" data-term="peak transfer rate" tabindex="0">peak transfer rate</span> R_peak 는 위치를 잡은 뒤 연속 전송할 때의 최대 속도다. 예에서는 100 MB/s 다.</li>
-<li>D MB 를 전송하는 데는 <code>D / R_peak</code> 초가 든다. MB 를 MB/s 로 나누면 s 만 남는다.</li>
-<li>segment 하나의 시간은 <code>T_write = T_position + D / R_peak</code> 다. 한 번의 positioning 을 더한다.</li>
-<li>이 모형은 주어진 두 비용만 센다. cleaning 등 다른 I/O 비용을 임의로 더하지 않는다.</li>
+<p>segment 하나당 positioning 10 ms 와 전송만 세며 R_peak 는 100 MB/s 다. 1 MB 의 실제 속도를 먼저 구한 뒤, 목표 F = 0.9 에 필요한 크기를 시간 비율로 찾아간다. 계산에는 10 ms 를 0.01 s 로 바꾸어 쓴다.</p>
+<div class="step" id="step-1" data-panel-fig="bsz-main" data-panel-scene="1"><div class="num">1</div><div class="st">1 MB 의 전송 시간을 구한다</div><ul>
+<li>먼저 D = 1 MB 를 순수하게 전송하는 시간을 구한다. 전송량을 속도로 나누면 시간이 나오므로 <code>D / R_peak</code> 를 쓴다.</li>
+<li>이번 계산은 <code>1 MB ÷ 100 MB/s = 0.01 s</code> 다. 그림의 갈색 구간에 적힌 10 ms 와 같은 시간이다.</li>
+<li>그림에서 노란 갈색 구간을 읽는다. 보라색 positioning 10 ms 는 아직 이 전송 시간에 더하지 않았다.</li>
+<li>이 모형은 주어진 positioning 과 전송만 센다. cleaning 등 다른 I/O 비용은 임의로 추가하지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="bsz-main" data-panel-scene="2"><div class="num">2</div><div class="st">쓴 양을 전체 시간으로 나눈다</div><ul>
-<li><span class="term" data-term="effective write rate" tabindex="0">effective write rate</span> R_effective 는 위치 잡기까지 포함한 실제 쓰기 속도다. <code>D / T_write</code> 로 구한다.</li>
-<li>이를 peak 와 비교한 비율이 <code>F = R_effective / R_peak</code> 다. 같은 식을 <code>R_effective = F × R_peak</code> 로도 쓴다.</li>
-<li>D = 1 MB 이면 전송은 0.01 s 다. positioning 0.01 s 를 더한 전체 시간은 0.02 s 다.</li>
-<li>실제 속도는 50 MB/s 이고 F 는 0.5 다. peak 100 MB/s 자체가 50 MB/s 로 바뀐 것이 아니다.</li>
-<li>순수 전송 시간만 분모로 쓰면 언제나 R_peak 가 나온다. 실제 속도를 물으면 positioning 을 빼지 않는다.</li>
+<div class="step" id="step-2" data-panel-fig="bsz-main" data-panel-scene="2"><div class="num">2</div><div class="st">positioning 을 더해 전체 시간을 구한다</div><ul>
+<li>전송 시간에 위치 잡기 시간을 더한다. segment 를 한 번 쓰기 전에 positioning 을 한 번 내므로 두 구간을 모두 세어야 한다.</li>
+<li>전체 시간은 <code>0.01 s + 0.01 s = 0.02 s</code> 다. 이를 T_write 라고 부르며 시간 띠에서는 20 ms 다.</li>
+<li>그림의 노란 테두리가 보라색과 갈색을 함께 묶는다. 갈색만 분모로 쓰지 않도록 띠 전체를 확인한다.</li>
+<li>D 가 커져도 이 장치의 positioning 입력은 그대로다. 바뀌는 부분은 D 를 전송하는 데 걸리는 시간이다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="bsz-main" data-panel-scene="3"><div class="num">3</div><div class="st">목표 F 를 넣고 D 에 대해 푼다</div><ul>
-<li>목표는 <code>D / (T_position + D / R_peak) = F × R_peak</code> 다. 분모에도 D 가 있으므로 D 를 바로 곱하기 한 번으로 구할 수 없다.</li>
-<li>전체 시간을 양변에 곱한 뒤 괄호를 푼다. 전송 항의 R_peak 가 약분되어 F × D 가 남는다.</li>
-<li>D 항을 모으면 <code>(1 − F) × D = F × R_peak × T_position</code> 이다.</li>
-<li>1 − F 로 나누면 <code>D = F / (1 − F) × R_peak × T_position</code> 이다. 손 풀이에서는 아래 유도처럼 한 줄씩 옮긴다.</li>
-<li>T_position &gt; 0 인 이 모형에서 유한한 D 를 구하려면 <code>0 &lt; F &lt; 1</code> 이다. F = 1 을 넣으면 분모가 0 이 된다.</li>
+<div class="step" id="step-3" data-panel-fig="bsz-main" data-panel-scene="3"><div class="num">3</div><div class="st">전송량을 전체 시간으로 나눈다</div><ul>
+<li>effective write rate 는 위치 잡기까지 포함한 실제 쓰기 속도다. 실제로 쓴 양 D 를 앞서 구한 전체 시간 T_write 로 나눈다.</li>
+<li>계산은 <code>1 MB ÷ 0.02 s = 50 MB/s</code> 다. 기다린 시간도 분모에 있어 peak 100 MB/s 보다 작다.</li>
+<li>그림의 노란 초록 상자에서 분모 0.02 s 를 읽는다. 앞 장면에서 묶었던 시간 띠 전체에 해당한다.</li>
+<li>전송 시간 0.01 s 만으로 나누면 peak 값이 나온다. 실제 속도를 묻는 문제에서는 positioning 을 빼지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="bsz-main" data-panel-scene="4"><div class="num">4</div><div class="st">9 MB 를 대입해 목표를 다시 확인한다</div><ul>
-<li>10 ms 를 0.01 s 로 먼저 바꾼다. F = 0.9 이면 <code>F / (1 − F)</code> 는 9 다.</li>
-<li>R_peak × T_position 은 1 MB 다. 여기에 9 를 곱해 D = 9 MB 를 얻는다.</li>
-<li>9 MB 전송에는 0.09 s 가 들고 positioning 을 더하면 0.10 s 다.</li>
-<li>실제 속도는 90 MB/s 이므로 목표 F = 0.9 와 맞는다. 이 역대입까지 하면 단위 오류를 찾기 쉽다.</li>
-<li>“적어도 9 MB” 는 <strong>이 장치 조건에서 peak 의 90% 이상</strong>을 얻는 기준이다. 모든 disk 에 공통인 segment 최소 크기가 아니다.</li>
+<div class="step" id="step-4" data-panel-fig="bsz-main" data-panel-scene="4"><div class="num">4</div><div class="st">실제 속도를 peak 와 비교한다</div><ul>
+<li>실제 속도가 peak 의 얼마인지 비율 F 로 나타낸다. 같은 단위의 두 속도를 나누므로 F 에는 단위가 남지 않는다.</li>
+<li>이번 계산은 <code>50 MB/s ÷ 100 MB/s = 0.5</code> 다. 1 MB 만 모은 segment 는 peak 의 50% 를 얻는다.</li>
+<li>그림의 노란 F 상자를 읽는다. 장치 조건 R_peak 는 여전히 100 MB/s 이며 실제 결과만 50 MB/s 다.</li>
+<li>F 는 전체 시간 중 전송 시간이 차지하는 비율로도 읽힌다. 갈색 10 ms 가 전체 20 ms 의 절반인지 함께 확인한다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="bsz-main" data-panel-scene="5"><div class="num">5</div><div class="st">목표 90% 를 시간 비율로 바꾼다</div><ul>
+<li>이제 목표를 F = 0.9 로 높인다. 전송이 전체의 90% 를 차지해야 하므로 남은 positioning 몫은 10% 다.</li>
+<li>전송 시간은 positioning 시간의 <code>0.9 ÷ 0.1 = 9</code> 배여야 한다. 그림의 노란 비율 상자에서 이 9 를 읽는다.</li>
+<li>아직 필요한 MB 를 구한 것은 아니다. 고정된 positioning 과 비교해 전송을 얼마나 오래 해야 하는지만 정했다.</li>
+<li>T_position 이 양수일 때 유한한 크기로 얻을 목표는 <code>0 &lt; F &lt; 1</code> 이다. F = 1 이면 남는 시간 몫이 0 이 된다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="bsz-main" data-panel-scene="6"><div class="num">6</div><div class="st">목표 전송 시간을 구한다</div><ul>
+<li>앞 단계의 시간 비율을 장치 조건에 적용한다. positioning 0.01 s 를 유지하면서 그 9배 동안 전송해야 한다.</li>
+<li>필요한 전송 시간은 <code>9 × 0.01 s = 0.09 s</code> 다. 시간 띠의 갈색 부분을 90 ms 로 늘린다.</li>
+<li>그림에서 보라색 10 ms 는 그대로이고 노란 갈색 구간만 길어졌는지 본다. 바뀐 것은 전송 시간이다.</li>
+<li>이는 아직 전체 시간이 아니다. 순수 전송에 쓸 시간을 먼저 정했으므로 다음 단계에서 positioning 을 다시 포함한다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="bsz-main" data-panel-scene="7"><div class="num">7</div><div class="st">목표 예의 전체 시간을 구한다</div><ul>
+<li>목표 전송 시간에 positioning 을 더한다. 앞의 1 MB 예와 같은 규칙으로 전체 시간을 만들어 비교할 준비를 한다.</li>
+<li>이번 계산은 <code>0.01 s + 0.09 s = 0.10 s</code> 다. 시간 띠에서는 보라색 10 ms 와 갈색 90 ms 가 총 100 ms 다.</li>
+<li>그림의 노란 테두리가 두 구간 전체를 묶는다. 전송이 전체의 90% 라는 목표와 맞는 구간인지 읽는다.</li>
+<li>positioning 비용이 사라진 것은 아니다. 한 번 내는 10 ms 의 몫이 전체에서 작아지도록 전송을 길게 잡은 것이다.</li>
+</ul>
+</div>
+<div class="step" id="step-8" data-panel-fig="bsz-main" data-panel-scene="8"><div class="num">8</div><div class="st">속도에 전송 시간을 곱해 크기를 구한다</div><ul>
+<li>필요한 전송 시간에 순수 전송 속도를 곱한다. MB/s 와 s 를 곱하면 전송량 MB 가 남는다.</li>
+<li>필요한 D 는 <code>100 MB/s × 0.09 s = 9 MB</code> 다. 그림의 노란 크기 상자를 읽으면 목표에 맞는 segment 크기를 얻는다.</li>
+<li>식을 모으면 <code>D = F / (1 − F) × R_peak × T_position</code> 이다. 유도와 역대입은 손 풀이에서 확인한다.</li>
+<li>적어도 9 MB 라는 기준은 이 장치에서 peak 의 90% 이상을 얻는 조건이다. 모든 disk 에 공통인 최소 크기로 외우지 않는다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기">손으로 해 보기</h2>

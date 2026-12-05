@@ -19,55 +19,83 @@
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p>LFS 는 갱신할 때 새 위치에 쓰므로 더 이상 쓰지 않는 옛 block 이 disk 에 남는다. 이것을 <span class="term" data-term="LFS garbage" tabindex="0">garbage</span> 라고 부른다. imap 을 제외한 한 block file 에서는 overwrite 가 옛 data 와 옛 inode 를, append 가 옛 inode 만 garbage 로 만든다. <span class="term" data-term="garbage collection" tabindex="0">garbage collection</span> 은 아직 필요한 live block 을 모아 옮긴 뒤 옛 segment 를 비운다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
-<p>A0 의 D0 을 A1 의 I[k] 가 가리키는 1-block file 을 생각하자.
-D0 을 고치면 LFS 는 A0 을 제자리에서 덮어쓰지 않는다.
-A4 에 새 D0 을 쓰고 새 inode 가 A4 를 가리키게 한다.
-최신 imap 을 따라가면 새 inode 와 새 data 만 읽는다.
-읽기는 맞지만 A0 의 옛 D0 과 옛 inode 는 아직 disk 공간을 차지한다.
-이 작업을 반복하면 file 크기는 그대로여도 쓰인 공간이 늘어난다.
-반대로 D1 을 append 하면 새 inode 는 옛 D0 과 새 D1 을 모두 가리킨다.
-오래된 주소라는 이유만으로 A0 까지 버리면 file 의 앞부분을 잃는다.
-어떤 block 이 최신 상태에 쓰이는지 구분해야 빈 공간을 안전하게 되찾을 수 있다.
-21강에서 큰 chunk 로 positioning 비용을 나눴듯, LFS 도 다시 큰 segment 로 쓸 공간이 필요하다.
-청소는 garbage 를 알아내는 일과 연속된 빈 segment 를 만드는 일을 함께 해야 한다.</p>
+<ul>
+<li>A0 의 D0 을 A1 의 I[k] 가 가리키는 1-block file 을 생각하자. D0 은 첫 data block 이고 I[k] 는 file k 의 inode 다.</li>
+<li>D0 을 고치면 LFS 는 A0 을 덮어쓰지 않는다. A4 에 새 D0 을 쓰고 새 inode 가 A4 를 가리키게 한다.</li>
+<li>최신 imap 을 따라가면 새 inode 와 새 data 만 읽는다. 읽기는 맞지만 옛 D0 과 옛 inode 는 아직 disk 공간을 차지한다.</li>
+<li>반대로 D1 을 append 하면 새 inode 는 옛 D0 과 새 D1 을 모두 가리킨다. 오래된 주소라는 이유로 A0 을 버리면 file 앞부분을 잃는다.</li>
+</ul>
+<p>쓰기를 반복하면 file 크기가 같아도 옛 기록이 공간을 차지한다. 최신 상태에서 쓰는 block 을 먼저 가리고, 흩어진 live block 을 모아 큰 빈 segment 를 되찾아야 한다. 그래야 큰 단위의 순차 쓰기를 계속할 수 있다.</p>
 <h2 id="핵심-그림">핵심 그림</h2>
 <ul>
-<li>두 띠는 같은 초기 file 에서 갈라진 <strong>별개 실험</strong>이다. overwrite 뒤 append 를 한 그림으로 읽지 않는다.</li>
-<li>갈색 D0 은 file block 0 이다. 파란 I[k] 의 <code>blk[0]:A0</code> 은 그 data 의 disk 주소다.</li>
-<li>overwrite 띠에서는 새 D0 이 A4 에 있고 새 I[k] 의 <code>blk[0]</code> 이 A4 로 바뀐다. 빨간 옛 D0 과 옛 I[k] 는 최신 상태에 쓰이지 않는다.</li>
-<li>append 띠에서는 A4 의 새 D1 을 더한다. 새 inode 가 <code>blk[0]:A0</code>, <code>blk[1]:A4</code> 를 모두 담으므로 A0 은 계속 live 다.</li>
-<li>노란 테두리는 이번에 새로 쓴 block 이다. 그림의 빈 간격은 생략된 disk 영역이며 garbage 개수에 더하지 않는다. 이 두 띠에서는 imap 을 세지 않는다.</li>
+<li>① 초기 상태는 갈색 D0 @ A0 과 파란 I[k] @ A1 이다. D0 은 file block 0 이고 I[k] 는 file k 의 inode 다.</li>
+<li><code>@</code> 뒤는 저장된 disk 주소다. A0 · A1 은 file 안 block 번호가 아니라 disk 에서 찾을 위치다.</li>
+<li><code>blk[0]:A0</code> 은 inode 의 0번 pointer 가 A0 을 가리킨다는 뜻이다. pointer 가 어느 주소를 계속 사용하는지가 핵심이다.</li>
+<li>② overwrite 는 같은 block 의 내용을 고치는 동작이다. 새 D0 을 A4 에 쓰고 최신 inode @ A5 의 pointer 를 A4 로 바꾼다.</li>
+<li>overwrite 가지의 빨간 A0 · A1 은 garbage 다. 최신 상태에서 쓰지 않아도 청소 전에는 disk 공간을 차지한다.</li>
+<li>③ append 는 file 끝에 block 을 붙이는 동작이다. 초기 상태로 돌아가 D1 을 A4 에 쓰며 D0 은 바꾸지 않는다.</li>
+<li>append 가지의 최신 inode 는 <code>blk[0]:A0</code> 과 <code>blk[1]:A4</code> 를 함께 담는다. 갈색 A0 은 계속 live 이고 옛 inode A1 만 빨갛다.</li>
+<li>두 가지는 ①에서 갈라지는 독립 실험이다. overwrite 결과에 append 를 이어 붙이지 말고 각 가지를 처음부터 읽는다.</li>
+<li>노란 테두리는 이번에 쓴 block 이나 확인할 영역이다. 회색 설명 칸은 disk block 이 아니며 점선 칸은 아직 쓰지 않았거나 반환한 공간이다.</li>
+<li>이 비교에서는 imap · CR · SS 와 생략된 주소를 세지 않는다. overwrite 는 4개 중 2개, append 는 4개 중 3개가 live 인지 pointer 로 확인한다.</li>
+<li>④ segment 청소는 live block 을 새 segment 에 모으는 별도 모형이다. segment 는 한 번에 쓰고 청소하는 큰 단위이며, 이 예에서는 한 segment 가 4칸이라고 가정한다.</li>
 </ul>
 <h2 id="어떻게-동작하나">어떻게 동작하나</h2>
-<div class="step" id="step-1" data-panel-fig="gc-main" data-panel-scene="1"><div class="num">1</div><div class="st">최신 pointer 가 무엇을 가리키는지 적는다</div><ul>
-<li>초기 file 은 D0 @ A0 과 I[k] @ A1 이다. 새 inode 가 아직 없으므로 두 block 모두 live 다.</li>
-<li>live 는 현재 file system 상태를 구성하는 데 필요한 block 이라는 뜻이다. data 는 최신 inode 가 가리키는지로 판단한다.</li>
-<li>I[k] 의 <code>blk[0]:A0</code> 을 먼저 적는다. data 이름 D0 만 보고 고르지 말고 주소까지 적어야 새 D0 과 옛 D0 을 구분한다.</li>
-<li>여기서는 최신 상태만 유지하며 snapshot · version 보관 · crash 복구 중 상태는 세지 않는다. 이후 단계도 이 세는 모형을 따른다.</li>
+<p>같은 초기 1-block file 에서 overwrite 와 append 를 따로 실행해 pointer 의 차이를 본다. 그다음 segment 마다 4칸인 보충 모형으로 live 를 모으고 빈 segment 를 얻는 과정을 따라간다.</p>
+<div class="step" id="step-1" data-panel-fig="gc-main" data-panel-scene="1"><div class="num">1</div><div class="st">초기 file 의 live block 을 확인한다</div><ul>
+<li>처음에는 D0 @ A0 과 I[k] @ A1 만 있다. live 는 현재 file system 상태에 필요한 block 이라는 뜻이다.</li>
+<li>최신 inode 와 그 inode 가 가리키는 data 를 남겨야 file 을 다시 읽을 수 있다.</li>
+<li>I[k] 의 <code>blk[0]:A0</code> 을 따라가면 A0 이 나온다. 따라서 처음 두 block 은 모두 live 다.</li>
+<li>그림의 노란 초기 영역을 본다. 이 비교에서는 imap 을 제외하며 snapshot · 옛 version 보관 · crash 복구 중 상태는 세지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="gc-main" data-panel-scene="2"><div class="num">2</div><div class="st">overwrite 는 옛 data 와 옛 inode 를 버린다</div><ul>
-<li>초기 file 의 block 0 을 고쳐 새 D0 을 A4 에 쓴다. 이어 쓴 새 I[k] 는 <code>blk[0]:A4</code> 를 담는다.</li>
-<li>imap 은 새 inode 를 최신으로 가리킨다고 가정한다. 옛 inode @ A1 은 최신 inode 가 아니므로 garbage 다.</li>
-<li>최신 inode 에서 A0 으로 가는 pointer 가 사라졌다. 옛 D0 @ A0 도 garbage 다.</li>
-<li>imap 을 제외하면 쓰인 block 은 4개다. 새 data 와 새 inode 의 2개가 live, 옛 data 와 옛 inode 의 2개가 garbage 다.</li>
-<li>overwrite 는 논리적인 file 내용 변경을 말한다. LFS 의 물리적인 쓰기는 새 위치 A4 에 일어난다.</li>
+<div class="step" id="step-2" data-panel-fig="gc-main" data-panel-scene="2"><div class="num">2</div><div class="st">overwrite 할 새 D0 을 A4 에 쓴다</div><ul>
+<li>overwrite 실험에서 block 0 의 새 내용을 A4 에 쓴다. overwrite 는 file 내용을 고친다는 뜻이다.</li>
+<li>LFS 는 옛 data @ A0 을 제자리에서 덮어쓰지 않고 새 위치를 사용한다.</li>
+<li>그림에는 D0 이 A0 과 A4 에 하나씩 보인다. 이름은 같아도 저장 위치가 다른 두 version 이다.</li>
+<li>노란 A4 칸만 이번에 추가됐다. 아직 최신 inode 교체 전이므로 이 중간 장면에서 최종 live · garbage 개수를 세지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="gc-main" data-panel-scene="3"><div class="num">3</div><div class="st">append 는 옛 data 를 계속 쓴다</div><ul>
-<li>다시 초기 file 에서 시작한다. 이번에는 D0 을 바꾸지 않고 두 번째 file block D1 을 A4 에 쓴다.</li>
-<li>새 I[k] 는 <code>blk[0]:A0</code> 과 <code>blk[1]:A4</code> 를 담는다. 두 data block 모두 최신 inode 에서 도달한다.</li>
-<li>옛 I[k] @ A1 은 새 inode 로 대체되어 garbage 다. inode 가 옛것이라는 사실이 그 inode 가 가리켰던 모든 data 를 죽이지는 않는다.</li>
-<li>imap 을 제외하면 총 4개 중 data 2개와 최신 inode 1개가 live 다. garbage 는 옛 inode 1개뿐이다.</li>
-<li>앞 단계와 같은 A4 를 사용하지만 독립 실험이다. overwrite 의 결과를 이번 실험의 초기 상태로 가져오지 않는다.</li>
+<div class="step" id="step-3" data-panel-fig="gc-main" data-panel-scene="3"><div class="num">3</div><div class="st">overwrite 의 최신 inode 로 바꾼다</div><ul>
+<li>새 I[k] 를 A5 에 쓰고 <code>blk[0]:A4</code> 를 담는다. imap 은 이 새 inode 를 최신으로 가리킨다고 가정한다.</li>
+<li>최신 pointer 가 A0 을 더 이상 사용하지 않으므로 옛 D0 과 옛 inode 가 모두 garbage 다.</li>
+<li>live 는 A4 · A5 이고 garbage 는 A0 · A1 이다. imap 을 제외한 전체 4개를 둘씩 나눈다.</li>
+<li>그림의 노란 A5 에서 A4 로 가는 화살표를 본다. 빨간 두 칸은 이미 빈 공간이 된 것이 아니라 청소할 옛 기록이다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="gc-main" data-panel-scene="4"><div class="num">4</div><div class="st">live block 을 옮기고 옛 segment 를 비운다</div><ul>
-<li>LFS 는 최신 상태만 남기고 옛 dead version 을 주기적으로 청소한다. <span class="term" data-term="LFS segment" tabindex="0">segment</span> 는 buffer 를 한 번에 쓰는 단위이며 청소도 이 단위로 한다.</li>
-<li>보충 (OSTEP 43.9절): 옛 segment M 개에서 live block 만 골라 새 segment N 개에 모은다. N &lt; M 이 되도록 모으면 빈 segment 를 얻는다.</li>
-<li>그림의 단순 모형은 segment 마다 4칸이며 metadata 이동 비용을 제외한다. 옛 segment 2개에 live 가 각각 2칸이면 합계 4칸을 새 segment 1개에 담는다.</li>
-<li>live block 을 옮기고 그것을 찾는 주소도 맞춘 뒤 옛 segment 2개를 비운다. 새 segment 1개를 사용했으므로 순수하게 늘어난 빈 공간은 segment 1개다.</li>
-<li>garbage block 만 하나씩 빈칸으로 표시하면 구멍이 흩어진다. 큰 순차 쓰기를 계속하려면 통째로 비운 segment 가 필요하다.</li>
+<div class="step" id="step-4" data-panel-fig="gc-main" data-panel-scene="4"><div class="num">4</div><div class="st">초기 file 에 append 할 D1 을 쓴다</div><ul>
+<li>초기 D0 @ A0 과 I[k] @ A1 로 돌아간다. 이번에는 file 끝에 붙일 두 번째 block D1 을 A4 에 쓴다.</li>
+<li>append 는 기존 block 을 고치는 동작이 아니므로 D0 의 내용과 주소 A0 을 유지한다.</li>
+<li>새로 쓰는 주소 A4 는 overwrite 실험과 같지만 두 실험은 독립적이다. 앞 실험의 새 D0 을 가져오지 않는다.</li>
+<li>그림의 실험 이름과 노란 D1 칸을 본다. 최신 inode 를 교체하기 전이므로 아직 완성된 append 상태는 아니다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="gc-main" data-panel-scene="5"><div class="num">5</div><div class="st">append 의 최신 inode 로 바꾼다</div><ul>
+<li>새 I[k] @ A5 에 기존 pointer 와 새 pointer 를 담는다. imap 은 A5 를 최신 inode 로 고른다.</li>
+<li><code>blk[0]:A0</code> 을 남겨야 file 앞부분을 읽을 수 있다. <code>blk[1]:A4</code> 는 새로 붙인 두 번째 block 의 주소다.</li>
+<li>최신 inode 와 data 두 개가 live 이고 옛 inode A1 만 garbage 다. 전체 4개 중 live 는 3개다.</li>
+<li>노란 A5 에서 갈색 A0 · A4 로 향하는 두 화살표를 본다. 옛 inode 의 data 가 전부 죽는 것은 아니다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="gc-main" data-panel-scene="6"><div class="num">6</div><div class="st">청소할 두 segment 의 live 를 고른다</div><ul>
+<li>보충 (OSTEP 43.9절): segment 단위 청소 모형으로 바꾼다. segment 는 buffer 를 한 번에 쓰는 단위이며 청소도 이 단위로 한다.</li>
+<li>큰 순차 쓰기를 계속하려면 흩어진 작은 구멍보다 통째로 빈 segment 가 필요하다.</li>
+<li>옛 S1 · S2 는 각각 4칸이고 live 가 2칸씩 있다. metadata 이동 비용을 제외하며 새 S3 는 아직 비어 있다.</li>
+<li>그림의 노란 옛 두 줄에서 갈색 live 만 고른다. 빨간 dead 는 새 segment 로 옮길 필요가 없다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="gc-main" data-panel-scene="7"><div class="num">7</div><div class="st">live 만 새 segment 하나에 모은다</div><ul>
+<li>옛 S1 · S2 에서 고른 live block 을 새 S3 에 모아 쓴다. 옮긴 block 을 찾는 주소도 함께 맞춘다.</li>
+<li>dead 를 복사하지 않아야 두 segment 에 흩어진 내용을 더 적은 segment 에 담을 수 있다.</li>
+<li>live 2칸과 2칸은 합계 4칸이다. 이 모형에서는 새 segment 1개에 모두 들어간다.</li>
+<li>노란 S3 의 네 live 칸을 본다. 주소도 새 위치로 바꿨으므로 옛 두 segment 의 block 은 모두 dead 다. 빨간 옛 공간은 아직 반환하지 않았다.</li>
+</ul>
+</div>
+<div class="step" id="step-8" data-panel-fig="gc-main" data-panel-scene="8"><div class="num">8</div><div class="st">옛 segment 를 반환한다</div><ul>
+<li>live 이동과 주소 갱신을 마쳤으므로 옛 S1 · S2 를 통째로 빈 공간으로 반환한다.</li>
+<li>새 segment 1개를 사용했으므로 순수하게 늘어난 빈 공간은 segment 1개다.</li>
+<li>그림의 노란 점선 두 줄이 반환한 공간이다. S3 의 네 live 칸은 보존되어 다음 읽기에 쓰인다.</li>
+<li>옛 M 개를 새 N 개에 모으면 빈 segment 의 순증가는 M − N 개다. 여기서는 2 − 1 을 계산하며, 개별 garbage 칸 수와 구분한다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기">손으로 해 보기</h2>

@@ -18,7 +18,7 @@
 
 <div class="oneline"><span class="lab">한 줄로 말하면</span><p><span class="term" data-term="allocating write" tabindex="0">allocating write</span> 는 새 data block 을 할당하며 쓰는 요청이다.
 <strong>data · data bitmap · inode</strong>를 바꾼다.
-p.23 시간표에서는 bitmap 과 data 를 반영한 뒤 새 pointer 를 가진 inode 를 마지막에 쓴다.
+시간표에서는 bitmap 과 data 를 반영한 뒤 새 pointer 를 가진 inode 를 마지막에 쓴다.
 빈 file 을 만드는 create 와 기존 block 을 덮어쓰는 overwrite 는 필요한 작업이 다르다.</p>
 </div>
 <h2 id="왜-필요한가">왜 필요한가</h2>
@@ -31,15 +31,22 @@ inode 에도 새 block 의 pointer 와 늘어난 크기를 기록해야 한다.<
 <p>내용 · 할당 표시 · pointer 는 서로 다른 곳에 저장된다.
 일부만 disk 에 남으면 inode 가 free 로 보이는 block 이나 준비되지 않은 내용을 가리킬 수 있다.
 따라서 어떤 block 을 읽고 쓰는지와 새 pointer 를 언제 기록하는지를 함께 살펴야 한다.
-반대로 기존 block 전체를 덮어쓰는 경우에는 새 block 을 고를 필요가 없다.</p>
+반대로 기존 block 전체를 덮어쓰는 경우에는 새 block 을 고를 필요가 없다.
+metadata 는 file 내용 밖의 관리 정보다. 예를 들어 inode 의 크기와 시각이 이에 속한다.</p>
 <h2 id="핵심-그림-새-block-하나에도-세-종류의-쓰기가-필요하다">핵심 그림: 새 block 하나에도 세 종류의 쓰기가 필요하다</h2>
-<p>그림의 갈색 data 상자는 사용자가 준 새 내용이다.
-보라색 data bitmap 상자는 새 block 의 bit 를 사용 중으로 바꾸는 자리다.
-강조된 file inode 상자는 새 pointer 와 크기 · 시각을 기록하는 자리다.
-세 상자는 한 block 의 내용 · 할당 상태 · 연결 정보를 각각 맡는다.
-화살표는 bitmap 갱신을 반영한 뒤 새 pointer 를 가진 inode 를 쓴다는 관계를 보여 준다.
-data 도 inode 보다 먼저 반영되어야 한다.
-그림의 상자 배치만 보고 data 와 bitmap 사이의 엄격한 완료 순서까지 정하지 않는다.</p>
+<ul>
+<li>그림은 빈 bar 를 만든 뒤 새 data block 하나를 붙이는 allocating write 를 보여 준다. allocating write 는 새 block 을 할당하며 쓰는 요청이다.</li>
+<li>① file inode 를 읽는다. inode 는 file 의 크기와 data pointer 를 담는다. 빈 bar 의 크기는 0 B 다.</li>
+<li>② data bitmap 은 data block 의 사용 여부를 bit 로 적은 표다. bit 하나는 block 하나를 맡으며 0 은 free, 1 은 사용 중이다.</li>
+<li>②의 0→1 은 이번에 고른 block 의 bit 하나를 바꾸는 뜻이다. inode bitmap 과 달리 새 inode 를 고르는 표가 아니다.</li>
+<li>③ 갈색 data block 은 사용자가 준 내용 4 KB 를 담는다. 이 내용을 쓰는 일과 bitmap 을 쓰는 일은 대상이 다르다.</li>
+<li>④ 보라색 file inode 에 새 pointer 와 크기 · 시각을 기록한다. 첫 write 뒤 크기는 4096 B 다.</li>
+<li><code>data[0]</code> 은 file 안에서 첫째인 data block 이다. 대괄호 안 번호는 0 부터 세며 disk 의 물리 block 번호와 구별한다.</li>
+<li>화살표의 ①②③④는 이 예에서 I/O 를 세는 순서다. bitmap 과 data 를 모두 반영한 뒤 새 pointer 를 가진 inode 를 쓴다는 관계를 본다.</li>
+<li>노란 테두리는 이번에 바꾸는 칸이다. R 은 block read, W 는 block write 다. 메모리에서 bit 나 pointer 를 바꾸는 일만으로는 disk write 가 되지 않는다.</li>
+<li>core 의 순서대로 읽으면 inode R · bitmap R/W · data W · inode W 다. 읽기 둘과 쓰기 셋이므로 새 block 하나의 비용은 5 I/Os 다.</li>
+<li>create 는 새 inode 와 이름 entry 를 만드는 작업이다. entry 는 부모 directory 의 이름 항목이다. 빈 file 에는 아직 file data block 이 없다.</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -66,10 +73,9 @@ data 도 inode 보다 먼저 반영되어야 한다.
 </tr>
 </tbody>
 </table>
-<p>create 는 부모 directory 의 기존 data block 에 이름 칸이 남은 경우다.
-빈 file 에도 inode 와 이름은 필요하지만 file data block 은 아직 필요하지 않다.
-표의 overwrite 는 이 강의처럼 기존 block 에 그대로 쓰는 경우다.
-이 표를 모든 file system 의 쓰기 방식으로 일반화하지 않는다.</p>
+<p>표의 overwrite 는 기존 block 에 그대로 쓰는 요청이다.
+새 할당이 없으므로 이 경우에 allocating write 의 5 I/Os 를 적용하지 않는다.
+이 구별은 이 강의의 모델이며 모든 file system 의 쓰기 방식으로 일반화하지 않는다.</p>
 <table>
 <thead>
 <tr>
@@ -104,70 +110,66 @@ data 도 inode 보다 먼저 반영되어야 한다.
 </tr>
 </tbody>
 </table>
-<p>이 표는 I/O 비용을 세는 조건이다.
-갑자기 실행이 중단되는 crash 에서 복구하는 절차까지 보장하지는 않는다.
-storage 는 disk 처럼 갱신을 남겨 두는 저장 장치다.
-원자성은 여러 갱신이 모두 반영되거나 하나도 반영되지 않는 성질이다.</p>
+<p>storage 는 disk 처럼 갱신을 남겨 두는 저장 장치다.
+crash 는 실행이 갑자기 중단되는 상황이다.
+원자성은 여러 갱신이 모두 반영되거나 하나도 반영되지 않는 성질이며, 이 비용 모델만으로는 보장하지 않는다.</p>
 <h2 id="어떻게-동작하나-create-와-allocating-write">어떻게 동작하나: create 와 allocating write</h2>
-<div class="step" id="step-1" data-panel-fig="wrp-main" data-panel-scene="1"><div class="num">1</div><div class="st">create는 inode와 이름을 연결한다</div><ul>
-<li>그림의 create 는 <code>/foo/bar</code> 가 없을 때 시작한다.
-root · foo 의 inode 와 data 를 읽어 이름 자리를 찾는다.</li>
-<li>inode bitmap 을 읽어 빈 inode 를 고른다.
-선택한 bit 를 사용 중으로 바꾸고 bitmap 을 써서 할당을 기록한다.</li>
-<li>foo data 에 <code>bar → 새 번호</code> 를 적는다.
-새 이름이 들어가는 곳은 bar inode 가 아니라 부모의 directory data 다.</li>
-<li>새 inode 를 담은 block 을 읽는다.
-그 안에서 새 inode 자리만 빈 file 의 정보로 초기화하고 block 을 쓴다.
-inode 하나만 바꿔도 I/O 단위는 그 inode 를 포함한 block 이다.</li>
-<li>마지막으로 foo inode 를 갱신한다.
-이름 목록이 바뀌었으므로 부모의 metadata 도 기록한다.</li>
-<li>합계는 6 reads + 4 writes = 10 I/Os 다.
-새 inode 를 담은 block 의 read 도 센다.</li>
-<li>빈 file 이므로 bar data 는 아직 할당하지 않는다.
-foo data 에 entry 공간이 있어 directory 확장도 필요 없다는 조건이다.</li>
+<p>없던 <code>/foo/bar</code> 를 빈 file 로 만들고 첫 4 KB 를 쓴다.
+create 에서 이름과 inode 를 마련하는 과정부터 따라간 뒤, 새 data block 의 할당 · 내용 · pointer 를 차례로 기록한다.</p>
+<div class="step" id="step-1" data-panel-fig="wrp-main" data-panel-scene="1"><div class="num">1</div><div class="st">create 할 부모의 이름 목록을 찾는다</div><ul>
+<li>create 는 없던 <code>/foo/bar</code> 를 만든다. 이름은 부모 foo 의 directory data 에 넣는다.</li>
+<li>부모의 목록을 찾으려면 root 에서 foo 까지 inode 와 data 를 번갈아 읽어야 한다.</li>
+<li>root inode R → root data R → foo inode R → foo data R 이므로 여기까지 4 reads 다.</li>
+<li>그림의 노란 foo data 행까지 따라간다. bar 가 없고 entry 공간이 남았는지 확인한다. directory 확장은 하지 않는 조건이다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="wrp-main" data-panel-scene="2"><div class="num">2</div><div class="st">새 data block에 쓰면 5 I/O가 든다</div><ul>
-<li>이미 열린 bar 에 새 data block 하나를 붙인다.
-bar inode 를 읽고 data bitmap 을 읽으므로 2 reads 다.</li>
-<li>bitmap 에서 빈 block 을 골라 그 bit 를 사용 중으로 바꾼다.
-다른 할당에서 같은 block 을 빈자리로 고르지 않게 하는 정보다.</li>
-<li>계산할 때 data bitmap write → 새 data write → bar inode write 순서로 적는다.
-쓰는 대상은 세 종류이므로 3 writes 다.</li>
-<li>합계는 <code>2 + 3 = 5 I/Os</code> 다.
-bitmap 과 data 의 두 쓰기가 끝난 뒤 새 pointer 를 가진 inode 를 쓴다.</li>
-<li>4 KB 전체를 제공하므로 옛 data read 는 없다.
-쓰지 않을 옛 내용을 먼저 가져올 이유가 없다.</li>
-<li>overwrite 는 기존 block 의 내용을 덮어쓰는 요청이다.
-기존 block 전체를 덮어쓰면 새 할당용 bitmap 접근은 없으므로 위의 5 I/Os 를 그대로 적용하지 않는다.</li>
+<div class="step" id="step-2" data-panel-fig="wrp-main" data-panel-scene="2"><div class="num">2</div><div class="st">inode bitmap 에 새 inode 할당을 기록한다</div><ul>
+<li>inode bitmap 을 읽고 빈 inode 를 고른다. 새 file 의 정보를 넣을 inode 가 먼저 필요하다.</li>
+<li>선택한 bit 를 0→1 로 바꾼 bitmap 을 쓴다. 다음 생성에서 같은 inode 를 빈자리로 고르지 않게 한다.</li>
+<li>이번 비용은 bitmap read 하나와 bitmap write 하나다. file data block 은 아직 없다.</li>
+<li>그림의 노란 bitmap 두 행을 본다. 바뀐 bit 는 inode 의 사용 여부이며 inode 내용이나 이름 entry 와는 다르다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="wrp-main" data-panel-scene="3"><div class="num">3</div><div class="st">보충 · 완료 순서를 가정해 inode를 마지막에 쓰는 이유</div><ul>
-<li>그림은 새 pointer 를 언제 저장하는지 비교한다.
-앞선 쓰기가 storage 에 완료된 뒤 다음 쓰기가 완료된다고 가정한다.</li>
-<li>inode 가 data 보다 먼저 남으면 아직 초기화하지 않은 내용을 가리킬 수 있다.
-pointer 가 있다는 사실만으로 data 준비까지 끝난 것은 아니다.</li>
-<li>inode 가 bitmap 보다 먼저 남으면 가리키는 block 이 free 로 보일 수 있다.
-pointer 와 할당 표시가 서로 맞지 않는 상태다.</li>
-<li>bitmap 과 data 뒤에 inode 를 쓰면 새 pointer 가 준비된 block 을 가리킨다.
-이 관계가 inode 를 마지막에 놓는 이유다.</li>
-<li>그래도 inode 갱신 직전 crash 가 나면 할당만 되고 연결되지 않은 block 이 남을 수 있다.
-이것이 공간 누수다.</li>
-<li>순서를 적는 것과 장치가 그 완료 순서를 지키는 것은 다르다.
-inode 를 마지막에 적었다는 사실만으로 완료 순서나 원자성을 보장하지 않는다.</li>
+<div class="step" id="step-3" data-panel-fig="wrp-main" data-panel-scene="3"><div class="num">3</div><div class="st">부모의 목록에 bar 이름을 넣는다</div><ul>
+<li>foo data 에 <code>bar → 새 inode 번호</code> entry 를 넣고 그 block 을 쓴다. 이름과 번호를 잇는다.</li>
+<li>이름은 부모의 directory data 에 있다. 새 bar inode 에 이름을 적는 것으로 대신할 수 없다.</li>
+<li>foo data 는 이미 읽었고 entry 공간도 남아 있다. 따라서 foo data write 하나만 더한다.</li>
+<li>그림의 노란 이름 항목 행이 이번 연결이다. 슬라이드 시간표의 순서이며 crash 에 안전한 생성 절차라는 뜻은 아니다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="wrp-main" data-panel-scene="4"><div class="num">4</div><div class="st">create 뒤 세 번 쓰면 비용이 누적된다</div><ul>
-<li>그림의 빈 file 생성은 10 I/Os 다.
-data 할당 비용은 뒤의 write 에 따로 넣는다.</li>
-<li>새 block 3개를 각각 쓰면 allocating write 의 5 I/Os 가 세 번 반복된다.
-각 호출의 read 와 write 를 나누어 더하면 빠뜨리기 어렵다.</li>
-<li>이름 항목은 create 때 한 번만 추가한다.
-열린 file 의 write 마다 root · foo 를 다시 읽거나 이름을 추가하지 않는다.</li>
-<li>매번 새 data block 을 고르므로 data bitmap 은 write 마다 갱신한다.
-새 inode 는 create 때 이미 받았으므로 inode bitmap 은 다시 바꾸지 않는다.</li>
-<li>같은 inode 와 bitmap 에 접근하는 비용이 반복된다.
-메모리에 남기는 cache 와 여러 쓰기를 모으는 buffering 으로 이 비용을 줄일 수 있다.</li>
+<div class="step" id="step-4" data-panel-fig="wrp-main" data-panel-scene="4"><div class="num">4</div><div class="st">새 inode 를 빈 file 의 정보로 초기화한다</div><ul>
+<li>새 bar inode 가 든 block 을 읽고 선택한 inode 자리만 빈 file 의 정보로 초기화한다.</li>
+<li>inode 하나와 disk I/O 의 block 하나는 다르다. 다른 inode 를 두고 해당 자리만 갱신한다.</li>
+<li>초기화한 block 을 쓰므로 비용은 1 read + 1 write 다. bar 크기는 0 B 이며 아직 file data 는 없다.</li>
+<li>그림의 노란 bar inode 두 행을 본다. init 은 초기화라는 뜻이다. 앞 단계의 이름 entry 추가와 별개의 쓰기다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="wrp-main" data-panel-scene="5"><div class="num">5</div><div class="st">부모 inode 를 기록해 create 를 마친다</div><ul>
+<li>이름 목록이 바뀐 부모 foo 의 inode 를 갱신해 쓴다. directory data 변경에 따른 부모 metadata 도 기록한다.</li>
+<li>create 안에서 읽은 foo inode 를 이용한다. 여기서는 write 하나를 센다.</li>
+<li>create 전체는 6 reads + 4 writes = 10 I/Os 다. 새 inode 가 든 block 의 read 도 포함한다.</li>
+<li>그림의 노란 마지막 행에서 생성이 끝난다. bar 는 빈 file 이며 뒤의 write 마다 부모 이름 목록을 고치지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="wrp-main" data-panel-scene="6"><div class="num">6</div><div class="st">첫 write 에 쓸 새 data block 을 확보한다</div><ul>
+<li>첫 4 KB 를 쓸 block 을 고르려고 bar inode 와 data bitmap 을 읽는다. 호출 사이 cache 재사용은 없다.</li>
+<li>free block 의 bit 를 0→1 로 바꾼 bitmap 을 쓴다. inode bitmap 과는 다른 할당 정보다.</li>
+<li>여기까지 inode R · data bitmap R · data bitmap W 다. 새 pointer 의 inode 기록은 남겨 둔다.</li>
+<li>그림의 노란 세 행을 본다. block 할당 표시는 끝났지만 사용자 내용은 다음 단계에서 쓴다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="wrp-main" data-panel-scene="7"><div class="num">7</div><div class="st">확보한 data block 에 내용을 쓴다</div><ul>
+<li>사용자가 준 4 KB 전체를 새 data block 에 쓴다. 첫 block 이므로 file 안의 이름은 data[0] 이다.</li>
+<li>전체 내용을 받았으므로 옛 data 를 읽어 섞지 않는다. 이 단계는 data write 하나이며 data read 는 없다.</li>
+<li>bitmap 에 할당 표시는 있지만 inode 의 새 pointer 는 아직 없다. 내용 준비와 file 연결을 나눈다.</li>
+<li>그림의 노란 data[0] W 행을 본다. 기존 block 전체의 overwrite 에는 새 할당용 bitmap 접근이 필요 없다.</li>
+</ul>
+</div>
+<div class="step" id="step-8" data-panel-fig="wrp-main" data-panel-scene="8"><div class="num">8</div><div class="st">새 pointer 와 크기를 inode 에 기록한다</div><ul>
+<li>bitmap 과 data 뒤에 새 pointer · 크기 · 시각을 가진 inode 를 쓴다. 첫 write 뒤 크기는 4096 B 다.</li>
+<li>그림의 노란 마지막 W 행에서 끝난다. 전체 비용은 2 reads + 3 writes = 5 I/Os 다.</li>
+<li>보충 · 앞선 쓰기의 storage 완료를 가정한다. inode 가 먼저 남으면 free 이거나 초기화 전인 block 을 가리킬 수 있다.</li>
+<li>inode 직전 crash 에는 연결 없는 할당인 공간 누수가 남을 수 있다. 이 순서만으로 완료 순서나 원자성을 보장하지 않는다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-create-와-write-를-따로-센다">손으로 해 보기: create 와 write 를 따로 센다</h2>
@@ -195,11 +197,41 @@ data 할당 비용은 뒤의 write 에 따로 넣는다.</li>
 9. bar inode block W; 빈 file 의 inode 를 초기화
 10. foo inode W; 부모 metadata 를 갱신
 </code></pre>
-<p>뒤의 write 는 각각 inode R → data bitmap R → data bitmap W → data W → inode W 다.</p>
-<pre><code class="language-text">첫 write 뒤 size = 0 B + 4096 B = 4096 B
-둘째 write 뒤 size = 4096 B + 4096 B = 8192 B
-셋째 write 뒤 size = 8192 B + 4096 B = 12288 B
-세 write 의 disk read = 3 × 2회 = 6회
+<p>뒤의 write 는 각각 inode R → data bitmap R → data bitmap W → data W → inode W 다.
+열린 bar 를 늘리므로 root · foo 를 다시 찾지 않는다.
+이름 entry 와 inode bitmap 은 create 때만 바꾸고 data bitmap 은 새 block 을 붙일 때마다 바꾼다.</p>
+<table>
+<thead>
+<tr>
+<th>완료한 요청</th>
+<th>새로 붙인 file data</th>
+<th>size 계산</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>create</td>
+<td>없음</td>
+<td>0 B</td>
+</tr>
+<tr>
+<td>첫 write</td>
+<td>data[0]</td>
+<td>0 B + 4096 B = 4096 B</td>
+</tr>
+<tr>
+<td>둘째 write</td>
+<td>data[1]</td>
+<td>4096 B + 4096 B = 8192 B</td>
+</tr>
+<tr>
+<td>셋째 write</td>
+<td>data[2]</td>
+<td>8192 B + 4096 B = 12288 B</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">세 write 의 disk read = 3 × 2회 = 6회
 전체 disk read = 6회 + 6회 = 12회
 세 write 의 disk write = 3 × 3회 = 9회
 전체 disk write = 4회 + 9회 = 13회
@@ -215,7 +247,7 @@ file data 크기 = 12 × 1024 B = 12288 B
 <div class="panel-anchor" data-panel-fig="wrp-core" data-panel-scene="0"></div>
 <section class="slide" id="p22"><div class="sh"><span class="pg">p.22</span>Access Paths: Writing to Disk</div><ul>
 <li>새 block 쓰기는 inode read, data bitmap read/write, data write, inode write 의 5 I/Os 다.</li>
-<li>⚠️ p.22 의 4번 inode write → 5번 data write 를 시간 순서로 읽으면 p.23 과 충돌한다. p.23 과 OSTEP 그림 40.4 는 data 뒤 inode 를 쓴다. 필요한 I/O 의 목록과 시간 순서를 구별한다.</li>
+<li>⚠️ 쓰기 I/O 목록의 4번 inode write → 5번 data write 를 시간 순서로 읽으면 시간표와 충돌한다. 시간표와 OSTEP 그림 40.4 는 data 뒤 inode 를 쓴다. 필요한 I/O 의 목록과 시간 순서를 구별한다.</li>
 <li>create 는 directory entry 와 새 inode 도 만든다. 부모 data 에 자리가 없으면 directory 확장 I/O 도 더한다.</li>
 </ul>
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L20-22.webp" alt="20강 p.22"></details></section>
@@ -227,7 +259,7 @@ file data 크기 = 12 × 1024 B = 12288 B
 <details><summary>슬라이드 보기</summary><img loading="lazy" src="../../slides/L20-23.webp" alt="20강 p.23"></details></section>
 </div></details><h2 id="함정과-출제-포인트">함정과 출제 포인트</h2>
 <div class="box trap"><div class="lab">⚠️ 함정</div><ul>
-<li>⚠️ p.22 목록의 순서를 시간 순서로 외우지 않는다. p.23 의 allocating write 는 bitmap · data 뒤에 inode 를 쓴다.
+<li>⚠️ 필요한 I/O 를 나열한 순서를 시간 순서로 외우지 않는다. 시간표의 allocating write 는 bitmap · data 뒤에 inode 를 쓴다.
 목록은 필요한 I/O 를 열거한 것이며 시간 순서는 시간표로 판단한다.</li>
 <li>create 와 file 확장 모두 할당이어서 bitmap 을 섞기 쉽다.
 create 는 새 inode 때문에 inode bitmap 을, 새 data block 할당은 data bitmap 을 갱신한다.</li>

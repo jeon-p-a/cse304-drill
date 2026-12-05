@@ -28,21 +28,22 @@ foo 에 도착해도 <code>bar</code> 를 찾으려면 같은 과정을 한 번 
 <p>이렇게 요청 하나가 저장 구조를 따라가는 길을 <span class="term" data-term="access path" tabindex="0">access path</span> 라고 한다.
 I/O 는 disk block 을 읽거나 쓰는 작업이다.
 이름을 찾는 길과 file 내용을 읽는 길을 나누면 호출별 I/O 를 셀 수 있다.
-내용은 읽기만 해도 마지막 접근 시각인 atime 을 저장하는 write 가 붙을 수 있다.</p>
+내용은 읽기만 해도 마지막 접근 시각인 atime 을 저장하는 write 가 붙을 수 있다.
+크기 · 시각 같은 file 의 관리 정보를 metadata 라고 한다.</p>
 <h2 id="핵심-그림-inode-와-directory-data-를-번갈아-읽는다">핵심 그림: inode 와 directory data 를 번갈아 읽는다</h2>
-<p>그림은 root inode 부터 bar inode 까지 화살표를 따라 읽는다.
-보라색 상자는 inode 다.
-그 안의 pointer 는 다음에 읽을 data block 의 위치를 알려 준다.
-갈색 root data 와 foo data 는 이름을 찾는 directory 목록이다.
-목록에서 다음 이름의 inode 번호를 얻는다.</p>
-<p>첫 두 상자는 root inode → root data 다.
-다음 두 상자는 foo inode → foo data 다.
-마지막 bar inode 에서 대상 file 의 정보까지 얻으면 <code>open</code> 을 마친다.
-<strong>이 다섯 상자에는 bar 의 file data 가 없다.</strong>
-그 내용은 뒤의 <code>read</code> 에서 읽는다.</p>
-<p>fd(file descriptor) 는 프로세스가 열린 file 을 가리킬 때 쓰는 번호다.
-current offset 은 다음에 읽을 byte 의 file 내 위치다.
-둘 다 메모리에서 관리하므로 fd 를 만들거나 offset 을 옮기는 일은 disk I/O 로 세지 않는다.</p>
+<ul>
+<li>① root inode 에서 출발한다. inode 는 file 의 종류 · 권한 · data 위치를 담는 정보다. root 의 번호는 미리 아는 2 다.</li>
+<li>보라색 inode 상자의 pointer 는 data block 의 위치다. 이름 자체를 담는 칸은 아니다.</li>
+<li>② root data 는 root directory 의 이름 목록이다. directory 도 inode 와 data 를 따로 가지므로 두 block 을 읽는다.</li>
+<li>root data 의 <code>foo → foo inode 번호</code> 는 이름을 번호로 바꾸는 entry 다. entry 는 directory 목록의 항목 하나다.</li>
+<li>③ foo inode 에서 foo data 의 pointer 를 얻는다. root inode 에서 bar data 로 곧장 건너갈 수는 없다.</li>
+<li>④ foo data 의 <code>bar → bar inode 번호</code> 를 읽는다. 갈색 directory data 는 bar 의 내용이 아니라 이름 목록이다.</li>
+<li>⑤ bar inode 가 대상 regular file 의 정보다. 여기까지 읽고 권한을 확인하면 open 을 마친다. 통과 권한은 모두 허용한다고 가정한다.</li>
+<li>화살표는 앞 상자에서 얻은 정보로 다음 상자를 찾는 순서다. ①부터 ⑤까지 따라가면 open 의 5 reads 를 읽을 수 있다.</li>
+<li>노란 테두리는 main 장면에서 이번에 살피는 칸이다. R 은 disk read, W 는 disk write 다. block 하나에 대한 작업 하나를 1 I/O 로 센다.</li>
+<li><code>data[0]</code> 은 bar 의 첫 data block 이다. 대괄호 안 번호는 0 부터 센다. 이 내용은 open 뒤 read 에서 가져온다.</li>
+<li>fd(file descriptor) 는 열린 file 을 가리키는 프로세스의 번호다. current offset 은 다음에 읽을 byte 위치다. 둘은 메모리에 있으므로 fd 할당과 offset 이동은 disk I/O 가 아니다.</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -78,64 +79,66 @@ current offset 은 다음에 읽을 byte 의 file 내 위치다.
 </tbody>
 </table>
 <p>cache 는 가져온 block 을 메모리에 남겨 재사용하는 공간이다.
-cold cache 는 이번 접근에 필요한 block 이 아직 없는 초기 상태를 뜻한다.
-이 무캐시 모델에서는 inode 여러 개가 같은 inode-table block 에 있어도 재사용하지 않는다.</p>
+cold cache 는 이번 접근에 필요한 block 이 아직 없는 초기 상태다.
+이 무캐시 모델에서는 inode 여러 개가 같은 inode-table block 에 있어도 재사용하지 않는다.
+direct pointer 는 중간 index block 없이 data block 을 바로 가리키는 pointer 다.</p>
 <h2 id="어떻게-동작하나-open-read-close">어떻게 동작하나: open → read → close</h2>
-<div class="step" id="step-1" data-panel-fig="rdp-main" data-panel-scene="1"><div class="num">1</div><div class="st">open은 root부터 이름을 해석한다</div><ul>
-<li>경로가 <code>/</code> 로 시작하므로 root 에서 출발한다.
-미리 아는 root inode 번호는 2 다.</li>
-<li>그림에서 root inode 를 읽어 root data 의 pointer 를 얻는다.
-root data 를 읽어야 <code>foo</code> 라는 이름을 검색할 수 있다.</li>
-<li>root data 의 <code>foo</code> 항목에서 번호를 얻어 foo inode 를 읽는다.
-아직 bar 의 위치는 모르므로 foo 의 data pointer 가 필요하다.</li>
-<li>foo data 의 <code>bar</code> 항목에서 번호를 얻어 bar inode 를 읽는다.
-이 open 은 5 reads 다.</li>
-<li>권한을 확인하고 fd 를 돌려준다.
-directory 통과 권한도 모두 허용된다고 가정한다.</li>
-<li>bar data 는 아직 읽지 않는다.
-fd 를 얻는 일과 file 내용을 가져오는 일을 나누어 센다.</li>
+<p>기존 file <code>/foo/bar</code> 를 열고 4 KB 씩 세 번 읽은 뒤 닫는다.
+먼저 이름으로 inode 를 찾고, 첫 read 를 inode · data · atime 작업으로 나누어 따라간다.</p>
+<div class="step" id="step-1" data-panel-fig="rdp-main" data-panel-scene="1"><div class="num">1</div><div class="st">root 에서 foo 의 번호를 찾는다</div><ul>
+<li>open 은 root 목록에서 <code>foo</code> 를 찾는다. 경로가 <code>/</code> 로 시작하므로 root 가 출발점이다.</li>
+<li>목록 위치를 알아야 하므로 root inode 2 를 읽은 뒤 pointer 로 root data 를 읽는다.</li>
+<li>이름 목록이 block 하나라 두 번의 disk read 로 foo 의 inode 번호를 얻는다.</li>
+<li>그림의 ①→②를 따라간다. 노란 root data 의 entry 는 이름을 번호로 바꾸며 bar 내용은 아직 읽지 않는다.</li>
 </ul>
 </div>
-<div class="step" id="step-2" data-panel-fig="rdp-main" data-panel-scene="2"><div class="num">2</div><div class="st">첫 read는 bar data[0]과 atime을 처리한다</div><ul>
-<li>처음 current offset 은 0 B 다.
-따라서 이번 대상은 file 의 첫 block 인 <code>data[0]</code> 이다.</li>
-<li>그림에서 bar inode 를 다시 읽고 data pointer 를 얻는다.
-fd 는 유지하지만 inode block 은 cache 에서 재사용하지 않는 조건이다.</li>
-<li>pointer 가 가리키는 <code>data[0]</code> 을 읽는다.
-direct pointer 이므로 중간 index block read 는 없다.</li>
-<li>이 모델에서는 마지막 접근 시각인 atime 을 바꾼 inode 를 즉시 쓴다.
-내용 수정이 없어도 metadata write 는 생길 수 있다.</li>
-<li>4 KB 를 읽으면 current offset 은 <code>0 B + 4096 B = 4096 B</code> 가 된다.
-offset 이동은 메모리 작업이므로 disk I/O 를 더하지 않는다.</li>
-<li>이 read 의 비용은 2 reads + 1 write 다.
-호출 이름이 read 라고 해서 disk read 만 있는 것은 아니다.</li>
+<div class="step" id="step-2" data-panel-fig="rdp-main" data-panel-scene="2"><div class="num">2</div><div class="st">foo 에서 bar 의 번호를 찾는다</div><ul>
+<li>이번에는 foo 의 이름 목록에서 <code>bar</code> 를 찾는다. 앞 단계에서 얻은 번호로 foo inode 를 읽는다.</li>
+<li>foo inode 의 pointer 를 따라 foo data 를 읽어야 이름 entry 를 검색할 수 있다.</li>
+<li>foo 도 목록 block 하나를 읽는다. root 때와 같은 두 번의 read 를 거쳐 bar 의 inode 번호를 얻는다.</li>
+<li>그림의 ③→④에서 노란 foo data 를 본다. 얻은 것은 번호이며 bar 의 권한이나 내용은 읽지 않았다.</li>
 </ul>
 </div>
-<div class="step" id="step-3" data-panel-fig="rdp-main" data-panel-scene="3"><div class="num">3</div><div class="st">다음 read는 경로를 다시 걷지 않는다</div><ul>
-<li>fd 가 이미 bar 를 가리킨다.
-다음 내용을 읽기 위해 root 와 foo 를 다시 찾을 필요가 없다.</li>
-<li>offset 4096 B 는 다음 block 의 시작이다.
-둘째 read 는 inode read → data[1] read → inode write 다.</li>
-<li>둘째 read 뒤 offset 은 <code>4096 B + 4096 B = 8192 B</code> 다.
-이동한 byte 수만큼 다음 읽기의 시작점이 바뀐다.</li>
-<li>셋째 read 는 inode read → data[2] read → inode write 다.
-셋째 read 뒤 offset 은 <code>8192 B + 4096 B = 12288 B</code> 다.</li>
-<li>각 read 는 2 reads + 1 write 다.
-경로 탐색 5 reads 는 처음 open 에만 넣는다.</li>
-<li>기존 data block 의 위치는 inode 에 이미 있다.
-새 공간을 할당하지 않으므로 bitmap 접근은 없다.</li>
+<div class="step" id="step-3" data-panel-fig="rdp-main" data-panel-scene="3"><div class="num">3</div><div class="st">bar inode 를 읽어 open 을 마친다</div><ul>
+<li>찾은 번호로 bar inode 를 읽는다. 대상 file 의 정보가 있어야 권한을 확인하고 fd 를 돌려줄 수 있다.</li>
+<li>그림의 ⑤가 open 의 마지막 disk read 다. 다섯 상자를 세면 open 비용은 5 reads 다.</li>
+<li>권한은 모두 허용한다고 가정한다. 반환한 fd 는 bar 를 가리키고 메모리의 current offset 은 0 B 다.</li>
+<li>노란 bar inode 와 file data 를 구별한다. fd 할당은 메모리 작업이며 data[0] 을 읽는 비용은 뒤의 read 에 넣는다.</li>
 </ul>
 </div>
-<div class="step" id="step-4" data-panel-fig="rdp-main" data-panel-scene="4"><div class="num">4</div><div class="st">close는 descriptor를 놓는다</div><ul>
-<li>그림의 close 는 fd 를 해제한다.
-이 read-only 모델의 추가 I/O 는 0회다.</li>
-<li>앞선 read 마다 atime 을 이미 기록했다.
-close 에서 같은 inode write 를 다시 세지 않는다.</li>
-<li>offset 정리와 fd 해제도 메모리 작업이다.
-disk 에서 읽거나 쓴 block 이 있는지로 I/O 를 판단한다.</li>
-<li>close 는 아직 disk 에 쓰지 않은 변경을 모두 반영한다고 보장하지 않는다.
-영속성은 crash 뒤에도 내용이 남는 성질이다.
-crash 는 전원 차단처럼 실행이 갑자기 중단되는 상황이다.</li>
+<div class="step" id="step-4" data-panel-fig="rdp-main" data-panel-scene="4"><div class="num">4</div><div class="st">첫 read 는 bar inode 를 다시 읽는다</div><ul>
+<li>첫 read 는 fd 로 bar inode 를 참조한다. fd 가 bar 를 가리키므로 root 와 foo 의 이름을 다시 찾지 않는다.</li>
+<li>호출 사이 inode block 을 cache 에서 재사용하지 않는 조건이다. open 때 읽었어도 다시 읽는다.</li>
+<li>offset 은 0 B 다. 첫 block 부터 읽으므로 inode 에서 data[0] 의 direct pointer 를 얻는다.</li>
+<li>그림의 노란 첫 R 행을 본다. 지금은 inode read 하나만 끝났으며 내용 읽기와 atime 쓰기는 아직 남아 있다.</li>
+</ul>
+</div>
+<div class="step" id="step-5" data-panel-fig="rdp-main" data-panel-scene="5"><div class="num">5</div><div class="st">data[0] 을 읽어 첫 내용을 돌려준다</div><ul>
+<li>direct pointer 를 따라 data[0] 을 읽는다. 중간 index block 없이 첫 내용을 가져온다.</li>
+<li>첫 read 는 4 KB 를 요청하고 전부 받는다. 실제 받은 4096 B 만큼 메모리의 current offset 을 옮긴다.</li>
+<li>새 offset 은 0 B + 4096 B = 4096 B 다. 다음 호출은 data[1] 부터 읽는다.</li>
+<li>그림의 노란 data 행과 offset 칸을 본다. data read 는 disk I/O 이지만 메모리의 offset 이동에는 disk write 를 더하지 않는다.</li>
+</ul>
+</div>
+<div class="step" id="step-6" data-panel-fig="rdp-main" data-panel-scene="6"><div class="num">6</div><div class="st">atime 을 바꾼 inode 를 기록한다</div><ul>
+<li>내용을 읽었으므로 마지막 접근 시각인 atime 을 갱신한다. 이 모델은 바꾼 시각을 inode 에 즉시 기록한다.</li>
+<li>file 내용이 그대로여도 시각 정보는 달라진다. 따라서 read-only 로 열었다고 disk write 가 항상 0 인 것은 아니다.</li>
+<li>첫 read 의 전체 비용은 inode R · data[0] R · inode W 다. 합계는 2 reads + 1 write 다.</li>
+<li>그림의 노란 W 행이 쓰기를 가리킨다. 이미 있던 block 을 읽었으므로 새 공간을 고르는 bitmap 접근은 없다.</li>
+</ul>
+</div>
+<div class="step" id="step-7" data-panel-fig="rdp-main" data-panel-scene="7"><div class="num">7</div><div class="st">둘째와 셋째 read 에 같은 규칙을 적용한다</div><ul>
+<li>뒤의 read 도 inode 읽기 · data 읽기 · atime 기록을 반복한다. fd 가 bar 를 기억하므로 경로 탐색은 반복하지 않는다.</li>
+<li>둘째는 data[1] 을 읽는다. offset 은 4096 B + 4096 B = 8192 B 가 된다.</li>
+<li>셋째는 data[2] 를 읽는다. offset 은 8192 B + 4096 B = 12288 B 가 된다.</li>
+<li>그림의 표를 한 행씩 읽는다. data 번호와 offset 만 달라지고 각 호출의 비용은 2 reads + 1 write 로 같다.</li>
+</ul>
+</div>
+<div class="step" id="step-8" data-panel-fig="rdp-main" data-panel-scene="8"><div class="num">8</div><div class="st">close 로 fd 를 해제한다</div><ul>
+<li>close 는 열린 file 을 가리키던 fd 를 해제한다. 이 예의 추가 disk I/O 는 0회다.</li>
+<li>각 read 에서 atime 을 이미 기록했다. fd 해제와 offset 정리는 메모리 작업이므로 inode write 를 다시 더하지 않는다.</li>
+<li>그림의 합계는 11 reads + 3 writes = 14 I/Os 다. open 과 세 read 의 합계다.</li>
+<li>close 는 남은 갱신의 저장을 보장하지 않는다. crash 는 갑작스러운 중단이며 durability 는 그 뒤에도 내용이 남는 성질이다.</li>
 </ul>
 </div>
 <h2 id="손으로-해-보기-메모리-동작과-disk-동작을-나눈다">손으로 해 보기: 메모리 동작과 disk 동작을 나눈다</h2>
@@ -153,12 +156,43 @@ crash 는 전원 차단처럼 실행이 갑자기 중단되는 상황이다.</li
 <h3 id="풀이-예제-open-뒤-세-block-읽기">풀이 예제: open 뒤 세 block 읽기</h3>
 <p>cache 를 재사용하지 않는다. read 마다 4 KB 를 반환하고 atime 을 즉시 쓴다.
 R 은 disk block read, W 는 disk block write 다.</p>
-<pre><code class="language-text">open = root inode → root data → foo inode → foo data → bar inode; offset 0 B
-첫 read = inode R → data[0] R → inode W; offset 4096 B
-둘째 read = inode R → data[1] R → inode W; offset 8192 B
-셋째 read = inode R → data[2] R → inode W; offset 12288 B
-close = fd 해제; 추가 I/O 0회
-open 의 directory inode read = 2 × 1회 = 2회
+<table>
+<thead>
+<tr>
+<th>호출</th>
+<th>disk 에서 하는 일</th>
+<th>호출 뒤 메모리 상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>open</td>
+<td>root inode R → root data R → foo inode R → foo data R → bar inode R</td>
+<td>fd 가 bar 를 가리킴, offset 0 B</td>
+</tr>
+<tr>
+<td>첫 read</td>
+<td>inode R → data[0] R → atime inode W</td>
+<td>offset 4096 B</td>
+</tr>
+<tr>
+<td>둘째 read</td>
+<td>inode R → data[1] R → atime inode W</td>
+<td>offset 8192 B</td>
+</tr>
+<tr>
+<td>셋째 read</td>
+<td>inode R → data[2] R → atime inode W</td>
+<td>offset 12288 B</td>
+</tr>
+<tr>
+<td>close</td>
+<td>추가 I/O 0회</td>
+<td>fd 해제</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">open 의 directory inode read = 2 × 1회 = 2회
 open 의 directory data read = 2 × 1회 = 2회
 open 의 directory read 합계 = 2회 + 2회 = 4회
 open 의 전체 disk read = 4회 + file inode 1회 = 5회
