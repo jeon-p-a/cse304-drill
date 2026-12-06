@@ -56,11 +56,7 @@
 <li>반환한 (16, 24) 의 마지막 byte 는 40 인가? → 아니다. 반환 구간은 16 부터 39 까지이고 다음 free slot 은 40 부터이므로, 끝 경계는 같아도 두 구간의 byte 는 겹치지 않는다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 반환한 slot 이 양옆을 이으므로 합친 뒤 다음 경계를 다시 본다. 사용 중인 byte 를 만나면 멈춘다. 목록에 없는 byte 는 사용 중이라는 조건 때문에 그 사이를 건너뛰어 합칠 수 없다.</p>
-<p><strong>계산</strong> 괄호는 (start, length) 이며 단위는 B 다.</p>
-<pre><code class="language-text">끝 경계 = start + length
-병합 조건 = 앞 slot 의 끝 경계와 다음 start 가 같음
-병합 length = 앞 length + 뒤 length
-</code></pre>
+<p><strong>계산</strong> 모든 주소와 길이는 B 단위다.</p>
 <table>
 <thead>
 <tr>
@@ -73,25 +69,25 @@
 <tbody>
 <tr>
 <td>(0, 16) · 반환 (16, 24)</td>
-<td>start 0 + length 16 = 다음 start 16 B</td>
+<td>0 + 16 = 16</td>
 <td>(0, 40)</td>
 <td>끝과 시작이 같아 합침</td>
 </tr>
 <tr>
 <td>(0, 40) · (40, 8)</td>
-<td>start 0 + length 40 = 다음 start 40 B</td>
+<td>0 + 40 = 40</td>
 <td>(0, 48)</td>
 <td>새 끝도 다음 시작과 맞닿음</td>
 </tr>
 <tr>
 <td>(0, 48) · (64, 24)</td>
-<td>start 0 + length 48 = 끝 48 &lt; 다음 start 64 B</td>
+<td>0 + 48 = 48 &lt; 64</td>
 <td>(0, 48) · (64, 24) 유지</td>
 <td>사이에 사용 중인 byte 가 있음</td>
 </tr>
 <tr>
 <td>(64, 24) · (104, 32)</td>
-<td>start 64 + length 24 = 끝 88 &lt; 다음 start 104 B</td>
+<td>64 + 24 = 88 &lt; 104</td>
 <td>(64, 24) · (104, 32) 유지</td>
 <td>사이에 사용 중인 byte 가 있음</td>
 </tr>
@@ -110,20 +106,14 @@
 <li>Next 의 cursor 는 무조건 다음 slot 으로 가나? → 아니다. 이 문제는 나머지가 있으면 그 자리에 두라고 했으므로 작은 나머지도 다음 탐색의 시작점이다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 첫 allocation 의 나머지가 다음 후보를 바꾸므로 갱신한 목록을 이어 쓴다. 전략을 바꾸면 (a) 로 돌아간다. 고른 slot 의 start 가 답에 쓸 allocation 주소이고, 남는 slot 은 (start + request, length − request) 으로 갱신한다.</p>
-<p><strong>계산</strong> 단위는 B 다. Next 의 cursor 는 처음 addr 64 이고 이후 나머지에 둔다.</p>
-<pre><code class="language-text">나머지 start = 고른 start + request
-나머지 length = 고른 length − request
-첫 Best allocation:
-  나머지 start = start 64 + request 20 = 84 B
-  나머지 length = length 24 − request 20 = 4 B
-</code></pre>
+<p><strong>계산</strong> 단위는 B 다. Next 의 cursor 는 처음 addr 64 이고 이후 나머지에 둔다. 첫 Best allocation 의 나머지는 (64 + 20, 24 − 20) = (84, 4) 다.</p>
 <p>같은 전략의 다음 행은 바로 위 행이 남긴 목록에서 이어 간다. Worst 와 First 는 첫 선택이 같지만 다음 request 에서는 다시 가장 큰 후보를 찾는지, head 에서 처음 맞는 slot 을 찾는지가 갈린다.</p>
 <table>
 <thead>
 <tr>
-<th>전략 · request (B)</th>
-<th>고른 (start, length) (B)</th>
-<th>request 뒤 free list (B)</th>
+<th>전략 · request</th>
+<th>고른 (start, length)</th>
+<th>request 뒤 free list</th>
 <th>적용한 규칙 · 이유</th>
 </tr>
 </thead>
@@ -132,25 +122,25 @@
 <td>Best · 20</td>
 <td>(64, 24)</td>
 <td>(0, 48) → (84, 4) → (104, 32)</td>
-<td>후보 중 최소 length 24 B 선택</td>
+<td>후보 중 최소 길이 24 선택</td>
 </tr>
 <tr>
 <td>Best · 28</td>
 <td>(104, 32)</td>
 <td>(0, 48) → (84, 4) → (132, 4)</td>
-<td>나머지 length 4 B 는 작고 후보 length 32 B 가 최소</td>
+<td>4 는 작고 후보 중 32 가 최소</td>
 </tr>
 <tr>
 <td>Worst · 20</td>
 <td>(0, 48)</td>
 <td>(20, 28) → (64, 24) → (104, 32)</td>
-<td>최대 length 48 B 선택</td>
+<td>최대 길이 48 선택</td>
 </tr>
 <tr>
 <td>Worst · 28</td>
 <td>(104, 32)</td>
 <td>(20, 28) → (64, 24) → (132, 4)</td>
-<td>나머지 length 28 B 보다 후보 length 32 B 가 큼</td>
+<td>갱신 뒤 최대는 28 이 아닌 32</td>
 </tr>
 <tr>
 <td>First · 20</td>
@@ -162,7 +152,7 @@
 <td>First · 28</td>
 <td>(20, 28)</td>
 <td>(64, 24) → (104, 32)</td>
-<td>head 의 length 28 B 를 다 써서 삭제</td>
+<td>head 의 28 을 다 써서 삭제</td>
 </tr>
 <tr>
 <td>Next · 20</td>
@@ -174,7 +164,7 @@
 <td>Next · 28</td>
 <td>(104, 32)</td>
 <td>(0, 48) → (84, 4) → (132, 4)</td>
-<td>cursor 의 length 4 B 는 작아 다음 선택 · cursor 132</td>
+<td>cursor 의 4 는 작아 다음 선택 · cursor 132</td>
 </tr>
 </tbody>
 </table>
@@ -189,10 +179,6 @@
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 한 번에 담으려면 L 이 request 이상이어야 한다. (b) 의 최종 목록에서 길이의 최댓값을 고른다. 추가 coalescing 과 compaction 을 하지 않으므로 떨어진 free slot 의 길이를 더해서 판정하면 안 된다.</p>
 <p><strong>계산</strong></p>
-<pre><code class="language-text">L = 최종 free slot length 의 최댓값
-후속 성공 조건 = L ≥ 후속 request
-남은 free 합계 = 병합 뒤 length 합 − 두 request 합
-</code></pre>
 <table>
 <thead>
 <tr>
@@ -208,34 +194,33 @@
 <td>Best</td>
 <td>48 · 4 · 4</td>
 <td>48</td>
-<td>L 48 ≥ request 40 B → Yes</td>
+<td>48 ≥ 40 → Yes</td>
 <td>큰 한 slot 이 남음</td>
 </tr>
 <tr>
 <td>Worst</td>
 <td>28 · 24 · 4</td>
 <td>28</td>
-<td>L 28 &lt; request 40 B → No</td>
+<td>28 &lt; 40 → No</td>
 <td>어느 한 slot 에도 담지 못함</td>
 </tr>
 <tr>
 <td>First</td>
 <td>24 · 32</td>
 <td>32</td>
-<td>L 32 &lt; request 40 B → No</td>
+<td>32 &lt; 40 → No</td>
 <td>어느 한 slot 에도 담지 못함</td>
 </tr>
 <tr>
 <td>Next</td>
 <td>48 · 4 · 4</td>
 <td>48</td>
-<td>L 48 ≥ request 40 B → Yes</td>
+<td>48 ≥ 40 → Yes</td>
 <td>큰 한 slot 이 남음</td>
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 남은 합계는 (length 48 + length 24 + length 32) B
-에서 (request 20 + request 28) B 를 뺀 56 B 로 모든 전략에서 같다.
+<p><strong>이 값의 뜻</strong> 남은 합계는 (48 + 24 + 32) − (20 + 28) = 56 B 로 모든 전략에서 같다.
 그래도 최대 L = 48 B 를 남긴 Best · Next 만 후속 request 에 성공한다.
 이는 이 입력에서의 비교이며 request sequence 이나 cursor 조건이 바뀌면 같은 전략이 늘 유리한 것은 아니다.</p>
 <h2 id="정답">정답</h2>

@@ -60,16 +60,12 @@ hit 이어도 data 는 읽는다. 이 문제에서는 hit 당 1번, miss 당 PTE
 </ul>
 <p><strong>왜 이렇게 구하나</strong> offset 을 떼고 남은 VPN bit 로 가능한 entry 수를 센다. PTE 크기를 곱한 뒤 2²⁰ B 로 나누면 MB 가 되므로 큰 십진수 곱셈 없이 계산할 수 있다.</p>
 <p><strong>계산</strong></p>
-<pre><code class="language-text">offset 폭 = log₂(page 크기)
-VPN 폭 = VA 폭 − offset 폭
-entry 수 = 2^(VPN 폭)
-table 크기 = entry 수 × PTE 크기
-8 KB page: page 크기 = 8 × 1024 B = 8192 B = 2¹³ B
-  VPN 폭 = VA 32 − offset 13 = 19 bits
-  table 크기 = entry 2¹⁹ 개 × PTE 4 B = 2²¹ B = 2 MB
-4 KB page: page 크기 = 4096 B = 2¹² B
-  VPN 폭 = VA 32 − offset 12 = 20 bits
-  table 크기 = entry 2²⁰ 개 × PTE 4 B = 2²² B = 4 MB
+<pre><code class="language-text">8 KB = 8 × 1024 B = 8192 B = 2¹³ B
+8 KB 의 VPN 폭 = 32 − 13 = 19 bits
+8 KB 의 page table = 2¹⁹ × 4 B = 2²¹ B = 2 MB
+4 KB = 4096 B = 2¹² B
+4 KB 의 VPN 폭 = 32 − 12 = 20 bits
+4 KB 의 page table = 2²⁰ × 4 B = 2²² B = 4 MB
 </code></pre>
 <p><strong>이 값의 뜻</strong> page 크기를 줄이면 가능한 VPN 이 늘어 전체 page table 가 커진다.</p>
 <h2 id="b-heap-을-담는-최소-할당량">(b) heap 을 담는 최소 할당량</h2>
@@ -82,16 +78,12 @@ table 크기 = entry 수 × PTE 크기
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 일부만 써도 page 전체를 받아야 하므로 내림이 아니라 올림한다. heap 이 page 경계에서 시작하므로 앞부분의 빈 공간 없이 마지막 page 의 남는 공간만 계산한다.</p>
 <p><strong>계산</strong></p>
-<pre><code class="language-text">할당 page 수 = heap 크기 ÷ page 크기 를 올림
-internal fragmentation = 할당량 − heap 크기
-8 KB page: 2 page = 2 × 8192 B = 16384 B &lt; heap 20000 B
-  3 page = 3 × 8192 B = 24576 B ≥ heap → 3 pages
-  internal fragmentation = 할당 24576 B − heap 20000 B
-                         = 4576 B
-4 KB page: 4 page = 4 × 4096 B = 16384 B &lt; heap 20000 B
-  5 page = 5 × 4096 B = 20480 B ≥ heap → 5 pages
-  internal fragmentation = 할당 20480 B − heap 20000 B
-                         = 480 B
+<pre><code class="language-text">8 KB: 2 × 8192 = 16384 &lt; 20000 ≤ 3 × 8192 = 24576
+8 KB 의 할당 page 수 = 3 pages
+8 KB 의 internal fragmentation = 24576 B − 20000 B = 4576 B
+4 KB: 4 × 4096 = 16384 &lt; 20000 ≤ 5 × 4096 = 20480
+4 KB 의 할당 page 수 = 5 pages
+4 KB 의 internal fragmentation = 20480 B − 20000 B = 480 B
 </code></pre>
 <p><strong>이 값의 뜻</strong> 이 heap 은 작은 page 에서 덜 낭비하지만, (a)의 page table 공간은 더 필요하다.</p>
 <h2 id="c-원소마다-vpn-을-구해-처음-보는-vpn-찾기">(c) 원소마다 VPN 을 구해 처음 보는 VPN 찾기</h2>
@@ -208,17 +200,12 @@ internal fragmentation = 할당량 − heap 크기
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 원소 하나씩 보면 hit 원소는 memory 에 한 번, miss 원소는 두 번 간다. 그래서 hit 수와 miss 수만 알면 접근 수가 나온다. 모든 원소가 data 를 한 번씩 읽으므로 &quot;정수 개수 + miss 수&quot; 로 세어도 같은 값이다.</p>
 <p><strong>계산</strong></p>
-<pre><code class="language-text">miss 수 = (c) 의 M 개수
-hit 수 = 정수 개수 − miss 수
-hit rate = hit 수 ÷ 첫 검색 수 × 100
-memory access = hit 수 × 1회(data)
-              + miss 수 × 2회(PTE 1회 + data 1회)
-8 KB page: miss 1, hit = 정수 10 − miss 1 = 9
-  hit rate = hit 9 ÷ 검색 10 × 100 = 90%
-  memory access = hit 9 × 1 + miss 1 × 2 = 11 accesses
-4 KB page: miss 2, hit = 정수 10 − miss 2 = 8
-  hit rate = hit 8 ÷ 검색 10 × 100 = 80%
-  memory access = hit 8 × 1 + miss 2 × 2 = 12 accesses
+<pre><code class="language-text">8 KB: miss = M 의 개수 = 1, hit = 10 − 1 = 9
+8 KB 의 hit rate = 9 ÷ 10 × 100 = 90%
+8 KB 의 memory access = hit 9 × 1 + miss 1 × 2 = 11 accesses
+4 KB: miss = M 의 개수 = 2, hit = 10 − 2 = 8
+4 KB 의 hit rate = 8 ÷ 10 × 100 = 80%
+4 KB 의 memory access = hit 8 × 1 + miss 2 × 2 = 12 accesses
 </code></pre>
 <p><strong>이 값의 뜻</strong> page 를 절반으로 줄이자 miss 가 1 에서 2 로 늘고 memory access 도 한 번 늘었다. 늘어난 한 번은 VPN 1 의 PTE 를 읽은 비용이다. (a) 까지 함께 보면 작은 page 는 page table 도 크고 TLB miss 도 잦다. 작은 page 가 나은 것은 (b) 의 internal fragmentation 뿐이다.</p>
 <h2 id="정답">정답</h2>

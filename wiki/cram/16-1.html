@@ -62,21 +62,12 @@ table 를 읽는 중에도 아직 data 의 PA 를 모를 수 있다. 마지막 P
 </ul>
 <p><strong>왜 이렇게 구하나</strong> data page 안의 위치를 정하고 나면 남는 부분이 VPN 이다. 이 VPN 을 하위 table 의 entry 번호와 그 table 를 찾는 번호로 다시 나눈다. 16진수 한 자리는 4 bit 이지만 field 경계는 자리 경계와 다르므로 bit 로 펼쳐 나눈다.</p>
 <p><strong>계산</strong> 앞의 여분 0 을 빼고 VA 폭만큼 읽는다.</p>
-<pre><code class="language-text">offset 폭 = log₂(page 크기)
-VPN 폭 = VA 폭 − offset 폭
-table 의 entry 수 = page 크기 ÷ entry 크기
-PT 폭 = log₂(table 의 entry 수)
-PD 폭 = VPN 폭 − PT 폭
-page 크기 = 64 B = 2⁶ B
-offset 폭 = log₂(page 64 B) = 6 bits
-VPN 폭 = VA 14 − offset 6 = 8 bits
-table 의 entry 수 = page 64 B ÷ entry 4 B
-                  = 16 entries = 2⁴ entries
-PT 폭 = log₂(entry 16개) = 4 bits
-PD 폭 = VPN 8 − PT 4 = 4 bits
-VA 분할 = PD 4 | PT 4 | offset 6 bits
-VA 펼치기 = VA 0x09C5 = 0000 1001 1100 0101
-VA 14 bit 분할 = PD 0010 | PT 0111 | offset 000101
+<pre><code class="language-text">page 크기 = 64 B = 2⁶ B → offset 6 bits
+VPN 폭 = 14 − 6 = 8 bits
+table 의 entry 수 = 64 ÷ 4 = 16 = 2⁴ → PT 4 bits
+PD 폭 = 8 − 4 = 4 bits → VA 분할 = 4 | 4 | 6
+VA 펼치기 = 0x09C5 = 0000 1001 1100 0101
+14 bit 분할 = 0010 | 0111 | 000101
 field 값 = PD 2 | PT 7 | offset 5 B
 </code></pre>
 <p><strong>이 값의 뜻</strong> PD 는 하위 table 를, PT 는 그 table 의 entry 를 고른다. offset 은 table 를 고르는 번호가 아니므로 마지막 data 주소에만 쓴다. 이 세 값을 (b)의 서로 다른 계산에 넣는다.</p>
@@ -85,22 +76,14 @@ field 값 = PD 2 | PT 7 | offset 5 B
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
 <li>PDBR 에도 page 크기를 곱해야 하나? → 문제에서 PDBR 은 이미 physical byte base address 다. PFN 을 byte 주소로 바꿀 때만 page 크기를 곱한다.</li>
-<li>PDE 에서 읽은 PFN 0x31 에는 왜 64 를 곱하나? → PFN 은 byte 주소가 아니라 frame 번호다. frame 하나가 page 크기 64 B 이므로 frame n 의 시작 주소 = frame 번호 n × page 64 B 다. 그래서 table 시작 = table PFN 0x31 × page 64 B = 0xC40 이다. page 크기 64 B 를 곱하는 것은 offset 6 bit 자리를 비우도록 왼쪽으로 6 bit 미는 것과 같다.</li>
-<li>그 table 안의 PTE 7 에는 왜 64 가 아니라 4 를 곱하나? → index 는 table 안의 entry 번호이고 entry 하나가 4 B 이기 때문이다. PTE 까지 거리 = PT index 7 × entry 4 B = 0x1C B 를 table 시작 0xC40 에 더하면 PTE 주소 0xC5C 다.</li>
+<li>PDE 에서 읽은 PFN 0x31 에는 왜 64 를 곱하나? → PFN 은 byte 주소가 아니라 frame 번호다. frame 하나가 page 크기 64 B 이므로 frame n 은 byte n × 64 에서 시작한다. 그래서 0x31 × 64 = 0xC40 이 하위 table 의 시작이다. 64 를 곱하는 것은 offset 6 bit 자리를 비우도록 왼쪽으로 6 bit 미는 것과 같다.</li>
+<li>그 table 안의 PTE 7 에는 왜 64 가 아니라 4 를 곱하나? → index 는 table 안의 entry 번호이고 entry 하나가 4 B 이기 때문이다. 7 × 4 = 0x1C 를 table 시작 0xC40 에 더하면 PTE 주소 0xC5C 다.</li>
 <li>PDE 주소를 알면 하위 table 의 시작도 아나? → 그 주소에서 PDE 를 읽어 PFN 을 얻어야 한다. PDE 를 담은 entry 와 그 PDE 가 가리키는 table 는 다른 곳이다.</li>
 <li>PDE 와 PTE 의 PFN 은 둘 다 data 를 가리키나? → PDE 의 PFN 은 하위 table 를, 마지막 PTE 의 PFN 은 data frame 을 가리킨다. 각 단계에서 무엇을 읽고 있는지 확인해야 한다.</li>
 <li>TLB 가 비어 있으면 table 만 읽고 끝나나? → table 읽기는 translation 을 위한 준비다. 성공한 load 를 끝내려면 PA 의 data 도 읽어야 하며, 문제는 그 읽기도 센다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> PDE 를 읽기 전에는 하위 table 의 위치를 모르고, PTE 를 읽기 전에는 data frame 을 모른다. 그래서 앞에서 읽은 PFN 으로 다음 주소를 만드는 순서를 지켜야 한다. PDE 의 PFN 을 table 시작 주소로 바꿀 때는 page 크기 64 를 4 × 16 으로 나눠 곱하면 암산이 쉽다. PFN 0x31 × 4 = 0xC4 이고, 여기에 16 을 곱하면(16진수 끝에 0 을 붙이면) table 시작 0xC40 이다.</p>
+<p><strong>왜 이렇게 구하나</strong> PDE 를 읽기 전에는 하위 table 의 위치를 모르고, PTE 를 읽기 전에는 data frame 을 모른다. 그래서 앞에서 읽은 PFN 으로 다음 주소를 만드는 순서를 지켜야 한다. 처음 PFN 을 주소로 바꿀 때는 64 = 4 × 16 으로 나눠 곱한다. 0x31 × 4 = 0xC4 에 16 을 곱하면 0xC40 이다.</p>
 <p><strong>계산</strong> 빈 TLB 이고 다른 cache 에도 entry 가 없으므로 table 를 차례로 읽는다. 각 행의 주소에서 읽은 결과가 다음 행의 출발점이 된다.</p>
-<pre><code class="language-text">PDE 주소 = PDBR + PD index × entry 크기
-table 시작 = table PFN × page 크기
-PTE 주소 = table 시작 + PT index × entry 크기
-PA = data PFN × page 크기 + offset
-전체 읽기 수 = PDE 읽기 수 + PTE 읽기 수 + data 읽기 수
-table 시작 = table PFN 0x31 × page 64 B = 0xC40
-전체 읽기 수 = PDE 1회 + PTE 1회 + data 1회 = 3회
-</code></pre>
 <table>
 <thead>
 <tr>
@@ -113,19 +96,19 @@ table 시작 = table PFN 0x31 × page 64 B = 0xC40
 <tbody>
 <tr>
 <td>PDE · 1</td>
-<td>PDE 주소 = PDBR 0x300 + PD index 2 × entry 4 B = 0x308</td>
+<td>0x300 + 2 × 4 = 0x308</td>
 <td>valid, 다음 table PFN 0x31</td>
 <td>PDBR 에서 PD entry 로 이동</td>
 </tr>
 <tr>
 <td>PTE · 2</td>
-<td>PTE 주소 = table 시작 0xC40 + PT index 7 × entry 4 B = 0xC5C</td>
+<td>0xC40 + 7 × 4 = 0xC5C</td>
 <td>valid, data PFN 0x5E</td>
 <td>PDE 의 PFN 이 가리킨 table 사용</td>
 </tr>
 <tr>
 <td>data · 3</td>
-<td>PA = data PFN 0x5E × page 64 B + offset 5 B = 0x1785</td>
+<td>0x5E × 64 + 5 = 0x1785</td>
 <td>load 성공</td>
 <td>frame 시작 0x1780 에 offset 추가</td>
 </tr>
@@ -143,16 +126,11 @@ table 시작 = table PFN 0x31 × page 64 B = 0xC40
 <p><strong>왜 이렇게 구하나</strong> (a)와 같은 폭으로 주소를 나눈 뒤 (b)의 경로를 그대로 따라간다. PDE 가 invalid 면 하위 table 로 갈 수 없고, PTE 가 invalid 면 data frame 으로 갈 수 없다. 실패한 entry 까지만 행을 적으면 읽기 횟수도 그 행 수로 정해진다.</p>
 <p><strong>풀이 순서</strong></p>
 <ol>
-<li>VA 0x0B40 을 page 크기로 나눈다. VA 0x0B40 = VPN 45 × page 64 B + offset 0 B 이므로 VPN 은 45, offset 은 0 이다. VPN 45 = PD index 2 × table 당 entry 16개 + PT index 13 이므로 PD 는 2, PT 는 13 이다.</li>
+<li>VA 0x0B40 을 page 크기로 나눈다. 0x0B40 = 45 × 64 + 0 이므로 VPN 은 45, offset 은 0 이다. VPN 45 = 2 × 16 + 13 이므로 PD 는 2, PT 는 13 이다.</li>
 <li>PDE 2 는 valid 이므로 PFN 0x31 의 table 로 간다. 이 table 에서 valid 인 것은 PTE 7 뿐이므로 PTE 13 을 읽으면 중단한다. PDE 와 실패한 PTE 까지 두 번 읽는다.</li>
-<li>VA 0x0C00 = VPN 48 × page 64 B + offset 0 B 이므로 VPN 은 48, offset 은 0 이다. VPN 48 = PD index 3 × table 당 entry 16개 + PT index 0 이므로 PD 는 3, PT 는 0 이다. PDE 3 은 invalid 이므로 이 entry 를 읽은 한 번에서 끝난다.</li>
+<li>VA 0x0C00 = 48 × 64 + 0 이므로 VPN 은 48, offset 은 0 이다. VPN 48 = 3 × 16 + 0 이므로 PD 는 3, PT 는 0 이다. PDE 3 은 invalid 이므로 이 entry 를 읽은 한 번에서 끝난다.</li>
 </ol>
 <p><strong>계산</strong> field 값은 PD | PT | offset 순서다. 읽기 수는 요청이 바뀌면 새로 센다.</p>
-<pre><code class="language-text">VA = VPN × page 크기 + offset
-VPN = PD index × table 당 entry 수 + PT index
-entry 주소 = 해당 table 시작 + index × entry 크기
-누적 읽기 수 = 처음 invalid 인 entry 까지 읽은 횟수
-</code></pre>
 <table>
 <thead>
 <tr>
@@ -165,7 +143,7 @@ entry 주소 = 해당 table 시작 + index × entry 크기
 </thead>
 <tbody>
 <tr>
-<td>VA 0x0B40 · PD index 2 / PT index 13 / offset 0 B</td>
+<td>0x0B40 · 2 / 13 / 0</td>
 <td>PDE 2 · 0x308</td>
 <td>valid, PFN 0x31</td>
 <td>1</td>
@@ -173,14 +151,14 @@ entry 주소 = 해당 table 시작 + index × entry 크기
 </tr>
 <tr>
 <td>같은 요청</td>
-<td>PTE 주소 = table 시작 0xC40 + PT index 13 × entry 4 B = 0xC74</td>
+<td>PTE 13 · 0xC40 + 13 × 4 = 0xC74</td>
 <td>invalid, 중단</td>
 <td>2</td>
 <td>실패한 PTE 읽기까지 셈</td>
 </tr>
 <tr>
-<td>VA 0x0C00 · PD index 3 / PT index 0 / offset 0 B</td>
-<td>PDE 주소 = PDBR 0x300 + PD index 3 × entry 4 B = 0x30C</td>
+<td>0x0C00 · 3 / 0 / 0</td>
+<td>PDE 3 · 0x300 + 3 × 4 = 0x30C</td>
 <td>invalid, 중단</td>
 <td>1</td>
 <td>하위 table 를 읽기 전에 실패</td>

@@ -151,18 +151,11 @@ OS 가 allocation 과 저장 · 복원을 맡는다. MMU 는 그렇게 준비한
 <p><strong>왜 이렇게 구하나</strong> t2 이후 context switch 가 없어 B 의 값을 쓴다. 0x1000 의 맨 앞 자리값은 16³ 이므로 단위를 맞춘 뒤 검사하고 더한다.
 범위 검사는 VA 와 bounds 로 하고, PA 를 만들 때 base 를 쓰므로 각 값의 역할도 구별한다.</p>
 <p><strong>계산</strong></p>
-<pre><code class="language-text">자리의 값 = 자리 숫자 × 진법^(자리 지수)
-VA = 각 자리의 값 합
-byte 단위 base = KB 단위 base × 환산율
-VA = 0x1000 B = 숫자 1 × 자리값 16³ B = 4096 B
-B base = base 32 KB × 환산 1024 B/KB = 32768 B
-</code></pre>
-<pre><code class="language-text">범위 조건 = 허용 하한 ≤ VA &lt; bounds
-PA = 현재 process 의 base + VA
+<pre><code class="language-text">VA = 0x1000 B = 1 × 16³ B = 4096 B
+B base = 32 × 1024 B = 32768 B
 bounds = 16384 B
-범위 검사 = 허용 하한 0 B ≤ VA 4096 B &lt; bounds 16384 B
-          → 통과
-PA = B base 32768 B + VA 4096 B = 36864 B
+범위 검사 = 0 ≤ 4096 B &lt; 16384 B → 통과
+PA = 32768 B + 4096 B = 36864 B
 </code></pre>
 <p><strong>이 값의 뜻</strong> B 의 구간에서 읽기만 했으므로 allocation 은 그대로다.</p>
 <h2 id="c-종료한-a-의-slot-만-돌려주기">(c) 종료한 A 의 slot 만 돌려주기</h2>
@@ -175,8 +168,7 @@ PA = B base 32768 B + VA 4096 B = 36864 B
 </ul>
 <p><strong>왜 이렇게 구하나</strong> t4 는 context switch 이므로 B 의 slot 을 유지한다. 종료한 A 의 slot 만 돌려주고 C 에게 free slot 중 낮은 주소를 준다.
 free slot 을 고를 때는 처음 목록이 아니라 종료까지 반영한 목록을 봐야 한다.</p>
-<p><strong>계산</strong> 쌍은 (base, bounds) 이며 단위는 KB 다.
-free 시작 주소도 KB 단위다.</p>
+<p><strong>계산</strong> 아래 주소와 쌍은 KB 단위다.</p>
 <table>
 <thead>
 <tr>
