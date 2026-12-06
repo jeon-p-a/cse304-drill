@@ -43,17 +43,21 @@
 </ul>
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
-<div class="box cconcept"><p>linear 표는 VPN 으로 바로 찾으므로 쓰지 않는 page 에도 PTE 칸을 둔다.
-표의 칸 수는 page 크기 ÷ entry 크기다. 이를 넘기면 page 하나에 못 넣는다.
-아래 단계부터 최대 폭으로 VPN 비트를 채우면 필요한 단계가 가장 적다.
-같은 prefix 는 하위 표를 함께 쓰므로 VPN 마다 표를 만들지 않는다.
-마지막 자식을 지워야 표가 빈다. 그때 해제하고 부모도 확인한다.
-표는 빈칸까지 한 page 를 쓴다. root · middle · bottom 을 세고 데이터 frame 은 뺀다.</p>
+<div class="box cconcept"><p>먼저 전체 주소 공간을 표현할 수 있는 표 구조를 정하고, 그다음 실제 매핑에 필요한 표만 센다.
+주소 비트를 나누는 것은 표를 찾는 경로를 정하는 일이다. 실제로 할당할 표 수는 그 경로가 어디에서 갈라지는지에 따라 달라진다.
+root · middle · bottom 은 각 단계의 표를 부르는 이름이다. 위 표의 entry 는 아래 표를 가리키고, bottom 의 entry 는 데이터 frame 을 가리킨다.
+이 문제의 할당 · 해제 규칙은 비어 있는 subtree 에 표를 남기지 않되 root 는 유지하라는 것이다.</p>
 </div>
 <h2 id="a-linear-표와-전체-directory-크기">(a) linear 표와 전체 directory 크기</h2>
 <p><strong>구할 것</strong> linear 표와 두 단계의 전체 directory 크기를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> 가상 page 마다 PTE 가, bottom 표마다 그 위치를 적을 PDE 가 필요하다. VPN 중 bottom 칸 번호를 빼고 남은 비트로 PDE 수를 센다.</p>
-<p><strong>계산</strong></p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>linear 표 크기를 mapped VPN 목록으로 계산하나? → 전체 주소 공간의 모든 VPN 에 칸을 둬야 한다. 매핑하지 않은 page 도 invalid 칸을 차지한다.</li>
+<li>directory 의 한 칸은 데이터 page 하나를 맡나? → bottom 표 하나의 위치를 적는다. 그 bottom 표에는 여러 데이터 page 의 PTE 가 들어간다.</li>
+<li>invalid directory entry 는 크기에서 빼나? → (a)는 두 단계로 강제했을 때 invalid 칸을 포함한 전체 directory 를 묻는다. 실제 할당한 하위 표만 세는 (c)와 조건이 다르다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 먼저 전체 주소 공간을 page 로 나눠 필요한 PTE 수를 정한다. linear 표는 그 PTE 를 모두 이어 둔 크기다. 두 단계에서는 bottom 표의 칸 수만큼 PTE 를 묶으므로, VPN 중 그 칸 번호를 빼고 남은 비트로 PDE 수를 센다.</p>
+<p><strong>계산</strong> 단위는 거듭제곱으로 맞춰 곱셈과 나눗셈을 지수 계산으로 바꾼다.</p>
 <pre><code class="language-text">주소 공간 = 1 GB = 2³⁰ B, page = 512 B = 2⁹ B
 VPN 폭 = 30 − 9 = 21 bits → 가상 page 수 = 2²¹
 linear 표 = 2²¹ × 4 B = 2²³ B = 8 MB
@@ -61,21 +65,35 @@ linear 표 = 2²¹ × 4 B = 2²³ B = 8 MB
 2단계 PD 폭 = 21 − 7 = 14 bits
 전체 directory = 2¹⁴ × 4 B = 2¹⁶ B = 64 KB
 </code></pre>
-<p><strong>이 값의 뜻</strong> directory 는 page 보다 크므로 (b)에서 다시 나눈다.</p>
+<p><strong>이 값의 뜻</strong> directory 만 해도 page 보다 크다. (a)는 두 단계로 강제한 크기라서 이 결과를 그대로 답한다. 각 표가 page 하나에 들어가야 하는 (b)에서는 이 directory 를 다시 나눠야 한다.</p>
 <h2 id="b-vpn-비트를-담는-최소-단계-수">(b) VPN 비트를 담는 최소 단계 수</h2>
 <p><strong>구할 것</strong> 최소 단계 수와 VA 비트 분할을 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> 각 단계는 (a)에서 구한 index 폭까지만 쓴다. offset 은 표 선택에 쓰지 않으므로 VPN 폭만 나눈다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>단계 수를 셀 때 offset 도 표가 맡아야 하나? → offset 은 데이터 page 안의 바이트를 고른다. 표의 index 들이 나눠 맡는 것은 VPN 비트뿐이다.</li>
+<li>root 만 크게 두면 단계를 줄일 수 있나? → root 를 포함한 모든 표가 page 하나에 들어가야 하므로 크게 둘 수 없다. 더 많은 VPN 비트를 맡기려면 표의 칸 수가 늘기 때문이다.</li>
+<li>나누고 남는 VPN 비트는 어디에 두나? → 문제에서 root 아래에는 가능한 최대 index 폭을 쓰라고 했으므로 남는 비트는 root 에 둔다. 이 설정에서는 VPN 폭이 index 폭의 배수라 모든 단계의 폭이 같다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> (a)에서 구한 칸 수로 표 하나가 맡을 최대 index 폭을 안다. 그 폭을 단계마다 더해서 전체 VPN 폭을 덮을 수 있는지 확인한다. 더 적은 단계가 불가능함을 먼저 확인하고, 선택한 단계 수에서는 root 도 page 하나에 들어가는지 확인하면 최소임을 알 수 있다.</p>
 <p><strong>계산</strong></p>
 <pre><code class="language-text">2단계가 담는 VPN 폭 = 2 × 7 = 14 bits &lt; 21 bits
 최소 단계 수 = 21 ÷ 7 = 3
 단계별 표 크기 = 128 × 4 B = 512 B
 VA 분할 = root 7 | middle 7 | bottom 7 | offset 9
 </code></pre>
-<p><strong>이 값의 뜻</strong> 단계 수는 경로 길이다. 전체 할당량은 (c)에서 하위 표를 모두 센다.</p>
+<p><strong>이 값의 뜻</strong> 단계 수는 root 에서 bottom 까지 내려가는 경로 길이다. 같은 단계에도 표가 여럿 있을 수 있다. 전체 할당량을 구하는 (c)에서는 각 단계에 필요한 표를 모두 세어야 한다.</p>
 <h2 id="c-같은-prefix-가-쓰는-표-묶기">(c) 같은 prefix 가 쓰는 표 묶기</h2>
 <p><strong>구할 것</strong> 필요한 root · middle · bottom 표 수와 바이트 수를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> bottom 표는 VPN 128개씩, middle 표는 128 × 128 = 16384개씩 맡는다. bottom group = ⌊VPN ÷ 128⌋, middle group = ⌊VPN ÷ 16384⌋ 이다. 큰 수는 2097151 = 2²¹ − 1 처럼 경계 직전으로 보면 쉽다.</p>
-<p><strong>계산</strong> bottom group 은 root · middle 을 합친 번호, middle group 은 root index 다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>mapped VPN 마다 bottom 표를 새로 만드나? → bottom index 만 다른 VPN 은 같은 bottom 표의 서로 다른 칸을 쓴다. 위쪽 index 가 같은지 확인해야 한다.</li>
+<li>bottom group 은 bottom index 와 같은가? → bottom index 는 표 안의 칸 번호이고 group 은 어느 bottom 표인지 가르는 번호다. root · middle index 를 합친 prefix 가 같으면 같은 bottom group 이다.</li>
+<li>middle 표는 어떤 VPN 끼리 함께 쓰나? → root index 가 같은 VPN 끼리 쓴다. 그 아래 bottom 표가 달라도 부모 middle 표는 같을 수 있다.</li>
+<li>표 안에 valid 칸이 적으면 그만큼만 공간을 세나? → 할당한 표는 빈칸까지 page 하나를 차지한다. 표 수를 구한 뒤 page 크기를 곱하고, 문제에서 제외한 데이터 frame 은 더하지 않는다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> bottom 표는 연속한 VPN 128개를 맡고, middle 표는 그런 bottom 표 128개를 연결하므로 VPN 16384개를 맡는다. bottom group = ⌊VPN ÷ 128⌋, middle group = ⌊VPN ÷ 16384⌋ 이며, ⌊ ⌋ 는 나눗셈의 나머지를 버리고 몫만 취하라는 뜻이다. 나머지는 해당 구간 안의 VPN 위치이고, 몫은 어느 표가 그 구간을 맡는지 가르는 번호다. 그래서 같은 몫이 다시 나와도 표를 추가하지 않는다.</p>
+<p>큰 VPN 도 경계에서 얼마나 떨어졌는지 보면 계산할 수 있다. 2097151 = 2²¹ − 1 이므로 bottom group 은 2¹⁴ − 1 = 16383, middle group 은 2⁷ − 1 = 127 이다. 두 나눗셈 모두 다음 group 의 첫 VPN 보다 하나 작으므로 몫도 하나 작다.</p>
+<p><strong>계산</strong> 각 VPN 을 한 행씩 따라간다. 앞에서 나온 group 이면 표를 추가하지 않는다.</p>
 <table>
 <thead>
 <tr>
@@ -87,34 +105,52 @@ VA 분할 = root 7 | middle 7 | bottom 7 | offset 9
 </thead>
 <tbody>
 <tr>
-<td>0, 1, 127</td>
 <td>0</td>
 <td>0</td>
-<td>같은 bottom 표를 함께 씀</td>
+<td>0</td>
+<td>첫 매핑이므로 bottom 과 middle 표를 둠</td>
 </tr>
 <tr>
-<td>128, 129</td>
 <td>1</td>
 <td>0</td>
-<td>bottom 경계를 넘어 새 표 필요</td>
+<td>0</td>
+<td>앞의 매핑과 같은 bottom 표를 함께 씀</td>
+</tr>
+<tr>
+<td>127</td>
+<td>0</td>
+<td>0</td>
+<td>아직 같은 bottom 표의 마지막 칸</td>
+</tr>
+<tr>
+<td>128</td>
+<td>1</td>
+<td>0</td>
+<td>bottom 경계를 넘어 새 bottom 표만 둠</td>
+</tr>
+<tr>
+<td>129</td>
+<td>1</td>
+<td>0</td>
+<td>앞의 매핑과 같은 bottom 표를 함께 씀</td>
 </tr>
 <tr>
 <td>16383</td>
 <td>127</td>
 <td>0</td>
-<td>16384 직전이므로 middle 은 그대로</td>
+<td>새 bottom 표가 필요하지만 middle 은 같음</td>
 </tr>
 <tr>
 <td>16384</td>
 <td>128</td>
 <td>1</td>
-<td>middle 경계도 넘어 새 표 필요</td>
+<td>middle 경계도 넘어 두 표를 새로 둠</td>
 </tr>
 <tr>
 <td>2097151</td>
 <td>16383</td>
 <td>127</td>
-<td>각 몫은 마지막 group 번호</td>
+<td>처음 나온 두 group 이므로 두 표를 새로 둠</td>
 </tr>
 <tr>
 <td>표 수</td>
@@ -130,11 +166,18 @@ VA 분할 = root 7 | middle 7 | bottom 7 | offset 9
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 같은 group 은 표를 공유한다. 이 할당 상태를 (d)에 쓴다.</p>
+<p><strong>이 값의 뜻</strong> 매핑 수가 같아도 서로 먼 group 에 흩어지면 필요한 표가 늘 수 있다. 여기서는 같은 group 을 중복해서 세지 않은 표 수가 비용을 정한다. 이 할당 상태에서 (d)의 삭제를 이어간다.</p>
 <h2 id="d-마지막-항목을-지웠는지-확인하기">(d) 마지막 항목을 지웠는지 확인하기</h2>
 <p><strong>구할 것</strong> unmap 뒤 남은 표 수와 바이트 수를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> 다른 매핑이 남으면 bottom 표를 유지한다. 비면 해제하고 부모인 middle 표도 비었는지 확인한다.</p>
-<p><strong>계산</strong> 표 수는 root · middle · bottom 순서다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>VPN 을 unmap 하면 bottom 표도 바로 없애나? → 이 문제에서는 해당 PTE 의 매핑을 없앤 뒤, 같은 표에 다른 매핑이 남았는지 확인한다. 마지막 매핑까지 사라졌을 때만 빈 표를 즉시 해제한다.</li>
+<li>bottom 표가 비면 부모 middle 표도 반드시 비나? → 다른 bottom 표를 가리키는 entry 가 남아 있을 수 있다. 부모의 마지막 child 였는지 따로 확인해야 한다.</li>
+<li>해제를 위로 이어간다는 말은 무슨 뜻인가? → 이 문제의 규칙에 따라 빈 child 표를 해제한 뒤 부모에서도 그 연결을 없애고, 부모도 비었으면 해제한다. 다른 child 가 남거나 root 에 도달하면 멈추며, root 는 비어도 유지한다.</li>
+<li>표를 해제할 때 데이터 frame 도 합계에서 빼나? → 이 합계에는 처음부터 데이터 frame 이 없다. 표 page 수만 줄이고, root 는 문제 조건에 따라 끝까지 남긴다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 삭제할 VPN 이 속한 bottom group 을 (c)에서 찾는다. 그 표에 다른 매핑이 남으면 표 수는 그대로다. 마지막 매핑을 지웠다면 bottom 표를 해제하고 같은 판단을 부모에도 적용한다. 요청한 순서대로 상태를 갱신해야 다음 삭제에서 무엇이 남았는지 알 수 있다.</p>
+<p><strong>계산</strong> 표 수는 root · middle · bottom 순서다. 각 행은 바로 앞 행의 상태에서 이어진다.</p>
 <table>
 <thead>
 <tr>
@@ -158,7 +201,7 @@ VA 분할 = root 7 | middle 7 | bottom 7 | offset 9
 <td>bottom group 1 이 빔</td>
 <td>bottom group 1</td>
 <td>1 · 3 · 4</td>
-<td>middle group 0 에 다른 child 가 남음</td>
+<td>middle group 0 에 bottom group 0 · 127 이 남음</td>
 </tr>
 <tr>
 <td>2097151</td>
@@ -176,7 +219,7 @@ VA 분할 = root 7 | middle 7 | bottom 7 | offset 9
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 남은 root 와 비지 않은 하위 표가 최종 비용을 정한다.</p>
+<p><strong>이 값의 뜻</strong> 삭제한 VPN 수와 해제한 표 수가 우연히 같아도 매번 표를 해제한 것은 아니다. 첫 삭제는 표를 유지하고, 마지막 삭제는 부모까지 해제한다. 최종 비용은 남아 있는 표 page 수로 다시 확인한다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) 8 MB, 64 KB</p>
 <p>(b) 3; 7 | 7 | 7 | 9</p>
@@ -185,10 +228,10 @@ VA 분할 = root 7 | middle 7 | bottom 7 | offset 9
 </div>
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
-<li>mapped VPN 만 보고 linear 표를 작게 잡기 쉽다. 전체 주소 공간의 가상 page 수로 계산한다.</li>
+<li>전체 주소 공간을 표현하는 설계와 현재 매핑에 따른 할당량을 섞지 않는다. 소문항마다 어느 쪽을 묻는지 먼저 표시한다.</li>
 <li>단계 수를 전체 표 수로 착각하기 쉽다. 같은 경로 밖에 필요한 하위 표도 모두 센다.</li>
-<li>PTE 하나마다 표를 만들기 쉽다. 같은 bottom group 의 VPN 은 표를 함께 쓴다.</li>
-<li>VPN 을 지울 때마다 표를 없애기 쉽다. 마지막 매핑인지 보고 부모도 비었는지 확인한다.</li>
+<li>bottom group 번호는 전체 VPN 에서 얻은 번호다. middle 표가 달라도 같은 bottom index 가 나올 수 있으므로 bottom index 만으로 표를 합치지 않는다.</li>
+<li>삭제 추적을 마친 뒤 남은 VPN 을 다시 group 으로 묶어 본다. 남은 group 수와 최종 표 수가 맞아야 한다.</li>
 </ul>
 
 

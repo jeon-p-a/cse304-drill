@@ -47,16 +47,20 @@
 </ul>
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
-<div class="box cconcept"><p>offset 은 page 안의 바이트 위치이므로 page 크기로 폭을 정하고 변환 뒤에도 유지한다.
-PT index 는 표의 칸 번호이므로 page 크기 ÷ entry 크기로 칸 수를 구해 폭을 정한다.
-PDBR 은 directory 의 물리 시작 주소다. valid PDE 의 PFN 으로 하위 표를 찾아야 PTE 를 읽을 수 있다.
-PFN 은 frame 번호이므로 page 크기를 곱해 시작 주소로 바꾼다. index 에는 칸 사이 간격인 entry 크기를 곱한다.
-PDE 가 valid 여도 선택한 PTE 는 invalid 일 수 있으므로 단계마다 검사한다.
-invalid 도 읽어야 알 수 있다. 실패한 entry 읽기까지 세고 이후 표와 데이터는 읽지 않는다.</p>
+<div class="box cconcept"><p>표를 걷는 동안에는 칸의 위치를 구하는 일과 그 칸의 내용을 읽는 일을 번갈아 한다.
+PD · PT index 는 표 안의 칸 번호다. PDE · PTE 에서 읽는 PFN 은 그다음에 찾아갈 frame 번호다.
+표를 읽는 중에도 아직 데이터의 PA 를 모를 수 있다. 마지막 PTE 를 통과한 뒤에야 원래 offset 으로 데이터 바이트를 고른다.
+성공 경로와 실패 경로에 같은 읽기 횟수를 붙이지 않는다. 실제로 어디까지 읽었는지 추적한다.</p>
 </div>
 <h2 id="a-바이트-위치와-표의-칸-번호-분리하기">(a) 바이트 위치와 표의 칸 번호 분리하기</h2>
 <p><strong>구할 것</strong> VA 의 필드 폭과 주어진 주소의 PD · PT index 및 offset 을 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> offset 폭을 먼저 정한 뒤 남은 VPN 을 표의 칸 수에 맞춰 나눈다. 16진수 한 자리는 4비트이지만 필드 경계는 자리 경계와 다르므로 비트로 펼쳐 나눈다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>PD · PT · offset 을 같은 폭으로 나누나? → offset 은 page 안의 바이트 수로, PT index 는 하위 표의 칸 수로 정한다. 남은 VPN 비트가 PD index 다.</li>
+<li>PT index 를 정할 때 page 크기를 그대로 칸 수로 쓰나? → 표의 한 칸도 공간을 차지하므로 page 크기를 entry 크기로 나눠야 한다. 그 칸들을 구별할 만큼의 비트가 필요하다.</li>
+<li>16진수 자릿수만 보고 필드를 잘라도 되나? → 필드 경계가 자리 경계와 다를 수 있다. 이 주소는 앞에 채워 쓴 영을 빼서 VA 폭에 맞춘 뒤 오른쪽 offset 부터 나눈다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 데이터 page 안의 위치를 정하고 나면 남는 부분이 VPN 이다. 이 VPN 을 하위 표의 칸 번호와 그 표를 찾는 번호로 다시 나눈다. 16진수 한 자리는 4비트이지만 필드 경계는 자리 경계와 다르므로 비트로 펼쳐 나눈다.</p>
 <p><strong>계산</strong> 앞의 여분 0 을 빼고 VA 폭만큼 읽는다.</p>
 <pre><code class="language-text">page 크기 = 64 B = 2⁶ B → offset 6 bits
 VPN 폭 = 14 − 6 = 8 bits
@@ -66,11 +70,18 @@ VA 펼치기 = 0x09C5 = 0000 1001 1100 0101
 14비트 분할 = 0010 | 0111 | 000101
 필드 값 = PD 2 | PT 7 | offset 5 B
 </code></pre>
-<p><strong>이 값의 뜻</strong> PD 는 하위 표를, PT 는 그 표의 칸을 고르며 offset 은 마지막 데이터 주소에만 쓴다.</p>
+<p><strong>이 값의 뜻</strong> PD 는 하위 표를, PT 는 그 표의 칸을 고른다. offset 은 표를 고르는 번호가 아니므로 마지막 데이터 주소에만 쓴다. 이 세 값을 (b)의 서로 다른 계산에 넣는다.</p>
 <h2 id="b-앞-표에서-얻은-위치로-다음-표-읽기">(b) 앞 표에서 얻은 위치로 다음 표 읽기</h2>
 <p><strong>구할 것</strong> PDE 주소 · PTE 주소 · PA 와 전체 읽기 수를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> PDE 를 읽기 전에는 하위 표의 위치를 모르고, PTE 를 읽기 전에는 데이터 frame 을 모른다. 처음 PFN 을 주소로 바꿀 때는 64 = 4 × 16 으로 나눠 곱한다. 0x31 × 4 = 0xC4 에 16 을 곱하면 0xC40 이다.</p>
-<p><strong>계산</strong> 빈 TLB 이므로 표를 건너뛰지 않고 차례로 읽는다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>PDBR 에도 page 크기를 곱해야 하나? → 문제에서 PDBR 은 이미 물리 시작 바이트 주소다. PFN 을 바이트 주소로 바꿀 때만 page 크기를 곱한다.</li>
+<li>PDE 주소를 알면 하위 표의 시작도 아나? → 그 주소에서 PDE 를 읽어 PFN 을 얻어야 한다. PDE 를 담은 칸과 그 PDE 가 가리키는 표는 다른 곳이다.</li>
+<li>PDE 와 PTE 의 PFN 은 둘 다 데이터를 가리키나? → PDE 의 PFN 은 하위 표를, 마지막 PTE 의 PFN 은 데이터 frame 을 가리킨다. 각 단계에서 무엇을 읽고 있는지 확인해야 한다.</li>
+<li>TLB 가 비어 있으면 표만 읽고 끝나나? → 표 읽기는 변환을 위한 준비다. 성공한 load 를 끝내려면 PA 의 데이터도 읽어야 하며, 문제는 그 읽기도 센다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> PDE 를 읽기 전에는 하위 표의 위치를 모르고, PTE 를 읽기 전에는 데이터 frame 을 모른다. 그래서 앞에서 읽은 PFN 으로 다음 주소를 만드는 순서를 지켜야 한다. 처음 PFN 을 주소로 바꿀 때는 64 = 4 × 16 으로 나눠 곱한다. 0x31 × 4 = 0xC4 에 16 을 곱하면 0xC40 이다.</p>
+<p><strong>계산</strong> 빈 TLB 이고 다른 cache 에도 entry 가 없으므로 표를 차례로 읽는다. 각 행의 주소에서 읽은 결과가 다음 행의 출발점이 된다.</p>
 <table>
 <thead>
 <tr>
@@ -101,11 +112,23 @@ VA 펼치기 = 0x09C5 = 0000 1001 1100 0101
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 앞의 두 주소에서 변환 정보를 얻고 PA 에서 데이터를 읽으므로 성공할 때만 마지막 읽기가 더해진다.</p>
+<p><strong>이 값의 뜻</strong> 앞의 두 주소는 변환 정보를 읽는 곳이고 PA 는 데이터를 읽는 곳이다. 마지막 데이터 읽기까지 마쳐야 load 가 끝난다. 이 주소들을 한 표 안의 연속한 칸으로 보면 다음 단계의 시작점을 잘못 잡는다.</p>
 <h2 id="c-처음-invalid-인-entry-에서-멈추기">(c) 처음 invalid 인 entry 에서 멈추기</h2>
 <p><strong>구할 것</strong> 처음 실패하는 entry 종류와 그때까지의 읽기 수를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> (a)와 같은 폭으로 주소를 나누고 요청마다 빈 TLB 에서 시작한다. PDE 가 invalid 면 하위 표로 갈 수 없고, PTE 가 invalid 면 데이터 frame 으로 갈 수 없다.</p>
-<p><strong>계산</strong> 필드 값은 PD | PT | offset 순서다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>PDE 가 valid 면 그 아래 모든 PTE 도 valid 인가? → 이 교재의 구조에서는 하위 표에 valid PTE 가 하나 이상 있어 그 표를 두었다는 뜻이며, 모든 칸의 매핑을 보장하지는 않는다. 지금 고른 PTE 도 valid 인지는 따로 확인해야 한다.</li>
+<li>invalid entry 를 읽은 것도 횟수에 넣나? → 메모리에서 그 entry 를 읽은 뒤에야 invalid 임을 알 수 있으므로 그 읽기도 넣는다. 그 뒤 표와 데이터 읽기는 하지 않는다.</li>
+<li>앞의 성공한 load 에서 얻은 변환을 재사용하나? → 각 load 가 빈 TLB 로 시작하고 다른 cache 에도 entry 가 없다는 조건이다. 이번 요청에서 읽는 entry 를 처음부터 센다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> (a)와 같은 폭으로 주소를 나눈 뒤 (b)의 경로를 그대로 따라간다. PDE 가 invalid 면 하위 표로 갈 수 없고, PTE 가 invalid 면 데이터 frame 으로 갈 수 없다. 실패한 entry 까지만 행을 적으면 읽기 횟수도 그 행 수로 정해진다.</p>
+<p><strong>풀이 순서</strong></p>
+<ol>
+<li>VA 0x0B40 을 page 크기로 나눈다. 0x0B40 = 45 × 64 + 0 이므로 VPN 은 45, offset 은 0 이다. VPN 45 = 2 × 16 + 13 이므로 PD 는 2, PT 는 13 이다.</li>
+<li>PDE 2 는 valid 이므로 PFN 0x31 의 표로 간다. 이 표에서 valid 인 것은 PTE 7 뿐이므로 PTE 13 을 읽으면 중단한다. PDE 와 실패한 PTE 까지 두 번 읽는다.</li>
+<li>VA 0x0C00 = 48 × 64 + 0 이므로 VPN 은 48, offset 은 0 이다. VPN 48 = 3 × 16 + 0 이므로 PD 는 3, PT 는 0 이다. PDE 3 은 invalid 이므로 이 entry 를 읽은 한 번에서 끝난다.</li>
+</ol>
+<p><strong>계산</strong> 필드 값은 PD | PT | offset 순서다. 읽기 수는 요청이 바뀌면 새로 센다.</p>
 <table>
 <thead>
 <tr>
@@ -140,7 +163,7 @@ VA 펼치기 = 0x09C5 = 0000 1001 1100 0101
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 둘 다 PA 를 얻지 못해 데이터 읽기가 없으며, 일찍 실패할수록 읽기도 적다.</p>
+<p><strong>이 값의 뜻</strong> 둘 다 PA 를 얻지 못해 데이터 읽기가 없지만, 처음 실패한 단계는 다르다. PTE 에서 실패한 요청은 PDE 읽기를 이미 마쳤으므로 더 많이 읽는다. 단계 수만 보고 모든 요청의 비용을 같게 쓰면 안 된다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) 4 | 4 | 6; 2, 7, 5</p>
 <p>(b) 0x308, 0xC5C, 0x1785, 3</p>
@@ -148,10 +171,9 @@ VA 펼치기 = 0x09C5 = 0000 1001 1100 0101
 </div>
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
-<li>PDE 주소를 다음 표 시작점으로 쓰기 쉽다. PDE 에서 읽은 PFN 으로 하위 표의 시작점을 만든다.</li>
+<li>주소 계산식에서 base 가 무엇인지 확인한다. 다음 표로 내려갈 때는 방금 읽은 PFN 으로 base 를 새로 만든다.</li>
 <li>index 와 PFN 을 같은 번호로 보기 쉽다. 칸 번호에는 4 B, frame 번호에는 64 B 를 곱한다.</li>
-<li>valid PDE 를 최종 성공으로 보기 쉽다. 선택한 PTE 의 valid 도 확인한다.</li>
-<li>실패했으니 읽기가 없다고 생각하기 쉽다. invalid 를 확인한 entry 읽기는 세고 데이터 읽기는 빼야 한다.</li>
+<li>추적을 마친 뒤 실제 읽은 행만 센다. 계산한 주소가 있어도 그곳을 읽기 전에 중단했다면 횟수에 넣지 않는다.</li>
 </ul>
 
 

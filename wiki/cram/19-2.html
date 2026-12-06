@@ -48,16 +48,20 @@ rm v
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
 <div class="box cconcept"><ul>
-<li>directory 는 이름과 inode 를 잇는다. 다른 이름이 남으면 하나를 지워도 inode 는 남는다.</li>
-<li>hard link 는 같은 inode 에 이름을 더하므로 data 복사 없이 link 수만 늘린다.</li>
-<li>symbolic link 는 별개 inode 에 경로를 담으므로 대상의 link 수에는 더하지 않는다.</li>
-<li>symbolic link 는 경로를 담고 따라가므로 크기도 그 경로 길이다. 다른 이름이 남아도 저장 경로가 없으면 읽기에 실패한다.</li>
-<li>열어 둔 file 이 없으므로 마지막 이름을 지워 link 수가 0 이 되면 inode 와 data 를 해제한다.</li>
+<li>추적할 것은 원래 inode 의 이름 목록과 symbolic link 에 저장한 경로다. 두 목록을 섞으면 link 수와 접근 성공 여부를 함께 틀리기 쉽다.</li>
+<li>원래 inode 는 I 로 적는다. 먼저 만든 이름과 나중에 만든 hard link 이름 사이에 우선순위는 없다.</li>
+<li>이름을 통한 연결과 열어 둔 상태는 다르다. 이 문제는 연산 사이에 열린 file 이 없다고 했으므로 이름 목록으로 해제 시점을 판단한다.</li>
 </ul>
 </div>
 <h2 id="a-원래-inode-의-이름-세기">(a) 원래 inode 의 이름 세기</h2>
 <p><strong>구할 것</strong> 명령 2 와 명령 5 직후 원래 inode 의 link 수를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> 원래 inode 를 I 라고 쓰고 직접 가리키는 이름만 센다. 경로를 담은 별개 inode 는 제외한다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li><code>ln w v</code> 는 w 의 사본을 만드나? → w 가 가리키는 같은 inode 에 v 라는 이름을 더한다. 원래 내용은 한 벌이다.</li>
+<li><code>ln -s data.txt z</code> 의 z 도 원래 inode 의 이름인가? → 아니다. z 는 경로 문자열을 담은 별개 inode 를 가리키므로 I 의 link 수에 넣지 않는다.</li>
+<li>처음 이름 <code>data.txt</code> 를 지우면 나머지 hard link 도 끊기나? → 각 이름이 I 를 직접 가리킨다. 처음 이름을 거쳐 가는 구조가 아니므로 w 와 v 는 남는다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> link 수는 원래 inode 를 직접 가리키는 이름의 개수다. 명령마다 그 이름 목록을 갱신하면 숫자를 외워 더하고 빼지 않아도 된다. symbolic link 를 만드는 명령은 별개 inode 를 만들므로 I 의 목록은 그대로 둔다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
@@ -107,10 +111,17 @@ rm v
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> data 는 <code>w</code> 로 읽지만 <code>z</code> 의 저장 경로는 사라졌다.</p>
+<p><strong>이 값의 뜻</strong> 마지막에는 w 가 I 를 유지하므로 내용은 지워지지 않았다. 다만 <code>z</code> 는 I 를 직접 가리키지 않으므로 읽을 수 있는지는 (b) 에서 저장 경로를 따로 확인해야 한다.</p>
 <h2 id="b-link-크기와-접근-구별하기">(b) link 크기와 접근 구별하기</h2>
 <p><strong>구할 것</strong> <code>z</code> 의 크기, <code>open</code> 의 반환값, <code>cat w</code> 의 출력을 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> 크기는 저장 문자열을 세고 접근은 경로를 따라 판단한다. <code>z</code> 는 다른 이름을 대신 찾지 않는다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>z 자체의 크기를 물으면 <code>hello</code> 와 줄바꿈을 세나? → 아니다. z 에 담긴 내용은 대상 경로 <code>data.txt</code> 이므로 그 문자열의 바이트 수를 센다.</li>
+<li>문자열 끝의 null 문자도 크기에 넣나? → 넣지 않는다. 문제에서 제외했으므로 경로의 글자만 센다.</li>
+<li>I 가 w 로 남아 있으면 z 가 대신 w 를 찾아가나? → z 는 저장한 <code>data.txt</code> 만 다시 찾는다. 같은 inode 를 가리키는 다른 이름을 대신 고르지 않는다.</li>
+<li><code>cat w</code> 의 줄바꿈은 어떻게 쓰나? → 원래 LF 를 <code>\n</code> 으로 적는다. 이는 출력 형식이며 내용에 역슬래시와 n 이 따로 들어 있다는 뜻은 아니다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 크기와 접근 결과는 서로 다른 대상을 확인하는 질문이다. 크기는 z 에 저장된 문자열을 세고, <code>open</code> 은 그 문자열의 경로를 실제로 따라가 본다. <code>cat w</code> 는 남아 있는 이름에서 I 로 바로 가므로 원래 내용을 출력한다.</p>
 <p><strong>계산</strong> ASCII 는 글자마다 한 바이트이며 null 은 제외한다.</p>
 <table>
 <thead>
@@ -138,10 +149,16 @@ rm v
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 원래 data 가 남아도 <code>z</code> 에 저장한 경로를 찾을 수 없으므로 <code>z</code> 는 dangling reference 다.</p>
+<p><strong>이 값의 뜻</strong> 원래 data 가 남아도 저장 경로의 이름이 없으면 z 는 dangling reference 다. z 자체가 없어졌다는 뜻은 아니므로 크기를 구하는 일과 그 경로로 대상을 여는 일의 결과가 다르다.</p>
 <h2 id="c-사라진-이름-복구하기">(c) 사라진 이름 복구하기</h2>
 <p><strong>구할 것</strong> 복구 명령과 복구 뒤 최소 삭제 횟수를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> 저장 경로 <code>data.txt</code> 를 I 에 다시 연결한다. <code>ln</code> 은 기존 이름, 새 이름 순서이므로 <code>w</code> 를 먼저 쓴다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>z 를 고치지 못한다면 어느 이름을 되살려야 하나? → z 에 저장된 <code>data.txt</code> 다. 그 이름을 다시 I 에 연결하면 같은 경로로 원래 내용을 찾는다.</li>
+<li><code>ln</code> 의 두 인자 중 어느 쪽이 이미 있어야 하나? → 앞쪽이다. 남은 이름 w 를 앞에 쓰고 새로 붙일 <code>data.txt</code> 를 뒤에 쓴다.</li>
+<li>마지막에 z 도 지워야 I 가 해제되나? → z 는 I 의 link 수에 들지 않는다. 이 문제는 열린 file 도 없으므로 I 를 직접 가리키는 이름을 모두 지우면 된다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> (a) 에서 남은 w 로 I 를 찾고, (b) 에서 없어진 경로 이름을 새 hard link 로 붙이면 된다. 복사 없이 이름만 더하므로 z 의 저장 문자열도 원래 data 도 그대로 쓴다. 복구 후의 이름 목록을 다시 센 뒤, 한 번에 이름 하나만 지운다는 조건으로 최소 삭제 횟수를 구한다. 목록에 이름이 남으면 I 도 남으므로 목록의 이름 수보다 적은 횟수로는 해제할 수 없다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
@@ -173,7 +190,7 @@ rm v
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> <code>z</code> 는 남겨도 되며 I 의 두 이름을 지우는 최소 2회가 필요하다.</p>
+<p><strong>이 값의 뜻</strong> <code>z</code> 는 남겨도 되며 I 의 두 이름을 지우는 최소 2회가 필요하다. I 가 해제된 뒤에도 z 는 남을 수 있지만 그때는 다시 dangling reference 가 된다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) 3, 1</p>
 <p>(b) 8, -1, <code>hello\n</code></p>
@@ -181,10 +198,9 @@ rm v
 </div>
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
-<li><code>ln -s</code> 도 대상의 이름 추가로 세기 쉽다. 직접 가리키는 이름만 센다.</li>
-<li>읽는 내용과 link 크기를 섞기 쉽다. 크기는 저장 경로만 센다.</li>
-<li>data 가 있으면 <code>z</code> 도 읽힐 듯하다. 저장 경로가 남았는지 본다.</li>
-<li>복구 뒤 link 수를 놓치기 쉽다. 되살린 이름도 삭제할 이름에 포함한다.</li>
+<li>중간 숫자만 기억하지 말고 물어본 명령 직후의 이름 목록에 표시한다. 최종 상태와 중간 답을 바꿔 적지 않는다.</li>
+<li>복구 명령을 쓴 뒤 실제로 <code>z → data.txt → I</code> 를 따라가 본다. 인자를 뒤집었다면 첫 경로부터 막힌다.</li>
+<li>삭제 횟수는 복구 직후의 목록에서 센다. 복구 전에 남았던 목록을 그대로 쓰지 않는다.</li>
 </ul>
 
 

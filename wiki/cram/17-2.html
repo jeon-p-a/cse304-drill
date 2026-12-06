@@ -73,16 +73,21 @@
 </ul>
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
-<div class="box cconcept"><p>hit 는 요청 page 가 메모리에 있는 경우다. fault 여도 빈 frame 이 있으면 victim 은 없다.
-OPT 는 곧 쓸 page 를 남기려고 다음 사용이 가장 먼 page 를 버린다.
-FIFO 는 들어온 순서를 기억하므로 hit 로 순서가 바뀌지 않는다. LRU 는 마지막 사용을 기억하므로 hit 도 MRU 로 옮긴다.
-새 page 는 방금 들어왔고 방금 썼으므로 FIFO 의 뒤, LRU 의 MRU 에 둔다.
-Clock 은 정확한 순서 대신 use bit 로 최근 참조를 남긴다. hit 는 bit 를 1 로 켜지만 hand 는 유지한다.
-Clock 탐색은 hand 부터 시작한다. 1 은 지워 기회를 주고, 첫 0 을 교체한 뒤 새 bit 를 1 로 켜고 hand 를 한 칸 옮긴다.</p>
+<div class="box cconcept"><p>교체 정책은 같은 참조열에서도 서로 다른 page 를 남긴다.
+표의 상태는 요청을 처리한 뒤의 모습이다. 다음 행은 바로 그 상태에서 시작한다.
+Clock 의 frame 위치는 고정이며, LRU 처럼 page 를 사용 순서로 옮겨 적지 않는다.</p>
 </div>
 <h2 id="a-hit-뒤에-무엇이-바뀌는지-비교한다">(a) hit 뒤에 무엇이 바뀌는지 비교한다</h2>
 <p><strong>구할 것</strong> OPT · FIFO · LRU 의 hit 수를 센다.</p>
-<p><strong>왜 이렇게 구하나</strong> 남겨 둔 page 에 따라 hit 수가 달라진다. LRU 는 hit 도 마지막 사용으로 기록하므로 MRU 로 옮겨야 다음 victim 을 맞힌다. FIFO 는 hit 때 도착 순서를 유지한다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>hit 를 판단하기 전에 victim 부터 고르나? → 아니다. 요청 page 가 현재 frame 에 있으면 hit 이므로 교체할 필요가 없다.</li>
+<li>FIFO 와 LRU 는 hit 뒤에도 같은 순서인가? → FIFO 는 도착 순서를 유지한다. LRU 는 방금 사용한 page 를 MRU(가장 최근에 쓴 쪽)로 옮겨 마지막 사용 순서를 갱신한다.</li>
+<li>LRU 의 순서가 바뀌면 다음 victim 도 반드시 바뀌나? → 아니다. hit 한 page 를 MRU 로 옮겨도 맨 왼쪽 page 가 그대로일 수 있다.</li>
+<li>네 번째 참조에서 OPT 는 무엇을 비교하나? → page 1 · 2 · 5 의 다음 사용 위치인 5 · 9 · 8 을 비교한다. 위치가 가장 먼 page 2 를 내보내 가까운 미래의 hit 를 남긴다.</li>
+<li>다시 쓰지 않는 page 가 여럿이면 아무거나 버리나? → 이 문제는 가장 작은 page ID 를 버린다고 정했다. 미래 사용이 없는 page 는 모두 무한대로 놓은 뒤 동률 규칙을 쓴다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 각 정책을 빈 frame 에서 따로 시작하고, 매 참조에서 먼저 hit 여부를 확인한다. fault 이고 빈칸도 없을 때에만 정책의 기준으로 victim 을 고른다. 특히 LRU 는 hit 때도 순서를 바꾸므로 H/M 만 적고 상태 갱신을 건너뛰면 뒤의 결과가 틀린다. OPT 의 상태는 비교하기 쉽게 ID 순으로 적었을 뿐, 그 순서의 맨 앞을 내보낸다는 뜻은 아니다.</p>
 <p><strong>계산</strong> H 는 hit, M 은 fault 다. 처리 뒤 상태를 OPT 는 ID 순, FIFO 는 도착 순, LRU 는 LRU → MRU 순으로 적었다. OPT 의 다음 사용 위치는 교체 전 ID 순이며, ∞ 는 이후 재사용이 없다는 뜻이다.</p>
 <table>
 <thead>
@@ -96,11 +101,25 @@ Clock 탐색은 hand 부터 시작한다. 1 은 지워 기회를 주고, 첫 0 �
 </thead>
 <tbody>
 <tr>
-<td>1~3 · 1 5 2</td>
+<td>1 · 1</td>
+<td>M · 1</td>
+<td>M · 1</td>
+<td>M · 1</td>
+<td>빈칸에 넣음, 교체 없음</td>
+</tr>
+<tr>
+<td>2 · 5</td>
+<td>M · 1 5</td>
+<td>M · 1 5</td>
+<td>M · 1 5</td>
+<td>빈칸에 넣음, 교체 없음</td>
+</tr>
+<tr>
+<td>3 · 2</td>
 <td>M · 1 2 5</td>
 <td>M · 1 5 2</td>
 <td>M · 1 5 2</td>
-<td>모두 빈칸 채움, hit 없음</td>
+<td>마지막 빈칸에 넣음, 교체 없음</td>
 </tr>
 <tr>
 <td>4 · 3</td>
@@ -167,46 +186,35 @@ Clock 탐색은 hand 부터 시작한다. 1 은 지워 기회를 주고, 첫 0 �
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> OPT · FIFO · LRU 는 각각 6 · 3 · 4 hit 이며, hit 뒤 갱신이 이후 교체를 바꾼다.</p>
+<p><strong>이 값의 뜻</strong> OPT · FIFO · LRU 는 각각 6 · 3 · 4 hit 이다. LRU 와 FIFO 는 앞부분의 상태가 같아도 hit 뒤 갱신이 달라 나중에 남기는 page 가 달라진다.</p>
 <h2 id="b-lru-의-교체와-마지막-순서를-읽는다">(b) LRU 의 교체와 마지막 순서를 읽는다</h2>
 <p><strong>구할 것</strong> 빈칸 채우기를 뺀 LRU victim 과 마지막 LRU → MRU 순서를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> 빈칸을 채울 때는 victim 이 없다. 꽉 찬 뒤 fault 에서 맨 왼쪽을 내보낸다. hit 도 순서를 바꾸므로 마지막 참조까지 읽는다.</p>
-<p><strong>계산</strong> (a) 의 LRU 열을 이어 읽는다.</p>
-<table>
-<thead>
-<tr>
-<th>참조 순서</th>
-<th>victim 순서</th>
-<th>구간 끝 LRU → MRU</th>
-<th>적용한 규칙 · 이유</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1~3</td>
-<td>없음</td>
-<td>1 5 2</td>
-<td>빈칸 채우기는 교체가 아님</td>
-</tr>
-<tr>
-<td>4~9</td>
-<td>1 5 2 3 4</td>
-<td>1 5 2</td>
-<td>fault 때만 맨 왼쪽 교체</td>
-</tr>
-<tr>
-<td>10~12</td>
-<td>없음</td>
-<td>5 2 1</td>
-<td>모두 hit, 참조마다 MRU 로 옮김</td>
-</tr>
-</tbody>
-</table>
-<p><strong>이 값의 뜻</strong> 다음 교체 후보는 victim 목록이 아닌 마지막 상태의 맨 왼쪽이다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>처음 빈칸에 넣은 page 도 victim 목록에 쓰나? → 쓰지 않는다. fault 는 났지만 기존 page 를 내보내지 않았으므로 victim 이 없다.</li>
+<li>LRU 의 왼쪽은 가장 먼저 들어온 page 인가? → 마지막 사용이 가장 오래된 page 다. hit 가 나면 사용 시각이 바뀌므로 도착 순서와 달라질 수 있다.</li>
+<li>마지막 victim 을 알면 최종 LRU 순서도 알 수 있나? → 그것만으로는 부족하다. 이후 hit 들도 MRU 를 바꾸므로 마지막 참조까지 갱신해야 한다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> (a) 의 LRU 열에 필요한 추적이 이미 있으므로 새로 시뮬레이션하지 않고 교체가 난 행만 읽는다. 빈칸 채우기와 hit 는 victim 목록에서 뺀다. 마지막 상태는 마지막 교체 직후가 아니라 전체 참조를 마친 행에서 읽는다.</p>
+<p><strong>풀이 순서</strong></p>
+<ol>
+<li>(a) 에서 처음 빈 frame 을 채운 행은 뺀다. 내보낸 page 가 없기 때문이다.</li>
+<li>꽉 찬 상태의 fault 행에서 victim 을 읽는다. 왼쪽에서 빠진 page 를 순서대로 적으면 1 5 2 3 4 다.</li>
+<li>마지막 행의 LRU 상태는 5 2 1 이다. 끝의 hit 도 MRU 를 바꾸므로 마지막 교체 직후의 상태로 멈추지 않는다.</li>
+</ol>
+<p><strong>이 값의 뜻</strong> victim 목록은 과거에 내보낸 page 의 순서다. 최종 상태의 맨 왼쪽은 앞으로 꽉 찬 상태에서 fault 가 날 때 내보낼 page 다.</p>
 <h2 id="c-clock-은-bit-를-지운-경로까지-남긴다">(c) Clock 은 bit 를 지운 경로까지 남긴다</h2>
 <p><strong>구할 것</strong> victim 순서, 마지막 use bit 와 hand 를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> hand 가 만나는 첫 0 을 고른다. hit 로 켠 bit 도 다음 탐색을 바꾸므로 page · bit · hand 를 함께 갱신한다.</p>
-<p><strong>계산</strong> page · bit 는 f0 ~ f4 순, hand 는 처리 뒤 위치다. H 는 hit, M 은 fault 다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>bit 가 꺼진 page 는 한 번도 쓰지 않았다는 뜻인가? → 아니다. 탐색 중 참조 기록을 지운 뒤 다시 켜지지 않은 상태일 수 있다.</li>
+<li>hit 때 page 를 hand 옆으로 옮기나? → 옮기지 않는다. 해당 use bit 만 켜고 frame 위치와 hand 는 그대로 둔다.</li>
+<li>켜진 bit 를 지운 그 자리에서 바로 교체하나? → 아니다. 한 번 더 기회를 주고 다음 frame 으로 간다. hand 순서로 처음 만나는 꺼진 bit 가 victim 이다.</li>
+<li>처음부터 꺼진 bit 를 아무거나 고르면 되나? → 처음에는 f1 의 bit 가 0 이어도 hand 는 f2 에서 출발한다. 탐색 순서를 지켜 처음 만난 0 을 골라야 하므로 아무거나 고르면 안 된다.</li>
+<li>새 page 를 넣은 뒤 hand 는 어디에 두나? → 교체한 frame 의 다음 칸에 둔다. 다음 fault 가 이번 교체 위치부터 다시 시작하지 않도록 한다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> Clock 은 최근 사용 순서를 정확히 줄 세우지 않으므로 LRU 표의 맨 왼쪽 규칙을 쓸 수 없다. 먼저 요청 page 가 있는지 보고, hit 면 bit 만 켠다. fault 면 현재 hand 에서 출발해 지운 bit 를 모두 남기고 교체 뒤 hand 까지 갱신한다. page · bit · hand 를 함께 적어야 앞선 탐색이 다음 victim 에 미치는 영향을 따라갈 수 있다.</p>
+<p><strong>계산</strong> page · bit 는 frame 번호순, hand 는 처리 뒤 위치다. H 는 hit, M 은 fault 다.</p>
 <table>
 <thead>
 <tr>
@@ -269,7 +277,7 @@ Clock 탐색은 hand 부터 시작한다. 1 은 지워 기회를 주고, 첫 0 �
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> victim 은 1 2 6 4, 마지막 bit 는 1 0 1 1 0 이며 다음 fault 의 탐색은 f1 부터다.</p>
+<p><strong>이 값의 뜻</strong> victim 은 1 2 6 4, 마지막 bit 는 1 0 1 1 0 이며 다음 fault 의 탐색은 f1 부터다. 앞서 지웠던 bit 도 hit 로 다시 켜질 수 있으므로 초기 bit 만 보고 victim 을 미리 정할 수 없다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) 6, 3, 4</p>
 <p>(b) 1, 5, 2, 3, 4; 5, 2, 1</p>
@@ -277,10 +285,9 @@ Clock 탐색은 hand 부터 시작한다. 1 은 지워 기회를 주고, 첫 0 �
 </div>
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
-<li>FIFO 도 hit 를 뒤로 옮기기 쉽다. 도착 순서는 그대로 두고, LRU 에서만 옮긴다.</li>
-<li>fault 수를 victim 수로 읽기 쉽다. 빈 frame 을 채울 때는 victim 을 적지 않는다.</li>
-<li>OPT 의 미래와 LRU 의 과거를 섞기 쉽다. OPT 는 현재 page 의 다음 사용 위치를 비교한다.</li>
-<li>Clock 을 처음부터 돌리기 쉽다. hit 는 hand 를 유지하고 교체 뒤에는 다음 frame 부터다.</li>
+<li>손 추적에서는 이전 행을 지우지 않고 처리 뒤 상태를 다음 행에 남긴다. 최종 합계가 다르면 처음 상태가 갈라지는 행부터 찾는다.</li>
+<li>H/M 을 모두 적은 뒤 hit 수와 fault 수의 합이 참조 수와 같은지 확인한다. 전체 참조를 빠짐없이 셌는지 점검하는 방법이다.</li>
+<li>답을 옮길 때는 victim 순서, 최종 page 순서, 최종 bit 순서의 머리글을 다시 본다. 서로 다른 목록을 한 순서로 읽지 않는다.</li>
 </ul>
 
 

@@ -43,17 +43,19 @@
 </ul>
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
-<div class="box cconcept"><p>LFS 는 overwrite 도 빈 곳에 이어 쓰므로 옛 기록이 남는다.
-inode 의 <code>blk[0]</code> 은 첫 번째 block, <code>blk[1]</code> 은 두 번째 block 의 주소다. file 내부 번호로 data 를 찾는다.
-imap 의 <code>map[k]</code> 는 최신 inode 주소다. inode 가 이동하므로 번호와 주소를 따로 연결해야 한다.
-CR 은 checkpoint 때 기록한 imap 조각 주소를 담는다. 마지막 CR 갱신까지 마쳤으므로 최신 조각을 찾는다.
-append 는 기존 pointer 를 유지하고 새 pointer 를 더한다. overwrite 는 바뀐 data 의 pointer 만 교체한다.
-SS 는 기록 당시의 inode 번호와 offset 을 알려 준다. 최신 inode 의 같은 offset 이 그 주소를 가리켜야 현재도 쓰는 data 다.
-cache 가 비어 있으면 CR → imap → inode → data 를 읽는다. 다음 주소가 앞 구조에 있기 때문이다. 매 file 읽기마다 CR 을 다시 읽는다는 뜻은 아니다.</p>
+<div class="box cconcept"><p>LFS 에서는 기록한 순서와 현재 file 을 찾는 순서가 다르다. 쓰기는 data → inode → imap 이고, 읽기는 CR 에서 시작해 그 연결을 거꾸로 따라간다.
+아래 표의 A 로 시작하는 이름은 log 주소다. k 는 file 을 식별하는 inode 번호이며, blk 의 대괄호 안 번호는 file 안의 data 순서다.
+이 문제는 모든 쓰기와 마지막 CR 갱신을 끝낸 상태만 다룬다. crash 때 최신 기록을 복구하는 절차는 더하지 않는다.</p>
 </div>
 <h2 id="a-연산마다-기록과-pointer-를-함께-정하기">(a) 연산마다 기록과 pointer 를 함께 정하기</h2>
 <p><strong>구할 것</strong> 각 log 주소의 기록을 적는다.</p>
-<p><strong>왜 이렇게 구하나</strong> data 주소를 새 inode 에, 그 inode 주소를 새 imap 에 넣는다. 완전한 inode 를 쓰므로 바꾸지 않은 pointer 도 옮겨 적는다. CR 과 SS 는 log 밖에 있으므로 추가하지 않는다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>overwrite 는 옛 data 주소의 내용을 바꾸나? → LFS 에서는 새 빈 주소에 쓴다. 옛 기록은 그대로 남고 최신 inode 의 pointer 를 새 주소로 바꾼다.</li>
+<li>완전한 inode 를 새로 쓸 때 안 바꾼 pointer 도 적나? → 적는다. 이 문제의 새 inode 는 현재 필요한 direct pointer 를 모두 담아야 하므로 append 때는 기존 data 를, overwrite 때는 바꾸지 않은 data 를 계속 가리킨다.</li>
+<li>imap 에 새 data 주소를 넣나? → inode 주소를 넣는다. data 는 inode 가 가리키며, imap 은 번호 k 로 최신 inode 를 찾게 한다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 각 연산에서 새 data 주소가 먼저 정해져야 그 주소를 담은 inode 를 쓸 수 있다. 이어서 새 inode 주소를 imap 에 넣는다. 주소는 이전 연산이 끝난 다음 빈 칸부터 이어 쓰고, CR 과 SS 는 log 밖이므로 칸을 배정하지 않는다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
@@ -131,10 +133,16 @@ cache 가 비어 있으면 CR → imap → inode → data 를 읽는다. 다음 
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> A8 까지 기록했으므로 다음 빈 주소는 A9 이며, 현재 file 은 마지막 inode 로 해석한다.</p>
+<p><strong>이 값의 뜻</strong> A8 까지 기록했으므로 다음 빈 주소는 A9 이며, 현재 file 은 마지막 inode 로 해석한다. 물리적으로 남은 옛 기록과 현재 file 에 필요한 기록은 (c) 에서 따로 가린다.</p>
 <h2 id="b-최종-주소-사슬-만들기">(b) 최종 주소 사슬 만들기</h2>
 <p><strong>구할 것</strong> 최신 inode · data pointer · map[k] · CR 값을 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> 마지막 inode 와 imap 이 현재 상태다. CR 갱신도 끝났으므로 CR 에서 최신 조각과 inode 를 따라간다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>inode 번호 k 를 알면 log 의 inode 주소도 바로 아나? → 아니다. 같은 번호의 inode 가 갱신마다 이동하므로 최신 imap 의 map[k] 를 읽어야 한다.</li>
+<li>CR 은 inode 를 직접 가리키나? → imap 조각을 가리킨다. CR 에서 얻은 주소와 imap 에서 얻은 주소는 서로 다른 종류의 기록이다.</li>
+<li>overwrite 뒤에는 append 한 data 도 새로 복사하나? → 아니다. 바꾸지 않은 block 의 pointer 는 유지하므로 최종 inode 에 새 data 와 이전 data 가 함께 연결될 수 있다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> (a) 의 마지막 imap 이 마지막 inode 를 가리킨다. 마지막 CR 갱신까지 마쳤으므로 CR 에서 그 imap 으로 이어지는 연결도 완성되어 있다. 이 사슬을 따라 inode 주소를 먼저 고른 뒤, 그 안의 pointer 를 읽어야 옛 inode 의 값을 섞지 않는다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
@@ -167,10 +175,17 @@ cache 가 비어 있으면 CR → imap → inode → data 를 읽는다. 다음 
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 최신 inode A7 과 최신 imap A8 을 구별해 (c) 의 판정과 (d) 의 읽기에 쓴다.</p>
+<p><strong>이 값의 뜻</strong> 최신 inode A7 과 최신 imap A8 을 구별해 (c) 의 판정과 (d) 의 읽기에 쓴다. 최신 inode 라고 해서 그 안의 모든 data pointer 가 가장 최근 연산에서 생긴 것은 아니다.</p>
 <h2 id="c-최신-pointer-로-live-와-garbage-구별하기">(c) 최신 pointer 로 live 와 garbage 구별하기</h2>
 <p><strong>구할 것</strong> data 의 live/dead 와 전체 garbage 를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> SS 의 과거 소속만으로는 live 를 알 수 없으므로 (b) 의 최신 pointer 와 비교한다. 새 기록이 대신하는 옛 inode 와 imap 도 garbage 에 넣는다. garbage 는 cleaning 전까지 재사용할 빈 공간으로 세지 않는다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>SS 에 소속이 적혀 있으면 지금도 live 인가? → 아니다. SS 는 기록 당시의 file 과 block 번호를 알려 주므로 그 뒤 overwrite 됐는지는 최신 inode 로 확인해야 한다.</li>
+<li>SS 의 offset 은 log 주소인가? → file 안의 block 번호다. 그 번호로 최신 inode 의 pointer 를 골라 검사 중인 log 주소와 비교한다.</li>
+<li>옛 inode 가 garbage 이면 거기서 가리키던 data 도 모두 garbage 인가? → 최신 inode 가 계속 가리키는 data 는 live 다. data 와 metadata 를 같은 기준으로 한꺼번에 버리면 안 된다.</li>
+<li>dead 로 판정한 칸은 바로 빈 칸인가? → 아니다. 기록은 아직 disk 에 남아 있고 cleaning 을 하지 않았으므로 이 문제에서 재사용할 빈 공간으로 세지 않는다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> SS 로 data 의 소속을 알아낸 뒤 (b) 의 최신 inode 에서 같은 block 번호의 pointer 를 꺼낸다. 그 값이 검사 주소와 같아야 지금도 필요한 data 다. data 판정을 마치면 대체된 옛 inode 와 imap 도 따로 모아 전체 garbage 를 만든다. garbage 는 cleaning 전까지 재사용할 빈 공간으로 세지 않는다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
@@ -201,23 +216,41 @@ cache 가 비어 있으면 CR → imap → inode → data 를 읽는다. 다음 
 <td>A6 = A6, 지금도 가리킨다</td>
 </tr>
 <tr>
-<td>옛 inode A1 · A4</td>
+<td>옛 inode A1</td>
 <td>최신 inode A7</td>
 <td>garbage</td>
 <td>완전한 새 inode 가 대신한다</td>
 </tr>
 <tr>
-<td>옛 imap A2 · A5</td>
+<td>옛 imap A2</td>
+<td>최신 imap A8</td>
+<td>garbage</td>
+<td>새 조각이 대신한다</td>
+</tr>
+<tr>
+<td>옛 inode A4</td>
+<td>최신 inode A7</td>
+<td>garbage</td>
+<td>완전한 새 inode 가 대신한다</td>
+</tr>
+<tr>
+<td>옛 imap A5</td>
 <td>최신 imap A8</td>
 <td>garbage</td>
 <td>새 조각이 대신한다</td>
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> garbage 는 {A0,A1,A2,A4,A5}, live 는 {A3,A6,A7,A8} 이므로 먼저 쓴 A3 도 현재 필요하다.</p>
+<p><strong>이 값의 뜻</strong> garbage 는 {A0,A1,A2,A4,A5}, live 는 {A3,A6,A7,A8} 이므로 먼저 쓴 A3 도 현재 필요하다. 기록의 나이보다 최신 pointer 가 가리키는지가 판정을 가른다.</p>
 <h2 id="d-빈-cache-에서-block-1-읽기">(d) 빈 cache 에서 block 1 읽기</h2>
 <p><strong>구할 것</strong> block 1 의 읽기 순서와 총 횟수를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> imap 도 cache 에 없으므로 고정 위치 CR 에서 조각 주소부터 찾는다. imap 으로 번호 k 에 대응하는 inode 주소를 얻고 그 inode 로 data 를 찾는다. 이 읽기에는 live/dead 판정용 SS 가 필요 없다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>inode 번호를 받았는데 directory 부터 읽어야 하나? → 아니다. directory 탐색은 이름을 inode 번호로 바꾸는 과정이며, 여기서는 번호 k 를 이미 받았고 그 비용도 제외했다.</li>
+<li>log 끝에서 거꾸로 inode 를 찾으면 되나? → 이 문제는 CR 과 imap 의 연결로 찾는다. cache 가 비어 있으므로 다음 주소를 알려 주는 구조부터 차례로 읽어야 한다.</li>
+<li>data 주소를 알았으면 읽기가 끝난 것인가? → 아니다. inode 에서 얻는 것은 위치이며, 실제 내용을 얻으려면 그 data block 도 읽어야 한다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> imap 도 cache 에 없으므로 고정 위치 CR 에서 조각 주소부터 찾는다. 그 조각에서 번호 k 의 inode 주소를 얻고, inode 에서 요청한 block 의 주소를 얻는다. SS 는 옛 data 의 liveness 를 검사하는 데 쓰므로 이 읽기 사슬에는 넣지 않는다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
@@ -255,7 +288,7 @@ cache 가 비어 있으면 CR → imap → inode → data 를 읽는다. 다음 
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 빈 cache 에서 구조마다 한 block 씩 읽으므로 CR → A8 → A7 → A3 으로 총 4 reads 다.</p>
+<p><strong>이 값의 뜻</strong> 빈 cache 에서 구조마다 한 block 씩 읽으므로 CR → A8 → A7 → A3 으로 총 4 reads 다. imap 이 이미 cache 에 있는 상황까지 항상 이 횟수를 적용하면 안 된다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) A0:D[k,0] old; A1:I[k]; A2:imap;
 A3:D[k,1]; A4:I[k]; A5:imap;
@@ -266,10 +299,9 @@ A6:D[k,0] new; A7:I[k]; A8:imap</p>
 </div>
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
-<li>옛 inode 를 버리며 data 도 함께 버리기 쉽다. 최신 inode 의 pointer 가 여전히 가리키는 data 는 남긴다.</li>
-<li>SS 에 이름이 있으면 live 처럼 보인다. SS 의 offset 으로 최신 pointer 를 꺼내 검사 주소와 비교한다.</li>
-<li>garbage 에서 metadata 를 놓치기 쉽다. 이 문제는 옛 imap A2 와 A5 도 포함하므로 종류별로 모은다.</li>
-<li>CR 에 inode 주소를 넣기 쉽다. CR 은 imap 조각을, imap 은 inode 를 가리킨다.</li>
+<li>log 칸을 셀 때 CR 과 SS 를 끼워 넣지 않는다. 지문이 제외한 구조는 별도 비용으로 남겨 둔다.</li>
+<li>정답에 data 만 적고 옛 metadata 를 빠뜨리지 않는다. 주소순으로 전체 log 를 한 번 훑으면 누락을 찾기 쉽다.</li>
+<li>쓰기 표에서 아래로 이동하는 순서를 읽기 순서로 옮기지 않는다. 읽기는 각 record 안의 pointer 를 따라간다.</li>
 </ul>
 
 

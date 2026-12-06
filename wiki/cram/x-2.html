@@ -39,17 +39,20 @@
 </ul>
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
-<div class="box cconcept"><p>이 문제의 쓰기 가능한 page 는 COW fork 때 공유하고 양쪽 W 를 끈다. 부모의 쓰기도 막아야 자식의 내용을 보존한다.
-rc 는 mapping 수다. fork 는 늘리고 복사 이탈과 exit 은 줄이므로 frame 수와 다르다.
-공유 중인 COW 쓰기는 쓰는 쪽만 새 frame 을 얻는다. 다른 쪽 내용을 지켜야 하기 때문이다.
-이 문제는 rc=1 이면 복사 없이 권한만 돌려준다. 더는 내용을 함께 보는 mapping 이 없기 때문이다.
-copyout 은 커널 mapping 으로 써서 user fault 에 기대지 못한다. W 검사만 지우면 공유 내용을 바꿀 수 있어 직접 COW 를 처리한다.
-superpage leaf 에서 변환을 마치므로 다음 table 은 읽지 않는다. 원본 walk 처럼 높은 level 에서 V 만 보고 내려가면 이를 처리하지 못한다.
-번들의 원본 copyout 은 W=0 인 page 에 쓰려 하면 −1 을 돌려준다. 여기서는 지문이 준 COW 처리 동작을 따른다.</p>
+<div class="box cconcept"><p>W 는 쓰기 허용 bit 다. COW 표시는 공유 때문에 쓰기를 잠시 막은 page 를 구별한다.
+(a) 와 (b) 는 같은 data page 의 수명 추적이다. page table 자체의 메모리나 다른 data page 는 frame 수에 넣지 않는다.
+번들의 원본 copyout 은 W=0 인 page 에 쓰려 하면 −1 을 돌려준다. 여기서는 지문이 준 COW 처리 동작을 따른다.
+(c) 는 독립된 주소 변환이다. 원본 walk 처럼 높은 level 에서 V 만 보고 다음 table 로 내려가는 동작과, leaf 에서 변환을 끝내는 동작을 구별한다.</p>
 </div>
 <h2 id="a-frame-과-mapping-을-따로-세기">(a) frame 과 mapping 을 따로 세기</h2>
 <p><strong>구할 것</strong> 두 fork 직후 각 프로세스의 (W, COW) 와 rc[F] 를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> fork 는 data 복사 없이 mapping 을 더한다. P 의 W 도 꺼야 자식의 내용을 지킨다. 다음 fork 때 W 가 이미 꺼져 있어도 COW 표시가 남으므로 Y 도 F 를 공유한다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>COW fork 는 data frame 을 새로 만드나? → 이 지문에서는 만들지 않는다. 자식 page table 에도 F 를 가리키는 연결인 mapping 을 더하고 rc 만 늘린다.</li>
+<li>부모 W 도 꺼야 하나? → 그렇다. 부모가 공유 frame 에 바로 쓰면 자식이 보아야 할 내용까지 바뀌므로 부모의 쓰기도 COW 처리로 보내야 한다.</li>
+<li>첫 fork 뒤 W 가 꺼진 page 를 다시 공유할 수 있나? → 있다. 이 page 는 원래 쓰기 가능했고 COW 표시가 남아 있으므로 두 번째 fork 도 같은 F 의 mapping 을 더한다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 먼저 F 를 가리키는 프로세스를 적고 그 mapping 수를 rc 로 센다. fork 는 data 를 복사하지 않으므로 프로세스 수가 늘었다고 frame 수를 늘리지 않는다. 각 fork 때 부모와 자식 모두의 권한을 바꾸므로 마지막에는 모든 mapping 이 같은 COW 권한을 갖는다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
@@ -85,10 +88,17 @@ superpage leaf 에서 변환을 마치므로 다음 table 은 읽지 않는다. 
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> mapping 은 셋이어도 data 는 F 하나이며 (b) 는 page-table 메모리를 빼고 이 상태에서 시작한다.</p>
+<p><strong>이 값의 뜻</strong> mapping 은 셋이어도 data 는 F 하나이며 (b) 는 page-table 메모리를 빼고 이 상태에서 시작한다. 권한 bit 는 mapping 마다 있고 rc 는 함께 가리키는 frame 에 대해 센다.</p>
 <h2 id="b-쓰는-순간의-공유-수로-복사-결정하기">(b) 쓰는 순간의 공유 수로 복사 결정하기</h2>
 <p><strong>구할 것</strong> 사건별 (rc[F], live frame 수) 와 총 복사량을 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> X 는 공유 중인 F 를 새 frame N 으로 복사한다. Y 가 나가도 P 의 참조와 COW 표시는 남아 F 를 free 하지 않는다. copyout 때는 P 혼자 쓰므로 복사 없이 W=1, COW=0 으로 바꾼다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>X 가 쓰면 공유하던 모든 프로세스가 새 frame 으로 옮기나? → 아니다. 쓰는 X 만 새 frame N 으로 옮기고 P 와 Y 는 F 를 계속 가리킨다.</li>
+<li>exit 이 일어나면 frame 을 바로 free 하나? → 그 mapping 을 뺀 뒤 rc 를 본다. 다른 mapping 이 남아 있으면 그 frame 은 여전히 필요하므로 free 하지 않는다.</li>
+<li>P 외에 F 를 공유하던 마지막 프로세스 Y 가 exit 하면 P 의 COW 표시도 바로 지워지나? → exit 은 Y 의 mapping 을 없애고 F 의 rc 를 줄이며, P 의 COW 표시는 바꾸지 않는다. P 가 실제로 쓸 때 rc 를 보고 복사 없이 권한을 돌려준다.</li>
+<li>kernel copyout 도 COW 처리가 필요한가? → xv6 의 copyout 은 커널의 mapping 으로 frame 에 쓰므로 user PTE 의 쓰기 금지로 생기는 fault 에 기대지 못한다. 따라서 직접 COW 여부와 rc 를 확인해 복사하거나 권한을 돌려준 뒤 써야 한다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 각 사건 직전 누가 어느 frame 을 가리키는지부터 확인해야 복사 여부를 고를 수 있다. X 는 공유 중인 F 를 새 frame N 으로 복사한다. Y 가 나가도 P 의 참조와 COW 표시는 남아 F 를 free 하지 않는다. copyout 때는 P 혼자 쓰므로 복사 없이 W=1, COW=0 으로 바꾼다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
@@ -131,10 +141,18 @@ superpage leaf 에서 변환을 마치므로 다음 table 은 읽지 않는다. 
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 복사는 X 의 쓰기 한 번뿐이므로 총 1 × 4 = 4 KB 다.</p>
+<p><strong>이 값의 뜻</strong> 복사는 X 의 쓰기 한 번뿐이므로 총 1 × 4 = 4 KB 다. live frame 수는 지금 남은 물리 사본 수이며, 복사량은 실제로 복사한 바이트의 합이므로 서로 다른 값을 센다.</p>
 <h2 id="c-4-kb-offset-대신-2-mb-offset-쓰기">(c) 4 KB offset 대신 2 MB offset 쓰기</h2>
 <p><strong>구할 것</strong> offset 폭, 올바른 PA, 작은 offset 을 쓴 PA 를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> leaf 범위 안에서는 VA 시작부터의 거리를 PA 시작에 더한다. 16진수 한 자리는 4비트이므로 4 KB 의 12비트만 남기는 식은 마지막 세 자리만 쓴다. 큰 page 안에서 작은 page 를 지나온 거리를 버리는 셈이다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>offset 폭은 항상 작은 page 기준인가? → 변환을 끝낸 leaf 가 덮는 page 크기로 정한다. page 안의 모든 바이트 위치를 구별해야 하므로 크기를 2 의 거듭제곱으로 썼을 때의 지수가 offset 폭이다.</li>
+<li>leaf 를 찾은 뒤에도 다음 page table 로 내려가나? → leaf 는 data page 를 가리키므로 거기서 변환을 끝낸다. 이 문제에서는 작은 page 라면 다음 table 의 index 로 쓸 비트도 큰 page 안의 offset 에 포함한다.</li>
+<li>VA 전체를 PA 시작에 더하나? → VA 에서 매핑의 VA 시작을 뺀 거리만 더한다. 시작 주소까지 더하면 page 안의 위치가 아닌 다른 곳으로 간다.</li>
+<li>VA mod 작은 page 크기를 쓰면 어떤 정보가 사라지나? → superpage 안에서 작은 page 경계를 몇 개 지나왔는지가 사라진다. 작은 page 안의 위치만 남아 서로 다른 주소를 같은 위치처럼 계산할 수 있다.</li>
+<li>이 문제에서 PTE 의 PPN 을 따로 해독해야 하나? → 지문이 PA 시작을 이미 주었으므로 offset 만 구해 더한다. level 은 어느 크기의 leaf 인지 판단하는 데 쓴다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 먼저 leaf 의 크기를 바이트로 바꾸고 그 안의 위치를 나타낼 offset 폭을 정한다. 올바른 변환은 VA 시작부터의 거리를 구해 PA 시작에 더하면 된다. 잘못된 식은 4 KB 의 12비트만 남기므로, 16진수 한 자리가 4비트라는 점을 쓰면 마지막 세 자리만 남는 것을 볼 수 있다. 이 두 offset 을 비교하면 superpage 안에서 빠뜨린 거리가 드러난다.</p>
 <p><strong>계산</strong></p>
 <pre><code class="language-text">큰 page = 2 × 1024 × 1024 B = 2²¹ B → 21비트
 큰 page offset = 0x605020 − 0x600000 = 0x5020 B
@@ -144,7 +162,7 @@ superpage leaf 에서 변환을 마치므로 다음 table 은 읽지 않는다. 
 잘못된 PA = 0x80A00000 + 0x20 = 0x80A00020
 빠진 거리 = 0x5020 − 0x020 = 0x5000 B
 </code></pre>
-<p><strong>이 값의 뜻</strong> 작은 offset 만 쓰면 0x5000 B 를 빠뜨리므로 큰 page 내부 이동을 모두 더해야 한다.</p>
+<p><strong>이 값의 뜻</strong> 작은 offset 만 쓰면 0x5000 B 를 빠뜨리므로 큰 page 내부 이동을 모두 더해야 한다. PA 시작은 맞게 골랐어도 offset 을 작게 자르면 최종 주소는 틀린다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) P: (0, 1); X: (0, 1); Y: (0, 1); 3</p>
 <p>(b) (2, 2), (1, 2), (1, 2); 4 KB</p>
@@ -152,10 +170,9 @@ superpage leaf 에서 변환을 마치므로 다음 table 은 읽지 않는다. 
 </div>
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
-<li>fork 로 프로세스가 늘면 frame 도 늘었다고 보기 쉽다. 새 data 를 실제로 복사한 순간만 frame 수를 늘린다.</li>
-<li>X 가 N 으로 옮겼으니 Y 도 옮겼다고 보기 쉽다. Y 는 계속 F 를 가리키므로 exit 때 F 의 rc 를 줄인다.</li>
-<li>COW 쓰기는 항상 복사한다고 외우기 쉽다. 이 지문은 rc=1 이면 재사용한다. 원래 read-only 이고 COW 표시가 없는 page 에 권한을 주어서는 안 된다.</li>
-<li>page offset 을 늘 작은 page 기준으로 자르기 쉽다. 변환을 끝낸 leaf 의 page 크기로 폭을 정한다.</li>
+<li>총 복사량을 쓸 때 user-store 와 copyout 의 호출 수만 더하지 않는다. 실제 복사가 발생한 사건을 표에서 고른다.</li>
+<li>원래 read-only 이고 COW 표시가 없는 page 에 쓰기 권한을 주어서는 안 된다. 이 문제의 data page 에 적용한 재사용 규칙을 모든 page 에 넓히지 않는다.</li>
+<li>주소 정렬은 지문이 보장한다. PTE 값이 주어진 다른 문제에서는 leaf 의 크기에 맞는 정렬도 먼저 확인한다.</li>
 </ul>
 
 

@@ -68,16 +68,22 @@
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
 <div class="box cconcept"><ul>
-<li>pointer 는 읽을 위치, bitmap 은 재할당 가능 여부를 정한다. 서로 다른 쓰기라 따로 본다.</li>
-<li>M 은 참조 · 할당만 비교한다. 내용은 옛것일 수 있어 G 를 따로 센다.</li>
-<li>R 은 참조하지만 free 인 수다. 재할당되면 같은 공간을 겹쳐 쓸 위험이 있다.</li>
-<li>L 은 할당됐지만 참조 없는 수다. 재할당도 못 하므로 space leak 이다.</li>
-<li>fsck 는 검증된 참조에 bitmap 을 맞춘다. 위치만으로 사본 없는 새 바이트를 알아내지는 못한다.</li>
+<li>crash 뒤에는 영속 완료한 block 쓰기만 반영된다. 새 쓰기가 남지 않은 block 은 옛 상태를 유지한다.</li>
+<li>inode 는 file 에 연결할 위치를, bitmap 은 그 공간의 사용 여부를 기록한다. 사용자 내용은 별도 data block 에 있다.</li>
+<li>metadata 가 서로 맞는 상태와 사용자가 원한 내용까지 남은 상태는 다르다.</li>
+<li>fsck 의 목표는 metadata 의 일치를 회복하는 것이다. 이 문제는 검증을 마친 참조를 기준으로 삼는다.</li>
 </ul>
 </div>
 <h2 id="a-정상-완료의-기준-잡기">(a) 정상 완료의 기준 잡기</h2>
 <p><strong>구할 것</strong> 완료 size · pointer · bitmap 과 서로 다른 block 쓰기 수를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> append 이므로 기존 참조에 새 참조를 더한다. I 는 size 와 두 새 pointer 를 한 block 에 담는다. B 는 두 할당 bit 를 한 block 에 담는다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>append 할 때 기존 data block 도 없애고 다시 세나? → 기존 참조는 유지하고 뒤에 새 block 을 붙인다. 완료 size 에는 기존 부분도 포함한다.</li>
+<li>size 와 pointer 가 여러 개 바뀌면 쓰기도 각각 세나? → I 는 size 와 두 새 pointer 를 한 block 에 담는다. field 수가 아니라 서로 다른 dirty block 수를 센다.</li>
+<li>allocation bit 가 바뀌면 data 내용도 새것이 되나? → 아니다. B 는 두 할당 bit 만 바꾸며, 새 내용은 각 data block 쓰기가 따로 남아야 기록된다.</li>
+<li>bitmap 은 block 번호를 이어 쓴 문자열인가? → 각 자리가 해당 번호의 할당 여부다. 왼쪽부터 b0..b7 이므로 번호와 자리의 대응을 먼저 확인한다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> append 이므로 기존 참조에 새 참조를 더한다. 그 참조 집합에서 size 와 bitmap 을 함께 정하면 정상 완료의 기준이 된다. 쓰기 수는 바뀐 field 수가 아니라 I · B 와 각 data block 을 따로 센다.</p>
 <p><strong>계산</strong> bitmap 은 왼쪽부터 b0..b7 이므로 사용 중인 번호의 자리만 1 로 쓴다.</p>
 <pre><code class="language-text">완료 block 수 = 1 + 2 = 3 blocks
 완료 size = 3 × 4 = 12 KB
@@ -86,11 +92,19 @@
 완료 bitmap b0..b7 = 00100011
 전체 쓰기 = I 1 + B 1 + data 2 = 4 writes
 </code></pre>
-<p><strong>이 값의 뜻</strong> 참조 · 할당 · 내용이 모두 남은 이 상태를 기준으로 (b) 에서 빠진 쓰기의 영향을 본다.</p>
+<p><strong>이 값의 뜻</strong> 참조 · 할당 · 내용이 모두 남은 이 상태를 기준으로 (b) 에서 빠진 쓰기의 영향을 본다. block 하나의 쓰기가 atomic 하다는 조건은 I 안의 size 와 pointer 일부만 바뀌는 경우를 제외한다.</p>
 <h2 id="b-참조-할당-새-내용을-따로-비교하기">(b) 참조 · 할당 · 새 내용을 따로 비교하기</h2>
 <p><strong>구할 것</strong> block 6 · 7 에 대해 각 trial 의 <code>(M,G,R,L)</code> 을 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> I 는 참조, B 는 할당, D6 · D7 은 각자의 내용을 바꾼다. G 는 참조 중 옛 내용, R 은 참조 중 free, L 은 할당 중 참조 없는 block 수다.</p>
-<p><strong>계산</strong> 상태 칸은 <code>참조 / 할당 / 새 내용</code> 집합 순서다. <code>∅</code> 는 해당 집합이 비었다는 뜻이다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>I 쓰기가 안 남으면 기존 inode 도 사라지나? → 아니다. inode 는 기존 block 2 만 계속 참조하고, 새 data 가 남아도 block 6 · 7 을 가리키는 pointer 는 생기지 않는다.</li>
+<li>M=C 이면 G 도 반드시 없나? → M 은 참조와 allocation bit 만 비교한다. 둘이 맞아도 참조한 곳에 옛 data 가 남으면 G 에 센다.</li>
+<li>옛 내용인 block 은 전부 G 에 넣나? → 이 file 이 참조하는 block 만 센다. 참조가 없으면 그 내용을 file 에서 읽지 않는다.</li>
+<li>같은 block 을 G 와 R 양쪽에 세어도 되나? → G 는 내용, R 은 free 표시를 묻는 서로 다른 검사라 함께 셀 수 있다. L 은 반대로 참조 없이 할당된 block 을 센다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> I 는 참조, B 는 할당, D6 · D7 은 각자의 내용을 바꾼다. 그래서 남은 쓰기로 세 집합을 먼저 만들고, 참조와 할당이 같은지 비교해 M 을 정한다. 이어 참조 중 옛 내용은 G, 참조 중 free 는 R, 할당 중 참조 없음은 L 로 센다. 앞 trial 의 결과를 다음 trial 에 넘기지 않는다.</p>
+<p><strong>계산</strong> 상태 칸에는 block 6 · 7 만 넣는다. <code>참조 / 할당 / 새 내용</code> 집합 순서이며, <code>∅</code> 는 이 두 block 중 해당하는 것이 없다는 뜻이다. 기존 block 2 의 참조와 할당은 그대로다.</p>
+<p>Trial 2 에서는 I 가 남아 두 block 을 참조하지만 B 가 없어 둘 다 free 다. D6 만 남았으므로 참조한 block 중 7 만 옛 내용이다. 그래서 G 는 1, R 은 2 다. 참조 없이 할당된 block 은 없으므로 L 은 0 이다. 같은 방식으로 각 행을 독립적으로 판정한다.</p>
 <table>
 <thead>
 <tr>
@@ -132,10 +146,17 @@
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> Trial 4 는 metadata 가 맞아도 garbage 를 읽으므로 M 과 G 를 구별해야 한다.</p>
+<p><strong>이 값의 뜻</strong> Trial 4 는 metadata 가 맞아도 garbage 를 읽으므로 M 과 G 를 구별해야 한다. 반대로 새 내용이 남아도 참조가 없으면 이 file 에는 연결되지 않는다. 쓰기가 몇 개 남았는지보다 무엇이 남았는지가 판정을 가른다.</p>
 <h2 id="c-검증된-참조로-bitmap-고치기">(c) 검증된 참조로 bitmap 고치기</h2>
 <p><strong>구할 것</strong> Trial 2 · 3 의 복구 bitmap 과 Trial 2 의 D7 내용 복원 가능 여부를 구한다.</p>
-<p><strong>왜 이렇게 구하나</strong> 검증된 참조를 기준으로 bit 를 고친다. 전체 bitmap 에는 기존 block 2 도 포함한다. 내용 사본이 없는 문제는 bit 수정으로 해결되지 않는다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>inode 와 bitmap 이 다르면 어느 쪽을 믿나? → 이 문제에서는 모든 inode 와 pointer 검증이 끝났으므로 참조를 믿는다. bitmap 에 맞춰 유효한 pointer 를 지우는 문제가 아니다.</li>
+<li>복구 bitmap 에 새로 append 한 block 만 넣나? → 기존 block 2 도 계속 참조하므로 할당 상태를 유지한다. 복구는 전체 참조 집합으로 bitmap 을 다시 만드는 일이다.</li>
+<li>참조 없이 새 data 만 남으면 fsck 가 원래 file 에 붙이나? → 이 문제의 규칙은 검증된 참조에 bitmap 을 맞추는 것이다. 내용이 남았다는 사실만으로 그 file 의 pointer 를 새로 만들지 않는다.</li>
+<li>bitmap 을 고치면 사본 없는 새 바이트도 돌아오나? → bitmap 은 사용 여부만 담고 사용자 내용은 담지 않는다. 옛 data 에서 사라진 새 내용을 알아낼 수 없다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 검증된 참조를 기준으로 bit 를 고친다. 전체 bitmap 에는 기존 block 2 도 포함한다. 참조가 있는데 free 면 사용 중으로 바꾸고, 참조 없이 할당만 됐으면 free 로 돌린다. 이 작업은 위치와 할당의 불일치를 고칠 뿐 내용 사본을 만들지는 못한다.</p>
 <p><strong>계산</strong> 두 trial 은 독립적으로 고친다.</p>
 <table>
 <thead>
@@ -161,7 +182,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> D7 의 새 바이트 사본이 없어 Trial 2 의 내용 복원은 NO 다.</p>
+<p><strong>이 값의 뜻</strong> D7 의 새 바이트 사본이 없어 Trial 2 의 내용 복원은 NO 다. 참조한 공간을 다시 할당하지 못하게 고치는 것과 원한 내용을 복원하는 것은 서로 다른 일이다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) 12 KB; [2,6,7]; 00100011; 4</p>
 <p>(b) 1: (C,0,0,0); 2: (INC,1,2,0); 3: (INC,0,0,2); 4: (C,1,0,0)</p>
@@ -169,10 +190,9 @@
 </div>
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
-<li>옛 내용을 모두 G 에 넣기 쉽다. file 이 참조하는 block 만 센다.</li>
-<li>field 수를 쓰기 수로 착각하기 쉽다. I · B 는 각각 한 block 으로 센다.</li>
-<li>M=C 면 내용도 정상이라 믿기 쉽다. G 를 별도로 확인한다.</li>
-<li>bitmap 을 기준으로 pointer 를 지우기 쉽다. 여기서는 검증된 참조에 bitmap 을 맞춘다.</li>
+<li>trial 사이에 상태를 이어 붙이지 않는다. 각 행은 같은 초기 disk 에서 출발한 별도 crash 다.</li>
+<li>상태 칸의 ∅ 는 그 집합에 block 이 없다는 뜻이다. disk 전체가 비었거나 data 가 지워졌다는 뜻이 아니다.</li>
+<li>정답 tuple 을 옮길 때 M,G,R,L 순서를 지킨다. 상태 칸의 참조 · 할당 · 새 내용 순서와 다르다.</li>
 </ul>
 
 
