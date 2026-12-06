@@ -29,10 +29,10 @@ rm v
 <p>(b) After command 5, give <code>z</code>'s own size in B, the return of <code>open(&quot;z&quot;, O_RDONLY)</code>, and the output of <code>cat w</code>. Write a newline as <code>\n</code>. [6 pts]</p>
 <p>(c) Fill the two pathname arguments in <code>ln ____ ____</code> (no options) to repair <code>z</code> without copying data or changing <code>z</code>. After repair, give the minimum number of one-name <code>rm</code> commands needed to free the original inode. [4 pts]</p>
 </div><div class="ctr"><div class="lab">번역</div><p>문제 14. Names, Links, and Unlink (14점)</p>
-<p>요청한 값이나 코드만 영어와 숫자로 쓰시오. 풀이 설명은 쓰지 않아도 된다.</p>
-<p>처음에는 working directory 에 <code>.</code>, <code>..</code>, regular file 인 <code>data.txt</code> 만 있다. file 내용은 ASCII <code>hello</code> 다음에 LF 줄바꿈 하나(1 B) 이고 link 수는 1 이다. 모든 연산은 이 directory 의 같은 file system 안에서 차례로 실행한다. 다섯 명령은 모두 성공한다. 필요한 permission 은 충분하며 pathname 이 없어서 생기는 실패 외에는 오류가 없다. 연산 사이에는 어느 프로세스도 원래 file 을 열어 두지 않는다. 명령은 위와 같다.</p>
-<p><code>ln</code> 은 같은 inode 에 이름을 더한다. <code>ln -s</code> 는 별개 file 에 pathname 을 담으며 크기에 끝의 null 문자는 넣지 않는다. <code>rm</code> 은 이름 하나를 지운다.</p>
-<p>(a) 명령 2 직후와 명령 5 직후, 원래 inode 의 link 수를 쓰시오. [4점]</p>
+<p>요청한 값이나 code 만 영어와 숫자로 쓰시오. 풀이 설명은 쓰지 않아도 된다.</p>
+<p>처음에는 working directory 에 <code>.</code>, <code>..</code>, regular file 인 <code>data.txt</code> 만 있다. file 내용은 ASCII <code>hello</code> 다음에 LF 줄바꿈 하나(1 B) 이고 link count 는 1 이다. 모든 연산은 이 directory 의 같은 file system 안에서 차례로 실행한다. 다섯 명령은 모두 성공한다. 필요한 permission 은 충분하며 pathname 이 없어서 생기는 실패 외에는 오류가 없다. 연산 사이에는 어느 process 도 원래 file 을 열어 두지 않는다. 명령은 위와 같다.</p>
+<p><code>ln</code> 은 같은 inode 에 이름을 더한다. <code>ln -s</code> 는 별개 file 에 pathname 을 담으며 크기에 끝의 null terminator 는 넣지 않는다. <code>rm</code> 은 이름 하나를 지운다.</p>
+<p>(a) 명령 2 직후와 명령 5 직후, 원래 inode 의 link count 를 쓰시오. [4점]</p>
 <p>(b) 명령 5 직후 <code>z</code> 자체의 크기(B), <code>open(&quot;z&quot;, O_RDONLY)</code> 의 반환값, <code>cat w</code> 의 출력을 차례로 쓰시오. 줄바꿈은 <code>\n</code> 으로 쓰시오. [6점]</p>
 <p>(c) data 를 복사하거나 <code>z</code> 를 바꾸지 않고 <code>z</code> 로 다시 읽도록 <code>ln ____ ____</code> 의 두 pathname 인자를 채우시오. option 은 쓰지 않는다. 그 뒤 원래 inode 를 해제하려면 <code>rm</code> 이 최소 몇 번 필요한지 쓰시오. 한 명령은 이름 하나만 지운다. [4점]</p>
 </div></div>
@@ -41,34 +41,34 @@ rm v
 <h2 id="이-문제가-묻는-것">이 문제가 묻는 것</h2>
 <div class="box cintent"><ul>
 <li>hard link 와 symbolic link 가 가리키는 대상을 구별할 수 있는가.</li>
-<li><code>ln</code> · <code>ln -s</code> · <code>rm</code> 뒤의 link 수와 접근 결과가 신호다.</li>
-<li>이름을 센다 → 저장 경로가 남았는지 본다 → 그 경로를 복구한다.</li>
-<li>(a) 의 이름 목록으로 (b) 를 판단하고 (c) 에서 끊어진 경로를 복구한다.</li>
+<li><code>ln</code> · <code>ln -s</code> · <code>rm</code> 뒤의 link count 와 접근 결과가 신호다.</li>
+<li>이름을 센다 → 저장 pathname 이 남았는지 본다 → 그 pathname 을 복구한다.</li>
+<li>(a) 의 이름 목록으로 (b) 를 판단하고 (c) 에서 끊어진 pathname 을 복구한다.</li>
 </ul>
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
 <div class="box cconcept"><ul>
-<li>추적할 것은 원래 inode 의 이름 목록과 symbolic link 에 저장한 경로다. 두 목록을 섞으면 link 수와 접근 성공 여부를 함께 틀리기 쉽다.</li>
+<li>추적할 것은 원래 inode 의 이름 목록과 symbolic link 에 저장한 pathname 이다. 두 목록을 섞으면 link count 와 접근 성공 여부를 함께 틀리기 쉽다.</li>
 <li>원래 inode 는 I 로 적는다. 먼저 만든 이름과 나중에 만든 hard link 이름 사이에 우선순위는 없다.</li>
 <li>이름을 통한 연결과 열어 둔 상태는 다르다. 이 문제는 연산 사이에 열린 file 이 없다고 했으므로 이름 목록으로 해제 시점을 판단한다.</li>
 </ul>
 </div>
 <h2 id="a-원래-inode-의-이름-세기">(a) 원래 inode 의 이름 세기</h2>
-<p><strong>구할 것</strong> 명령 2 와 명령 5 직후 원래 inode 의 link 수를 구한다.</p>
+<p><strong>구할 것</strong> 명령 2 와 명령 5 직후 원래 inode 의 link count 를 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
 <li><code>ln w v</code> 는 w 의 사본을 만드나? → w 가 가리키는 같은 inode 에 v 라는 이름을 더한다. 원래 내용은 한 벌이다.</li>
-<li><code>ln -s data.txt z</code> 의 z 도 원래 inode 의 이름인가? → 아니다. z 는 경로 문자열을 담은 별개 inode 를 가리키므로 I 의 link 수에 넣지 않는다.</li>
+<li><code>ln -s data.txt z</code> 의 z 도 원래 inode 의 이름인가? → 아니다. z 는 pathname 문자열을 담은 별개 inode 를 가리키므로 I 의 link count 에 넣지 않는다.</li>
 <li>처음 이름 <code>data.txt</code> 를 지우면 나머지 hard link 도 끊기나? → 각 이름이 I 를 직접 가리킨다. 처음 이름을 거쳐 가는 구조가 아니므로 w 와 v 는 남는다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> link 수는 원래 inode 를 직접 가리키는 이름의 개수다. 명령마다 그 이름 목록을 갱신하면 숫자를 외워 더하고 빼지 않아도 된다. symbolic link 를 만드는 명령은 별개 inode 를 만들므로 I 의 목록은 그대로 둔다.</p>
+<p><strong>왜 이렇게 구하나</strong> link count 는 원래 inode 를 직접 가리키는 이름의 개수다. 명령마다 그 이름 목록을 갱신하면 숫자를 외워 더하고 빼지 않아도 된다. symbolic link 를 만드는 명령은 별개 inode 를 만들므로 I 의 목록은 그대로 둔다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
 <tr>
 <th>실행</th>
 <th>I 의 이름</th>
-<th>link 수</th>
+<th>link count</th>
 <th>규칙 · 이유</th>
 </tr>
 </thead>
@@ -95,7 +95,7 @@ rm v
 <td><code>ln -s data.txt z</code></td>
 <td>data.txt, w, v</td>
 <td>3</td>
-<td>z 는 별개 inode 에 경로 저장</td>
+<td>z 는 별개 inode 에 pathname 저장</td>
 </tr>
 <tr>
 <td><code>rm data.txt</code></td>
@@ -111,23 +111,23 @@ rm v
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 마지막에는 w 가 I 를 유지하므로 내용은 지워지지 않았다. 다만 <code>z</code> 는 I 를 직접 가리키지 않으므로 읽을 수 있는지는 (b) 에서 저장 경로를 따로 확인해야 한다.</p>
+<p><strong>이 값의 뜻</strong> 마지막에는 w 가 I 를 유지하므로 내용은 지워지지 않았다. 다만 <code>z</code> 는 I 를 직접 가리키지 않으므로 읽을 수 있는지는 (b) 에서 저장 pathname 을 따로 확인해야 한다.</p>
 <h2 id="b-link-크기와-접근-구별하기">(b) link 크기와 접근 구별하기</h2>
 <p><strong>구할 것</strong> <code>z</code> 의 크기, <code>open</code> 의 반환값, <code>cat w</code> 의 출력을 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>z 자체의 크기를 물으면 <code>hello</code> 와 줄바꿈을 세나? → 아니다. z 에 담긴 내용은 대상 경로 <code>data.txt</code> 이므로 그 문자열의 바이트 수를 센다.</li>
-<li>문자열 끝의 null 문자도 크기에 넣나? → 넣지 않는다. 문제에서 제외했으므로 경로의 글자만 센다.</li>
+<li>z 자체의 크기를 물으면 <code>hello</code> 와 줄바꿈을 세나? → 아니다. z 에 담긴 내용은 대상 pathname <code>data.txt</code> 이므로 그 문자열의 byte 수를 센다.</li>
+<li>문자열 끝의 null terminator 도 크기에 넣나? → 넣지 않는다. 문제에서 제외했으므로 pathname 의 글자만 센다.</li>
 <li>I 가 w 로 남아 있으면 z 가 대신 w 를 찾아가나? → z 는 저장한 <code>data.txt</code> 만 다시 찾는다. 같은 inode 를 가리키는 다른 이름을 대신 고르지 않는다.</li>
-<li><code>cat w</code> 의 줄바꿈은 어떻게 쓰나? → 원래 LF 를 <code>\n</code> 으로 적는다. 이는 출력 형식이며 내용에 역슬래시와 n 이 따로 들어 있다는 뜻은 아니다.</li>
+<li><code>cat w</code> 의 줄바꿈은 어떻게 쓰나? → 원래 LF 를 <code>\n</code> 으로 적는다. 이는 출력 형식이며 내용에 backslash 와 n 이 따로 들어 있다는 뜻은 아니다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> 크기와 접근 결과는 서로 다른 대상을 확인하는 질문이다. 크기는 z 에 저장된 문자열을 세고, <code>open</code> 은 그 문자열의 경로를 실제로 따라가 본다. <code>cat w</code> 는 남아 있는 이름에서 I 로 바로 가므로 원래 내용을 출력한다.</p>
-<p><strong>계산</strong> ASCII 는 글자마다 한 바이트이며 null 은 제외한다.</p>
+<p><strong>왜 이렇게 구하나</strong> 크기와 접근 결과는 서로 다른 대상을 확인하는 질문이다. 크기는 z 에 저장된 문자열을 세고, <code>open</code> 은 그 문자열의 pathname 을 실제로 따라가 본다. <code>cat w</code> 는 남아 있는 이름에서 I 로 바로 가므로 원래 내용을 출력한다.</p>
+<p><strong>계산</strong> ASCII 는 글자마다 한 byte 이며 null 은 제외한다.</p>
 <table>
 <thead>
 <tr>
 <th>확인할 것</th>
-<th>값 · 따라간 경로</th>
+<th>값 · 따라간 pathname</th>
 <th>규칙 · 이유</th>
 </tr>
 </thead>
@@ -135,12 +135,12 @@ rm v
 <tr>
 <td>z 자체의 크기</td>
 <td>data.txt 길이 = 4 + 1 + 3 = 8 B</td>
-<td>대상 내용 대신 저장 경로를 셈</td>
+<td>대상 내용 대신 저장 pathname 을 셈</td>
 </tr>
 <tr>
 <td><code>open(&quot;z&quot;, O_RDONLY)</code></td>
 <td>z → data.txt → 없음, 반환 -1</td>
-<td>저장 경로가 없어 접근 실패</td>
+<td>저장 pathname 이 없어 접근 실패</td>
 </tr>
 <tr>
 <td><code>cat w</code></td>
@@ -149,23 +149,23 @@ rm v
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 원래 data 가 남아도 저장 경로의 이름이 없으면 z 는 dangling reference 다. z 자체가 없어졌다는 뜻은 아니므로 크기를 구하는 일과 그 경로로 대상을 여는 일의 결과가 다르다.</p>
+<p><strong>이 값의 뜻</strong> 원래 data 가 남아도 저장 pathname 의 이름이 없으면 z 는 dangling reference 다. z 자체가 없어졌다는 뜻은 아니므로 크기를 구하는 일과 그 pathname 으로 대상을 여는 일의 결과가 다르다.</p>
 <h2 id="c-사라진-이름-복구하기">(c) 사라진 이름 복구하기</h2>
 <p><strong>구할 것</strong> 복구 명령과 복구 뒤 최소 삭제 횟수를 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>z 를 고치지 못한다면 어느 이름을 되살려야 하나? → z 에 저장된 <code>data.txt</code> 다. 그 이름을 다시 I 에 연결하면 같은 경로로 원래 내용을 찾는다.</li>
+<li>z 를 고치지 못한다면 어느 이름을 되살려야 하나? → z 에 저장된 <code>data.txt</code> 다. 그 이름을 다시 I 에 연결하면 같은 pathname 으로 원래 내용을 찾는다.</li>
 <li><code>ln</code> 의 두 인자 중 어느 쪽이 이미 있어야 하나? → 앞쪽이다. 남은 이름 w 를 앞에 쓰고 새로 붙일 <code>data.txt</code> 를 뒤에 쓴다.</li>
-<li>마지막에 z 도 지워야 I 가 해제되나? → z 는 I 의 link 수에 들지 않는다. 이 문제는 열린 file 도 없으므로 I 를 직접 가리키는 이름을 모두 지우면 된다.</li>
+<li>마지막에 z 도 지워야 I 가 해제되나? → z 는 I 의 link count 에 들지 않는다. 이 문제는 열린 file 도 없으므로 I 를 직접 가리키는 이름을 모두 지우면 된다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> (a) 에서 남은 w 로 I 를 찾고, (b) 에서 없어진 경로 이름을 새 hard link 로 붙이면 된다. 복사 없이 이름만 더하므로 z 의 저장 문자열도 원래 data 도 그대로 쓴다. 복구 후의 이름 목록을 다시 센 뒤, 한 번에 이름 하나만 지운다는 조건으로 최소 삭제 횟수를 구한다. 목록에 이름이 남으면 I 도 남으므로 목록의 이름 수보다 적은 횟수로는 해제할 수 없다.</p>
+<p><strong>왜 이렇게 구하나</strong> (a) 에서 남은 w 로 I 를 찾고, (b) 에서 없어진 pathname 이름을 새 hard link 로 붙이면 된다. 복사 없이 이름만 더하므로 z 의 저장 문자열도 원래 data 도 그대로 쓴다. 복구 후의 이름 목록을 다시 센 뒤, 한 번에 이름 하나만 지운다는 조건으로 최소 삭제 횟수를 구한다. 목록에 이름이 남으면 I 도 남으므로 목록의 이름 수보다 적은 횟수로는 해제할 수 없다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
 <tr>
 <th>실행</th>
 <th>I 의 이름</th>
-<th>link 수</th>
+<th>link count</th>
 <th>규칙 · 이유</th>
 </tr>
 </thead>
@@ -174,7 +174,7 @@ rm v
 <td><code>ln w data.txt</code></td>
 <td>w, data.txt</td>
 <td>2</td>
-<td>저장 경로 복구, data 복사 없음</td>
+<td>저장 pathname 복구, data 복사 없음</td>
 </tr>
 <tr>
 <td><code>rm w</code></td>
@@ -199,7 +199,7 @@ rm v
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
 <li>중간 숫자만 기억하지 말고 물어본 명령 직후의 이름 목록에 표시한다. 최종 상태와 중간 답을 바꿔 적지 않는다.</li>
-<li>복구 명령을 쓴 뒤 실제로 <code>z → data.txt → I</code> 를 따라가 본다. 인자를 뒤집었다면 첫 경로부터 막힌다.</li>
+<li>복구 명령을 쓴 뒤 실제로 <code>z → data.txt → I</code> 를 따라가 본다. 인자를 뒤집었다면 첫 pathname 부터 막힌다.</li>
 <li>삭제 횟수는 복구 직후의 목록에서 센다. 복구 전에 남았던 목록을 그대로 쓰지 않는다.</li>
 </ul>
 
@@ -222,10 +222,10 @@ rm v
 <p>(b) After command 5, give <code>z</code>'s own size in B, the return of <code>open(&quot;z&quot;, O_RDONLY)</code>, and the output of <code>cat w</code>. Write a newline as <code>\n</code>. [6 pts]</p>
 <p>(c) Fill the two pathname arguments in <code>ln ____ ____</code> (no options) to repair <code>z</code> without copying data or changing <code>z</code>. After repair, give the minimum number of one-name <code>rm</code> commands needed to free the original inode. [4 pts]</p>
 </div><div class="ctr"><div class="lab">번역</div><p>문제 14. Names, Links, and Unlink (14점)</p>
-<p>요청한 값이나 코드만 영어와 숫자로 쓰시오. 풀이 설명은 쓰지 않아도 된다.</p>
-<p>처음에는 working directory 에 <code>.</code>, <code>..</code>, regular file 인 <code>data.txt</code> 만 있다. file 내용은 ASCII <code>hello</code> 다음에 LF 줄바꿈 하나(1 B) 이고 link 수는 1 이다. 모든 연산은 이 directory 의 같은 file system 안에서 차례로 실행한다. 다섯 명령은 모두 성공한다. 필요한 permission 은 충분하며 pathname 이 없어서 생기는 실패 외에는 오류가 없다. 연산 사이에는 어느 프로세스도 원래 file 을 열어 두지 않는다. 명령은 위와 같다.</p>
-<p><code>ln</code> 은 같은 inode 에 이름을 더한다. <code>ln -s</code> 는 별개 file 에 pathname 을 담으며 크기에 끝의 null 문자는 넣지 않는다. <code>rm</code> 은 이름 하나를 지운다.</p>
-<p>(a) 명령 2 직후와 명령 5 직후, 원래 inode 의 link 수를 쓰시오. [4점]</p>
+<p>요청한 값이나 code 만 영어와 숫자로 쓰시오. 풀이 설명은 쓰지 않아도 된다.</p>
+<p>처음에는 working directory 에 <code>.</code>, <code>..</code>, regular file 인 <code>data.txt</code> 만 있다. file 내용은 ASCII <code>hello</code> 다음에 LF 줄바꿈 하나(1 B) 이고 link count 는 1 이다. 모든 연산은 이 directory 의 같은 file system 안에서 차례로 실행한다. 다섯 명령은 모두 성공한다. 필요한 permission 은 충분하며 pathname 이 없어서 생기는 실패 외에는 오류가 없다. 연산 사이에는 어느 process 도 원래 file 을 열어 두지 않는다. 명령은 위와 같다.</p>
+<p><code>ln</code> 은 같은 inode 에 이름을 더한다. <code>ln -s</code> 는 별개 file 에 pathname 을 담으며 크기에 끝의 null terminator 는 넣지 않는다. <code>rm</code> 은 이름 하나를 지운다.</p>
+<p>(a) 명령 2 직후와 명령 5 직후, 원래 inode 의 link count 를 쓰시오. [4점]</p>
 <p>(b) 명령 5 직후 <code>z</code> 자체의 크기(B), <code>open(&quot;z&quot;, O_RDONLY)</code> 의 반환값, <code>cat w</code> 의 출력을 차례로 쓰시오. 줄바꿈은 <code>\n</code> 으로 쓰시오. [6점]</p>
 <p>(c) data 를 복사하거나 <code>z</code> 를 바꾸지 않고 <code>z</code> 로 다시 읽도록 <code>ln ____ ____</code> 의 두 pathname 인자를 채우시오. option 은 쓰지 않는다. 그 뒤 원래 inode 를 해제하려면 <code>rm</code> 이 최소 몇 번 필요한지 쓰시오. 한 명령은 이름 하나만 지운다. [4점]</p>
 </div></aside>

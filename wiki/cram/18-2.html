@@ -25,61 +25,61 @@
 <p>(b) SSTF chooses the nearest pending request; ties go to the lower cylinder. Give its service order and total movement. [4 pts]</p>
 <p>(c) FCFS serves requests in the listed order. SCAN moves upward first, reverses at 199, and serves requests as it passes in either direction. Give their totals, in that order. [4 pts]</p>
 <p>(d) C-SCAN moves upward to 199, returns to 0 without service, then resumes upward. Give total movement including and excluding the return trip, in that order. [4 pts]</p>
-</div><div class="ctr"><div class="lab">번역</div><p>Problem 12. HDD 접근과 스케줄링 (16점)</p>
+</div><div class="ctr"><div class="lab">번역</div><p>Problem 12. HDD 접근과 scheduling (16점)</p>
 <p>요구한 값과 순서만 쓰시오. 풀이 설명은 쓰지 않는다.</p>
-<p>disk 는 10000 RPM 으로 돈다. 평균 seek time 은 5 ms 이고 track 마다 크기가 같은 sector 가 500개 있다. 평균 rotational latency 는 반 바퀴 시간이다. gap 과 다른 추가 비용은 무시한다. 연속 sector 는 같은 track 에 있고, 추가 seek 나 회전 대기는 없다.</p>
-<p>(a) sector 하나와 한 요청으로 읽는 연속 sector 100개의 평균 접근 시간(ms)을 차례로 쓰시오. 반올림하지 않는다. [4점]</p>
-<p>(b)~(d) 는 (a) 와 별개다. cylinder 범위는 0~199, 시작 head 는 83 이다. 대기 요청은 위 목록과 같다.</p>
-<p>새 요청은 오지 않는다. 정책마다 head 를 83 에서 다시 시작한다. 마지막 요청을 처리하면 멈춘다. 총 이동의 단위는 모두 cylinders 다.</p>
-<p>(b) SSTF 는 현재 head 에서 가장 가까운 대기 요청을 고른다. 거리가 같으면 낮은 cylinder 를 고른다. 처리 순서와 총 이동을 쓰시오. [4점]</p>
-<p>(c) FCFS 는 위 목록의 순서대로 요청을 처리한다. SCAN 은 큰 번호 쪽으로 먼저 가고 199 에서 돌아선다. 어느 방향으로 가든 지나가는 곳의 요청을 처리한다. 두 정책의 총 이동을 차례로 쓰시오. [4점]</p>
-<p>(d) C-SCAN 은 큰 번호 쪽으로 199 까지 간 뒤, 요청을 처리하지 않고 0 으로 돌아와 다시 큰 번호 쪽으로 간다. 복귀를 포함한 총 이동과 뺀 총 이동을 차례로 쓰시오. [4점]</p>
+<p>disk 는 10000 RPM 으로 돈다. 평균 seek time 은 5 ms 이고 track 마다 크기가 같은 sector 가 500개 있다. 평균 rotational latency 는 반 바퀴 시간이다. gap 과 다른 추가 비용은 무시한다. 연속 sector 는 같은 track 에 있고, 추가 seek 나 rotational latency 는 없다.</p>
+<p>(a) sector 하나와 한 request 로 읽는 연속 sector 100개의 평균 access time(ms)을 차례로 쓰시오. 반올림하지 않는다. [4점]</p>
+<p>(b)~(d) 는 (a) 와 별개다. cylinder 범위는 0~199, 시작 head 는 83 이다. 대기 request 는 위 목록과 같다.</p>
+<p>새 request 는 오지 않는다. policy 마다 head 를 83 에서 다시 시작한다. 마지막 request 를 처리하면 멈춘다. 총 이동의 단위는 모두 cylinders 다.</p>
+<p>(b) SSTF 는 현재 head 에서 가장 가까운 대기 request 를 고른다. 거리가 같으면 낮은 cylinder 를 고른다. 처리 순서와 총 이동을 쓰시오. [4점]</p>
+<p>(c) FCFS 는 위 목록의 순서대로 request 를 처리한다. SCAN 은 큰 번호 쪽으로 먼저 가고 199 에서 돌아선다. 어느 방향으로 가든 지나가는 곳의 request 를 처리한다. 두 policy 의 총 이동을 차례로 쓰시오. [4점]</p>
+<p>(d) C-SCAN 은 큰 번호 쪽으로 199 까지 간 뒤, request 를 처리하지 않고 0 으로 돌아와 다시 큰 번호 쪽으로 간다. 복귀를 포함한 총 이동과 뺀 총 이동을 차례로 쓰시오. [4점]</p>
 </div></div>
 
 
 <h2 id="이-문제가-묻는-것">이 문제가 묻는 것</h2>
 <div class="box cintent"><ul>
-<li>HDD 접근 비용을 나누고 스케줄링 규칙에 따라 head 이동을 셀 수 있는가.</li>
-<li>RPM · sector 수는 시간 계산, head · 요청열 · 끝점은 이동 추적의 신호다.</li>
-<li>회전 시간 → 대기와 전송 시간 → 접근 시간 / 정책별 경로 → 구간 거리 합.</li>
-<li>(a) 의 시간 계산과 (b)~(d) 의 이동 계산은 별개다. 각 정책은 같은 시작 위치에서 새로 돌린다.</li>
+<li>HDD 접근 비용을 나누고 scheduling 규칙에 따라 head 이동을 셀 수 있는가.</li>
+<li>RPM · sector 수는 시간 계산, head · request queue · 끝점은 이동 추적의 신호다.</li>
+<li>회전 시간 → rotational latency 와 transfer time → access time / policy 별 경로 → 구간 거리 합.</li>
+<li>(a) 의 시간 계산과 (b)~(d) 의 이동 계산은 별개다. 각 policy 는 같은 시작 위치에서 새로 돌린다.</li>
 </ul>
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
-<div class="box cconcept"><p>(a) 는 장치의 물리 동작에 드는 시간이고 나머지는 요청 순서에 따른 head 이동량이다.
-시간은 기다림과 데이터 전송을 나누고, 이동은 처리 순서와 경로를 나누어 생각한다.
-경로에는 요청이 있는 위치뿐 아니라 지문이 지정한 끝점과 복귀도 들어간다.</p>
+<div class="box cconcept"><p>(a) 는 device 의 물리 동작에 드는 시간이고 나머지는 request 순서에 따른 head 이동량이다.
+시간은 기다림과 data transfer 를 나누고, 이동은 처리 순서와 경로를 나누어 생각한다.
+경로에는 request 가 있는 위치뿐 아니라 지문이 지정한 끝점과 복귀도 들어간다.</p>
 </div>
 <h2 id="a-기다리는-시간과-읽는-길이를-나눈다">(a) 기다리는 시간과 읽는 길이를 나눈다</h2>
-<p><strong>구할 것</strong> sector 하나와 연속 sector 요청의 평균 접근 시간을 구한다.</p>
+<p><strong>구할 것</strong> sector 하나와 연속 sector request 의 평균 access time 을 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
 <li>RPM 값이 크면 한 바퀴 시간도 긴가? → 짧아진다. RPM 은 분당 회전 수이므로 같은 시간을 더 많은 회전으로 나눈다.</li>
-<li>seek 는 회전 대기와 같은가? → 다르다. seek 는 head 를 목표 track 으로 옮기는 시간이고, 회전 대기는 그 track 에서 원하는 sector 를 기다리는 시간이다.</li>
-<li>평균 회전 대기와 sector 전송 시간은 같은가? → 다르다. 대기는 목표 sector 가 올 때까지의 시간이고, 전송은 그 sector 의 데이터가 지나가는 시간이다.</li>
-<li>연속 sector 마다 seek 와 회전 대기를 다시 더하나? → 여기서는 아니다. 같은 track 의 연속 요청이며 추가 seek 와 대기가 없다고 주었다.</li>
-<li>한 바퀴에 읽는 sector 수는 어디에 쓰나? → 한 바퀴 시간을 sector 수로 나누어 sector 하나의 전송 시간을 구한다. 같은 크기이고 gap 을 무시하므로 이렇게 나눌 수 있다.</li>
+<li>seek 는 rotational latency 와 같은가? → 다르다. seek 는 head 를 목표 track 으로 옮기는 시간이고, rotational latency 는 그 track 에서 원하는 sector 를 기다리는 시간이다.</li>
+<li>평균 rotational latency 와 sector transfer time 은 같은가? → 다르다. rotational latency 는 목표 sector 가 올 때까지의 시간이고, transfer 는 그 sector 의 data 가 지나가는 시간이다.</li>
+<li>연속 sector 마다 seek 와 rotational latency 를 다시 더하나? → 여기서는 아니다. 같은 track 의 연속 request 며 추가 seek 와 rotational latency 가 없다고 주었다.</li>
+<li>한 바퀴에 읽는 sector 수는 어디에 쓰나? → 한 바퀴 시간을 sector 수로 나누어 sector 하나의 transfer time 을 구한다. 같은 크기이고 gap 을 무시하므로 이렇게 나눌 수 있다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> RPM 은 시간 그 자체가 아니므로 먼저 한 바퀴 시간으로 바꾼다. 그 시간에서 평균 대기와 sector 하나의 전송 시간을 각각 구한다. seek 와 회전 대기는 첫 sector 를 읽기 위한 준비이고, 연속 요청에서는 그 준비를 공유한 뒤 transfer 만 길어진다. 따라서 단일 접근 시간 전체에 sector 수를 곱하면 준비 시간을 중복해서 센다.</p>
+<p><strong>왜 이렇게 구하나</strong> RPM 은 시간 그 자체가 아니므로 먼저 한 바퀴 시간으로 바꾼다. 그 시간에서 평균 rotational latency 와 sector 하나의 transfer time 을 각각 구한다. seek 와 rotational latency 는 첫 sector 를 읽기 위한 준비이고, 연속 request 에서는 그 준비를 공유한 뒤 transfer 만 길어진다. 따라서 단일 access time 전체에 sector 수를 곱하면 준비 시간을 중복해서 센다.</p>
 <p><strong>계산</strong></p>
 <pre><code class="language-text">한 바퀴 시간 = 60 × 1000 ÷ 10000 = 6 ms
-평균 회전 대기 = 6 ÷ 2 = 3 ms
+평균 rotational latency = 6 ÷ 2 = 3 ms
 sector 하나 transfer = 6 ÷ 500 = 0.012 ms
-seek 와 회전 대기 = 5 + 3 = 8 ms
+seek 와 rotational latency = 5 + 3 = 8 ms
 sector 하나 접근 = 8 + 0.012 = 8.012 ms
 연속 transfer = 100 × 0.012 = 1.2 ms
-연속 요청 접근 = 8 + 1.2 = 9.2 ms
+연속 request 접근 = 8 + 1.2 = 9.2 ms
 </code></pre>
-<p><strong>이 값의 뜻</strong> 연속 요청의 시간이 덜 늘어나는 것은 첫 이동과 회전 대기를 공유하기 때문이다. 각각 떨어진 요청으로 읽거나 추가 seek 가 생긴다면 이 계산을 그대로 쓸 수 없다.</p>
+<p><strong>이 값의 뜻</strong> 연속 request 의 시간이 덜 늘어나는 것은 첫 이동과 rotational latency 를 공유하기 때문이다. 각각 떨어진 request 로 읽거나 추가 seek 가 생긴다면 이 계산을 그대로 쓸 수 없다.</p>
 <h2 id="b-sstf-는-매번-현재-위치에서-고른다">(b) SSTF 는 매번 현재 위치에서 고른다</h2>
 <p><strong>구할 것</strong> SSTF 의 처리 순서와 총 이동량을 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>SSTF 는 처음 head 에서 잰 거리순으로 끝까지 처리하나? → 아니다. 하나를 처리하면 head 가 그 위치로 바뀌므로 남은 요청의 거리를 다시 비교한다.</li>
+<li>SSTF 는 처음 head 에서 잰 거리순으로 끝까지 처리하나? → 아니다. 하나를 처리하면 head 가 그 위치로 바뀌므로 남은 request 의 거리를 다시 비교한다.</li>
 <li>작은 cylinder 번호부터 처리하면 되나? → 번호가 아니라 현재 head 와의 차이로 고른다. 작은 번호 쪽도 큰 번호 쪽도 후보가 된다.</li>
 <li>아래쪽으로 이동한 거리는 음수로 더하나? → 아니다. 총 이동량은 실제 움직인 거리이므로 각 구간 차이의 절댓값을 더한다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> 선택한 요청을 처리한 뒤에는 그 요청을 후보에서 빼고 head 를 도착점으로 옮긴다. 그 위치에서 남은 요청까지의 거리를 다시 비교해야 SSTF 규칙이 유지된다. 표의 비교 후보는 두 번째로 가까운 요청이며 괄호는 이동 전 head 에서 잰 거리다. 선택한 거리와 비교해 매번 더 가까운 쪽을 골랐는지 점검한다.</p>
+<p><strong>왜 이렇게 구하나</strong> 선택한 request 를 처리한 뒤에는 그 request 를 후보에서 빼고 head 를 도착점으로 옮긴다. 그 위치에서 남은 request 까지의 거리를 다시 비교해야 SSTF 규칙이 유지된다. 표의 비교 후보는 두 번째로 가까운 request 며 괄호는 이동 전 head 에서 잰 거리다. 선택한 거리와 비교해 매번 더 가까운 쪽을 골랐는지 점검한다.</p>
 <p><strong>계산</strong> 이동과 누적의 단위는 cylinders 다.</p>
 <table>
 <thead>
@@ -97,7 +97,7 @@ sector 하나 접근 = 8 + 0.012 = 8.012 ms
 <td>4</td>
 <td>94 (11)</td>
 <td>4</td>
-<td>가장 가까운 요청 선택</td>
+<td>가장 가까운 request 선택</td>
 </tr>
 <tr>
 <td>79 → 94</td>
@@ -111,7 +111,7 @@ sector 하나 접근 = 8 + 0.012 = 8.012 ms
 <td>7</td>
 <td>124 (30)</td>
 <td>26</td>
-<td>처리한 요청은 후보에서 제외</td>
+<td>처리한 request 는 후보에서 제외</td>
 </tr>
 <tr>
 <td>101 → 124</td>
@@ -132,40 +132,40 @@ sector 하나 접근 = 8 + 0.012 = 8.012 ms
 <td>47</td>
 <td>43 (93)</td>
 <td>108</td>
-<td>아래쪽보다 위쪽 요청이 가까움</td>
+<td>아래쪽보다 위쪽 request 가 가까움</td>
 </tr>
 <tr>
 <td>183 → 43</td>
 <td>140</td>
 <td>21 (162)</td>
 <td>248</td>
-<td>남은 아래쪽 요청끼리 비교</td>
+<td>남은 아래쪽 request 끼리 비교</td>
 </tr>
 <tr>
 <td>43 → 21</td>
 <td>22</td>
 <td>—</td>
 <td>270</td>
-<td>마지막 요청 처리 후 종료</td>
+<td>마지막 request 처리 후 종료</td>
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 도착 위치를 위에서 아래로 읽으면 처리 순서이고, 이동을 모두 합치면 270 cylinders 다. 이는 이 요청 목록에서 SSTF 를 적용한 결과이며 모든 가능한 순서 중 최단이라는 뜻은 아니다.</p>
+<p><strong>이 값의 뜻</strong> 도착 위치를 위에서 아래로 읽으면 처리 순서이고, 이동을 모두 합치면 270 cylinders 다. 이는 이 request 목록에서 SSTF 를 적용한 결과이며 모든 가능한 순서 중 최단이라는 뜻은 아니다.</p>
 <h2 id="c-목록-순서와-진행-방향을-구별한다">(c) 목록 순서와 진행 방향을 구별한다</h2>
 <p><strong>구할 것</strong> FCFS 와 위쪽으로 출발하는 SCAN 의 총 이동량을 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>FCFS 도 가까운 요청을 먼저 고르나? → 아니다. 목록에 적힌 도착 순서만 따르므로 head 가 앞뒤로 오갈 수 있다.</li>
-<li>SCAN 은 마지막 위쪽 요청에서 바로 돌아서나? → 아니다. 지문이 지정한 disk 끝까지 간 뒤 돌아선다. 반전 지점과 마지막 요청 위치는 다르다.</li>
-<li>SCAN 은 아래로 내려올 때 요청을 처리하나? → 처리한다. 처음에는 진행 방향을 유지하고, 반전 뒤에는 내려오며 남은 요청을 만난다.</li>
-<li>모든 요청을 마친 뒤에도 끝점까지 가나? → 여기서는 멈춘다. 마지막 요청에서 종료하라는 조건이 있으므로 이후 이동은 더하지 않는다.</li>
+<li>FCFS 도 가까운 request 를 먼저 고르나? → 아니다. 목록에 적힌 도착 순서만 따르므로 head 가 앞뒤로 오갈 수 있다.</li>
+<li>SCAN 은 마지막 위쪽 request 에서 바로 돌아서나? → 아니다. 지문이 지정한 disk 끝까지 간 뒤 돌아선다. 반전 지점과 마지막 request 위치는 다르다.</li>
+<li>SCAN 은 아래로 내려올 때 request 를 처리하나? → 처리한다. 처음에는 진행 방향을 유지하고, 반전 뒤에는 내려오며 남은 request 를 만난다.</li>
+<li>모든 request 를 마친 뒤에도 끝점까지 가나? → 여기서는 멈춘다. 마지막 request 에서 종료하라는 조건이 있으므로 이후 이동은 더하지 않는다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> FCFS 는 목록 순서대로 구간을 적고 거리의 절댓값을 더한다. SCAN 은 먼저 큰 번호 쪽 요청을 지나 지정된 끝점에서 방향을 바꾼 뒤, 작은 번호 쪽 요청을 차례로 처리한다. 아래 표는 요청 처리와 끝점 도착을 각각 한 행으로 적어, 요청이 없어도 반전에 필요한 이동이 빠지지 않게 했다.</p>
+<p><strong>왜 이렇게 구하나</strong> FCFS 는 목록 순서대로 구간을 적고 거리의 절댓값을 더한다. SCAN 은 먼저 큰 번호 쪽 request 를 지나 지정된 끝점에서 방향을 바꾼 뒤, 작은 번호 쪽 request 를 차례로 처리한다. 아래 표는 request 처리와 끝점 도착을 각각 한 행으로 적어, request 가 없어도 반전에 필요한 이동이 빠지지 않게 했다.</p>
 <p><strong>계산</strong> 이동과 누적의 단위는 cylinders 다.</p>
 <table>
 <thead>
 <tr>
-<th>정책</th>
+<th>policy</th>
 <th>head 이동</th>
 <th>이동</th>
 <th>누적</th>
@@ -178,139 +178,139 @@ sector 하나 접근 = 8 + 0.012 = 8.012 ms
 <td>83 → 79</td>
 <td>4</td>
 <td>4</td>
-<td>목록의 다음 요청 처리</td>
+<td>목록의 다음 request 처리</td>
 </tr>
 <tr>
 <td>FCFS</td>
 <td>79 → 101</td>
 <td>22</td>
 <td>26</td>
-<td>목록의 다음 요청 처리</td>
+<td>목록의 다음 request 처리</td>
 </tr>
 <tr>
 <td>FCFS</td>
 <td>101 → 43</td>
 <td>58</td>
 <td>84</td>
-<td>목록의 다음 요청 처리</td>
+<td>목록의 다음 request 처리</td>
 </tr>
 <tr>
 <td>FCFS</td>
 <td>43 → 94</td>
 <td>51</td>
 <td>135</td>
-<td>목록의 다음 요청 처리</td>
+<td>목록의 다음 request 처리</td>
 </tr>
 <tr>
 <td>FCFS</td>
 <td>94 → 124</td>
 <td>30</td>
 <td>165</td>
-<td>목록의 다음 요청 처리</td>
+<td>목록의 다음 request 처리</td>
 </tr>
 <tr>
 <td>FCFS</td>
 <td>124 → 21</td>
 <td>103</td>
 <td>268</td>
-<td>목록의 다음 요청 처리</td>
+<td>목록의 다음 request 처리</td>
 </tr>
 <tr>
 <td>FCFS</td>
 <td>21 → 183</td>
 <td>162</td>
 <td>430</td>
-<td>목록의 다음 요청 처리</td>
+<td>목록의 다음 request 처리</td>
 </tr>
 <tr>
 <td>FCFS</td>
 <td>183 → 136</td>
 <td>47</td>
 <td>477</td>
-<td>목록의 다음 요청 처리</td>
+<td>목록의 다음 request 처리</td>
 </tr>
 <tr>
 <td>SCAN</td>
 <td>83 → 94</td>
 <td>11</td>
 <td>11</td>
-<td>상행에서 다음 요청 처리</td>
+<td>상행에서 다음 request 처리</td>
 </tr>
 <tr>
 <td>SCAN</td>
 <td>94 → 101</td>
 <td>7</td>
 <td>18</td>
-<td>상행에서 다음 요청 처리</td>
+<td>상행에서 다음 request 처리</td>
 </tr>
 <tr>
 <td>SCAN</td>
 <td>101 → 124</td>
 <td>23</td>
 <td>41</td>
-<td>상행에서 다음 요청 처리</td>
+<td>상행에서 다음 request 처리</td>
 </tr>
 <tr>
 <td>SCAN</td>
 <td>124 → 136</td>
 <td>12</td>
 <td>53</td>
-<td>상행에서 다음 요청 처리</td>
+<td>상행에서 다음 request 처리</td>
 </tr>
 <tr>
 <td>SCAN</td>
 <td>136 → 183</td>
 <td>47</td>
 <td>100</td>
-<td>상행에서 다음 요청 처리</td>
+<td>상행에서 다음 request 처리</td>
 </tr>
 <tr>
 <td>SCAN</td>
 <td>183 → 199</td>
 <td>16</td>
 <td>116</td>
-<td>요청이 없어도 끝점까지 가서 반전</td>
+<td>request 가 없어도 끝점까지 가서 반전</td>
 </tr>
 <tr>
 <td>SCAN</td>
 <td>199 → 79</td>
 <td>120</td>
 <td>236</td>
-<td>반전 뒤 가장 먼저 만나는 요청 처리</td>
+<td>반전 뒤 가장 먼저 만나는 request 처리</td>
 </tr>
 <tr>
 <td>SCAN</td>
 <td>79 → 43</td>
 <td>36</td>
 <td>272</td>
-<td>하행에서 다음 요청 처리</td>
+<td>하행에서 다음 request 처리</td>
 </tr>
 <tr>
 <td>SCAN</td>
 <td>43 → 21</td>
 <td>22</td>
 <td>294</td>
-<td>남은 마지막 요청 처리 후 종료</td>
+<td>남은 마지막 request 처리 후 종료</td>
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> FCFS 는 136 에서 총 477 cylinders, SCAN 은 21 에서 총 294 cylinders 로 끝난다. SCAN 의 마지막 행 다음에는 요청이 남지 않으므로 끝점까지의 이동을 덧붙이지 않는다.</p>
+<p><strong>이 값의 뜻</strong> FCFS 는 136 에서 총 477 cylinders, SCAN 은 21 에서 총 294 cylinders 로 끝난다. SCAN 의 마지막 행 다음에는 request 가 남지 않으므로 끝점까지의 이동을 덧붙이지 않는다.</p>
 <h2 id="d-c-scan-의-복귀도-경로에-넣는다">(d) C-SCAN 의 복귀도 경로에 넣는다</h2>
 <p><strong>구할 것</strong> 복귀를 포함할 때와 뺄 때의 총 이동량을 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>C-SCAN 은 복귀하며 만나는 요청을 처리하나? → 처리하지 않는다. 큰 번호 쪽으로 갈 때만 처리하고 복귀는 위치만 되돌린다.</li>
+<li>C-SCAN 은 복귀하며 만나는 request 를 처리하나? → 처리하지 않는다. 큰 번호 쪽으로 갈 때만 처리하고 복귀는 위치만 되돌린다.</li>
 <li>복귀 중에 처리를 안 하면 이동량도 없는가? → head 는 실제로 움직인다. 복귀 포함 총량에는 세고, 제외 총량에서만 그 거리를 뺀다.</li>
 <li>복귀 비용을 빼면 처리 순서도 바꾸나? → 바꾸지 않는다. 같은 경로에서 복귀 구간의 비용만 제외하는 두 가지 계산이다.</li>
-<li>복귀 뒤에도 disk 끝까지 가야 하나? → 남은 마지막 요청에서 멈춘다. 처음 상행에서는 복귀를 위해 끝점에 가지만, 모든 요청을 마친 뒤에는 종료 조건을 따른다.</li>
+<li>복귀 뒤에도 disk 끝까지 가야 하나? → 남은 마지막 request 에서 멈춘다. 처음 상행에서는 복귀를 위해 끝점에 가지만, 모든 request 를 마친 뒤에는 종료 조건을 따른다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> 첫 상행은 SCAN 과 같지만 돌아오는 구간에서는 요청을 남겨 둔다. 반대쪽 끝에 도착한 뒤 다시 상행해야 그 요청들이 처리된다. 먼저 복귀까지 포함한 경로를 끝까지 적고, 제외 총량은 복귀 거리만 빼서 구한다. 이렇게 하면 복귀를 빼려다 남은 요청까지 빠뜨리는 일을 막을 수 있다.</p>
+<p><strong>왜 이렇게 구하나</strong> 첫 상행은 SCAN 과 같지만 돌아오는 구간에서는 request 를 남겨 둔다. 반대쪽 끝에 도착한 뒤 다시 상행해야 그 request 들이 처리된다. 먼저 복귀까지 포함한 경로를 끝까지 적고, 제외 총량은 복귀 거리만 빼서 구한다. 이렇게 하면 복귀를 빼려다 남은 request 까지 빠뜨리는 일을 막을 수 있다.</p>
 <p><strong>계산</strong> 이동과 누적의 단위는 cylinders 다.</p>
 <table>
 <thead>
 <tr>
 <th>head 이동</th>
-<th>처리할 요청</th>
+<th>처리할 request</th>
 <th>이동</th>
 <th>누적</th>
 <th>적용한 규칙 · 이유</th>
@@ -322,70 +322,70 @@ sector 하나 접근 = 8 + 0.012 = 8.012 ms
 <td>94</td>
 <td>11</td>
 <td>11</td>
-<td>상행에서 다음 요청 처리</td>
+<td>상행에서 다음 request 처리</td>
 </tr>
 <tr>
 <td>94 → 101</td>
 <td>101</td>
 <td>7</td>
 <td>18</td>
-<td>상행에서 다음 요청 처리</td>
+<td>상행에서 다음 request 처리</td>
 </tr>
 <tr>
 <td>101 → 124</td>
 <td>124</td>
 <td>23</td>
 <td>41</td>
-<td>상행에서 다음 요청 처리</td>
+<td>상행에서 다음 request 처리</td>
 </tr>
 <tr>
 <td>124 → 136</td>
 <td>136</td>
 <td>12</td>
 <td>53</td>
-<td>상행에서 다음 요청 처리</td>
+<td>상행에서 다음 request 처리</td>
 </tr>
 <tr>
 <td>136 → 183</td>
 <td>183</td>
 <td>47</td>
 <td>100</td>
-<td>상행에서 다음 요청 처리</td>
+<td>상행에서 다음 request 처리</td>
 </tr>
 <tr>
 <td>183 → 199</td>
 <td>없음</td>
 <td>16</td>
 <td>116</td>
-<td>요청이 없어도 끝점까지 이동</td>
+<td>request 가 없어도 끝점까지 이동</td>
 </tr>
 <tr>
 <td>199 → 0</td>
 <td>없음</td>
 <td>199</td>
 <td>315</td>
-<td>요청을 처리하지 않는 복귀</td>
+<td>request 를 처리하지 않는 복귀</td>
 </tr>
 <tr>
 <td>0 → 21</td>
 <td>21</td>
 <td>21</td>
 <td>336</td>
-<td>복귀 뒤 상행으로 첫 요청 처리</td>
+<td>복귀 뒤 상행으로 첫 request 처리</td>
 </tr>
 <tr>
 <td>21 → 43</td>
 <td>43</td>
 <td>22</td>
 <td>358</td>
-<td>상행에서 다음 요청 처리</td>
+<td>상행에서 다음 request 처리</td>
 </tr>
 <tr>
 <td>43 → 79</td>
 <td>79</td>
 <td>36</td>
 <td>394</td>
-<td>남은 마지막 요청 처리 후 종료</td>
+<td>남은 마지막 request 처리 후 종료</td>
 </tr>
 <tr>
 <td>복귀 제외</td>
@@ -396,7 +396,7 @@ sector 하나 접근 = 8 + 0.012 = 8.012 ms
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 394 cylinders 와 195 cylinders 는 같은 처리 순서의 비용을 다르게 센 값이다. 두 값의 차는 요청 처리 없이 되돌아간 복귀 거리여야 한다.</p>
+<p><strong>이 값의 뜻</strong> 394 cylinders 와 195 cylinders 는 같은 처리 순서의 비용을 다르게 센 값이다. 두 값의 차는 request 처리 없이 되돌아간 복귀 거리여야 한다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) 8.012 ms; 9.2 ms</p>
 <p>(b) 79 → 94 → 101 → 124 → 136 → 183 → 43 → 21; 270 cylinders</p>
@@ -406,7 +406,7 @@ sector 하나 접근 = 8 + 0.012 = 8.012 ms
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
 <li>시간 답에는 ms, head 이동량 답에는 cylinders 를 붙인다. 서로 다른 비용을 한 합계에 넣지 않는다.</li>
-<li>정책을 바꿀 때는 이전 표의 마지막 head 를 가져오지 말고 지문의 초기 상태로 새 표를 만든다.</li>
+<li>policy 를 바꿀 때는 이전 표의 마지막 head 를 가져오지 말고 지문의 초기 상태로 새 표를 만든다.</li>
 <li>누적 이동은 바로 위 누적에 이번 이동을 더해 확인한다. 마지막 위치의 번호와 누적 열의 값을 혼동하지 않는다.</li>
 </ul>
 
@@ -425,15 +425,15 @@ sector 하나 접근 = 8 + 0.012 = 8.012 ms
 <p>(b) SSTF chooses the nearest pending request; ties go to the lower cylinder. Give its service order and total movement. [4 pts]</p>
 <p>(c) FCFS serves requests in the listed order. SCAN moves upward first, reverses at 199, and serves requests as it passes in either direction. Give their totals, in that order. [4 pts]</p>
 <p>(d) C-SCAN moves upward to 199, returns to 0 without service, then resumes upward. Give total movement including and excluding the return trip, in that order. [4 pts]</p>
-</div><div class="ctr"><div class="lab">번역</div><p>Problem 12. HDD 접근과 스케줄링 (16점)</p>
+</div><div class="ctr"><div class="lab">번역</div><p>Problem 12. HDD 접근과 scheduling (16점)</p>
 <p>요구한 값과 순서만 쓰시오. 풀이 설명은 쓰지 않는다.</p>
-<p>disk 는 10000 RPM 으로 돈다. 평균 seek time 은 5 ms 이고 track 마다 크기가 같은 sector 가 500개 있다. 평균 rotational latency 는 반 바퀴 시간이다. gap 과 다른 추가 비용은 무시한다. 연속 sector 는 같은 track 에 있고, 추가 seek 나 회전 대기는 없다.</p>
-<p>(a) sector 하나와 한 요청으로 읽는 연속 sector 100개의 평균 접근 시간(ms)을 차례로 쓰시오. 반올림하지 않는다. [4점]</p>
-<p>(b)~(d) 는 (a) 와 별개다. cylinder 범위는 0~199, 시작 head 는 83 이다. 대기 요청은 위 목록과 같다.</p>
-<p>새 요청은 오지 않는다. 정책마다 head 를 83 에서 다시 시작한다. 마지막 요청을 처리하면 멈춘다. 총 이동의 단위는 모두 cylinders 다.</p>
-<p>(b) SSTF 는 현재 head 에서 가장 가까운 대기 요청을 고른다. 거리가 같으면 낮은 cylinder 를 고른다. 처리 순서와 총 이동을 쓰시오. [4점]</p>
-<p>(c) FCFS 는 위 목록의 순서대로 요청을 처리한다. SCAN 은 큰 번호 쪽으로 먼저 가고 199 에서 돌아선다. 어느 방향으로 가든 지나가는 곳의 요청을 처리한다. 두 정책의 총 이동을 차례로 쓰시오. [4점]</p>
-<p>(d) C-SCAN 은 큰 번호 쪽으로 199 까지 간 뒤, 요청을 처리하지 않고 0 으로 돌아와 다시 큰 번호 쪽으로 간다. 복귀를 포함한 총 이동과 뺀 총 이동을 차례로 쓰시오. [4점]</p>
+<p>disk 는 10000 RPM 으로 돈다. 평균 seek time 은 5 ms 이고 track 마다 크기가 같은 sector 가 500개 있다. 평균 rotational latency 는 반 바퀴 시간이다. gap 과 다른 추가 비용은 무시한다. 연속 sector 는 같은 track 에 있고, 추가 seek 나 rotational latency 는 없다.</p>
+<p>(a) sector 하나와 한 request 로 읽는 연속 sector 100개의 평균 access time(ms)을 차례로 쓰시오. 반올림하지 않는다. [4점]</p>
+<p>(b)~(d) 는 (a) 와 별개다. cylinder 범위는 0~199, 시작 head 는 83 이다. 대기 request 는 위 목록과 같다.</p>
+<p>새 request 는 오지 않는다. policy 마다 head 를 83 에서 다시 시작한다. 마지막 request 를 처리하면 멈춘다. 총 이동의 단위는 모두 cylinders 다.</p>
+<p>(b) SSTF 는 현재 head 에서 가장 가까운 대기 request 를 고른다. 거리가 같으면 낮은 cylinder 를 고른다. 처리 순서와 총 이동을 쓰시오. [4점]</p>
+<p>(c) FCFS 는 위 목록의 순서대로 request 를 처리한다. SCAN 은 큰 번호 쪽으로 먼저 가고 199 에서 돌아선다. 어느 방향으로 가든 지나가는 곳의 request 를 처리한다. 두 policy 의 총 이동을 차례로 쓰시오. [4점]</p>
+<p>(d) C-SCAN 은 큰 번호 쪽으로 199 까지 간 뒤, request 를 처리하지 않고 0 으로 돌아와 다시 큰 번호 쪽으로 간다. 복귀를 포함한 총 이동과 뺀 총 이동을 차례로 쓰시오. [4점]</p>
 </div></aside>
 
 </div>

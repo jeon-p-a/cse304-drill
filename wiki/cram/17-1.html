@@ -29,38 +29,38 @@ Z()
 <p>For (b) and (c), memory access takes 200 ns. Every fault evicts a victim. A faulting access takes 6 ms in total for a clean victim, or 14 ms for a dirty victim. Of all victims, 40% are dirty. Let p be the fault rate. Use 1 ms = 1000000 ns.</p>
 <p>(b) Give the mean fault time in ms and EAT in ns as a + b × p. At p = 0.00002, give EAT for this mix and for always-clean victims, each to 1 decimal place. Keep p unchanged. [6 pts]</p>
 <p>(c) Restore the 40% dirty mix. Let p = 1/N for a positive integer N. Find the smallest N with EAT ≤ 1.10 × 200 ns. Do not round intermediate values. [5 pts]</p>
-</div><div class="ctr"><div class="lab">번역</div><p>Problem 9. Page fault 와 접근 시간 (14점)</p>
-<p>요구한 코드 · 값 · 식만 쓴다. 서술형 설명은 쓰지 않는다.</p>
-<p>(a) swap space 에 있는 valid page 를 참조해 page fault 가 난다(접근 권한 있음 · present = 0). OSTEP 의 page-fault handler pseudocode 에 맞게 X · Y · Z 를 순서대로 쓴다. EvictPage 는 victim 의 PTE 도 갱신한다. DiskRead 는 읽기가 끝날 때까지 기다린다. 코드는 위와 같다. [3점]</p>
-<p>(b)(c) 에서 메모리 접근 시간은 200 ns 다. 모든 fault 는 victim 을 내보낸다. fault 가 난 접근의 총시간은 clean victim 이면 6 ms, dirty victim 이면 14 ms 다. 전체 victim 중 40% 가 dirty 다. p 는 fault 비율이다. 1 ms = 1000000 ns 를 쓴다.</p>
-<p>(b) 평균 fault 시간(ms)과 EAT 를 a + b × p 꼴(ns)로 쓴다. p = 0.00002 일 때 주어진 비율의 EAT 와 항상 clean victim 을 고를 때의 EAT 를 각각 소수 첫째 자리까지 쓴다. p 는 그대로 둔다. [6점]</p>
+</div><div class="ctr"><div class="lab">번역</div><p>Problem 9. Page fault 와 access time (14점)</p>
+<p>요구한 code · 값 · 식만 쓴다. 서술형 설명은 쓰지 않는다.</p>
+<p>(a) swap space 에 있는 valid page 를 참조해 page fault 가 난다(access permission 있음 · present = 0). OSTEP 의 page-fault handler pseudocode 에 맞게 X · Y · Z 를 순서대로 쓴다. EvictPage 는 victim 의 PTE 도 갱신한다. DiskRead 는 읽기가 끝날 때까지 기다린다. code 는 위와 같다. [3점]</p>
+<p>(b)(c) 에서 memory access time 은 200 ns 다. 모든 fault 는 victim 을 내보낸다. fault 가 난 접근의 총시간은 clean victim 이면 6 ms, dirty victim 이면 14 ms 다. 전체 victim 중 40% 가 dirty 다. p 는 fault rate 다. 1 ms = 1000000 ns 를 쓴다.</p>
+<p>(b) 평균 fault time(ms)과 EAT 를 a + b × p 꼴(ns)로 쓴다. p = 0.00002 일 때 주어진 비율의 EAT 와 항상 clean victim 을 고를 때의 EAT 를 각각 소수 첫째 자리까지 쓴다. p 는 그대로 둔다. [6점]</p>
 <p>(c) dirty 비율을 다시 40% 로 둔다. 양의 정수 N 에 대해 p = 1/N 이다. EAT ≤ 1.10 × 200 ns 를 만족하는 가장 작은 N 을 구한다. 중간값은 반올림하지 않는다. [5점]</p>
 </div></div>
 
 
 <h2 id="이-문제가-묻는-것">이 문제가 묻는 것</h2>
 <div class="box cintent"><ul>
-<li>page fault 처리 순서와 그 비용이 평균 접근 시간에 미치는 영향을 이해하는가.</li>
+<li>page fault 처리 순서와 그 비용이 평균 access time 에 미치는 영향을 이해하는가.</li>
 <li>present bit, handler 빈칸, clean · dirty 시간, 허용 EAT 가 나오면 이 유형이다.</li>
-<li>frame 확보 → page 읽기 → PTE 갱신 → 재시도 → 평균 비용 → 허용 fault 비율.</li>
+<li>frame 확보 → page 읽기 → PTE 갱신 → 재시도 → 평균 비용 → 허용 fault rate.</li>
 <li>(a) 는 fault 때 할 일, (b) 는 그 비용의 평균, (c) 는 (b) 의 식으로 허용 빈도를 거꾸로 구한다.</li>
 </ul>
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
 <div class="box cconcept"><p>이 문제는 fault 를 처리하는 절차를 평균 비용 식으로 연결한다.
 handler 에서는 가져올 page 와 내보낼 victim 의 정보를 따로 관리한다.
-시간 계산에서는 fault 안의 구성 비율과 전체 접근의 fault 비율을 차례로 쓴다.</p>
+시간 계산에서는 fault 안의 구성 비율과 전체 접근의 fault rate 를 차례로 쓴다.</p>
 </div>
 <h2 id="a-frame-확보-읽기-pte-갱신-재시도">(a) frame 확보 → 읽기 → PTE 갱신 → 재시도</h2>
-<p><strong>구할 것</strong> 빈 frame 이 없다는 값과 page 읽기 · 명령 재시도 함수명을 채운다.</p>
+<p><strong>구할 것</strong> 빈 frame 이 없다는 값과 page 읽기 · instruction 재시도 함수명을 채운다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>present 가 꺼져 있으면 잘못된 주소인가? → 여기서는 아니다. valid 는 쓸 수 있는 주소라는 뜻이고 접근 권한도 있으므로 swap space 의 내용을 가져온다.</li>
+<li>present 가 꺼져 있으면 잘못된 주소인가? → 여기서는 아니다. valid 는 쓸 수 있는 주소라는 뜻이고 access permission 도 있으므로 swap space 의 내용을 가져온다.</li>
 <li>빈 frame 을 찾았어도 EvictPage 를 불러야 하나? → 아니다. 빈 frame 이 없을 때만 기존 page 를 내보내 자리를 만든다.</li>
-<li>읽기를 마치기 전에 present 를 켜도 되나? → 안 된다. present 는 내용이 메모리에 있다는 표시이므로 disk 읽기가 끝난 뒤 켠다.</li>
-<li>handler 끝에서 다음 명령으로 넘어가나? → 같은 명령을 다시 실행한다. fault 를 낸 접근은 아직 필요한 데이터를 얻지 못했다.</li>
+<li>읽기를 마치기 전에 present 를 켜도 되나? → 안 된다. present 는 내용이 memory 에 있다는 표시이므로 disk 읽기가 끝난 뒤 켠다.</li>
+<li>handler 끝에서 다음 instruction 으로 넘어가나? → 같은 instruction 을 다시 실행한다. fault 를 낸 접근은 아직 필요한 data 를 얻지 못했다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> 이 코드는 메모리에 없는 내용을 가져와 중단된 접근을 끝내는 절차다. 그래서 저장할 frame 을 먼저 확보하고, 그 frame 으로 DiskRead 를 마친 뒤 PTE 에 새 위치를 기록한다. EvictPage 가 victim 의 PTE 를 고치므로 여기서는 들어온 page 의 PTE 를 고친다. 마지막 재시도가 빠지면 내용을 가져오기만 하고 원래 접근은 끝내지 못한다.</p>
+<p><strong>왜 이렇게 구하나</strong> 이 code 는 memory 에 없는 내용을 가져와 중단된 접근을 끝내는 절차다. 그래서 저장할 frame 을 먼저 확보하고, 그 frame 으로 DiskRead 를 마친 뒤 PTE 에 새 위치를 기록한다. EvictPage 가 victim 의 PTE 를 고치므로 여기서는 들어온 page 의 PTE 를 고친다. 마지막 재시도가 빠지면 내용을 가져오기만 하고 원래 접근은 끝내지 못한다.</p>
 <p><strong>계산</strong></p>
 <pre><code class="language-text">PFN = FindFreePhysicalPage()
 if (PFN == -1)
@@ -70,14 +70,14 @@ PTE.present = True
 PTE.PFN = PFN
 RetryInstruction()
 </code></pre>
-<p><strong>이 값의 뜻</strong> X 는 빈 frame 이 없음을 나타내는 -1, Y 는 DiskRead, Z 는 RetryInstruction 이다. 읽기를 기다리는 동안 이 프로세스는 blocked 상태이며 다른 프로세스는 실행할 수 있다.</p>
+<p><strong>이 값의 뜻</strong> X 는 빈 frame 이 없음을 나타내는 -1, Y 는 DiskRead, Z 는 RetryInstruction 이다. 읽기를 기다리는 동안 이 process 는 blocked 상태이며 다른 process 는 실행할 수 있다.</p>
 <h2 id="b-fault-안에서-평균을-낸-뒤-전체-접근을-평균-낸다">(b) fault 안에서 평균을 낸 뒤 전체 접근을 평균 낸다</h2>
-<p><strong>구할 것</strong> 평균 fault 시간과 EAT 식을 구하고, 같은 p 에서 dirty 혼합과 항상 clean 을 비교한다.</p>
+<p><strong>구할 것</strong> 평균 fault time 과 EAT 식을 구하고, 같은 p 에서 dirty 혼합과 항상 clean 을 비교한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
 <li>dirty 비율을 전체 접근의 비율로 바로 곱해도 되나? → 안 된다. 40% 는 fault 때 고른 victim 중 dirty 인 비율이고, p = 0.00002 는 전체 접근 중 fault 가 난 비율이다.</li>
-<li>dirty victim 의 fault 가 더 오래 걸리는 이유는? → 메모리에서 바꾼 최신 내용을 잃지 않으려면 내보내기 전에 disk 에 써야 한다. clean 은 이 쓰기만 빠지고 요청한 page 읽기는 여전히 필요하다.</li>
-<li>fault 시간에 정상 메모리 시간을 또 더하나? → 더하지 않는다. 지문은 fault 가 난 접근을 끝내는 총시간을 주었다.</li>
+<li>dirty victim 의 fault 가 더 오래 걸리는 이유는? → memory 에서 바꾼 최신 내용을 잃지 않으려면 내보내기 전에 disk 에 써야 한다. clean 은 이 쓰기만 빠지고 요청한 page 읽기는 여전히 필요하다.</li>
+<li>fault time 에 정상 memory access time 을 또 더하나? → 더하지 않는다. 지문은 fault 가 난 접근을 끝내는 총시간을 주었다.</li>
 <li>항상 clean 을 고르면 p 도 줄여야 하나? → 이 비교에서는 그대로 둔다. 바뀌는 것은 fault 한 번의 시간이며 fault 가 나는 빈도는 지문이 고정했다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 먼저 fault 가 났다는 조건 안에서 clean · dirty 시간을 평균 내어 F 를 만든다. 그다음 전체 접근을 정상 접근과 fault 접근으로 나누어 각 시간에 해당 비율을 곱해 더한다. 단위를 ns 로 맞추고 정상 접근 항을 200 − 200 × p 로 풀면, p 의 계수는 9200000 − 200 = 9199800 이다. 모든 접근에 정상 시간을 먼저 센 셈이므로 fault 때는 그보다 더 든 시간만 추가한다.</p>
@@ -97,10 +97,10 @@ clean EAT = 200 + 5999800 ÷ 50000
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
 <li>EAT 상한 전체를 fault 에 쓸 수 있나? → 아니다. 정상 접근에 이미 드는 시간을 빼야 fault 로 늘어도 되는 시간만 남는다.</li>
-<li>N 이 커지면 fault 는 잦아지나? → 더 드물어진다. p 는 N 의 역수이므로 N 이 커질수록 EAT 도 정상 접근 시간에 가까워진다.</li>
+<li>N 이 커지면 fault 는 잦아지나? → 더 드물어진다. p 는 N 의 역수이므로 N 이 커질수록 EAT 도 정상 access time 에 가까워진다.</li>
 <li>N 경계가 소수면 반올림하나? → 올림해야 한다. 경계보다 작은 정수는 상한을 어기며, 경계가 정수면 등호를 허용하므로 그대로 쓴다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> (b) 의 혼합 EAT 식에서 정상 접근 시간을 빼면 fault 때문에 늘어난 항만 남는다. 여기에 p = 1/N 을 넣고 양수인 N 을 곱하면 N 의 하한을 얻는다. 반올림한 EAT 를 쓰면 경계가 달라질 수 있으므로 원래 계수를 끝까지 쓴다.</p>
+<p><strong>왜 이렇게 구하나</strong> (b) 의 혼합 EAT 식에서 정상 access time 을 빼면 fault 때문에 늘어난 항만 남는다. 여기에 p = 1/N 을 넣고 양수인 N 을 곱하면 N 의 하한을 얻는다. 반올림한 EAT 를 쓰면 경계가 달라질 수 있으므로 원래 계수를 끝까지 쓴다.</p>
 <p><strong>계산</strong></p>
 <pre><code class="language-text">EAT 상한 = 1.10 × 200 = 220 ns
 허용 증가분 = 220 − 200 = 20 ns
@@ -119,7 +119,7 @@ N ≥ 9199800 ÷ 20 = 459990
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
 <li>빈칸을 검토할 때는 각 함수의 입력과 출력을 연결한다. PFN 을 돌려주는 함수 다음에 그 PFN 을 어디서 쓰는지 확인한다.</li>
-<li>평균 fault 시간이 clean 시간과 dirty 시간 사이인지 먼저 본다. fault 가 전혀 없다고 놓았을 때 EAT 가 정상 접근 시간으로 돌아오는지도 확인한다.</li>
+<li>평균 fault time 이 clean 시간과 dirty 시간 사이인지 먼저 본다. fault 가 전혀 없다고 놓았을 때 EAT 가 정상 access time 으로 돌아오는지도 확인한다.</li>
 <li>최소 정수 답은 그 값을 대입한 EAT 와 바로 작은 정수를 대입한 EAT 로 검토한다. 조건을 만족하는 것과 가장 작은 것은 따로 확인해야 한다.</li>
 </ul>
 
@@ -142,11 +142,11 @@ Z()
 <p>For (b) and (c), memory access takes 200 ns. Every fault evicts a victim. A faulting access takes 6 ms in total for a clean victim, or 14 ms for a dirty victim. Of all victims, 40% are dirty. Let p be the fault rate. Use 1 ms = 1000000 ns.</p>
 <p>(b) Give the mean fault time in ms and EAT in ns as a + b × p. At p = 0.00002, give EAT for this mix and for always-clean victims, each to 1 decimal place. Keep p unchanged. [6 pts]</p>
 <p>(c) Restore the 40% dirty mix. Let p = 1/N for a positive integer N. Find the smallest N with EAT ≤ 1.10 × 200 ns. Do not round intermediate values. [5 pts]</p>
-</div><div class="ctr"><div class="lab">번역</div><p>Problem 9. Page fault 와 접근 시간 (14점)</p>
-<p>요구한 코드 · 값 · 식만 쓴다. 서술형 설명은 쓰지 않는다.</p>
-<p>(a) swap space 에 있는 valid page 를 참조해 page fault 가 난다(접근 권한 있음 · present = 0). OSTEP 의 page-fault handler pseudocode 에 맞게 X · Y · Z 를 순서대로 쓴다. EvictPage 는 victim 의 PTE 도 갱신한다. DiskRead 는 읽기가 끝날 때까지 기다린다. 코드는 위와 같다. [3점]</p>
-<p>(b)(c) 에서 메모리 접근 시간은 200 ns 다. 모든 fault 는 victim 을 내보낸다. fault 가 난 접근의 총시간은 clean victim 이면 6 ms, dirty victim 이면 14 ms 다. 전체 victim 중 40% 가 dirty 다. p 는 fault 비율이다. 1 ms = 1000000 ns 를 쓴다.</p>
-<p>(b) 평균 fault 시간(ms)과 EAT 를 a + b × p 꼴(ns)로 쓴다. p = 0.00002 일 때 주어진 비율의 EAT 와 항상 clean victim 을 고를 때의 EAT 를 각각 소수 첫째 자리까지 쓴다. p 는 그대로 둔다. [6점]</p>
+</div><div class="ctr"><div class="lab">번역</div><p>Problem 9. Page fault 와 access time (14점)</p>
+<p>요구한 code · 값 · 식만 쓴다. 서술형 설명은 쓰지 않는다.</p>
+<p>(a) swap space 에 있는 valid page 를 참조해 page fault 가 난다(access permission 있음 · present = 0). OSTEP 의 page-fault handler pseudocode 에 맞게 X · Y · Z 를 순서대로 쓴다. EvictPage 는 victim 의 PTE 도 갱신한다. DiskRead 는 읽기가 끝날 때까지 기다린다. code 는 위와 같다. [3점]</p>
+<p>(b)(c) 에서 memory access time 은 200 ns 다. 모든 fault 는 victim 을 내보낸다. fault 가 난 접근의 총시간은 clean victim 이면 6 ms, dirty victim 이면 14 ms 다. 전체 victim 중 40% 가 dirty 다. p 는 fault rate 다. 1 ms = 1000000 ns 를 쓴다.</p>
+<p>(b) 평균 fault time(ms)과 EAT 를 a + b × p 꼴(ns)로 쓴다. p = 0.00002 일 때 주어진 비율의 EAT 와 항상 clean victim 을 고를 때의 EAT 를 각각 소수 첫째 자리까지 쓴다. p 는 그대로 둔다. [6점]</p>
 <p>(c) dirty 비율을 다시 40% 로 둔다. 양의 정수 N 에 대해 p = 1/N 이다. EAT ≤ 1.10 × 200 ns 를 만족하는 가장 작은 N 을 구한다. 중간값은 반올림하지 않는다. [5점]</p>
 </div></aside>
 

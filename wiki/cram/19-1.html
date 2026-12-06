@@ -34,7 +34,7 @@ int n6 = read(c, buf, 16);
 <p>(c) Give <code>n4, n5, n6</code>, then the final offsets of <code>a, b, c</code>, in bytes. [8 pts]</p>
 </div><div class="ctr"><div class="lab">번역</div><p>문제 13. File Descriptors and Offsets (16점)</p>
 <p>요청한 값만 영어와 숫자로 쓰시오. 풀이 설명은 쓰지 않아도 된다.</p>
-<p><code>log</code> 와 <code>cfg</code> 의 크기는 각각 20 B 와 10 B 다. 둘 다 regular file 이며 실행 중 바뀌지 않는다. 처음에는 fd 0, 1, 2 만 열려 있다. 모든 호출은 성공하고 buffer 크기는 충분하다. <code>open</code> 은 음이 아닌 정수 중 가장 작은 빈 fd 를 준다. 각 <code>open</code> 의 offset 은 서로 독립이며 0 에서 시작한다. <code>read</code> 는 요청량과 남은 양 중 작은 값을 반환하고 자기 offset 만 그만큼 늘린다. <code>SEEK_END</code> 의 기준은 file 크기다. <code>lseek</code> 는 새 offset 을 반환한다. 코드는 위와 같다.</p>
+<p><code>log</code> 와 <code>cfg</code> 의 크기는 각각 20 B 와 10 B 다. 둘 다 regular file 이며 실행 중 바뀌지 않는다. 처음에는 fd 0, 1, 2 만 열려 있다. 모든 호출은 성공하고 buffer 크기는 충분하다. <code>open</code> 은 음이 아닌 정수 중 가장 작은 빈 fd 를 준다. 각 <code>open</code> 의 offset 은 서로 독립이며 0 에서 시작한다. <code>read</code> 는 요청량과 남은 양 중 작은 값을 반환하고 자기 offset 만 그만큼 늘린다. <code>SEEK_END</code> 의 기준은 file 크기다. <code>lseek</code> 는 새 offset 을 반환한다. code 는 위와 같다.</p>
 <p>(a) <code>a, b, c</code> 를 쓰시오. [3점]</p>
 <p>(b) <code>n1, n2, n3, x</code> 를 B 단위로 쓰시오. [5점]</p>
 <p>(c) <code>n4, n5, n6</code> 와 마지막 <code>a, b, c</code> 의 offset 을 차례로 B 단위로 쓰시오. [8점]</p>
@@ -60,11 +60,11 @@ int n6 = read(c, buf, 16);
 <p><strong>구할 것</strong> 각 <code>open</code> 의 fd 를 찾는다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>같은 <code>log</code> 를 다시 열면 a 의 fd 를 돌려주나? → 아니다. 새로 연 file 을 가리킬 빈 칸을 찾아야 하므로 b 는 별도 fd 를 받는다.</li>
-<li><code>close(0)</code> 뒤에도 그 번호는 표준 입력 전용인가? → 아니다. 닫힌 칸도 다음 <code>open</code> 의 후보이므로 c 에 재사용할 수 있다.</li>
+<li>같은 <code>log</code> 를 다시 열면 a 의 fd 를 돌려주나? → 아니다. 새로 연 file 을 가리킬 빈 entry 를 찾아야 하므로 b 는 별도 fd 를 받는다.</li>
+<li><code>close(0)</code> 뒤에도 그 번호는 standard input 전용인가? → 아니다. 닫힌 entry 도 다음 <code>open</code> 의 후보이므로 c 에 재사용할 수 있다.</li>
 <li><code>close</code> 가 성공하며 준 값과 다음 <code>open</code> 의 반환값은 같은 뜻인가? → 아니다. 앞의 값은 닫기 성공을 뜻하고, 뒤의 값은 이번에 배정한 fd 다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> <code>open</code> 의 반환값은 file 이름으로 정해지는 번호가 아니라 현재 표에서 고른 빈 칸이다. 그래서 코드 순서대로 칸을 채우거나 비우고, 다음 <code>open</code> 때 가장 작은 빈 번호를 다시 찾는다. 아직 읽기를 하지 않았으므로 여기서는 offset 을 움직일 일이 없다.</p>
+<p><strong>왜 이렇게 구하나</strong> <code>open</code> 의 반환값은 file 이름으로 정해지는 번호가 아니라 현재 fd table 에서 고른 빈 entry 다. 그래서 code 순서대로 entry 를 채우거나 비우고, 다음 <code>open</code> 때 가장 작은 빈 번호를 다시 찾는다. 아직 읽기를 하지 않았으므로 여기서는 offset 을 움직일 일이 없다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
@@ -86,25 +86,25 @@ int n6 = read(c, buf, 16);
 <td><code>open(&quot;log&quot;)</code> → a</td>
 <td>3</td>
 <td>{0, 1, 2, 3}</td>
-<td>가장 작은 빈칸</td>
+<td>가장 작은 빈 entry</td>
 </tr>
 <tr>
 <td><code>open(&quot;log&quot;)</code> → b</td>
 <td>4</td>
 <td>{0, 1, 2, 3, 4}</td>
-<td>가장 작은 빈칸</td>
+<td>가장 작은 빈 entry</td>
 </tr>
 <tr>
 <td><code>close(0)</code></td>
 <td>0</td>
 <td>{1, 2, 3, 4}</td>
-<td>해당 칸을 비움</td>
+<td>해당 entry 를 비움</td>
 </tr>
 <tr>
 <td><code>open(&quot;cfg&quot;)</code> → c</td>
 <td>0</td>
 <td>{0, 1, 2, 3, 4}</td>
-<td>비워진 최소 칸 재사용</td>
+<td>비워진 최소 entry 재사용</td>
 </tr>
 </tbody>
 </table>
@@ -156,7 +156,7 @@ int n6 = read(c, buf, 16);
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> <code>x</code> 는 읽은 바이트 수가 아니라 다음 읽기를 시작할 위치다. <code>lseek</code> 가 a 를 앞쪽으로 옮겼으므로 (c) 에서는 이미 읽었던 뒷부분도 다시 읽게 된다. file 내용이나 크기는 바뀌지 않는다.</p>
+<p><strong>이 값의 뜻</strong> <code>x</code> 는 읽은 byte 수가 아니라 다음 읽기를 시작할 위치다. <code>lseek</code> 가 a 를 앞쪽으로 옮겼으므로 (c) 에서는 이미 읽었던 뒷부분도 다시 읽게 된다. file 내용이나 크기는 바뀌지 않는다.</p>
 <h2 id="c-eof-까지-읽기">(c) EOF 까지 읽기</h2>
 <p><strong>구할 것</strong> 남은 반환값과 최종 offset 을 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
@@ -234,7 +234,7 @@ int n6 = read(c, buf, 16);
 <p>(c) Give <code>n4, n5, n6</code>, then the final offsets of <code>a, b, c</code>, in bytes. [8 pts]</p>
 </div><div class="ctr"><div class="lab">번역</div><p>문제 13. File Descriptors and Offsets (16점)</p>
 <p>요청한 값만 영어와 숫자로 쓰시오. 풀이 설명은 쓰지 않아도 된다.</p>
-<p><code>log</code> 와 <code>cfg</code> 의 크기는 각각 20 B 와 10 B 다. 둘 다 regular file 이며 실행 중 바뀌지 않는다. 처음에는 fd 0, 1, 2 만 열려 있다. 모든 호출은 성공하고 buffer 크기는 충분하다. <code>open</code> 은 음이 아닌 정수 중 가장 작은 빈 fd 를 준다. 각 <code>open</code> 의 offset 은 서로 독립이며 0 에서 시작한다. <code>read</code> 는 요청량과 남은 양 중 작은 값을 반환하고 자기 offset 만 그만큼 늘린다. <code>SEEK_END</code> 의 기준은 file 크기다. <code>lseek</code> 는 새 offset 을 반환한다. 코드는 위와 같다.</p>
+<p><code>log</code> 와 <code>cfg</code> 의 크기는 각각 20 B 와 10 B 다. 둘 다 regular file 이며 실행 중 바뀌지 않는다. 처음에는 fd 0, 1, 2 만 열려 있다. 모든 호출은 성공하고 buffer 크기는 충분하다. <code>open</code> 은 음이 아닌 정수 중 가장 작은 빈 fd 를 준다. 각 <code>open</code> 의 offset 은 서로 독립이며 0 에서 시작한다. <code>read</code> 는 요청량과 남은 양 중 작은 값을 반환하고 자기 offset 만 그만큼 늘린다. <code>SEEK_END</code> 의 기준은 file 크기다. <code>lseek</code> 는 새 offset 을 반환한다. code 는 위와 같다.</p>
 <p>(a) <code>a, b, c</code> 를 쓰시오. [3점]</p>
 <p>(b) <code>n1, n2, n3, x</code> 를 B 단위로 쓰시오. [5점]</p>
 <p>(c) <code>n4, n5, n6</code> 와 마지막 <code>a, b, c</code> 의 offset 을 차례로 B 단위로 쓰시오. [8점]</p>

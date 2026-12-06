@@ -46,7 +46,7 @@
 <p>(c) Give total writes to inode bitmap, data bitmap, and parent-directory data, in that order. [3 pts]</p>
 </div><div class="ctr"><div class="lab">번역</div><p>Problem 16. file 생성과 block 쓰기 (12점)</p>
 <p>요구한 순서나 값만 쓴다. 풀이 문장은 쓰지 않는다. block 은 4096 B 이며 direct pointer 만 쓴다. block read (R) 또는 write (W) 하나를 I/O 하나로 센다.</p>
-<p>빈 <code>/lab/new</code> 를 만든 뒤 논리 block 0 에 append, block 1 에 append, block 0 에 overwrite, block 2 에 append 한다. 생성한 file 은 열린 상태로 둔다. 모든 호출은 성공하며 각 write 는 block 전체 내용을 제공한다. 호출 사이에 cache 를 재사용하지 않는다. 같은 inode-table block 이더라도 열거한 I/O 를 각각 수행한다. 그 밖의 I/O 는 없다.</p>
+<p>빈 <code>/lab/new</code> 를 만든 뒤 logical block 0 에 append, block 1 에 append, block 0 에 overwrite, block 2 에 append 한다. 생성한 file 은 열린 상태로 둔다. 모든 호출은 성공하며 각 write 는 block 전체 내용을 제공한다. 호출 사이에 cache 를 재사용하지 않는다. 같은 inode-table block 이더라도 열거한 I/O 를 각각 수행한다. 그 밖의 I/O 는 없다.</p>
 <p>create 는 root inode · root data · lab inode · lab data · inode bitmap · 새 inode 의 block 을 읽는다. inode bitmap · lab data · 새 inode · lab inode 를 쓴다. <code>/lab</code> 은 이미 있고 entry 공간도 있다. 처음에 <code>/lab/new</code> 는 없다. 빈 file 을 만들 때 file-data block 은 할당하지 않는다.</p>
 <p>append 는 표의 A–E 를 한 번씩 쓴다. inode 를 먼저 읽고 data bitmap 을 읽고 쓴다. 제공한 data 를 쓴 뒤 inode 를 마지막에 쓴다. 각 write 를 끝낸 뒤 진행한다. 표는 위와 같다.</p>
 <p>전체 block 을 overwrite 할 때는 inode R → 제공한 data W → inode W 만 수행한다. metadata 를 바꾸지만 할당과 크기는 바꾸지 않는다. 어떤 write 호출도 옛 data 를 읽지 않는다.</p>
@@ -59,7 +59,7 @@
 <h2 id="이-문제가-묻는-것">이 문제가 묻는 것</h2>
 <div class="box cintent"><ul>
 <li>create · append · overwrite 의 차이로 쓰기 순서와 비용을 구할 수 있는가.</li>
-<li>작업 목록에 새 block 할당과 기존 block 덮어쓰기가 섞이면 이 유형이다.</li>
+<li>작업 목록에 새 block 할당과 기존 block overwrite 가 섞이면 이 유형이다.</li>
 <li>할당 여부를 가른다 → 필요한 I/O 를 순서대로 둔다 → 호출별 비용과 크기를 합한다.</li>
 <li>(a) 의 append 를 (b) 에서 반복하고 (c) 는 대상별 write 만 골라 센다.</li>
 </ul>
@@ -68,7 +68,7 @@
 <div class="box cconcept"><ul>
 <li>이름은 부모 directory data 에, file 의 크기와 내용 위치는 file inode 에 둔다. 이름을 붙이는 일과 내용을 쓰는 일은 바꾸는 곳이 다르다.</li>
 <li>여기서는 지문에 열거한 block I/O 를 센다. 실제 file system 에서의 cache 나 쓰기 병합으로 비용을 바꾸지 않는다.</li>
-<li>쓰기 순서는 이 문제의 완료 조건에 따라 판단한다. 슬라이드의 필요한 I/O 목록과 시간표가 다르면 bitmap · data 뒤 inode 를 쓰는 시간표의 관계를 따른다.</li>
+<li>쓰기 순서는 이 문제의 완료 조건에 따라 판단한다. slide 의 필요한 I/O 목록과 시간표가 다르면 bitmap · data 뒤 inode 를 쓰는 시간표의 관계를 따른다.</li>
 </ul>
 </div>
 <h2 id="a-준비한-block-에-pointer-연결하기">(a) 준비한 block 에 pointer 연결하기</h2>
@@ -124,17 +124,17 @@
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> (b) 의 append 호출마다 이 절차를 반복해 비용을 센다. 다만 inode 를 쓰기 직전에 멈추면 file 에 연결되지 않은 할당이 남을 수 있다. 이 순서만으로 원자성, 곧 모두 반영되거나 하나도 반영되지 않는 성질을 보장하지는 않는다.</p>
+<p><strong>이 값의 뜻</strong> (b) 의 append 호출마다 이 절차를 반복해 비용을 센다. 다만 inode 를 쓰기 직전에 멈추면 file 에 연결되지 않은 할당이 남을 수 있다. 이 순서만으로 atomicity, 곧 모두 반영되거나 하나도 반영되지 않는 성질을 보장하지는 않는다.</p>
 <h2 id="b-호출마다-비용과-크기-갱신하기">(b) 호출마다 비용과 크기 갱신하기</h2>
 <p><strong>구할 것</strong> create 와 모든 write 의 총 R · W · I/O 수와 마지막 크기를 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
 <li>빈 file 을 만들 때도 data bitmap 을 바꾸나? → 이름과 새 inode 는 필요하지만 file 내용이 없어 file-data block 은 받지 않는다. 부모에는 entry 공간이 있어 확장도 필요 없다.</li>
-<li>열린 file 인데 왜 write 때마다 inode 를 다시 읽나? → 지문이 호출 사이에 cache 를 재사용하지 말라고 했다. 열린 상태라 경로 검색은 반복하지 않아도 열거한 inode I/O 는 수행해야 한다.</li>
+<li>열린 file 인데 왜 write 때마다 inode 를 다시 읽나? → 지문이 호출 사이에 cache 를 재사용하지 말라고 했다. 열린 상태라 pathname lookup 은 반복하지 않아도 열거한 inode I/O 는 수행해야 한다.</li>
 <li>overwrite 전에 옛 data 를 읽어야 하나? → 이 문제에서는 필요 없다. block 전체 내용이 제공되므로 일부를 보존하려고 옛 data 를 읽을 일이 없다.</li>
 <li>write 호출마다 file 크기가 커지나? → 아니다. 이 문제에서 append 는 새 block 만큼 크기를 늘리고, overwrite 는 metadata 를 갱신해도 크기는 유지한다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> 먼저 create 의 이름 검색과 inode 할당 비용을 지문에서 가져온다. 나머지 호출은 새 공간이 필요한 append 와 기존 공간을 쓰는 overwrite 로 나눈다. (a) 의 절차에서 R 과 W 를 세어 append 에 적용하고, overwrite 에는 지문이 정한 별도 절차를 쓴다. 비용 합계와 file 크기는 따로 구해야 overwrite 를 크기 증가로 잘못 세지 않는다.</p>
+<p><strong>왜 이렇게 구하나</strong> 먼저 create 의 name lookup 과 inode 할당 비용을 지문에서 가져온다. 나머지 호출은 새 공간이 필요한 append 와 기존 공간을 쓰는 overwrite 로 나눈다. (a) 의 절차에서 R 과 W 를 세어 append 에 적용하고, overwrite 에는 지문이 정한 별도 절차를 쓴다. 비용 합계와 file 크기는 따로 구해야 overwrite 를 크기 증가로 잘못 세지 않는다.</p>
 <p><strong>계산</strong> create 의 R 은 root inode · root data · lab inode · lab data · inode bitmap · 새 inode block 이다. W 는 inode bitmap · lab data · 새 inode · lab inode 다. 새 inode block 은 다른 inode 를 보존하려고 읽고 해당 자리만 초기화한다.</p>
 <table>
 <thead>
@@ -282,7 +282,7 @@
 <li>합계를 낼 때 create 를 빠뜨리지 않는다. write 호출만 세면 이름을 만들 때 든 비용이 사라진다.</li>
 <li>부모 directory data 와 부모 inode 를 같은 대상으로 합치지 않는다. (c) 는 부모 data 에 쓴 횟수를 물었다.</li>
 <li>대상별 write 수의 합을 전체 W 수와 같게 맞추려 하지 않는다. (c) 는 일부 대상만 골랐다.</li>
-<li>쓰기 순서를 정한 뒤 label 을 붙인다. 선택지의 알파벳 순서에 따라 I/O 를 배치하지 않는다.</li>
+<li>쓰기 순서를 정한 뒤 label 을 붙인다. 선택지의 alphabet 순서에 따라 I/O 를 배치하지 않는다.</li>
 </ul>
 
 
@@ -321,7 +321,7 @@
 <p>(c) Give total writes to inode bitmap, data bitmap, and parent-directory data, in that order. [3 pts]</p>
 </div><div class="ctr"><div class="lab">번역</div><p>Problem 16. file 생성과 block 쓰기 (12점)</p>
 <p>요구한 순서나 값만 쓴다. 풀이 문장은 쓰지 않는다. block 은 4096 B 이며 direct pointer 만 쓴다. block read (R) 또는 write (W) 하나를 I/O 하나로 센다.</p>
-<p>빈 <code>/lab/new</code> 를 만든 뒤 논리 block 0 에 append, block 1 에 append, block 0 에 overwrite, block 2 에 append 한다. 생성한 file 은 열린 상태로 둔다. 모든 호출은 성공하며 각 write 는 block 전체 내용을 제공한다. 호출 사이에 cache 를 재사용하지 않는다. 같은 inode-table block 이더라도 열거한 I/O 를 각각 수행한다. 그 밖의 I/O 는 없다.</p>
+<p>빈 <code>/lab/new</code> 를 만든 뒤 logical block 0 에 append, block 1 에 append, block 0 에 overwrite, block 2 에 append 한다. 생성한 file 은 열린 상태로 둔다. 모든 호출은 성공하며 각 write 는 block 전체 내용을 제공한다. 호출 사이에 cache 를 재사용하지 않는다. 같은 inode-table block 이더라도 열거한 I/O 를 각각 수행한다. 그 밖의 I/O 는 없다.</p>
 <p>create 는 root inode · root data · lab inode · lab data · inode bitmap · 새 inode 의 block 을 읽는다. inode bitmap · lab data · 새 inode · lab inode 를 쓴다. <code>/lab</code> 은 이미 있고 entry 공간도 있다. 처음에 <code>/lab/new</code> 는 없다. 빈 file 을 만들 때 file-data block 은 할당하지 않는다.</p>
 <p>append 는 표의 A–E 를 한 번씩 쓴다. inode 를 먼저 읽고 data bitmap 을 읽고 쓴다. 제공한 data 를 쓴 뒤 inode 를 마지막에 쓴다. 각 write 를 끝낸 뒤 진행한다. 표는 위와 같다.</p>
 <p>전체 block 을 overwrite 할 때는 inode R → 제공한 data W → inode W 만 수행한다. metadata 를 바꾸지만 할당과 크기는 바꾸지 않는다. 어떤 write 호출도 옛 data 를 읽지 않는다.</p>

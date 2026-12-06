@@ -23,10 +23,10 @@
 <p>(c) Independently, a valid Sv39 level-1 leaf maps VA base 0x600000 to PA base 0x80A00000 as a 2 MB superpage. Both bases are 2 MB aligned. For VA 0x605020, write the offset bit width, correct PA, and erroneous PA from <code>PA base + (VA mod 4 KB)</code>. Use 1 MB = 1024 KB and 1 KB = 1024 B. [4 pts]</p>
 </div><div class="ctr"><div class="lab">번역</div><p>문제 24. COW 와 Superpage Offset (14점)</p>
 <p>요청한 bit · 값 · 주소만 영어와 숫자로 쓴다. 설명은 쓰지 않는다.</p>
-<p>처음에 P 는 frame F 에 쓰기 가능한 4 KB data page 하나를 갖는다(W=1, COW=0, rc=1). P 가 COW fork 로 X 를 만든 뒤 Y 를 만든다. 각 fork 는 frame 을 공유하고 양쪽 mapping 을 W=0, COW=1 로 바꾸며 rc 에 1 을 더한다. 이 page 의 살아 있는 data frame 만 센다. rc 는 mapping 수이며 exit 은 그 프로세스의 mapping 을 없앤다. rc=0 일 때만 frame 을 free 한다. COW 쓰기 때 rc&gt;1 이면 page 전체를 복사하고, 아니면 그대로 쓴다. 쓰는 쪽은 W=1, COW=0 이 된다. <code>copyout</code> 도 같은 COW 규칙을 따른다. 모든 할당은 성공한다.</p>
-<p>(a) 두 fork 직후 각 프로세스의 (W, COW) 와 rc[F] 를 쓴다. [4점]</p>
-<p>(b) X 의 user-store → Y exit → 커널이 P 의 page 로 <code>copyout</code> 하는 사건만 차례로 하나씩 끝낸다. 두 쓰기 모두 이 page 안에서만 일어난다. 각 사건 뒤 (rc[F], 살아 있는 data frame 수)를 쓴다. COW 로 복사한 총 KB 도 쓴다. [6점]</p>
-<p>(c) 앞 상황과 별개다. 정상적인 Sv39 level-1 leaf 가 VA 시작 0x600000 을 PA 시작 0x80A00000 에 2 MB superpage 로 매핑한다. 두 시작 주소는 2 MB 정렬이다. VA 0x605020 의 offset 비트 수, 올바른 PA, 잘못된 식 <code>PA 시작 + (VA mod 4 KB)</code> 의 PA 를 쓴다. 1 MB = 1024 KB 이고 1 KB = 1024 B 다. [4점]</p>
+<p>처음에 P 는 frame F 에 쓰기 가능한 4 KB data page 하나를 갖는다(W=1, COW=0, rc=1). P 가 COW fork 로 X 를 만든 뒤 Y 를 만든다. 각 fork 는 frame 을 공유하고 양쪽 mapping 을 W=0, COW=1 로 바꾸며 rc 에 1 을 더한다. 이 page 의 live data frame 만 센다. rc 는 mapping 수이며 exit 은 그 process 의 mapping 을 없앤다. rc=0 일 때만 frame 을 free 한다. COW 쓰기 때 rc&gt;1 이면 page 전체를 복사하고, 아니면 그대로 쓴다. 쓰는 쪽은 W=1, COW=0 이 된다. <code>copyout</code> 도 같은 COW 규칙을 따른다. 모든 할당은 성공한다.</p>
+<p>(a) 두 fork 직후 각 process 의 (W, COW) 와 rc[F] 를 쓴다. [4점]</p>
+<p>(b) X 의 user-store → Y exit → kernel 이 P 의 page 로 <code>copyout</code> 하는 사건만 차례로 하나씩 끝낸다. 두 쓰기 모두 이 page 안에서만 일어난다. 각 사건 뒤 (rc[F], live data frame 수)를 쓴다. COW 로 복사한 총 KB 도 쓴다. [6점]</p>
+<p>(c) 앞 상황과 별개다. 정상적인 Sv39 level-1 leaf 가 VA 시작 0x600000 을 PA 시작 0x80A00000 에 2 MB superpage 로 mapping 한다. 두 시작 주소는 2 MB 정렬이다. VA 0x605020 의 offset bit 수, 올바른 PA, 잘못된 식 <code>PA 시작 + (VA mod 4 KB)</code> 의 PA 를 쓴다. 1 MB = 1024 KB 이고 1 KB = 1024 B 다. [4점]</p>
 </div></div>
 
 
@@ -40,25 +40,25 @@
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
 <div class="box cconcept"><p>W 는 쓰기 허용 bit 다. COW 표시는 공유 때문에 쓰기를 잠시 막은 page 를 구별한다.
-(a) 와 (b) 는 같은 data page 의 수명 추적이다. page table 자체의 메모리나 다른 data page 는 frame 수에 넣지 않는다.
-번들의 원본 copyout 은 W=0 인 page 에 쓰려 하면 −1 을 돌려준다. 여기서는 지문이 준 COW 처리 동작을 따른다.
-(c) 는 독립된 주소 변환이다. 원본 walk 처럼 높은 level 에서 V 만 보고 다음 table 로 내려가는 동작과, leaf 에서 변환을 끝내는 동작을 구별한다.</p>
+(a) 와 (b) 는 같은 data page 의 수명 추적이다. page table 자체의 memory 나 다른 data page 는 frame 수에 넣지 않는다.
+bundle 의 원본 copyout 은 W=0 인 page 에 쓰려 하면 −1 을 돌려준다. 여기서는 지문이 준 COW 처리 동작을 따른다.
+(c) 는 독립된 address translation 이다. 원본 walk 처럼 높은 level 에서 V 만 보고 다음 table 로 내려가는 동작과, leaf 에서 변환을 끝내는 동작을 구별한다.</p>
 </div>
 <h2 id="a-frame-과-mapping-을-따로-세기">(a) frame 과 mapping 을 따로 세기</h2>
-<p><strong>구할 것</strong> 두 fork 직후 각 프로세스의 (W, COW) 와 rc[F] 를 구한다.</p>
+<p><strong>구할 것</strong> 두 fork 직후 각 process 의 (W, COW) 와 rc[F] 를 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
 <li>COW fork 는 data frame 을 새로 만드나? → 이 지문에서는 만들지 않는다. 자식 page table 에도 F 를 가리키는 연결인 mapping 을 더하고 rc 만 늘린다.</li>
 <li>부모 W 도 꺼야 하나? → 그렇다. 부모가 공유 frame 에 바로 쓰면 자식이 보아야 할 내용까지 바뀌므로 부모의 쓰기도 COW 처리로 보내야 한다.</li>
 <li>첫 fork 뒤 W 가 꺼진 page 를 다시 공유할 수 있나? → 있다. 이 page 는 원래 쓰기 가능했고 COW 표시가 남아 있으므로 두 번째 fork 도 같은 F 의 mapping 을 더한다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> 먼저 F 를 가리키는 프로세스를 적고 그 mapping 수를 rc 로 센다. fork 는 data 를 복사하지 않으므로 프로세스 수가 늘었다고 frame 수를 늘리지 않는다. 각 fork 때 부모와 자식 모두의 권한을 바꾸므로 마지막에는 모든 mapping 이 같은 COW 권한을 갖는다.</p>
+<p><strong>왜 이렇게 구하나</strong> 먼저 F 를 가리키는 process 를 적고 그 mapping 수를 rc 로 센다. fork 는 data 를 복사하지 않으므로 process 수가 늘었다고 frame 수를 늘리지 않는다. 각 fork 때 부모와 자식 모두의 permission 을 바꾸므로 마지막에는 모든 mapping 이 같은 COW permission 을 갖는다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
 <tr>
 <th>시점</th>
-<th>F 를 가리키는 프로세스</th>
+<th>F 를 가리키는 process</th>
 <th>rc[F]</th>
 <th>각 mapping 의 (W, COW)</th>
 <th>적용한 규칙 · 이유</th>
@@ -88,17 +88,17 @@
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> mapping 은 셋이어도 data 는 F 하나이며 (b) 는 page-table 메모리를 빼고 이 상태에서 시작한다. 권한 bit 는 mapping 마다 있고 rc 는 함께 가리키는 frame 에 대해 센다.</p>
+<p><strong>이 값의 뜻</strong> mapping 은 셋이어도 data 는 F 하나이며 (b) 는 page-table memory 를 빼고 이 상태에서 시작한다. permission bit 는 mapping 마다 있고 rc 는 함께 가리키는 frame 에 대해 센다.</p>
 <h2 id="b-쓰는-순간의-공유-수로-복사-결정하기">(b) 쓰는 순간의 공유 수로 복사 결정하기</h2>
 <p><strong>구할 것</strong> 사건별 (rc[F], live frame 수) 와 총 복사량을 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>X 가 쓰면 공유하던 모든 프로세스가 새 frame 으로 옮기나? → 아니다. 쓰는 X 만 새 frame N 으로 옮기고 P 와 Y 는 F 를 계속 가리킨다.</li>
+<li>X 가 쓰면 공유하던 모든 process 가 새 frame 으로 옮기나? → 아니다. 쓰는 X 만 새 frame N 으로 옮기고 P 와 Y 는 F 를 계속 가리킨다.</li>
 <li>exit 이 일어나면 frame 을 바로 free 하나? → 그 mapping 을 뺀 뒤 rc 를 본다. 다른 mapping 이 남아 있으면 그 frame 은 여전히 필요하므로 free 하지 않는다.</li>
-<li>P 외에 F 를 공유하던 마지막 프로세스 Y 가 exit 하면 P 의 COW 표시도 바로 지워지나? → exit 은 Y 의 mapping 을 없애고 F 의 rc 를 줄이며, P 의 COW 표시는 바꾸지 않는다. P 가 실제로 쓸 때 rc 를 보고 복사 없이 권한을 돌려준다.</li>
-<li>kernel copyout 도 COW 처리가 필요한가? → xv6 의 copyout 은 커널의 mapping 으로 frame 에 쓰므로 user PTE 의 쓰기 금지로 생기는 fault 에 기대지 못한다. 따라서 직접 COW 여부와 rc 를 확인해 복사하거나 권한을 돌려준 뒤 써야 한다.</li>
+<li>P 외에 F 를 공유하던 마지막 process Y 가 exit 하면 P 의 COW 표시도 바로 지워지나? → exit 은 Y 의 mapping 을 없애고 F 의 rc 를 줄이며, P 의 COW 표시는 바꾸지 않는다. P 가 실제로 쓸 때 rc 를 보고 복사 없이 permission 을 돌려준다.</li>
+<li>kernel copyout 도 COW 처리가 필요한가? → xv6 의 copyout 은 kernel 의 mapping 으로 frame 에 쓰므로 user PTE 의 쓰기 금지로 생기는 fault 에 기대지 못한다. 따라서 직접 COW 여부와 rc 를 확인해 복사하거나 permission 을 돌려준 뒤 써야 한다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> 각 사건 직전 누가 어느 frame 을 가리키는지부터 확인해야 복사 여부를 고를 수 있다. X 는 공유 중인 F 를 새 frame N 으로 복사한다. Y 가 나가도 P 의 참조와 COW 표시는 남아 F 를 free 하지 않는다. copyout 때는 P 혼자 쓰므로 복사 없이 W=1, COW=0 으로 바꾼다.</p>
+<p><strong>왜 이렇게 구하나</strong> 각 사건 직전 누가 어느 frame 을 가리키는지부터 확인해야 복사 여부를 고를 수 있다. X 는 공유 중인 F 를 새 frame N 으로 복사한다. Y 가 나가도 P 의 reference 와 COW 표시는 남아 F 를 free 하지 않는다. copyout 때는 P 혼자 쓰므로 복사 없이 W=1, COW=0 으로 바꾼다.</p>
 <p><strong>계산</strong></p>
 <table>
 <thead>
@@ -123,38 +123,38 @@
 <td>F · N · F</td>
 <td>2 · 1</td>
 <td>2</td>
-<td>X 만 N 으로 옮겨 F 의 참조를 뺀다</td>
+<td>X 만 N 으로 옮겨 F 의 reference 를 뺀다</td>
 </tr>
 <tr>
 <td>Y exit</td>
 <td>F · N · 없음</td>
 <td>1 · 1</td>
 <td>2</td>
-<td>Y 의 참조만 빼고 F 는 남긴다</td>
+<td>Y 의 reference 만 빼고 F 는 남긴다</td>
 </tr>
 <tr>
 <td>P 로 copyout</td>
 <td>F · N · 없음</td>
 <td>1 · 1</td>
 <td>2</td>
-<td>혼자 쓰는 F 의 권한만 돌려준다</td>
+<td>혼자 쓰는 F 의 permission 만 돌려준다</td>
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 복사는 X 의 쓰기 한 번뿐이므로 총 1 × 4 = 4 KB 다. live frame 수는 지금 남은 물리 사본 수이며, 복사량은 실제로 복사한 바이트의 합이므로 서로 다른 값을 센다.</p>
+<p><strong>이 값의 뜻</strong> 복사는 X 의 쓰기 한 번뿐이므로 총 1 × 4 = 4 KB 다. live frame 수는 지금 남은 물리 사본 수이며, 복사량은 실제로 복사한 byte 의 합이므로 서로 다른 값을 센다.</p>
 <h2 id="c-4-kb-offset-대신-2-mb-offset-쓰기">(c) 4 KB offset 대신 2 MB offset 쓰기</h2>
 <p><strong>구할 것</strong> offset 폭, 올바른 PA, 작은 offset 을 쓴 PA 를 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>offset 폭은 항상 작은 page 기준인가? → 변환을 끝낸 leaf 가 덮는 page 크기로 정한다. page 안의 모든 바이트 위치를 구별해야 하므로 크기를 2 의 거듭제곱으로 썼을 때의 지수가 offset 폭이다.</li>
-<li>leaf 를 찾은 뒤에도 다음 page table 로 내려가나? → leaf 는 data page 를 가리키므로 거기서 변환을 끝낸다. 이 문제에서는 작은 page 라면 다음 table 의 index 로 쓸 비트도 큰 page 안의 offset 에 포함한다.</li>
-<li>VA 전체를 PA 시작에 더하나? → VA 에서 매핑의 VA 시작을 뺀 거리만 더한다. 시작 주소까지 더하면 page 안의 위치가 아닌 다른 곳으로 간다.</li>
+<li>offset 폭은 항상 작은 page 기준인가? → 변환을 끝낸 leaf 가 덮는 page 크기로 정한다. page 안의 모든 byte 위치를 구별해야 하므로 크기를 2 의 거듭제곱으로 썼을 때의 지수가 offset 폭이다.</li>
+<li>leaf 를 찾은 뒤에도 다음 page table 로 내려가나? → leaf 는 data page 를 가리키므로 거기서 변환을 끝낸다. 이 문제에서는 작은 page 라면 다음 table 의 index 로 쓸 bit 도 큰 page 안의 offset 에 포함한다.</li>
+<li>VA 전체를 PA 시작에 더하나? → VA 에서 mapping 의 VA 시작을 뺀 거리만 더한다. 시작 주소까지 더하면 page 안의 위치가 아닌 다른 곳으로 간다.</li>
 <li>VA mod 작은 page 크기를 쓰면 어떤 정보가 사라지나? → superpage 안에서 작은 page 경계를 몇 개 지나왔는지가 사라진다. 작은 page 안의 위치만 남아 서로 다른 주소를 같은 위치처럼 계산할 수 있다.</li>
 <li>이 문제에서 PTE 의 PPN 을 따로 해독해야 하나? → 지문이 PA 시작을 이미 주었으므로 offset 만 구해 더한다. level 은 어느 크기의 leaf 인지 판단하는 데 쓴다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> 먼저 leaf 의 크기를 바이트로 바꾸고 그 안의 위치를 나타낼 offset 폭을 정한다. 올바른 변환은 VA 시작부터의 거리를 구해 PA 시작에 더하면 된다. 잘못된 식은 4 KB 의 12비트만 남기므로, 16진수 한 자리가 4비트라는 점을 쓰면 마지막 세 자리만 남는 것을 볼 수 있다. 이 두 offset 을 비교하면 superpage 안에서 빠뜨린 거리가 드러난다.</p>
+<p><strong>왜 이렇게 구하나</strong> 먼저 leaf 의 크기를 byte 로 바꾸고 그 안의 위치를 나타낼 offset 폭을 정한다. 올바른 변환은 VA 시작부터의 거리를 구해 PA 시작에 더하면 된다. 잘못된 식은 4 KB 의 12 bit 만 남기므로, 16진수 한 자리가 4 bit 라는 점을 쓰면 마지막 세 자리만 남는 것을 볼 수 있다. 이 두 offset 을 비교하면 superpage 안에서 빠뜨린 거리가 드러난다.</p>
 <p><strong>계산</strong></p>
-<pre><code class="language-text">큰 page = 2 × 1024 × 1024 B = 2²¹ B → 21비트
+<pre><code class="language-text">큰 page = 2 × 1024 × 1024 B = 2²¹ B → 21 bit
 큰 page offset = 0x605020 − 0x600000 = 0x5020 B
 올바른 PA = 0x80A00000 + 0x5020 = 0x80A05020
 작은 page = 4 × 1024 B = 4096 B = 0x1000 B
@@ -171,7 +171,7 @@
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
 <li>총 복사량을 쓸 때 user-store 와 copyout 의 호출 수만 더하지 않는다. 실제 복사가 발생한 사건을 표에서 고른다.</li>
-<li>원래 read-only 이고 COW 표시가 없는 page 에 쓰기 권한을 주어서는 안 된다. 이 문제의 data page 에 적용한 재사용 규칙을 모든 page 에 넓히지 않는다.</li>
+<li>원래 read-only 이고 COW 표시가 없는 page 에 write permission 을 주어서는 안 된다. 이 문제의 data page 에 적용한 재사용 규칙을 모든 page 에 넓히지 않는다.</li>
 <li>주소 정렬은 지문이 보장한다. PTE 값이 주어진 다른 문제에서는 leaf 의 크기에 맞는 정렬도 먼저 확인한다.</li>
 </ul>
 
@@ -188,10 +188,10 @@
 <p>(c) Independently, a valid Sv39 level-1 leaf maps VA base 0x600000 to PA base 0x80A00000 as a 2 MB superpage. Both bases are 2 MB aligned. For VA 0x605020, write the offset bit width, correct PA, and erroneous PA from <code>PA base + (VA mod 4 KB)</code>. Use 1 MB = 1024 KB and 1 KB = 1024 B. [4 pts]</p>
 </div><div class="ctr"><div class="lab">번역</div><p>문제 24. COW 와 Superpage Offset (14점)</p>
 <p>요청한 bit · 값 · 주소만 영어와 숫자로 쓴다. 설명은 쓰지 않는다.</p>
-<p>처음에 P 는 frame F 에 쓰기 가능한 4 KB data page 하나를 갖는다(W=1, COW=0, rc=1). P 가 COW fork 로 X 를 만든 뒤 Y 를 만든다. 각 fork 는 frame 을 공유하고 양쪽 mapping 을 W=0, COW=1 로 바꾸며 rc 에 1 을 더한다. 이 page 의 살아 있는 data frame 만 센다. rc 는 mapping 수이며 exit 은 그 프로세스의 mapping 을 없앤다. rc=0 일 때만 frame 을 free 한다. COW 쓰기 때 rc&gt;1 이면 page 전체를 복사하고, 아니면 그대로 쓴다. 쓰는 쪽은 W=1, COW=0 이 된다. <code>copyout</code> 도 같은 COW 규칙을 따른다. 모든 할당은 성공한다.</p>
-<p>(a) 두 fork 직후 각 프로세스의 (W, COW) 와 rc[F] 를 쓴다. [4점]</p>
-<p>(b) X 의 user-store → Y exit → 커널이 P 의 page 로 <code>copyout</code> 하는 사건만 차례로 하나씩 끝낸다. 두 쓰기 모두 이 page 안에서만 일어난다. 각 사건 뒤 (rc[F], 살아 있는 data frame 수)를 쓴다. COW 로 복사한 총 KB 도 쓴다. [6점]</p>
-<p>(c) 앞 상황과 별개다. 정상적인 Sv39 level-1 leaf 가 VA 시작 0x600000 을 PA 시작 0x80A00000 에 2 MB superpage 로 매핑한다. 두 시작 주소는 2 MB 정렬이다. VA 0x605020 의 offset 비트 수, 올바른 PA, 잘못된 식 <code>PA 시작 + (VA mod 4 KB)</code> 의 PA 를 쓴다. 1 MB = 1024 KB 이고 1 KB = 1024 B 다. [4점]</p>
+<p>처음에 P 는 frame F 에 쓰기 가능한 4 KB data page 하나를 갖는다(W=1, COW=0, rc=1). P 가 COW fork 로 X 를 만든 뒤 Y 를 만든다. 각 fork 는 frame 을 공유하고 양쪽 mapping 을 W=0, COW=1 로 바꾸며 rc 에 1 을 더한다. 이 page 의 live data frame 만 센다. rc 는 mapping 수이며 exit 은 그 process 의 mapping 을 없앤다. rc=0 일 때만 frame 을 free 한다. COW 쓰기 때 rc&gt;1 이면 page 전체를 복사하고, 아니면 그대로 쓴다. 쓰는 쪽은 W=1, COW=0 이 된다. <code>copyout</code> 도 같은 COW 규칙을 따른다. 모든 할당은 성공한다.</p>
+<p>(a) 두 fork 직후 각 process 의 (W, COW) 와 rc[F] 를 쓴다. [4점]</p>
+<p>(b) X 의 user-store → Y exit → kernel 이 P 의 page 로 <code>copyout</code> 하는 사건만 차례로 하나씩 끝낸다. 두 쓰기 모두 이 page 안에서만 일어난다. 각 사건 뒤 (rc[F], live data frame 수)를 쓴다. COW 로 복사한 총 KB 도 쓴다. [6점]</p>
+<p>(c) 앞 상황과 별개다. 정상적인 Sv39 level-1 leaf 가 VA 시작 0x600000 을 PA 시작 0x80A00000 에 2 MB superpage 로 mapping 한다. 두 시작 주소는 2 MB 정렬이다. VA 0x605020 의 offset bit 수, 올바른 PA, 잘못된 식 <code>PA 시작 + (VA mod 4 KB)</code> 의 PA 를 쓴다. 1 MB = 1024 KB 이고 1 KB = 1024 B 다. [4점]</p>
 </div></aside>
 
 </div>

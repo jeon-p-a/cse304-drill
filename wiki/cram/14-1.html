@@ -59,11 +59,11 @@ Each access independently reads or writes one byte. Continue to the next access 
 <p>(b) For loads from 0x1100, 0x1900, 0x3C00, 0x3800, 0x3500, 0x2100, in this order, write each decimal PA or the first fault. [12 pts]</p>
 <p>(c) For stores to code at offsets 1500 B and 2500 B, in this order, write each decimal PA or the first fault. [4 pts]</p>
 </div><div class="ctr"><div class="lab">번역</div><p>문제 3. Segmentation 과 Protection (18점)</p>
-<p>요청한 값이나 full term 만 쓰시오. 설명은 쓰지 않는다. 모든 주소는 바이트 주소다. 14비트 VA 의 위 2비트는 segment 번호이고 아래 12비트는 offset o 다. Segment 10 은 쓰지 않는다. 표는 위와 같다.</p>
+<p>요청한 값이나 full term 만 쓰시오. 설명은 쓰지 않는다. 모든 주소는 byte address 다. 14 bit VA 의 위 2 bit 는 segment 번호이고 아래 12 bit 는 offset o 다. Segment 10 은 쓰지 않는다. 표는 위와 같다.</p>
 <p>Positive 는 o &lt; size 를 검사하고 PA = base + o 로 구한다. Negative 는 d = o − 4096 을 구해 |d| ≤ size 를 검사하고 PA = base + d 로 구한다.
-범위 검사 → PA 계산 → 권한 검사 순서로 처리한다. 미사용 segment 나 범위 초과는 segmentation fault 다. 권한이 없으면 protection fault 다. Load 는 R, store 는 W 가 필요하다.
-각 접근은 독립적으로 한 바이트를 읽거나 쓴다. fault 가 나도 다음 접근을 계속 푼다.</p>
-<p>(a) VA 0x1100 의 segment 비트와 10진수 offset 을 쓰시오. [2 pts]</p>
+범위 검사 → PA 계산 → permission 검사 순서로 처리한다. 미사용 segment 나 범위 초과는 segmentation fault 다. permission 이 없으면 protection fault 다. Load 는 R, store 는 W 가 필요하다.
+각 접근은 독립적으로 한 byte 를 읽거나 쓴다. fault 가 나도 다음 접근을 계속 푼다.</p>
+<p>(a) VA 0x1100 의 segment bit 와 10진수 offset 을 쓰시오. [2 pts]</p>
 <p>(b) 위에 나열한 여섯 VA 에서 차례로 load 한다. 각 10진수 PA 또는 처음 발생한 fault 를 쓰시오. [12 pts]</p>
 <p>(c) Code 의 offset 1500 B, 2500 B 에 차례로 store 한다. 각 10진수 PA 또는 처음 발생한 fault 를 쓰시오. [4 pts]</p>
 </div></div>
@@ -71,30 +71,30 @@ Each access independently reads or writes one byte. Continue to the next access 
 
 <h2 id="이-문제가-묻는-것">이 문제가 묻는 것</h2>
 <div class="box cintent"><ul>
-<li>segment 주소 변환에서 범위 실패와 권한 실패를 구별할 수 있는가.</li>
-<li>base · size · 성장 방향 · 권한 표가 나오면 segment 부터 고른다.</li>
-<li>segment 와 offset 을 나눈다 → 방향에 맞춰 범위를 검사한다 → PA 를 구한다 → 권한을 검사한다.</li>
-<li>(a) 의 필드 분리를 (b) 에 반복한다. (c) 는 같은 검사 순서에서 store 권한을 확인한다.</li>
+<li>segment address translation 에서 범위 실패와 permission 실패를 구별할 수 있는가.</li>
+<li>base · size · 성장 방향 · permission 표가 나오면 segment 부터 고른다.</li>
+<li>segment 와 offset 을 나눈다 → 방향에 맞춰 범위를 검사한다 → PA 를 구한다 → permission 을 검사한다.</li>
+<li>(a) 의 field 분리를 (b) 에 반복한다. (c) 는 같은 검사 순서에서 store permission 을 확인한다.</li>
 </ul>
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
-<div class="box cconcept"><p>base and bounds 를 주소 공간 전체에 하나만 두는 대신 segment 마다 둔다. 그래서 어느 segment 의 주소인지 먼저 알아야 적용할 base 와 size 를 고를 수 있다.
+<div class="box cconcept"><p>base and bounds 를 address space 전체에 하나만 두는 대신 segment 마다 둔다. 그래서 어느 segment 의 주소인지 먼저 알아야 적용할 base 와 size 를 고를 수 있다.
 성장 방향은 위치를 계산할 기준을, size 는 허용한 길이를, permission 은 허용한 동작을 정한다. 이 세 조건을 차례로 구별해 읽는다.</p>
 </div>
 <h2 id="a-주소를-표-선택과-내부-위치로-나누기">(a) 주소를 표 선택과 내부 위치로 나누기</h2>
-<p><strong>구할 것</strong> VA 의 segment 비트와 10진수 offset 이다.</p>
+<p><strong>구할 것</strong> VA 의 segment bit 와 10진수 offset 이다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
 <li>VA 전체가 segment 안의 위치인가? → 아니다. 위쪽은 표의 행을 고르는 번호이고 아래쪽만 그 구간 안의 위치다.</li>
-<li>16진수 맨 앞 한 자리를 segment 번호로 읽어도 되나? → 안 된다. 이 문제에서는 그 자리를 네 비트로 펼친 뒤 VA 밖의 앞 두 비트를 빼고 남은 두 비트를 segment 번호로 읽는다.</li>
-<li>offset 을 얻으면 곧바로 접근할 수 있나? → 아직 아니다. 고른 행의 성장 방향에 따라 범위를 검사하고 PA 를 구한 뒤, 접근 종류에 맞는 권한도 검사해야 한다.</li>
+<li>16진수 맨 앞 한 자리를 segment 번호로 읽어도 되나? → 안 된다. 이 문제에서는 그 자리를 네 bit 로 펼친 뒤 VA 밖의 앞 두 bit 를 빼고 남은 두 bit 를 segment 번호로 읽는다.</li>
+<li>offset 을 얻으면 곧바로 접근할 수 있나? → 아직 아니다. 고른 행의 성장 방향에 따라 범위를 검사하고 PA 를 구한 뒤, 접근 종류에 맞는 permission 도 검사해야 한다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> 위 비트로 표의 행을 골라야 아래 위치를 해석할 수 있다. 16진수 한 자리는 4비트이므로 펼친 맨 앞 00 은 14비트 VA 밖의 값이다.
-아래 offset 비트는 그대로 두고, 남은 위 비트로 segment 를 고르면 된다.</p>
+<p><strong>왜 이렇게 구하나</strong> 위 bit 로 표의 행을 골라야 아래 위치를 해석할 수 있다. 16진수 한 자리는 4 bit 이므로 펼친 맨 앞 00 은 14 bit VA 밖의 값이다.
+아래 offset bit 는 그대로 두고, 남은 위 bit 로 segment 를 고르면 된다.</p>
 <p><strong>계산</strong></p>
-<pre><code class="language-text">VA 비트 = 0x1100 = 0001 0001 0000 0000
-14비트 VA = 01 | 0001 0000 0000
-segment 비트 = 01 → Heap
+<pre><code class="language-text">VA bit = 0x1100 = 0001 0001 0000 0000
+14 bit VA = 01 | 0001 0000 0000
+segment bit = 01 → Heap
 offset = 0x100 = 1 × 16² B = 256 B
 </code></pre>
 <p><strong>이 값의 뜻</strong> (b) 에서는 Heap 행을 골라 이 offset 의 범위를 검사한 뒤 base 에 더한다. segment 번호를 주소에 다시 더하지 않는다. 번호는 표 선택에 이미 썼기 때문이다.</p>
@@ -102,11 +102,11 @@ offset = 0x100 = 1 × 16² B = 256 B
 <p><strong>구할 것</strong> 나열한 load 각각의 PA 또는 처음 발생한 fault 다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>offset 비트로 표현되면 모두 쓸 수 있나? → 아니다. 12비트가 표현하는 구간은 4096 B 지만 실제 size 는 2048 B 뿐이므로 허용 범위를 따로 검사한다.</li>
+<li>offset bit 로 표현되면 모두 쓸 수 있나? → 아니다. 12 bit 가 표현하는 구간은 4096 B 지만 실제 size 는 2048 B 뿐이므로 허용 범위를 따로 검사한다.</li>
 <li>Heap 과 Stack 에 같은 양수 offset 을 더해도 되나? → 안 된다. Heap 의 base 는 작은 주소 쪽 시작이지만 Stack 의 base 는 큰 주소 쪽 끝 경계다.</li>
-<li>Stack 에서는 왜 size 대신 4096 B 를 빼나? → offset 필드가 나타내는 최대 구간의 길이는 4096 B 이고, o 는 그 구간의 시작부터 센 값이기 때문이다. 끝을 기준으로 바꾸려면 최대 길이를 빼고, 실제로 쓸 수 있는 거리는 size 로 검사한다.</li>
+<li>Stack 에서는 왜 size 대신 4096 B 를 빼나? → offset field 가 나타내는 최대 구간의 길이는 4096 B 이고, o 는 그 구간의 시작부터 센 값이기 때문이다. 끝을 기준으로 바꾸려면 최대 길이를 빼고, 실제로 쓸 수 있는 거리는 size 로 검사한다.</li>
 <li>음수 d 자체를 size 와 비교하면 되나? → 안 된다. d 는 방향까지 나타내므로 끝에서 떨어진 거리인 |d| 를 비교해야 너무 멀리 간 주소를 걸러 낸다.</li>
-<li>Stack 에서 |d| = size 면 왜 허용하나? → 이 문제의 첫 바이트가 base − size 이기 때문이다. base 자체는 제외하지만 작은 주소 쪽 첫 바이트는 포함한다.</li>
+<li>Stack 에서 |d| = size 면 왜 허용하나? → 이 문제의 첫 byte 가 base − size 이기 때문이다. base 자체는 제외하지만 작은 주소 쪽 첫 byte 는 포함한다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> o 는 최대 구간의 아래쪽부터 세지만 Stack 의 base 는 끝 경계다. 기준을 맞추려고 o 에서 최대 구간 크기를 빼서 d 를 구하고, 절댓값을 size 와 비교한다. 각 접근은 독립적이므로 fault 뒤에도 다음 주소를 푼다.
 표에서는 segment 를 고른 뒤 성장 방향에 맞는 검사와 덧셈을 적용한다.</p>
@@ -148,7 +148,7 @@ offset = 0x100 = 1 × 16² B = 256 B
 <td>0x3800</td>
 <td>11 Stack · 2048</td>
 <td>2048 − 4096 = −2048</td>
-<td>2048 ≤ 2048 · 첫 바이트 포함</td>
+<td>2048 ≤ 2048 · 첫 byte 포함</td>
 <td>28672 − 2048 = 26624</td>
 </tr>
 <tr>
@@ -167,16 +167,16 @@ offset = 0x100 = 1 × 16² B = 256 B
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> Stack 은 첫 바이트까지 허용하며 미사용 segment 는 변환 전에 실패한다. Stack 의 o 가 커지면 d 는 덜 음수가 되어 PA 도 커진다. 아래로 자란다는 말은 바이트 순서를 뒤집는다는 뜻이 아니다.</p>
+<p><strong>이 값의 뜻</strong> Stack 은 첫 byte 까지 허용하며 미사용 segment 는 변환 전에 실패한다. Stack 의 o 가 커지면 d 는 덜 음수가 되어 PA 도 커진다. 아래로 자란다는 말은 byte 순서를 뒤집는다는 뜻이 아니다.</p>
 <h2 id="c-먼저-실패한-검사의-이름-쓰기">(c) 먼저 실패한 검사의 이름 쓰기</h2>
 <p><strong>구할 것</strong> Code 에 store 할 때 각 요청의 PA 또는 처음 발생한 fault 다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
 <li>Code 에 R 과 X 가 있으면 store 도 가능한가? → 아니다. R 은 읽기, X 는 실행을 허용하며 store 에는 W 가 필요하다.</li>
-<li>범위와 권한을 모두 어기면 어떤 fault 를 쓰나? → 문제에서 먼저 검사하라고 한 범위의 실패를 쓴다. 뒤의 권한 검사까지 진행하지 않기 때문이다.</li>
-<li>PA 를 계산했으면 store 가 성공한 것인가? → 아니다. PA 는 접근할 후보 위치이며 권한 검사까지 통과해야 실제로 쓸 수 있다.</li>
+<li>범위와 permission 을 모두 어기면 어떤 fault 를 쓰나? → 문제에서 먼저 검사하라고 한 범위의 실패를 쓴다. 뒤의 permission 검사까지 진행하지 않기 때문이다.</li>
+<li>PA 를 계산했으면 store 가 성공한 것인가? → 아니다. PA 는 접근할 후보 위치이며 permission 검사까지 통과해야 실제로 쓸 수 있다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> Code 에 W 가 없어도 지문이 정한 범위 검사부터 한다. 범위를 벗어난 요청은 권한 검사까지 가지 않으므로 두 store 의 fault 이름이 달라진다.
+<p><strong>왜 이렇게 구하나</strong> Code 에 W 가 없어도 지문이 정한 범위 검사부터 한다. 범위를 벗어난 요청은 permission 검사까지 가지 않으므로 두 store 의 fault 이름이 달라진다.
 따라서 Code 라는 이름만 보고 답을 고르지 말고 각 offset 에서 처음 막히는 검사를 찾는다.</p>
 <p><strong>계산</strong></p>
 <table>
@@ -185,7 +185,7 @@ offset = 0x100 = 1 × 16² B = 256 B
 <th>offset (B)</th>
 <th>적용한 규칙 · 이유</th>
 <th>PA 계산 (B)</th>
-<th>권한 검사 · 결과</th>
+<th>permission 검사 · 결과</th>
 </tr>
 </thead>
 <tbody>
@@ -203,7 +203,7 @@ offset = 0x100 = 1 × 16² B = 256 B
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 첫 요청은 주소를 구해도 쓰기 권한이 없어 실제로 저장하지 못한다. 둘째 요청은 주소를 구하기 전에 멈춘다. 두 결과 모두 저장 실패지만 처음 막힌 단계가 다르므로 fault 이름도 다르다.</p>
+<p><strong>이 값의 뜻</strong> 첫 요청은 주소를 구해도 write permission 이 없어 실제로 저장하지 못한다. 둘째 요청은 주소를 구하기 전에 멈춘다. 두 결과 모두 저장 실패지만 처음 막힌 단계가 다르므로 fault 이름도 다르다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) 01, 256</p>
 <p>(b) 35072, segmentation fault, 27648, 26624, segmentation fault, segmentation fault</p>
@@ -211,7 +211,7 @@ offset = 0x100 = 1 × 16² B = 256 B
 </div>
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
-<li>Positive 의 끝 경계와 Negative 의 첫 바이트는 서로 다른 경계다. 부등호를 기억할 때 어느 쪽 바이트를 포함하는지도 함께 확인한다.</li>
+<li>Positive 의 끝 경계와 Negative 의 첫 byte 는 서로 다른 경계다. 부등호를 기억할 때 어느 쪽 byte 를 포함하는지도 함께 확인한다.</li>
 <li>(b) 의 첫 fault 는 여섯 접근 전체를 끝내라는 뜻이 아니다. 독립적인 각 접근에서 처음 발생한 fault 를 적는다.</li>
 <li>fault 를 답으로 쓰라는 칸에는 중간에 계산한 PA 를 함께 쓰지 않는다. 접근에 실패했으면 fault 이름이 결과다.</li>
 </ul>
@@ -265,11 +265,11 @@ Each access independently reads or writes one byte. Continue to the next access 
 <p>(b) For loads from 0x1100, 0x1900, 0x3C00, 0x3800, 0x3500, 0x2100, in this order, write each decimal PA or the first fault. [12 pts]</p>
 <p>(c) For stores to code at offsets 1500 B and 2500 B, in this order, write each decimal PA or the first fault. [4 pts]</p>
 </div><div class="ctr"><div class="lab">번역</div><p>문제 3. Segmentation 과 Protection (18점)</p>
-<p>요청한 값이나 full term 만 쓰시오. 설명은 쓰지 않는다. 모든 주소는 바이트 주소다. 14비트 VA 의 위 2비트는 segment 번호이고 아래 12비트는 offset o 다. Segment 10 은 쓰지 않는다. 표는 위와 같다.</p>
+<p>요청한 값이나 full term 만 쓰시오. 설명은 쓰지 않는다. 모든 주소는 byte address 다. 14 bit VA 의 위 2 bit 는 segment 번호이고 아래 12 bit 는 offset o 다. Segment 10 은 쓰지 않는다. 표는 위와 같다.</p>
 <p>Positive 는 o &lt; size 를 검사하고 PA = base + o 로 구한다. Negative 는 d = o − 4096 을 구해 |d| ≤ size 를 검사하고 PA = base + d 로 구한다.
-범위 검사 → PA 계산 → 권한 검사 순서로 처리한다. 미사용 segment 나 범위 초과는 segmentation fault 다. 권한이 없으면 protection fault 다. Load 는 R, store 는 W 가 필요하다.
-각 접근은 독립적으로 한 바이트를 읽거나 쓴다. fault 가 나도 다음 접근을 계속 푼다.</p>
-<p>(a) VA 0x1100 의 segment 비트와 10진수 offset 을 쓰시오. [2 pts]</p>
+범위 검사 → PA 계산 → permission 검사 순서로 처리한다. 미사용 segment 나 범위 초과는 segmentation fault 다. permission 이 없으면 protection fault 다. Load 는 R, store 는 W 가 필요하다.
+각 접근은 독립적으로 한 byte 를 읽거나 쓴다. fault 가 나도 다음 접근을 계속 푼다.</p>
+<p>(a) VA 0x1100 의 segment bit 와 10진수 offset 을 쓰시오. [2 pts]</p>
 <p>(b) 위에 나열한 여섯 VA 에서 차례로 load 한다. 각 10진수 PA 또는 처음 발생한 fault 를 쓰시오. [12 pts]</p>
 <p>(c) Code 의 offset 1500 B, 2500 B 에 차례로 store 한다. 각 10진수 PA 또는 처음 발생한 fault 를 쓰시오. [4 pts]</p>
 </div></aside>

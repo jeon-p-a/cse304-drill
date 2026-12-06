@@ -253,11 +253,11 @@
 <p><strong>구할 것</strong> x 와 z 가 놓인 서로 다른 group 수를 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>두 경로가 모두 /work 로 시작하면 같은 group 인가? → 이 문제에서 regular file 은 바로 위 부모의 group 에 놓는다. n 과 m 은 새 directory 라서 서로 다른 group 을 고를 수 있다.</li>
+<li>두 path 가 모두 /work 로 시작하면 같은 group 인가? → 이 문제에서 regular file 은 바로 위 부모의 group 에 놓는다. n 과 m 은 새 directory 라서 서로 다른 group 을 고를 수 있다.</li>
 <li>file 의 inode 와 data 를 따로 세어 group 수를 늘리나? → 아니다. 이 문제에서는 둘 다 부모 group 에 놓으므로 같은 group 으로 센다.</li>
 <li>서로 다른 group 수는 file 수와 항상 같나? → 두 file 의 group 이 같으면 한 곳으로 센다. 먼저 각 위치를 찾고 중복을 없앤다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> 둘 다 <code>/work</code> 아래지만 바로 위 부모는 n 과 m 으로 다르다. 새 directory 를 분산한 뒤 file 을 각 부모에 모았으므로 전체 경로의 공통 조상으로 위치를 정하면 안 된다. (a) 의 file 생성 행에서 group 을 읽은 뒤 서로 다른 이름만 센다.</p>
+<p><strong>왜 이렇게 구하나</strong> 둘 다 <code>/work</code> 아래지만 바로 위 부모는 n 과 m 으로 다르다. 새 directory 를 분산한 뒤 file 을 각 부모에 모았으므로 전체 path 의 공통 조상으로 위치를 정하면 안 된다. (a) 의 file 생성 행에서 group 을 읽은 뒤 서로 다른 이름만 센다.</p>
 <p><strong>계산</strong> (a) 에서 기록한 부모와 file 위치를 읽는다.</p>
 <table>
 <thead>
@@ -280,7 +280,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> G2 와 G1 은 서로 다른 곳이므로 2개이며, 같은 조상 아래의 file 이 모두 한 group 에 모이지는 않는다. directory 사이의 분산과 각 directory 안 file 의 근접성이 함께 나타난 결과다.</p>
+<p><strong>이 값의 뜻</strong> G2 와 G1 은 서로 다른 곳이므로 2개이며, 같은 조상 아래의 file 이 모두 한 group 에 모이지는 않는다. directory 사이의 분산과 각 directory 안 file 의 locality 가 함께 나타난 결과다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) G2, G2, G1, G1, G1, G0</p>
 <p>(b) (3, 5, 11); (2, 1, 2); (2, 4, 6)</p>
