@@ -201,19 +201,19 @@
 <td>A0 · SS (k,0)</td>
 <td>A7 의 blk[0]:A6</td>
 <td>dead</td>
-<td>A6 ≠ A0, 새 data 가 대신한다</td>
+<td>최신 pointer A6 ≠ 검사 주소 A0, 새 data 가 대신한다</td>
 </tr>
 <tr>
 <td>A3 · SS (k,1)</td>
 <td>A7 의 blk[1]:A3</td>
 <td>live</td>
-<td>A3 = A3, 지금도 가리킨다</td>
+<td>최신 pointer A3 = 검사 주소 A3, 지금도 가리킨다</td>
 </tr>
 <tr>
 <td>A6 · SS (k,0)</td>
 <td>A7 의 blk[0]:A6</td>
 <td>live</td>
-<td>A6 = A6, 지금도 가리킨다</td>
+<td>최신 pointer A6 = 검사 주소 A6, 지금도 가리킨다</td>
 </tr>
 <tr>
 <td>옛 inode A1</td>
@@ -257,7 +257,7 @@
 <tr>
 <th>읽는 위치</th>
 <th>얻는 정보</th>
-<th>누적 읽기</th>
+<th>누적 reads</th>
 <th>적용한 규칙 · 이유</th>
 </tr>
 </thead>
@@ -265,25 +265,25 @@
 <tr>
 <td>CR</td>
 <td>imap piece 주소 A8</td>
-<td>1</td>
+<td>CR 1 = <strong>1 read</strong></td>
 <td>알려진 고정 위치에서 출발한다</td>
 </tr>
 <tr>
 <td>A8</td>
 <td>map[k]:A7</td>
-<td>2</td>
+<td>이전 1 + imap 1 = <strong>2 reads</strong></td>
 <td>inode 번호를 주소로 바꾼다</td>
 </tr>
 <tr>
 <td>A7</td>
 <td>blk[1]:A3</td>
-<td>3</td>
+<td>이전 2 + inode 1 = <strong>3 reads</strong></td>
 <td>요청한 file 내부 번호를 따른다</td>
 </tr>
 <tr>
 <td>A3</td>
 <td>block 1 의 data</td>
-<td>4</td>
+<td>이전 3 + data 1 = <strong>4 reads</strong></td>
 <td>내용까지 읽어야 끝난다</td>
 </tr>
 </tbody>

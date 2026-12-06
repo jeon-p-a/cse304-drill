@@ -59,14 +59,49 @@ hit 이어도 data 는 읽는다. 이 문제에서는 hit 당 1번, miss 당 PTE
 <li>page table 크기는 어떻게 구하나? → entry 수에 PTE 한 entry 의 크기를 곱한다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> offset 을 떼고 남은 VPN bit 로 가능한 entry 수를 센다. PTE 크기를 곱한 뒤 2²⁰ B 로 나누면 MB 가 되므로 큰 십진수 곱셈 없이 계산할 수 있다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">8 KB = 8 × 1024 B = 8192 B = 2¹³ B
-8 KB 의 VPN 폭 = 32 − 13 = 19 bits
-8 KB 의 page table = 2¹⁹ × 4 B = 2²¹ B = 2 MB
-4 KB = 4096 B = 2¹² B
-4 KB 의 VPN 폭 = 32 − 12 = 20 bits
-4 KB 의 page table = 2²⁰ × 4 B = 2²² B = 4 MB
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 두 칸은 page 크기마다 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>8 KB page</th>
+<th>4 KB page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>page 크기</td>
+<td>KB 수 × 1024 B</td>
+<td>8 × 1024 B = <strong>8192 B = 2¹³ B</strong></td>
+<td>4 × 1024 B = <strong>4096 B = 2¹² B</strong></td>
+</tr>
+<tr>
+<td>offset 폭</td>
+<td>log₂(page 크기)</td>
+<td>log₂ 2¹³ = <strong>13 bits</strong></td>
+<td>log₂ 2¹² = <strong>12 bits</strong></td>
+</tr>
+<tr>
+<td>VPN 폭</td>
+<td>VA 폭 − offset 폭</td>
+<td>32 − 13 = <strong>19 bits</strong></td>
+<td>32 − 12 = <strong>20 bits</strong></td>
+</tr>
+<tr>
+<td>entry 수</td>
+<td>2^(VPN 폭)</td>
+<td><strong>2¹⁹ 개</strong></td>
+<td><strong>2²⁰ 개</strong></td>
+</tr>
+<tr>
+<td>table 크기</td>
+<td>entry 수 × PTE 크기</td>
+<td>2¹⁹ × 4 B = 2²¹ B = <strong>2 MB</strong></td>
+<td>2²⁰ × 4 B = 2²² B = <strong>4 MB</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> page 크기를 줄이면 가능한 VPN 이 늘어 전체 page table 가 커진다.</p>
 <h2 id="b-heap-을-담는-최소-할당량">(b) heap 을 담는 최소 할당량</h2>
 <p><strong>구할 것</strong> heap 에 할당할 page 수와 그 안에서 쓰지 않는 byte 수를 구한다.</p>
@@ -77,14 +112,31 @@ hit 이어도 data 는 읽는다. 이 문제에서는 hit 당 1번, miss 당 PTE
 <li>첫 page 앞쪽에도 낭비가 있나? → 없다. heap 이 page 경계에서 시작하므로 첫 page 는 처음부터 채워진다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 일부만 써도 page 전체를 받아야 하므로 내림이 아니라 올림한다. heap 이 page 경계에서 시작하므로 앞부분의 빈 공간 없이 마지막 page 의 남는 공간만 계산한다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">8 KB: 2 × 8192 = 16384 &lt; 20000 ≤ 3 × 8192 = 24576
-8 KB 의 할당 page 수 = 3 pages
-8 KB 의 internal fragmentation = 24576 B − 20000 B = 4576 B
-4 KB: 4 × 4096 = 16384 &lt; 20000 ≤ 5 × 4096 = 20480
-4 KB 의 할당 page 수 = 5 pages
-4 KB 의 internal fragmentation = 20480 B − 20000 B = 480 B
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 두 칸은 page 크기마다 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>8 KB page</th>
+<th>4 KB page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>할당 page 수</td>
+<td>heap 을 담는 가장 작은 page 수</td>
+<td>2 page = 16384 B &lt; 20000 B ≤ 3 page = 24576 B → <strong>3 pages</strong></td>
+<td>4 page = 16384 B &lt; 20000 B ≤ 5 page = 20480 B → <strong>5 pages</strong></td>
+</tr>
+<tr>
+<td>internal fragmentation</td>
+<td>할당량 − heap 크기</td>
+<td>24576 B − 20000 B = <strong>4576 B</strong></td>
+<td>20480 B − 20000 B = <strong>480 B</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> 이 heap 은 작은 page 에서 덜 낭비하지만, (a)의 page table 공간은 더 필요하다.</p>
 <h2 id="c-원소마다-vpn-을-구해-처음-보는-vpn-찾기">(c) 원소마다 VPN 을 구해 처음 보는 VPN 찾기</h2>
 <p><strong>구할 것</strong> 정수 열 개를 읽는 순서대로 첫 TLB lookup 이 H 인지 M 인지 정한다.</p>
@@ -199,14 +251,43 @@ hit 이어도 data 는 읽는다. 이 문제에서는 hit 당 1번, miss 당 PTE
 <li>hit rate 의 분모는 무엇인가? → 첫 TLB lookup 의 횟수, 곧 정수 개수다. miss 뒤 translation 을 TLB 에 넣고 읽기를 마치는 과정은 따로 세지 않는다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 원소 하나씩 보면 hit 원소는 memory 에 한 번, miss 원소는 두 번 간다. 그래서 hit 수와 miss 수만 알면 접근 수가 나온다. 모든 원소가 data 를 한 번씩 읽으므로 &quot;정수 개수 + miss 수&quot; 로 세어도 같은 값이다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">8 KB: miss = M 의 개수 = 1, hit = 10 − 1 = 9
-8 KB 의 hit rate = 9 ÷ 10 × 100 = 90%
-8 KB 의 memory access = hit 9 × 1 + miss 1 × 2 = 11 accesses
-4 KB: miss = M 의 개수 = 2, hit = 10 − 2 = 8
-4 KB 의 hit rate = 8 ÷ 10 × 100 = 80%
-4 KB 의 memory access = hit 8 × 1 + miss 2 × 2 = 12 accesses
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 두 칸은 page 크기마다 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>8 KB page</th>
+<th>4 KB page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>miss 수</td>
+<td>(c) 의 M 개수</td>
+<td><strong>1</strong></td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>hit 수</td>
+<td>정수 개수 − miss 수</td>
+<td>10 − 1 = <strong>9</strong></td>
+<td>10 − 2 = <strong>8</strong></td>
+</tr>
+<tr>
+<td>hit rate</td>
+<td>hit 수 ÷ 첫 검색 수 × 100</td>
+<td>9 ÷ 10 × 100 = <strong>90%</strong></td>
+<td>8 ÷ 10 × 100 = <strong>80%</strong></td>
+</tr>
+<tr>
+<td>memory access</td>
+<td>hit 수 × 1회 + miss 수 × 2회</td>
+<td>9 × 1 + 1 × 2 = <strong>11 accesses</strong></td>
+<td>8 × 1 + 2 × 2 = <strong>12 accesses</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> page 를 절반으로 줄이자 miss 가 1 에서 2 로 늘고 memory access 도 한 번 늘었다. 늘어난 한 번은 VPN 1 의 PTE 를 읽은 비용이다. (a) 까지 함께 보면 작은 page 는 page table 도 크고 TLB miss 도 잦다. 작은 page 가 나은 것은 (b) 의 internal fragmentation 뿐이다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) 2 MB, 4 MB</p>

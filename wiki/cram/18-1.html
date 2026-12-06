@@ -56,12 +56,43 @@
 <li>interrupt 가 항상 유리한가? → 아니다. device 가 빨리 끝나면 기다리는 비용이 context switch 비용보다 작을 수 있다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 비교할 것은 request 가 끝날 때까지의 전체 시간이 아니라 CPU 가 기다림에 쓰는 시간이다. polling 비용은 device 마다 다르고 interrupt 비용은 주어진 context switch 비용으로 같다. Y 의 device 시간만 µs 로 맞추면 두 device 에서 작은 쪽을 고를 수 있다. 절약량은 선택하지 않은 큰 비용에서 선택한 작은 비용을 뺀다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">interrupt CPU 비용 = 2 × 4 µs = 8 µs
-X 의 polling CPU 비용 = 3 µs &lt; 8 µs
-Y 의 polling CPU 비용 = 2 × 1000 µs = 2000 µs
-Y 의 CPU 절약 = 2000 µs − 8 µs = 1992 µs
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 두 칸은 device 마다 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>Device X</th>
+<th>Device Y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>interrupt CPU 비용</td>
+<td>context switch 수 × switch 당 시간</td>
+<td>2 × 4 µs = <strong>8 µs</strong></td>
+<td>2 × 4 µs = <strong>8 µs</strong></td>
+</tr>
+<tr>
+<td>polling CPU 비용</td>
+<td>device 시간을 µs 로 환산</td>
+<td><strong>3 µs</strong></td>
+<td>2 ms × 1000 µs/ms = <strong>2000 µs</strong></td>
+</tr>
+<tr>
+<td>비용이 작은 방식</td>
+<td>polling CPU 비용과 interrupt CPU 비용 중 작은 쪽 선택</td>
+<td>3 µs &lt; 8 µs → <strong>polling</strong></td>
+<td>2000 µs &gt; 8 µs → <strong>interrupt</strong></td>
+</tr>
+<tr>
+<td>Y 의 CPU 절약</td>
+<td>polling CPU 비용 − interrupt CPU 비용</td>
+<td>—</td>
+<td>2000 µs − 8 µs = <strong>1992 µs</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> X 는 polling, Y 는 interrupt 가 싸다. Y 에서 아낀 것은 CPU time 이며, interrupt 를 써서 device 자체가 더 빨리 끝났다는 뜻은 아니다.</p>
 <h2 id="b-복사-횟수에-cpu-비용을-곱한다">(b) 복사 횟수에 CPU 비용을 곱한다</h2>
 <p><strong>구할 것</strong> PIO · DMA 의 CPU time 과 차이를 구한다.</p>
@@ -72,13 +103,43 @@ Y 의 CPU 절약 = 2000 µs − 8 µs = 1992 µs
 <li>(a) 의 interrupt 비용을 DMA 완료 비용에 더하나? → 더하지 않는다. (b) 는 별도로 주어진 복사 비용만 세라고 했고 완료 처리 시간도 이미 주었다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> PIO 는 data 를 직접 옮기는 횟수만큼 CPU time 을 쓰므로 전체 크기를 한 번의 복사 크기로 나눈다. DMA 는 CPU 가 맡는 설정과 완료 처리만 합친다. 두 결과의 차가 CPU 절약량이며, device transfer time 을 추가하면 지문이 묻는 비용 범위를 벗어난다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">전체 크기 = 16 × 1024 = 16384 B
-복사 횟수 = 16384 ÷ 8 = 2048번
-PIO CPU time = 2048 × 20 = 40960 ns
-DMA CPU time = 500 + 1500 = 2000 ns
-DMA 의 CPU 절약 = 40960 − 2000 = 38960 ns
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전체 크기</td>
+<td>KB 크기 × KB 당 byte 수</td>
+<td>16 KB × 1024 B/KB = <strong>16384 B</strong></td>
+</tr>
+<tr>
+<td>복사 횟수</td>
+<td>전체 크기 ÷ 회당 복사 크기</td>
+<td>16384 B ÷ 8 B = <strong>2048회</strong></td>
+</tr>
+<tr>
+<td>PIO CPU time</td>
+<td>복사 횟수 × 회당 CPU time</td>
+<td>2048 × 20 ns = <strong>40960 ns</strong></td>
+</tr>
+<tr>
+<td>DMA CPU time</td>
+<td>설정 시간 + 완료 시간</td>
+<td>500 ns + 1500 ns = <strong>2000 ns</strong></td>
+</tr>
+<tr>
+<td>DMA 의 CPU 절약</td>
+<td>PIO CPU time − DMA CPU time</td>
+<td>40960 ns − 2000 ns = <strong>38960 ns</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> DMA 의 CPU 절약은 38960 ns 다. CPU 가 직접 복사하던 일을 controller 가 맡은 효과이며, 이 값으로 transfer 완료까지의 전체 시간을 알 수는 없다.</p>
 <h2 id="c-쓰고-나서-x-와-c-를-바꾼다">(c) 쓰고 나서 X 와 C 를 바꾼다</h2>
 <p><strong>구할 것</strong> 첫 byte 뒤 상태, 마지막 쓰기 주소, 완료 뒤 상태를 구한다.</p>
@@ -96,7 +157,7 @@ DMA 의 CPU 절약 = 40960 − 2000 = 38960 ns
 <tr>
 <th>옮긴 크기(B)</th>
 <th>방금 쓴 주소</th>
-<th>(X, C)</th>
+<th>(X: 다음 주소, C: 남은 B)</th>
 <th>적용한 규칙 · 이유</th>
 </tr>
 </thead>
@@ -111,7 +172,7 @@ DMA 의 CPU 절약 = 40960 − 2000 = 38960 ns
 <td>1</td>
 <td>2000</td>
 <td>(2001, 4095)</td>
-<td>X 에 쓴 뒤 X + 1 · C − 1</td>
+<td>X 에 쓴 뒤 X + 주소 증가 1 · C − 복사 1 B</td>
 </tr>
 <tr>
 <td>4095</td>
@@ -123,7 +184,7 @@ DMA 의 CPU 절약 = 40960 − 2000 = 38960 ns
 <td>4096</td>
 <td>6095</td>
 <td>(6096, 0)</td>
-<td>마지막 쓰기 뒤 C = 0, interrupt</td>
+<td>마지막 쓰기 뒤 남은 C = 0 B, interrupt</td>
 </tr>
 </tbody>
 </table>

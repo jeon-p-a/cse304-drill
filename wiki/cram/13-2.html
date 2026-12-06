@@ -150,13 +150,43 @@ OS 가 allocation 과 저장 · 복원을 맡는다. MMU 는 그렇게 준비한
 </ul>
 <p><strong>왜 이렇게 구하나</strong> t2 이후 context switch 가 없어 B 의 값을 쓴다. 0x1000 의 맨 앞 자리값은 16³ 이므로 단위를 맞춘 뒤 검사하고 더한다.
 범위 검사는 VA 와 bounds 로 하고, PA 를 만들 때 base 를 쓰므로 각 값의 역할도 구별한다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">VA = 0x1000 B = 1 × 16³ B = 4096 B
-B base = 32 × 1024 B = 32768 B
-bounds = 16384 B
-범위 검사 = 0 ≤ 4096 B &lt; 16384 B → 통과
-PA = 32768 B + 4096 B = 36864 B
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VA</td>
+<td>자리 숫자 × 자리값</td>
+<td>0x1000 B = 1 × 16³ B = <strong>4096 B</strong></td>
+</tr>
+<tr>
+<td>B base</td>
+<td>base 의 KB 수 × 환산율</td>
+<td>32 KB × 1024 B/KB = <strong>32768 B</strong></td>
+</tr>
+<tr>
+<td>bounds</td>
+<td>bounds 의 KB 수 × 환산율</td>
+<td>16 KB × 1024 B/KB = <strong>16384 B</strong></td>
+</tr>
+<tr>
+<td>범위 검사</td>
+<td>허용 하한 ≤ VA &lt; bounds</td>
+<td>0 B ≤ 4096 B &lt; 16384 B → <strong>통과</strong></td>
+</tr>
+<tr>
+<td>PA</td>
+<td>현재 process 의 base + VA</td>
+<td>32768 B + 4096 B = <strong>36864 B</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> B 의 구간에서 읽기만 했으므로 allocation 은 그대로다.</p>
 <h2 id="c-종료한-a-의-slot-만-돌려주기">(c) 종료한 A 의 slot 만 돌려주기</h2>
 <p><strong>구할 것</strong> t5 뒤 free slot 의 시작 주소들과 t6 뒤 CPU 의 base 다.</p>

@@ -61,15 +61,62 @@
 <li>한 바퀴에 읽는 sector 수는 어디에 쓰나? → 한 바퀴 시간을 sector 수로 나누어 sector 하나의 transfer time 을 구한다. 같은 크기이고 gap 을 무시하므로 이렇게 나눌 수 있다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> RPM 은 시간 그 자체가 아니므로 먼저 한 바퀴 시간으로 바꾼다. 그 시간에서 평균 rotational latency 와 sector 하나의 transfer time 을 각각 구한다. seek 와 rotational latency 는 첫 sector 를 읽기 위한 준비이고, 연속 request 에서는 그 준비를 공유한 뒤 transfer 만 길어진다. 따라서 단일 access time 전체에 sector 수를 곱하면 준비 시간을 중복해서 센다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">한 바퀴 시간 = 60 × 1000 ÷ 10000 = 6 ms
-평균 rotational latency = 6 ÷ 2 = 3 ms
-sector 하나 transfer = 6 ÷ 500 = 0.012 ms
-seek 와 rotational latency = 5 + 3 = 8 ms
-sector 하나 접근 = 8 + 0.012 = 8.012 ms
-연속 transfer = 100 × 0.012 = 1.2 ms
-연속 request 접근 = 8 + 1.2 = 9.2 ms
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 값 넣기 칸은 공통 계산, 마지막 표의 오른쪽 두 칸은 request 크기마다 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한 바퀴 시간</td>
+<td>분당 초 수 × 초당 ms 수 ÷ 분당 회전 수</td>
+<td>60 s/분 × 1000 ms/s ÷ 10000회/분 = <strong>6 ms</strong></td>
+</tr>
+<tr>
+<td>평균 rotational latency</td>
+<td>한 바퀴 시간 ÷ 반 바퀴 환산 계수</td>
+<td>6 ms ÷ 2 = <strong>3 ms</strong></td>
+</tr>
+<tr>
+<td>sector 하나 transfer</td>
+<td>한 바퀴 시간 ÷ track 의 sector 수</td>
+<td>6 ms ÷ 500 = <strong>0.012 ms</strong></td>
+</tr>
+<tr>
+<td>준비 시간</td>
+<td>seek time + rotational latency</td>
+<td>5 ms + 3 ms = <strong>8 ms</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>sector 하나</th>
+<th>연속 100 sectors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>request transfer time</td>
+<td>request 의 sector 수 × sector 하나 transfer</td>
+<td>1 × 0.012 ms = <strong>0.012 ms</strong></td>
+<td>100 × 0.012 ms = <strong>1.2 ms</strong></td>
+</tr>
+<tr>
+<td>request access time</td>
+<td>준비 시간 + request transfer time</td>
+<td>8 ms + 0.012 ms = <strong>8.012 ms</strong></td>
+<td>8 ms + 1.2 ms = <strong>9.2 ms</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> 연속 request 의 시간이 덜 늘어나는 것은 첫 이동과 rotational latency 를 공유하기 때문이다. 각각 떨어진 request 로 읽거나 추가 seek 가 생긴다면 이 계산을 그대로 쓸 수 없다.</p>
 <h2 id="b-sstf-는-매번-현재-위치에서-고른다">(b) SSTF 는 매번 현재 위치에서 고른다</h2>
 <p><strong>구할 것</strong> SSTF 의 처리 순서와 총 이동량을 구한다.</p>
@@ -85,9 +132,9 @@ sector 하나 접근 = 8 + 0.012 = 8.012 ms
 <thead>
 <tr>
 <th>head 이동</th>
-<th>이동</th>
+<th>이동(cylinders)</th>
 <th>비교 후보(거리)</th>
-<th>누적</th>
+<th>누적(cylinders)</th>
 <th>적용한 규칙 · 이유</th>
 </tr>
 </thead>
@@ -167,8 +214,8 @@ sector 하나 접근 = 8 + 0.012 = 8.012 ms
 <tr>
 <th>policy</th>
 <th>head 이동</th>
-<th>이동</th>
-<th>누적</th>
+<th>이동(cylinders)</th>
+<th>누적(cylinders)</th>
 <th>적용한 규칙 · 이유</th>
 </tr>
 </thead>
@@ -311,8 +358,8 @@ sector 하나 접근 = 8 + 0.012 = 8.012 ms
 <tr>
 <th>head 이동</th>
 <th>처리할 request</th>
-<th>이동</th>
-<th>누적</th>
+<th>이동(cylinders)</th>
+<th>누적(cylinders)</th>
 <th>적용한 규칙 · 이유</th>
 </tr>
 </thead>
@@ -390,7 +437,7 @@ sector 하나 접근 = 8 + 0.012 = 8.012 ms
 <tr>
 <td>복귀 제외</td>
 <td>같은 처리 순서</td>
-<td>116 + 79 = 195</td>
+<td>첫 상행 116 + 복귀 뒤 상행 79 = <strong>195 cylinders</strong></td>
 <td>—</td>
 <td>복귀 거리만 제외</td>
 </tr>

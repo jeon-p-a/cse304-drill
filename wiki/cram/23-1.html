@@ -53,13 +53,43 @@ write buffer 는 갱신을 memory 에 모았다가 segment 로 보낸다. 주소
 <li>목표 이상이면 어떤 D 가 최소인가? → 이 문제는 D 를 양의 실수로 고를 수 있으므로 비율이 목표와 정확히 같아지는 D 가 최소다. 더 작은 D 는 positioning 의 비중이 더 커서 목표에 못 미친다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 먼저 시간을 초로 맞춰 MB/s 와 함께 계산한다. 목표 F 를 transfer time 의 몫으로 읽으면 나머지는 positioning 의 몫이다. 전송이 90%, positioning 이 10% 이면 두 시간의 비는 9 대 1 이다. 고정된 positioning 에 이 배수를 곱해 transfer time 을 구한 뒤, peak 를 곱해 필요한 MB 로 바꾼다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">초 환산 = 10 ms ÷ 1000 ms/s = 0.01 s
-시간 배수 = F ÷ (1 − F) = 0.9 ÷ 0.1 = 9
-필요한 transfer time = 9 × 0.01 s = 0.09 s
-최소 크기 = R_peak × transfer time
-          = 100 MB/s × 0.09 s = 9 MB
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 값 넣기 칸은 그 순서대로 숫자를 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>positioning (s)</td>
+<td>positioning (ms) ÷ 초당 ms 수</td>
+<td>10 ms ÷ 1000 ms/s = <strong>0.01 s</strong></td>
+</tr>
+<tr>
+<td>positioning 비율</td>
+<td>전체 비율 − 목표 F</td>
+<td>1 − 0.9 = <strong>0.1</strong></td>
+</tr>
+<tr>
+<td>시간 배수</td>
+<td>목표 F ÷ positioning 비율</td>
+<td>0.9 ÷ 0.1 = <strong>9배</strong></td>
+</tr>
+<tr>
+<td>transfer time</td>
+<td>시간 배수 × positioning</td>
+<td>9 × 0.01 s = <strong>0.09 s</strong></td>
+</tr>
+<tr>
+<td>최소 D</td>
+<td>R_peak × transfer time</td>
+<td>100 MB/s × 0.09 s = <strong>9 MB</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> 최소 9 MB 는 transfer time 이 positioning 의 아홉 배가 되게 모은 양이다. 더 크게 모아도 목표는 만족하지만 최소값을 묻는 답은 아니며, (b) 에서 경계의 effective write rate 를 확인한다.</p>
 <h2 id="b-구한-크기로-시간과-속도-확인하기">(b) 구한 크기로 시간과 속도 확인하기</h2>
 <p><strong>구할 것</strong> (a) 의 크기에서 transfer time, 전체 시간, effective write rate 를 차례로 구한다.</p>
@@ -70,12 +100,38 @@ write buffer 는 갱신을 memory 에 모았다가 segment 로 보낸다. 주소
 <li>시간과 속도는 어떤 순서로 구해야 하나? → 전송량을 peak 로 나눠 transfer time 을 얻고, positioning 을 더해 전체 시간을 얻는다. 그 전체 시간으로 전송량을 나눠야 effective 가 된다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> (a) 에서 구한 양을 같은 disk 모형에 다시 넣는다. 먼저 순수 transfer time 을 구하고 positioning 을 더해야 요청한 두 시간을 구별할 수 있다. 전체 시간으로 나눈 속도를 peak 와 비교하면 목표 비율까지 검산할 수 있다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">transfer time = 9 MB ÷ 100 MB/s = 0.09 s
-total write time = 0.01 s + 0.09 s = 0.10 s
-effective write rate = 9 MB ÷ 0.10 s = 90 MB/s
-비율 검산 = 90 MB/s ÷ 100 MB/s = 0.9
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 값 넣기 칸은 그 순서대로 숫자를 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>transfer time</td>
+<td>D ÷ R_peak</td>
+<td>9 MB ÷ 100 MB/s = <strong>0.09 s</strong></td>
+</tr>
+<tr>
+<td>total write time</td>
+<td>positioning + transfer time</td>
+<td>0.01 s + 0.09 s = <strong>0.10 s</strong></td>
+</tr>
+<tr>
+<td>effective write rate</td>
+<td>D ÷ total write time</td>
+<td>9 MB ÷ 0.10 s = <strong>90 MB/s</strong></td>
+</tr>
+<tr>
+<td>F (비율 검산)</td>
+<td>effective write rate ÷ R_peak</td>
+<td>90 MB/s ÷ 100 MB/s = <strong>0.9</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> effective write rate 를 peak 로 나눈 비율이 목표와 같으므로 (a) 에서 구한 크기는 경계에 해당한다. 전체 쓰기는 전송보다 오래 걸리므로 effective 는 peak 보다 작다.</p>
 <h2 id="c-주어진-크기에서-거꾸로-계산하기">(c) 주어진 크기에서 거꾸로 계산하기</h2>
 <p><strong>구할 것</strong> 별도 실험의 전체 시간, effective write rate, F 와 목표 충족 여부를 구한다.</p>
@@ -86,13 +142,43 @@ effective write rate = 9 MB ÷ 0.10 s = 90 MB/s
 <li>목표와 비교할 것은 전체 시간인가, F 인가? → F 다. 문제의 목표는 끝나는 시각이 아니라 peak 대비 effective write rate 의 비율이다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 이번에는 전송량이 이미 주어졌으므로 (a) 처럼 목표에서 크기를 역산할 필요가 없다. transfer time 에 같은 positioning 을 더한 뒤 effective write rate 와 F 를 차례로 구한다. 마지막에는 구한 F 를 목표와 비교해 YES/NO 를 정한다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">transfer time = 4 MB ÷ 100 MB/s = 0.04 s
-total write time = 0.01 s + 0.04 s = 0.05 s
-effective write rate = 4 MB ÷ 0.05 s = 80 MB/s
-peak 대비 비율 = 80 MB/s ÷ 100 MB/s = 0.8
-목표 비교 = 0.8 &lt; 0.9 → NO
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 값 넣기 칸은 그 순서대로 숫자를 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>transfer time</td>
+<td>D ÷ R_peak</td>
+<td>4 MB ÷ 100 MB/s = <strong>0.04 s</strong></td>
+</tr>
+<tr>
+<td>total write time</td>
+<td>positioning + transfer time</td>
+<td>0.01 s + 0.04 s = <strong>0.05 s</strong></td>
+</tr>
+<tr>
+<td>effective write rate</td>
+<td>D ÷ total write time</td>
+<td>4 MB ÷ 0.05 s = <strong>80 MB/s</strong></td>
+</tr>
+<tr>
+<td>F</td>
+<td>effective write rate ÷ R_peak</td>
+<td>80 MB/s ÷ 100 MB/s = <strong>0.8</strong></td>
+</tr>
+<tr>
+<td>목표 충족</td>
+<td>계산한 F ≥ 목표 F 인지 확인</td>
+<td>0.8 &lt; 0.9 → <strong>NO</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> 이 쓰기는 (b) 보다 일찍 끝나지만 effective write rate 는 더 낮다. 전송량이 줄어도 positioning 시간은 같아서 전체 시간에서 기다리는 몫이 커지고 목표에 못 미친다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) 9 MB</p>

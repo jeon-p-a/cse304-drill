@@ -69,25 +69,25 @@
 <tbody>
 <tr>
 <td>(0, 16) · 반환 (16, 24)</td>
-<td>0 + 16 = 16</td>
-<td>(0, 40)</td>
+<td>start 0 + length 16 = 다음 start 16 B</td>
+<td><strong>(0, 40)</strong></td>
 <td>끝과 시작이 같아 합침</td>
 </tr>
 <tr>
 <td>(0, 40) · (40, 8)</td>
-<td>0 + 40 = 40</td>
-<td>(0, 48)</td>
+<td>start 0 + length 40 = 다음 start 40 B</td>
+<td><strong>(0, 48)</strong></td>
 <td>새 끝도 다음 시작과 맞닿음</td>
 </tr>
 <tr>
 <td>(0, 48) · (64, 24)</td>
-<td>0 + 48 = 48 &lt; 64</td>
+<td>start 0 + length 48 = 끝 48 &lt; 다음 start 64 B</td>
 <td>(0, 48) · (64, 24) 유지</td>
 <td>사이에 사용 중인 byte 가 있음</td>
 </tr>
 <tr>
 <td>(64, 24) · (104, 32)</td>
-<td>64 + 24 = 88 &lt; 104</td>
+<td>start 64 + length 24 = 끝 88 &lt; 다음 start 104 B</td>
 <td>(64, 24) · (104, 32) 유지</td>
 <td>사이에 사용 중인 byte 가 있음</td>
 </tr>
@@ -106,7 +106,29 @@
 <li>Next 의 cursor 는 무조건 다음 slot 으로 가나? → 아니다. 이 문제는 나머지가 있으면 그 자리에 두라고 했으므로 작은 나머지도 다음 탐색의 시작점이다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 첫 allocation 의 나머지가 다음 후보를 바꾸므로 갱신한 목록을 이어 쓴다. 전략을 바꾸면 (a) 로 돌아간다. 고른 slot 의 start 가 답에 쓸 allocation 주소이고, 남는 slot 은 (start + request, length − request) 으로 갱신한다.</p>
-<p><strong>계산</strong> 단위는 B 다. Next 의 cursor 는 처음 addr 64 이고 이후 나머지에 둔다. 첫 Best allocation 의 나머지는 (64 + 20, 24 − 20) = (84, 4) 다.</p>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>첫 Best allocation · 나머지 start</td>
+<td>고른 start + request</td>
+<td>64 B + 20 B = <strong>84 B</strong></td>
+</tr>
+<tr>
+<td>첫 Best allocation · 나머지 length</td>
+<td>고른 length − request</td>
+<td>24 B − 20 B = <strong>4 B</strong></td>
+</tr>
+</tbody>
+</table>
+<p>단위는 B 다. Next 의 cursor 는 처음 addr 64 이고 이후 나머지에 둔다.</p>
 <p>같은 전략의 다음 행은 바로 위 행이 남긴 목록에서 이어 간다. Worst 와 First 는 첫 선택이 같지만 다음 request 에서는 다시 가장 큰 후보를 찾는지, head 에서 처음 맞는 slot 을 찾는지가 갈린다.</p>
 <table>
 <thead>
@@ -120,51 +142,51 @@
 <tbody>
 <tr>
 <td>Best · 20</td>
-<td>(64, 24)</td>
+<td>(<strong>64</strong>, 24)</td>
 <td>(0, 48) → (84, 4) → (104, 32)</td>
-<td>후보 중 최소 길이 24 선택</td>
+<td>후보 중 최소 length 24 B 선택</td>
 </tr>
 <tr>
 <td>Best · 28</td>
-<td>(104, 32)</td>
+<td>(<strong>104</strong>, 32)</td>
 <td>(0, 48) → (84, 4) → (132, 4)</td>
-<td>4 는 작고 후보 중 32 가 최소</td>
+<td>나머지 length 4 B 는 작고 후보 length 32 B 가 최소</td>
 </tr>
 <tr>
 <td>Worst · 20</td>
-<td>(0, 48)</td>
+<td>(<strong>0</strong>, 48)</td>
 <td>(20, 28) → (64, 24) → (104, 32)</td>
-<td>최대 길이 48 선택</td>
+<td>최대 length 48 B 선택</td>
 </tr>
 <tr>
 <td>Worst · 28</td>
-<td>(104, 32)</td>
+<td>(<strong>104</strong>, 32)</td>
 <td>(20, 28) → (64, 24) → (132, 4)</td>
-<td>갱신 뒤 최대는 28 이 아닌 32</td>
+<td>나머지 length 28 B 보다 후보 length 32 B 가 큼</td>
 </tr>
 <tr>
 <td>First · 20</td>
-<td>(0, 48)</td>
+<td>(<strong>0</strong>, 48)</td>
 <td>(20, 28) → (64, 24) → (104, 32)</td>
 <td>head 에서 처음 맞는 slot</td>
 </tr>
 <tr>
 <td>First · 28</td>
-<td>(20, 28)</td>
+<td>(<strong>20</strong>, 28)</td>
 <td>(64, 24) → (104, 32)</td>
-<td>head 의 28 을 다 써서 삭제</td>
+<td>head 의 length 28 B 를 다 써서 삭제</td>
 </tr>
 <tr>
 <td>Next · 20</td>
-<td>(64, 24)</td>
+<td>(<strong>64</strong>, 24)</td>
 <td>(0, 48) → (84, 4) → (104, 32)</td>
 <td>addr 64 부터 선택 · cursor 84</td>
 </tr>
 <tr>
 <td>Next · 28</td>
-<td>(104, 32)</td>
+<td>(<strong>104</strong>, 32)</td>
 <td>(0, 48) → (84, 4) → (132, 4)</td>
-<td>cursor 의 4 는 작아 다음 선택 · cursor 132</td>
+<td>cursor 의 length 4 B 는 작아 다음 선택 · cursor 132</td>
 </tr>
 </tbody>
 </table>
@@ -193,29 +215,29 @@
 <tr>
 <td>Best</td>
 <td>48 · 4 · 4</td>
-<td>48</td>
-<td>48 ≥ 40 → Yes</td>
+<td><strong>48</strong></td>
+<td>L 48 ≥ request 40 B → <strong>Yes</strong></td>
 <td>큰 한 slot 이 남음</td>
 </tr>
 <tr>
 <td>Worst</td>
 <td>28 · 24 · 4</td>
-<td>28</td>
-<td>28 &lt; 40 → No</td>
+<td><strong>28</strong></td>
+<td>L 28 &lt; request 40 B → <strong>No</strong></td>
 <td>어느 한 slot 에도 담지 못함</td>
 </tr>
 <tr>
 <td>First</td>
 <td>24 · 32</td>
-<td>32</td>
-<td>32 &lt; 40 → No</td>
+<td><strong>32</strong></td>
+<td>L 32 &lt; request 40 B → <strong>No</strong></td>
 <td>어느 한 slot 에도 담지 못함</td>
 </tr>
 <tr>
 <td>Next</td>
 <td>48 · 4 · 4</td>
-<td>48</td>
-<td>48 ≥ 40 → Yes</td>
+<td><strong>48</strong></td>
+<td>L 48 ≥ request 40 B → <strong>Yes</strong></td>
 <td>큰 한 slot 이 남음</td>
 </tr>
 </tbody>

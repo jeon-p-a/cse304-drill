@@ -56,16 +56,78 @@
 <li>이론상 크기와 block 수를 모두 올림하나? → 먼저 크기를 자유롭게 정한 최소값을 구한다. 그 양을 실제 block 으로 담을 때만 부족하지 않도록 block 수를 올림한다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 먼저 peak 대비 비율을 transfer time ÷ 전체 시간으로 바꾼다. 최소 크기의 경계에서는 전체 시간의 80% 가 전송이고 20% 가 positioning 이므로 transfer time 은 positioning 의 4배다. 전송량을 더 줄이면 positioning 의 비중이 커져 목표를 만족하지 못한다. 이 경계에서 이론상 크기를 구한 뒤 block 수만 올림한다.</p>
-<p><strong>계산</strong> MB 를 KB 로, ms 를 s 로 맞춘다. 큰 곱셈은 32 를 30 과 2 로 나눠 계산한다.</p>
-<pre><code class="language-text">필요 transfer time = 8 × (80 ÷ 20) = 32 ms
-목표 확인 = 32 ÷ (8 + 32) = 0.8
-bandwidth 환산 = 64 × 1024 = 65536 KB/s
-초 환산 = 32 ÷ 1000 = 0.032 s
-전송량 곱셈 = 65536 × 32 = 1966080 + 131072
-이론상 chunk 크기 = (1966080 + 131072) ÷ 1000 = 2097.152 KB
-올림 전 block 수 = 2097.152 ÷ 4 = 524.288 blocks
-최소 정수 block 수 = ⌈524.288⌉ = 525 blocks
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>남은 비율</td>
+<td>전체 비율 − 목표 비율</td>
+<td>100% − 80% = <strong>20%</strong></td>
+</tr>
+<tr>
+<td>필요 transfer time</td>
+<td>positioning × (목표 비율 ÷ 남은 비율)</td>
+<td>8 ms × (80% ÷ 20%) = <strong>32 ms</strong></td>
+</tr>
+<tr>
+<td>목표 확인</td>
+<td>transfer time ÷ (positioning + transfer time)</td>
+<td>32 ÷ (8 + 32) = <strong>0.8</strong></td>
+</tr>
+<tr>
+<td>bandwidth 환산</td>
+<td>peak bandwidth × MB 당 KB 수</td>
+<td>64 MB/s × 1024 KB/MB = <strong>65536 KB/s</strong></td>
+</tr>
+<tr>
+<td>초 환산</td>
+<td>transfer time(ms) ÷ 초당 ms 수</td>
+<td>32 ms ÷ 1000 ms/s = <strong>0.032 s</strong></td>
+</tr>
+<tr>
+<td>transfer time 분할</td>
+<td>transfer time 을 앞부분과 뒷부분의 합으로 나눔</td>
+<td>32 ms = <strong>30 ms + 2 ms</strong></td>
+</tr>
+<tr>
+<td>앞부분 곱</td>
+<td>bandwidth × transfer time 앞부분</td>
+<td>65536 KB/s × 30 ms = <strong>1966080 KB·ms/s</strong></td>
+</tr>
+<tr>
+<td>뒷부분 곱</td>
+<td>bandwidth × transfer time 뒷부분</td>
+<td>65536 KB/s × 2 ms = <strong>131072 KB·ms/s</strong></td>
+</tr>
+<tr>
+<td>전송량 곱셈</td>
+<td>앞부분 곱 + 뒷부분 곱</td>
+<td>1966080 + 131072 = <strong>2097152 KB·ms/s</strong></td>
+</tr>
+<tr>
+<td>이론상 chunk 크기</td>
+<td>전송량 곱셈 ÷ 초당 ms 수</td>
+<td>2097152 KB·ms/s ÷ 1000 ms/s = <strong>2097.152 KB</strong></td>
+</tr>
+<tr>
+<td>올림 전 block 수</td>
+<td>chunk 크기 ÷ data block 크기</td>
+<td>2097.152 KB ÷ 4 KB = <strong>524.288 blocks</strong></td>
+</tr>
+<tr>
+<td>최소 정수 block 수</td>
+<td>올림(올림 전 block 수)</td>
+<td>⌈524.288⌉ = <strong>525 blocks</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> 32 ms 동안 전송할 최소량은 2097.152 KB 이며, 정수 block 으로는 525개가 필요하다. positioning 자체가 빨라진 것이 아니라 그 뒤 더 오래 전송해 전체 시간에서 차지하는 비중을 줄인 것이다.</p>
 <h2 id="b-address-array-와-그-array-가-가리키는-data-구별하기">(b) address array 와 그 array 가 가리키는 data 구별하기</h2>
 <p><strong>구할 것</strong> 꽉 찬 indirect chunk 의 data 용량과 metadata 를 포함한 공간을 구한다.</p>
@@ -76,12 +138,43 @@ bandwidth 환산 = 64 × 1024 = 65536 KB/s
 <li>metadata I/O 를 무시하면 metadata 공간도 빼나? → 무시한 것은 시간 비용이다. 실제 할당 공간에는 indirect block 도 자리를 차지하므로 더한다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> address array 에 들어가는 pointer 수부터 구해야 가리킬 수 있는 data block 수도 정해진다. pointer 하나가 data block 하나를 가리키므로 개수에 block 크기를 곱한다. 그 결과는 data 용량이고, 전체 공간에는 address array 도 더한다. (a) 에서 무시한 것은 metadata I/O 시간이다.</p>
-<p><strong>계산</strong> pointer 수를 구할 때는 크기를 B 로 맞춘다.</p>
-<pre><code class="language-text">indirect block 크기 = 4 × 1024 = 4096 B
-pointer 수 = 4096 ÷ 4 = 1024 pointers
-data 용량 = 1024 × 4 = 4096 KB = 4 MB
-전체 할당 공간 = 4096 + 4 = 4100 KB
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>indirect block 크기</td>
+<td>block 크기(KB) × KB 당 B 수</td>
+<td>4 KB × 1024 B/KB = <strong>4096 B</strong></td>
+</tr>
+<tr>
+<td>pointer 수</td>
+<td>indirect block 크기 ÷ pointer 크기</td>
+<td>4096 B ÷ 4 B = <strong>1024 pointers</strong></td>
+</tr>
+<tr>
+<td>data 용량(KB)</td>
+<td>pointer 수 × data block 크기</td>
+<td>1024 × 4 KB = <strong>4096 KB</strong></td>
+</tr>
+<tr>
+<td>data 용량(MB)</td>
+<td>data 용량(KB) ÷ MB 당 KB 수</td>
+<td>4096 KB ÷ 1024 KB/MB = <strong>4 MB</strong></td>
+</tr>
+<tr>
+<td>전체 할당 공간</td>
+<td>data 용량 + indirect metadata 크기</td>
+<td>4096 KB + 4 KB = <strong>4100 KB</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> 4 KB address array 가 4 MB data 를 가리키며, 이 단위가 (c) 의 배치 기준이다. data 용량과 전체 할당 공간의 차이는 주소를 저장하는 metadata 공간이다.</p>
 <h2 id="c-전체-file-번호를-chunk-안의-번호로-바꾸기">(c) 전체 file 번호를 chunk 안의 번호로 바꾸기</h2>
 <p><strong>구할 것</strong> 주어진 byte offset 의 data 가 속한 group 과 indirect entry 번호를 구한다.</p>
@@ -93,15 +186,53 @@ data 용량 = 1024 × 4 = 4096 KB = 4 MB
 <li>G 번호가 건너뛰면 사이 group 의 용량도 빼나? → G 는 저장 위치의 이름이다. file 의 논리적 순서는 문제에 주어진 chunk 순서를 따른다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 먼저 offset 을 data block 번호로 바꿔야 배치 규칙을 적용할 수 있다. direct 영역을 빼면 indirect 영역 전체 안의 번호가 된다. 그 뒤 이미 지난 indirect chunk 를 빼면 해당 chunk 안의 entry 가 남는다. 각 entry 는 0 부터 세므로 추가로 1 을 더하지 않는다.</p>
-<p><strong>계산</strong> 앞에서 보인 단위 환산을 적용하면 다음과 같다. 둘째 indirect chunk 앞에는 direct data 와 첫 indirect chunk 의 data 가 있다. 이 두 개수를 더하면 시작 번호이고, 거기서 chunk 의 block 수보다 하나 적게 더하면 끝 번호다. file block 번호가 그 범위에 들어가는지 확인한 뒤 chunk 앞의 data block 수를 뺀다.</p>
-<pre><code class="language-text">전체 file offset = 5 MB + 20 KB = 5140 KB
-file block 번호 = 5140 ÷ 4 = 1285
-둘째 indirect 시작 = 12 + 1024 = 1036
-둘째 indirect 끝 = 1036 + 1024 − 1 = 2059
-범위 확인 = 1036 ≤ 1285 ≤ 2059 → G7
-direct 를 뺀 번호 = 1285 − 12 = 1273
-첫 indirect chunk 를 뺀 번호 = 1273 − 1024 = 249
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전체 file offset</td>
+<td>MB 부분 × MB 당 KB 수 + KB 부분</td>
+<td>5 MB × 1024 KB/MB + 20 KB = <strong>5140 KB</strong></td>
+</tr>
+<tr>
+<td>file block 번호</td>
+<td>전체 file offset ÷ data block 크기의 몫</td>
+<td>5140 KB ÷ 4 KB = <strong>1285</strong></td>
+</tr>
+<tr>
+<td>둘째 indirect 시작</td>
+<td>direct block 수 + 첫 indirect data block 수</td>
+<td>12 + 1024 = <strong>1036</strong></td>
+</tr>
+<tr>
+<td>둘째 indirect 끝</td>
+<td>시작 번호 + chunk 의 data block 수 − 포함 보정</td>
+<td>1036 + 1024 − 1 block = <strong>2059</strong></td>
+</tr>
+<tr>
+<td>배치 group</td>
+<td>시작 번호 ≤ file block 번호 ≤ 끝 번호인 chunk 의 group</td>
+<td>1036 ≤ 1285 ≤ 2059 → <strong>G7</strong></td>
+</tr>
+<tr>
+<td>indirect 영역 내 block 번호</td>
+<td>file block 번호 − direct block 수</td>
+<td>1285 − 12 = <strong>1273</strong></td>
+</tr>
+<tr>
+<td>indirect entry</td>
+<td>indirect 영역 내 block 번호 − 첫 chunk 의 block 수</td>
+<td>1273 − 1024 = <strong>249</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> direct 와 첫 indirect chunk 를 지났으므로 둘째 indirect chunk 의 G7, entry 249 다. 여기서 entry 는 disk 전체 block 번호가 아니라 해당 address array 안의 entry 다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) 32 ms, 2097.152 KB, 525 blocks</p>

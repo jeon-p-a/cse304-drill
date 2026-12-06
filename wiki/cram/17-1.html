@@ -61,15 +61,53 @@ handler 에서는 가져올 page 와 내보낼 victim 의 정보를 따로 관�
 <li>handler 끝에서 다음 instruction 으로 넘어가나? → 같은 instruction 을 다시 실행한다. fault 를 낸 접근은 아직 필요한 data 를 얻지 못했다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 이 code 는 memory 에 없는 내용을 가져와 중단된 접근을 끝내는 절차다. 그래서 저장할 frame 을 먼저 확보하고, 그 frame 으로 DiskRead 를 마친 뒤 PTE 에 새 위치를 기록한다. EvictPage 가 victim 의 PTE 를 고치므로 여기서는 들어온 page 의 PTE 를 고친다. 마지막 재시도가 빠지면 내용을 가져오기만 하고 원래 접근은 끝내지 못한다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">PFN = FindFreePhysicalPage()
-if (PFN == -1)
-    PFN = EvictPage()
-DiskRead(PTE.DiskAddr, PFN)
-PTE.present = True
-PTE.PFN = PFN
-RetryInstruction()
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>확보 후보 PFN</td>
+<td>빈 frame 찾기</td>
+<td>PFN = <strong>FindFreePhysicalPage()</strong></td>
+</tr>
+<tr>
+<td>빈 frame 없음 조건 X</td>
+<td>찾은 PFN 을 실패 값과 비교</td>
+<td>if (PFN == <strong>-1</strong>)</td>
+</tr>
+<tr>
+<td>replacement 뒤 PFN</td>
+<td>빈 frame 이 없으면 victim 을 내보내 frame 확보</td>
+<td>PFN = <strong>EvictPage()</strong></td>
+</tr>
+<tr>
+<td>page 읽기 함수 Y</td>
+<td>disk 주소의 page 를 확보한 frame 으로 읽고 완료 대기</td>
+<td><strong>DiskRead(PTE.DiskAddr, PFN)</strong></td>
+</tr>
+<tr>
+<td>PTE 의 present</td>
+<td>읽기를 마친 page 를 memory 에 있다고 표시</td>
+<td>PTE.present = <strong>True</strong></td>
+</tr>
+<tr>
+<td>PTE 의 PFN</td>
+<td>확보한 frame 번호 기록</td>
+<td>PTE.PFN = <strong>PFN</strong></td>
+</tr>
+<tr>
+<td>재시도 함수 Z</td>
+<td>fault 를 낸 instruction 재실행</td>
+<td><strong>RetryInstruction()</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> X 는 빈 frame 이 없음을 나타내는 -1, Y 는 DiskRead, Z 는 RetryInstruction 이다. 읽기를 기다리는 동안 이 process 는 blocked 상태이며 다른 process 는 실행할 수 있다.</p>
 <h2 id="b-fault-안에서-평균을-낸-뒤-전체-접근을-평균-낸다">(b) fault 안에서 평균을 낸 뒤 전체 접근을 평균 낸다</h2>
 <p><strong>구할 것</strong> 평균 fault time 과 EAT 식을 구하고, 같은 p 에서 dirty 혼합과 항상 clean 을 비교한다.</p>
@@ -81,16 +119,75 @@ RetryInstruction()
 <li>항상 clean 을 고르면 p 도 줄여야 하나? → 이 비교에서는 그대로 둔다. 바뀌는 것은 fault 한 번의 시간이며 fault 가 나는 빈도는 지문이 고정했다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 먼저 fault 가 났다는 조건 안에서 clean · dirty 시간을 평균 내어 F 를 만든다. 그다음 전체 접근을 정상 접근과 fault 접근으로 나누어 각 시간에 해당 비율을 곱해 더한다. 단위를 ns 로 맞추고 정상 접근 항을 200 − 200 × p 로 풀면, p 의 계수는 9200000 − 200 = 9199800 이다. 모든 접근에 정상 시간을 먼저 센 셈이므로 fault 때는 그보다 더 든 시간만 추가한다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">F = 0.6 × 6 + 0.4 × 14 = 9.2 ms
-F = 9.2 × 1000000 = 9200000 ns
-EAT = (1 − p) × 200 + p × 9200000 (ns)
-EAT = 200 + 9199800 × p (ns)
-p = 0.00002 = 1 ÷ 50000
-혼합 EAT = 200 + 9199800 ÷ 50000 = 383.996 ns → 384.0 ns
-clean EAT = 200 + 5999800 ÷ 50000
-          = 319.996 ns → 320.0 ns
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 값 넣기 칸은 공통 계산, 마지막 표의 오른쪽 두 칸은 victim 조건마다 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clean 비율</td>
+<td>전체 비율 − dirty 비율</td>
+<td>1 − 0.4 = <strong>0.6</strong></td>
+</tr>
+<tr>
+<td>평균 fault time F</td>
+<td>clean 비율 × clean fault time + dirty 비율 × dirty fault time</td>
+<td>0.6 × 6 ms + 0.4 × 14 ms = <strong>9.2 ms</strong></td>
+</tr>
+<tr>
+<td>fault rate p</td>
+<td>지문 비율을 fault 횟수 ÷ 전체 접근 횟수로 변환</td>
+<td>0.00002 = <strong>1 ÷ 50000</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>혼합 victim</th>
+<th>항상 clean victim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fault time(ns)</td>
+<td>fault time(ms) × ms 당 ns 수</td>
+<td>9.2 ms × 1000000 ns/ms = <strong>9200000 ns</strong></td>
+<td>6 ms × 1000000 ns/ms = <strong>6000000 ns</strong></td>
+</tr>
+<tr>
+<td>fault 추가 시간</td>
+<td>fault 총시간 − 정상 access time</td>
+<td>9200000 ns − 200 ns = <strong>9199800 ns</strong></td>
+<td>6000000 ns − 200 ns = <strong>5999800 ns</strong></td>
+</tr>
+<tr>
+<td>EAT 가중평균 식</td>
+<td>정상 비율 × 정상 access time + fault 비율 × fault 총시간</td>
+<td><strong>(1 − p) × 200 + p × 9200000 (ns)</strong></td>
+<td><strong>(1 − p) × 200 + p × 6000000 (ns)</strong></td>
+</tr>
+<tr>
+<td>EAT 정리식</td>
+<td>정상 access time + fault 추가 시간 × p</td>
+<td><strong>200 + 9199800 × p (ns)</strong></td>
+<td><strong>200 + 5999800 × p (ns)</strong></td>
+</tr>
+<tr>
+<td>주어진 p 의 EAT</td>
+<td>정상 access time + fault 추가 시간 ÷ fault 당 접근 횟수</td>
+<td>200 + 9199800 ÷ 50000 = 383.996 ns → <strong>384.0 ns</strong></td>
+<td>200 + 5999800 ÷ 50000 = 319.996 ns → <strong>320.0 ns</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> 드문 fault 도 한 번의 시간이 길어서 평균을 크게 늘린다. 같은 p 에서 항상 clean 인 쪽의 EAT 가 더 작은 것은 쓰기 비용이 줄었기 때문이다. fault 수가 줄었다고 해석하지 않는다.</p>
 <h2 id="c-허용-증가분으로-n-의-경계를-찾는다">(c) 허용 증가분으로 N 의 경계를 찾는다</h2>
 <p><strong>구할 것</strong> dirty 혼합에서 EAT 상한을 지키는 최소 정수 N 을 구한다.</p>
@@ -101,15 +198,53 @@ clean EAT = 200 + 5999800 ÷ 50000
 <li>N 경계가 소수면 반올림하나? → 올림해야 한다. 경계보다 작은 정수는 상한을 어기며, 경계가 정수면 등호를 허용하므로 그대로 쓴다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> (b) 의 혼합 EAT 식에서 정상 access time 을 빼면 fault 때문에 늘어난 항만 남는다. 여기에 p = 1/N 을 넣고 양수인 N 을 곱하면 N 의 하한을 얻는다. 반올림한 EAT 를 쓰면 경계가 달라질 수 있으므로 원래 계수를 끝까지 쓴다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">EAT 상한 = 1.10 × 200 = 220 ns
-허용 증가분 = 220 − 200 = 20 ns
-200 + 9199800 ÷ N ≤ 220 (ns)
-9199800 ≤ 20 × N
-N ≥ 9199800 ÷ 20 = 459990
-경계 EAT = 200 + 9199800 ÷ 459990 = 220 ns
-최소 정수 N = 459990
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EAT 상한</td>
+<td>허용 배수 × 정상 access time</td>
+<td>1.10 × 200 ns = <strong>220 ns</strong></td>
+</tr>
+<tr>
+<td>허용 증가분</td>
+<td>EAT 상한 − 정상 access time</td>
+<td>220 ns − 200 ns = <strong>20 ns</strong></td>
+</tr>
+<tr>
+<td>EAT 조건</td>
+<td>정상 access time + fault 추가 시간 ÷ N ≤ EAT 상한</td>
+<td><strong>200 + 9199800 ÷ N ≤ 220 (ns)</strong></td>
+</tr>
+<tr>
+<td>증가분 조건</td>
+<td>fault 추가 시간 ≤ 허용 증가분 × N</td>
+<td><strong>9199800 ≤ 20 × N (ns)</strong></td>
+</tr>
+<tr>
+<td>N 하한</td>
+<td>fault 추가 시간 ÷ 허용 증가분</td>
+<td>9199800 ns ÷ 20 ns = <strong>459990</strong>, N ≥ <strong>459990</strong></td>
+</tr>
+<tr>
+<td>경계 EAT</td>
+<td>정상 access time + fault 추가 시간 ÷ N 하한</td>
+<td>200 + 9199800 ÷ 459990 = <strong>220 ns</strong></td>
+</tr>
+<tr>
+<td>최소 정수 N</td>
+<td>N 하한을 올림</td>
+<td>⌈459990⌉ = <strong>459990</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> 최소 N 은 459990 이므로 이보다 fault 가 잦으면 상한을 넘는다. 경계에서 EAT 가 상한과 같고 등호를 허용하므로 이 정수를 그대로 쓴다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) -1; DiskRead; RetryInstruction</p>

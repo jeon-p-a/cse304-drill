@@ -105,7 +105,7 @@ per-CPU free list 와 bucket cache 는 자주 쓰는 자료를 나눠 lock conte
 <td>A</td>
 <td>D→E→F</td>
 <td>B→C</td>
-<td>local 이 비어 min(3,6)=3장 steal</td>
+<td>steal page 수 = min(상한 3, donor 6 pages) = <strong>3 pages</strong></td>
 </tr>
 <tr>
 <td>CPU0 free(A)</td>
@@ -133,7 +133,7 @@ per-CPU free list 와 bucket cache 는 자주 쓰는 자료를 나눠 lock conte
 <td>A</td>
 <td>F</td>
 <td>D→E</td>
-<td>다시 비어 min(3,4)=3장 steal</td>
+<td>steal page 수 = min(상한 3, donor 4 pages) = <strong>3 pages</strong></td>
 </tr>
 </tbody>
 </table>
@@ -218,7 +218,7 @@ per-CPU free list 와 bucket cache 는 자주 쓰는 자료를 나눠 lock conte
 <tr>
 <td>E</td>
 <td>b 의 reference 확보</td>
-<td>2</td>
+<td>P 1 + Q 1 = <strong>2</strong></td>
 <td>eviction · bucket</td>
 <td>P 의 reference 에 Q 의 reference 를 더한다</td>
 </tr>

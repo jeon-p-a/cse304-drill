@@ -95,13 +95,43 @@ page table 를 읽는 주소와 data 를 읽는 주소는 다르다. (b)는 data
 <li>invalid 인 page 의 PTE 는 page table 크기에서 빼나? → 빼지 않는다. 전체 linear page table 는 VPN 을 그대로 entry 번호로 쓰므로 쓰지 않는 VPN 의 자리도 남겨야 한다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> VA 는 page 번호와 그 안의 byte 위치를 함께 담는다. 먼저 page 안의 모든 위치를 구별할 offset bit 를 떼면 나머지가 VPN 이다. 이 VPN 으로 고를 수 있는 entry 수에 PTE 크기를 곱해야 page table 가 차지하는 byte 수가 나온다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">page 크기 = 256 B = 2⁸ B
-offset bit 수 = 8 bits
-VPN bit 수 = 12 − 8 = 4 bits
-PTE 개수 = 2⁴ = 16 entries
-page table 크기 = 16 × 4 B = 64 B
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식의 순서대로 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>page 크기</td>
+<td>byte 수를 2 의 거듭제곱으로 쓰기</td>
+<td>256 B = <strong>2⁸ B</strong></td>
+</tr>
+<tr>
+<td>offset 폭</td>
+<td>log₂(page 크기)</td>
+<td>log₂ 2⁸ = <strong>8 bits</strong></td>
+</tr>
+<tr>
+<td>VPN 폭</td>
+<td>VA 폭 − offset 폭</td>
+<td>12 − 8 = <strong>4 bits</strong></td>
+</tr>
+<tr>
+<td>PTE 개수</td>
+<td>2^(VPN 폭)</td>
+<td>2⁴ = <strong>16 entries</strong></td>
+</tr>
+<tr>
+<td>page table 크기</td>
+<td>PTE 개수 × PTE 크기</td>
+<td>16 × 4 B = <strong>64 B</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> page table 크기는 data page 를 합친 크기가 아니라 translation 정보를 저장하는 공간이다. (b)에서는 위쪽 VPN 으로 page table 의 entry 를 고르고 아래쪽 offset 을 그대로 쓴다.</p>
 <h2 id="b-허용된-접근만-pa-만들기">(b) 허용된 접근만 PA 만들기</h2>
 <p><strong>구할 것</strong> 각 load · store 가 성공하는지 판단하고 성공하면 PA 를 쓴다.</p>
@@ -128,25 +158,25 @@ page table 크기 = 16 × 4 B = 64 B
 <td>load 0x1A7</td>
 <td>1 · 0xA7</td>
 <td>valid 1 · R 허용, PFN 4 로 교체</td>
-<td>4 × 0x100 + 0xA7 = 0x4A7</td>
+<td>PA = PFN 4 × page 0x100 B + offset 0xA7 B = <strong>0x4A7</strong></td>
 </tr>
 <tr>
 <td>load 0x3FF</td>
 <td>3 · 0xFF</td>
 <td>valid 1 · R 허용, PFN 12 = 0xC 로 교체</td>
-<td>0xC × 0x100 + 0xFF = 0xCFF</td>
+<td>PA = PFN 0xC × page 0x100 B + offset 0xFF B = <strong>0xCFF</strong></td>
 </tr>
 <tr>
 <td>store 0x0A7</td>
 <td>0 · 0xA7</td>
 <td>valid 1 이지만 R-X 에 W 가 없음</td>
-<td>protection fault</td>
+<td><strong>protection fault</strong></td>
 </tr>
 <tr>
 <td>load 0x210</td>
 <td>2 · 0x10</td>
 <td>valid 0 이므로 protection 검사 전에 중단</td>
-<td>trap (invalid)</td>
+<td><strong>trap (invalid)</strong></td>
 </tr>
 </tbody>
 </table>
@@ -161,11 +191,33 @@ page table 크기 = 16 × 4 B = 64 B
 <li>PTE 가 여러 byte 면 byte 마다 접근 횟수를 더하나? → 이 문제는 PTE 하나를 읽을 때 한 번으로 센다고 정했다. PTE 크기는 entry 의 주소 간격을 정할 때 쓰고, 읽기 횟수에 곱하지 않는다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> (b)의 PA 를 만들려면 먼저 page table 의 어느 entry 를 읽을지 정해야 한다. PTBR 은 이미 physical byte address 이므로 여기에 PTE 간격만큼 이동한 거리를 더한다. 이 PTE 의 검사 결과가 성공이므로 PTE 읽기에 이어 data 읽기까지 센다.</p>
-<p><strong>계산</strong></p>
-<pre><code class="language-text">읽을 PTE 번호 = VPN 1
-PTE physical address = 0x800 + 1 × 4 = 0x804
-전체 memory access = PTE 1 + data 1 = 2 accesses
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식의 순서대로 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>읽을 PTE 번호</td>
+<td>VA 의 VPN</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>PTE physical address</td>
+<td>PTBR + VPN × PTE 크기</td>
+<td>0x800 + 1 × 4 B = <strong>0x804</strong></td>
+</tr>
+<tr>
+<td>전체 memory access</td>
+<td>PTE 읽기 수 + data access 수</td>
+<td>1 + 1 = <strong>2 accesses</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> 0x804 는 translation 정보를 읽는 주소이고, 0x4A7 은 그 정보로 찾아가는 data 주소다. 둘을 같은 주소로 생각하면 page table 읽기와 data 읽기를 구별할 수 없다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) 4 bits, 16 entries, 64 B</p>

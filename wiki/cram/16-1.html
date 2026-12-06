@@ -61,15 +61,83 @@ table 를 읽는 중에도 아직 data 의 PA 를 모를 수 있다. 마지막 P
 <li>16진수 자릿수만 보고 field 를 잘라도 되나? → field 경계가 자리 경계와 다를 수 있다. 이 주소는 앞에 채워 쓴 영을 빼서 VA 폭에 맞춘 뒤 오른쪽 offset 부터 나눈다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> data page 안의 위치를 정하고 나면 남는 부분이 VPN 이다. 이 VPN 을 하위 table 의 entry 번호와 그 table 를 찾는 번호로 다시 나눈다. 16진수 한 자리는 4 bit 이지만 field 경계는 자리 경계와 다르므로 bit 로 펼쳐 나눈다.</p>
-<p><strong>계산</strong> 앞의 여분 0 을 빼고 VA 폭만큼 읽는다.</p>
-<pre><code class="language-text">page 크기 = 64 B = 2⁶ B → offset 6 bits
-VPN 폭 = 14 − 6 = 8 bits
-table 의 entry 수 = 64 ÷ 4 = 16 = 2⁴ → PT 4 bits
-PD 폭 = 8 − 4 = 4 bits → VA 분할 = 4 | 4 | 6
-VA 펼치기 = 0x09C5 = 0000 1001 1100 0101
-14 bit 분할 = 0010 | 0111 | 000101
-field 값 = PD 2 | PT 7 | offset 5 B
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 첫 표의 오른쪽 칸은 식의 순서대로 값을 넣은 것이고, 둘째 표의 오른쪽 세 칸은 field 마다 변환한 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>page 크기</td>
+<td>byte 수를 2 의 거듭제곱으로 쓰기</td>
+<td>64 B = <strong>2⁶ B</strong></td>
+</tr>
+<tr>
+<td>offset 폭</td>
+<td>log₂(page 크기)</td>
+<td>log₂ 2⁶ = <strong>6 bits</strong></td>
+</tr>
+<tr>
+<td>VPN 폭</td>
+<td>VA 폭 − offset 폭</td>
+<td>14 − 6 = <strong>8 bits</strong></td>
+</tr>
+<tr>
+<td>table 의 entry 수</td>
+<td>page 크기 ÷ entry 크기</td>
+<td>64 B ÷ 4 B = <strong>16 entries = 2⁴ entries</strong></td>
+</tr>
+<tr>
+<td>PT 폭</td>
+<td>log₂(table 의 entry 수)</td>
+<td>log₂ 16 = <strong>4 bits</strong></td>
+</tr>
+<tr>
+<td>PD 폭</td>
+<td>VPN 폭 − PT 폭</td>
+<td>8 − 4 = <strong>4 bits</strong></td>
+</tr>
+<tr>
+<td>VA 분할</td>
+<td>PD 폭 · PT 폭 · offset 폭</td>
+<td><strong>4 · 4 · 6 bits</strong></td>
+</tr>
+<tr>
+<td>VA 펼치기</td>
+<td>VA 를 16진수에서 2진수로 변환</td>
+<td>0x09C5 = <strong>0000 1001 1100 0101</strong></td>
+</tr>
+<tr>
+<td>14 bit 분할</td>
+<td>여분 0 을 빼고 PD 폭 · PT 폭 · offset 폭으로 나누기</td>
+<td><strong>0010 · 0111 · 000101</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>PD</th>
+<th>PT</th>
+<th>offset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>field 값</td>
+<td>2진수 field 를 10진수로 변환</td>
+<td>0010 = <strong>2</strong></td>
+<td>0111 = <strong>7</strong></td>
+<td>000101 = <strong>5 B</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> PD 는 하위 table 를, PT 는 그 table 의 entry 를 고른다. offset 은 table 를 고르는 번호가 아니므로 마지막 data 주소에만 쓴다. 이 세 값을 (b)의 서로 다른 계산에 넣는다.</p>
 <h2 id="b-앞-table-에서-얻은-위치로-다음-table-읽기">(b) 앞 table 에서 얻은 위치로 다음 table 읽기</h2>
 <p><strong>구할 것</strong> PDE 주소 · PTE 주소 · PA 와 전체 읽기 수를 구한다.</p>
@@ -95,20 +163,20 @@ field 값 = PD 2 | PT 7 | offset 5 B
 </thead>
 <tbody>
 <tr>
-<td>PDE · 1</td>
-<td>0x300 + 2 × 4 = 0x308</td>
+<td>PDE · <strong>1</strong></td>
+<td>PDE 주소 = PDBR 0x300 + PD index 2 × entry 4 B = <strong>0x308</strong></td>
 <td>valid, 다음 table PFN 0x31</td>
 <td>PDBR 에서 PD entry 로 이동</td>
 </tr>
 <tr>
-<td>PTE · 2</td>
-<td>0xC40 + 7 × 4 = 0xC5C</td>
+<td>PTE · <strong>2</strong></td>
+<td>PTE 주소 = table 시작 0xC40 + PT index 7 × entry 4 B = <strong>0xC5C</strong></td>
 <td>valid, data PFN 0x5E</td>
 <td>PDE 의 PFN 이 가리킨 table 사용</td>
 </tr>
 <tr>
-<td>data · 3</td>
-<td>0x5E × 64 + 5 = 0x1785</td>
+<td>data · <strong>3</strong></td>
+<td>PA = data PFN 0x5E × page 64 B + offset 5 B = <strong>0x1785</strong></td>
 <td>load 성공</td>
 <td>frame 시작 0x1780 에 offset 추가</td>
 </tr>
@@ -143,24 +211,24 @@ field 값 = PD 2 | PT 7 | offset 5 B
 </thead>
 <tbody>
 <tr>
-<td>0x0B40 · 2 / 13 / 0</td>
-<td>PDE 2 · 0x308</td>
+<td>VA 0x0B40 · PD index 2 / PT index 13 / offset 0 B</td>
+<td>PDE 2 · <strong>0x308</strong></td>
 <td>valid, PFN 0x31</td>
-<td>1</td>
+<td><strong>1</strong></td>
 <td>하위 table 를 찾았으므로 계속</td>
 </tr>
 <tr>
 <td>같은 요청</td>
-<td>PTE 13 · 0xC40 + 13 × 4 = 0xC74</td>
-<td>invalid, 중단</td>
-<td>2</td>
+<td>PTE 주소 = table 시작 0xC40 + PT index 13 × entry 4 B = <strong>0xC74</strong></td>
+<td><strong>invalid</strong>, 중단</td>
+<td><strong>2</strong></td>
 <td>실패한 PTE 읽기까지 셈</td>
 </tr>
 <tr>
-<td>0x0C00 · 3 / 0 / 0</td>
-<td>PDE 3 · 0x300 + 3 × 4 = 0x30C</td>
-<td>invalid, 중단</td>
-<td>1</td>
+<td>VA 0x0C00 · PD index 3 / PT index 0 / offset 0 B</td>
+<td>PDE 주소 = PDBR 0x300 + PD index 3 × entry 4 B = <strong>0x30C</strong></td>
+<td><strong>invalid</strong>, 중단</td>
+<td><strong>1</strong></td>
 <td>하위 table 를 읽기 전에 실패</td>
 </tr>
 </tbody>

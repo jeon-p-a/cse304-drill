@@ -93,31 +93,31 @@
 </thead>
 <tbody>
 <tr>
-<td>1 · B</td>
+<td>1 · <strong>B</strong></td>
 <td>inode R</td>
 <td>기존 크기 · pointer 확인</td>
 <td>어디에 붙일지 알아야 함</td>
 </tr>
 <tr>
-<td>2 · E</td>
+<td>2 · <strong>E</strong></td>
 <td>data bitmap R</td>
 <td>빈 block 선택</td>
 <td>새 data 공간이 필요함</td>
 </tr>
 <tr>
-<td>3 · D</td>
+<td>3 · <strong>D</strong></td>
 <td>data bitmap W</td>
 <td>선택한 block 사용 중</td>
 <td>같은 빈자리를 다시 고르지 않음</td>
 </tr>
 <tr>
-<td>4 · A</td>
+<td>4 · <strong>A</strong></td>
 <td>새 data W</td>
 <td>새 내용 저장</td>
 <td>pointer 로 연결하기 전에 준비</td>
 </tr>
 <tr>
-<td>5 · C</td>
+<td>5 · <strong>C</strong></td>
 <td>inode W</td>
 <td>새 pointer · 크기 저장</td>
 <td>준비된 block 을 file 에 연결</td>
@@ -135,13 +135,14 @@
 <li>write 호출마다 file 크기가 커지나? → 아니다. 이 문제에서 append 는 새 block 만큼 크기를 늘리고, overwrite 는 metadata 를 갱신해도 크기는 유지한다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 먼저 create 의 name lookup 과 inode 할당 비용을 지문에서 가져온다. 나머지 호출은 새 공간이 필요한 append 와 기존 공간을 쓰는 overwrite 로 나눈다. (a) 의 절차에서 R 과 W 를 세어 append 에 적용하고, overwrite 에는 지문이 정한 별도 절차를 쓴다. 비용 합계와 file 크기는 따로 구해야 overwrite 를 크기 증가로 잘못 세지 않는다.</p>
-<p><strong>계산</strong> create 의 R 은 root inode · root data · lab inode · lab data · inode bitmap · 새 inode block 이다. W 는 inode bitmap · lab data · 새 inode · lab inode 다. 새 inode block 은 다른 inode 를 보존하려고 읽고 해당 자리만 초기화한다.</p>
+<p><strong>계산</strong> 아래 합계 표는 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<p>create 의 R 은 root inode · root data · lab inode · lab data · inode bitmap · 새 inode block 이다. W 는 inode bitmap · lab data · 새 inode · lab inode 다. 새 inode block 은 다른 inode 를 보존하려고 읽고 해당 자리만 초기화한다.</p>
 <table>
 <thead>
 <tr>
 <th>호출</th>
 <th>R · W</th>
-<th>직후 data block</th>
+<th>보유 logical block 번호</th>
 <th style="text-align:right">크기(B)</th>
 <th>규칙 · 이유</th>
 </tr>
@@ -149,59 +150,69 @@
 <tbody>
 <tr>
 <td>create</td>
-<td>6 · 4</td>
+<td><strong>6</strong> · <strong>4</strong></td>
 <td>없음</td>
-<td style="text-align:right">0</td>
+<td style="text-align:right"><strong>0</strong></td>
 <td>이름 · inode 만 마련</td>
 </tr>
 <tr>
 <td>append 0</td>
-<td>2 · 3</td>
+<td><strong>2</strong> · <strong>3</strong></td>
 <td>0</td>
-<td style="text-align:right">4096</td>
+<td style="text-align:right"><strong>4096</strong></td>
 <td>inode R, bitmap R/W, data W, inode W</td>
 </tr>
 <tr>
 <td>append 1</td>
-<td>2 · 3</td>
+<td><strong>2</strong> · <strong>3</strong></td>
 <td>0, 1</td>
-<td style="text-align:right">8192</td>
+<td style="text-align:right"><strong>8192</strong></td>
 <td>append 절차 반복, cache 재사용 없음</td>
 </tr>
 <tr>
 <td>overwrite 0</td>
-<td>1 · 2</td>
+<td><strong>1</strong> · <strong>2</strong></td>
 <td>0, 1</td>
-<td style="text-align:right">8192</td>
+<td style="text-align:right"><strong>8192</strong></td>
 <td>inode R, data W, inode W 만 수행</td>
 </tr>
 <tr>
 <td>append 2</td>
-<td>2 · 3</td>
+<td><strong>2</strong> · <strong>3</strong></td>
 <td>0, 1, 2</td>
-<td style="text-align:right">12288</td>
+<td style="text-align:right"><strong>12288</strong></td>
 <td>새 block 추가, overwrite 는 크기 유지</td>
 </tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>총 R</td>
-<td>6 + 3 × 2 + 1 = 13</td>
-<td>—</td>
-<td style="text-align:right">—</td>
-<td>호출별 read 합산</td>
+<td>create R + append 횟수 × append 당 R + overwrite R</td>
+<td>6 + 3 × 2 + 1 = <strong>13 reads</strong></td>
 </tr>
 <tr>
 <td>총 W</td>
-<td>4 + 3 × 3 + 2 = 15</td>
-<td>—</td>
-<td style="text-align:right">—</td>
-<td>호출별 write 합산</td>
+<td>create W + append 횟수 × append 당 W + overwrite W</td>
+<td>4 + 3 × 3 + 2 = <strong>15 writes</strong></td>
 </tr>
 <tr>
-<td>총 I/O · 최종 크기</td>
-<td>13 + 15 = 28</td>
-<td>3 blocks</td>
-<td style="text-align:right">3 × 4096 = 12288</td>
-<td>새로 붙인 block 만 크기에 더함</td>
+<td>총 I/O</td>
+<td>총 R + 총 W</td>
+<td>13 + 15 = <strong>28 I/Os</strong></td>
+</tr>
+<tr>
+<td>최종 크기</td>
+<td>할당 data block 수 × block 크기</td>
+<td>3 blocks × 4096 B/block = <strong>12288 B</strong></td>
 </tr>
 </tbody>
 </table>
@@ -229,44 +240,44 @@
 <tbody>
 <tr>
 <td>create</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right"><strong>0</strong></td>
+<td style="text-align:right"><strong>1</strong></td>
 <td>새 inode 와 이름, file data 는 없음</td>
 </tr>
 <tr>
 <td>append 0</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">0</td>
+<td style="text-align:right"><strong>0</strong></td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right"><strong>0</strong></td>
 <td>data 만 새로 할당, 이름은 유지</td>
 </tr>
 <tr>
 <td>append 1</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">0</td>
+<td style="text-align:right"><strong>0</strong></td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right"><strong>0</strong></td>
 <td>data 만 새로 할당, 이름은 유지</td>
 </tr>
 <tr>
 <td>overwrite 0</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">0</td>
+<td style="text-align:right"><strong>0</strong></td>
+<td style="text-align:right"><strong>0</strong></td>
+<td style="text-align:right"><strong>0</strong></td>
 <td>기존 공간과 이름을 그대로 사용</td>
 </tr>
 <tr>
 <td>append 2</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">0</td>
+<td style="text-align:right"><strong>0</strong></td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right"><strong>0</strong></td>
 <td>data 만 새로 할당, 이름은 유지</td>
 </tr>
 <tr>
 <td>합계</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">3</td>
-<td style="text-align:right">1</td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right"><strong>3</strong></td>
+<td style="text-align:right"><strong>1</strong></td>
 <td>각 대상에 쓴 횟수만 합산</td>
 </tr>
 </tbody>

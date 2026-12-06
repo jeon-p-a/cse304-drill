@@ -84,14 +84,48 @@
 <li>bitmap 은 block 번호를 이어 쓴 문자열인가? → 각 자리가 해당 번호의 할당 여부다. 왼쪽부터 b0..b7 이므로 번호와 자리의 대응을 먼저 확인한다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> append 이므로 기존 참조에 새 참조를 더한다. 그 참조 집합에서 size 와 bitmap 을 함께 정하면 정상 완료의 기준이 된다. 쓰기 수는 바뀐 field 수가 아니라 I · B 와 각 data block 을 따로 센다.</p>
-<p><strong>계산</strong> bitmap 은 왼쪽부터 b0..b7 이므로 사용 중인 번호의 자리만 1 로 쓴다.</p>
-<pre><code class="language-text">완료 block 수 = 1 + 2 = 3 blocks
-완료 size = 3 × 4 = 12 KB
-완료 pointer = [2,6,7]
-완료 할당 집합 = {2,6,7}
-완료 bitmap b0..b7 = 00100011
-전체 쓰기 = I 1 + B 1 + data 2 = 4 writes
-</code></pre>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>완료 block 수</td>
+<td>기존 data block 수 + append data block 수</td>
+<td>1 + 2 = <strong>3 blocks</strong></td>
+</tr>
+<tr>
+<td>완료 size</td>
+<td>완료 data block 수 × data block 크기</td>
+<td>3 × 4 KB = <strong>12 KB</strong></td>
+</tr>
+<tr>
+<td>완료 pointer</td>
+<td>기존 참조 뒤에 append 참조를 순서대로 붙임</td>
+<td>[2] 뒤에 [6,7] → <strong>[2,6,7]</strong></td>
+</tr>
+<tr>
+<td>완료 할당 집합</td>
+<td>완료 pointer 가 참조하는 block 번호의 집합</td>
+<td>[2,6,7] → <strong>{2,6,7}</strong></td>
+</tr>
+<tr>
+<td>완료 bitmap b0..b7</td>
+<td>할당 집합의 bit 만 1 로 표시(b0..b7 순서)</td>
+<td>{2,6,7} → <strong>00100011</strong></td>
+</tr>
+<tr>
+<td>전체 쓰기</td>
+<td>inode 쓰기 수 + bitmap 쓰기 수 + 새 data 쓰기 수</td>
+<td>1 + 1 + 2 = <strong>4 writes</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>이 값의 뜻</strong> 참조 · 할당 · 내용이 모두 남은 이 상태를 기준으로 (b) 에서 빠진 쓰기의 영향을 본다. block 하나의 쓰기가 atomic 하다는 조건은 I 안의 size 와 pointer 일부만 바뀌는 경우를 제외한다.</p>
 <h2 id="b-참조-할당-새-내용을-따로-비교하기">(b) 참조 · 할당 · 새 내용을 따로 비교하기</h2>
 <p><strong>구할 것</strong> block 6 · 7 에 대해 각 trial 의 <code>(M,G,R,L)</code> 을 구한다.</p>
@@ -109,9 +143,9 @@
 <thead>
 <tr>
 <th>Trial</th>
-<th>상태</th>
+<th>block 번호: 참조 / 할당 / 새 내용</th>
 <th>M</th>
-<th>G,R,L</th>
+<th>G,R,L (blocks)</th>
 <th>적용한 규칙 · 이유</th>
 </tr>
 </thead>
@@ -119,29 +153,29 @@
 <tr>
 <td>1</td>
 <td>∅ / ∅ / {6,7}</td>
-<td>C</td>
-<td>0,0,0</td>
+<td><strong>C</strong></td>
+<td><strong>0,0,0</strong></td>
 <td>참조 · 할당이 모두 없어 file 에서 읽지 않음</td>
 </tr>
 <tr>
 <td>2</td>
 <td>{6,7} / ∅ / {6}</td>
-<td>INC</td>
-<td>1,2,0</td>
+<td><strong>INC</strong></td>
+<td><strong>1,2,0</strong></td>
 <td>7 은 옛 내용, 둘 다 free 표시</td>
 </tr>
 <tr>
 <td>3</td>
 <td>∅ / {6,7} / {7}</td>
-<td>INC</td>
-<td>0,0,2</td>
+<td><strong>INC</strong></td>
+<td><strong>0,0,2</strong></td>
 <td>참조 없이 둘 다 할당돼 공간을 잃음</td>
 </tr>
 <tr>
 <td>4</td>
 <td>{6,7} / {6,7} / {6}</td>
-<td>C</td>
-<td>1,0,0</td>
+<td><strong>C</strong></td>
+<td><strong>1,0,0</strong></td>
 <td>참조 · 할당은 같지만 7 은 옛 내용</td>
 </tr>
 </tbody>
@@ -171,14 +205,14 @@
 <tr>
 <td>2</td>
 <td>{2,6,7}</td>
-<td>00100011</td>
-<td>6 · 7 을 0 → 1, 참조한 공간의 재할당 방지</td>
+<td><strong>00100011</strong></td>
+<td>block 6 · 7 의 bit: free 0 → 할당 1, 참조한 공간의 재할당 방지</td>
 </tr>
 <tr>
 <td>3</td>
 <td>{2}</td>
-<td>00100000</td>
-<td>6 · 7 을 1 → 0, 참조 없는 공간 반환</td>
+<td><strong>00100000</strong></td>
+<td>block 6 · 7 의 bit: 할당 1 → free 0, 참조 없는 공간 반환</td>
 </tr>
 </tbody>
 </table>
