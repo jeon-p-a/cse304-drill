@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문제 34. Workload 별 Random 비교와 Belady’s anomaly · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="B17-4" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">문제 34. Workload 별 Random 비교와 Belady’s anomaly</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details open><summary>벼락치기 문제</summary><ul><li data-id="B" class=""><a href="../cram/index.html">차례</a></li><li data-id="B13-1" class=""><a href="../cram/13-1.html">1 · 명령어 실행의 메모리 참조와 bounds 경계</a></li><li data-id="B13-2" class=""><a href="../cram/13-2.html">2 · 빈 칸 할당 · PCB 저장과 복원 추적</a></li><li data-id="B14-1" class=""><a href="../cram/14-1.html">3 · segment 주소 변환 · stack 경계 · 접근 권한</a></li><li data-id="B14-2" class=""><a href="../cram/14-2.html">4 · 빈칸 병합 · 네 fit 전략 · 후속 할당 판정</a></li><li data-id="B15-1" class=""><a href="../cram/15-1.html">5 · 주소 변환과 PTE 권한 판정</a></li><li data-id="B15-2" class=""><a href="../cram/15-2.html">6 · page 크기별 공간 비용과 TLB 비교</a></li><li data-id="B16-1" class=""><a href="../cram/16-1.html">7 · 2단계 주소 변환과 invalid entry 추적</a></li><li data-id="B16-2" class=""><a href="../cram/16-2.html">8 · table 크기 · 최소 단계 수와 필요한 table 할당</a></li><li data-id="B17-1" class=""><a href="../cram/17-1.html">9 · Page fault 처리와 dirty page 의 평균 접근 시간</a></li><li data-id="B17-2" class=""><a href="../cram/17-2.html">10 · OPT · FIFO · LRU 비교와 Clock 손 추적</a></li><li data-id="B18-1" class=""><a href="../cram/18-1.html">11 · CPU 비용 비교와 DMA 주소 추적</a></li><li data-id="B18-2" class=""><a href="../cram/18-2.html">12 · HDD 접근 시간과 스케줄링 손 추적</a></li><li data-id="B19-1" class=""><a href="../cram/19-1.html">13 · fd 재사용과 read · lseek 추적</a></li><li data-id="B19-2" class=""><a href="../cram/19-2.html">14 · link 수와 끊어진 symbolic link 복구</a></li><li data-id="B20-1" class=""><a href="../cram/20-1.html">15 · inode 주소 · 다단계 index 와 cache 추적</a></li><li data-id="B20-2" class=""><a href="../cram/20-2.html">16 · create · append · overwrite 의 쓰기 순서와 비용</a></li><li data-id="B21-1" class=""><a href="../cram/21-1.html">17 · directory · file 배치와 group 상태 추적</a></li><li data-id="B21-2" class=""><a href="../cram/21-2.html">18 · 목표 성능에 맞는 chunk 와 indirect 배치</a></li><li data-id="B22-1" class=""><a href="../cram/22-1.html">19 · Crash 조합 판정과 fsck 복구 한계</a></li><li data-id="B22-2" class=""><a href="../cram/22-2.html">20 · Journal 완료 순서와 복구 replay</a></li><li data-id="B23-1" class=""><a href="../cram/23-1.html">21 · segment 크기와 실제 쓰기 속도 계산</a></li><li data-id="B23-2" class=""><a href="../cram/23-2.html">22 · log 배치부터 garbage · liveness · 읽기까지</a></li><li data-id="Bx-1" class=""><a href="../cram/x-1.html">23 · per-CPU 할당과 bcache 재검색 추적</a></li><li data-id="Bx-2" class=""><a href="../cram/x-2.html">24 · COW 참조 수와 superpage offset 추적</a></li><li data-id="B13-3" class=""><a href="../cram/13-3.html">25 · 주소 변환 시점과 call 대상 주소 비교</a></li><li data-id="B13-4" class=""><a href="../cram/13-4.html">26 · 가상 주소 공간의 크기와 code · heap · stack 배치</a></li><li data-id="B14-3" class=""><a href="../cram/14-3.html">27 · header 를 포함한 splitting · free list 내장</a></li><li data-id="B14-4" class=""><a href="../cram/14-4.html">28 · base and bounds 의 낭비 · segment 와 code sharing</a></li><li data-id="B15-3" class=""><a href="../cram/15-3.html">29 · TLB miss 처리 순서와 context switch</a></li><li data-id="B15-4" class=""><a href="../cram/15-4.html">30 · fork 뒤 page 공유와 copy-on-write</a></li><li data-id="B16-3" class=""><a href="../cram/16-3.html">31 · hybrid 의 segment 선택과 bound 검사</a></li><li data-id="B16-4" class=""><a href="../cram/16-4.html">32 · huge page 의 낭비와 THP 동작 순서</a></li><li data-id="B17-3" class=""><a href="../cram/17-3.html">33 · Working set 과 thrashing 판정, watermark 손 추적</a></li><li data-id="B17-4" class="active"><a href="../cram/17-4.html">34 · Workload 별 Random 비교와 Belady’s anomaly</a><div class="outline"><a href="#이-문제가-묻는-것">이 문제가 묻는 것</a><a href="#먼저-떠올릴-개념">먼저 떠올릴 개념</a><a href="#a-workload-와-그래프의-경향을-연결한다">(a) workload 와 그래프의 경향을 연결한다</a><a href="#b-looping-에서-실제-선택-결과와-전체-hit-rate-를-센다">(b) looping 에서 실제 선택 결과와 전체 hit rate 를 센다</a><a href="#c-frame-을-늘린-전후의-비율을-비교한다">(c) frame 을 늘린 전후의 비율을 비교한다</a><a href="#정답">정답</a><a href="#흔한-실수">흔한 실수</a></div></li><li data-id="B18-3" class=""><a href="../cram/18-3.html">35 · RAID 용량과 신뢰성 비교 및 parity 복구</a></li><li data-id="B18-4" class=""><a href="../cram/18-4.html">36 · Canonical device 구조와 protocol 및 I/O 주소 판정</a></li><li data-id="B19-3" class=""><a href="../cram/19-3.html">37 · permission 비트 읽기와 바꾸기</a></li><li data-id="B19-4" class=""><a href="../cram/19-4.html">38 · directory API 와 rename 의 atomic update</a></li><li data-id="B20-3" class=""><a href="../cram/20-3.html">39 · directory entry 와 open · read 의 disk I/O 추적</a></li><li data-id="B20-4" class=""><a href="../cram/20-4.html">40 · write buffering 의 disk write 수와 영속성 시점</a></li><li data-id="B21-3" class=""><a href="../cram/21-3.html">41 · extent 매핑과 공간 할당 시점 추적</a></li><li data-id="B21-4" class=""><a href="../cram/21-4.html">42 · path distance 추적과 누적 locality 계산</a></li><li data-id="B22-3" class=""><a href="../cram/22-3.html">43 · Journaling mode 비교와 metadata 쓰기 순서</a></li><li data-id="B23-3" class=""><a href="../cram/23-3.html">44 · timestamp 로 CR 을 고르고 roll forward 따라가기</a></li><li data-id="B23-4" class=""><a href="../cram/23-4.html">45 · cleaning 시기와 hot/cold 청소 순서 판정</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details><details><summary>23강 Log-structured File System</summary><ul><li data-id="23-0" class=""><a href="../23-lfs/overview.html">23강 개요</a></li><li data-id="23-1" class=""><a href="../23-lfs/23-1-sequential.html">LFS 와 순차 쓰기</a></li><li data-id="23-2" class=""><a href="../23-lfs/23-2-segment.html">write buffering 과 segment</a></li><li data-id="23-3" class=""><a href="../23-lfs/23-3-buffer-size.html">얼마나 모아서 쓸까</a></li><li data-id="23-4" class=""><a href="../23-lfs/23-4-imap-cr.html">inode map 과 checkpoint region</a></li><li data-id="23-5" class=""><a href="../23-lfs/23-5-read-dir.html">파일 읽기와 directory</a></li><li data-id="23-6" class=""><a href="../23-lfs/23-6-garbage.html">garbage 와 garbage collection</a></li><li data-id="23-7" class=""><a href="../23-lfs/23-7-liveness.html">block liveness 와 cleaning 정책</a></li><li data-id="23-8" class=""><a href="../23-lfs/23-8-crash-recovery.html">crash recovery 와 roll forward</a></li><li data-id="23-Q" class=""><a href="../23-lfs/problems.html">23강 문제</a></li><li data-id="23-A" class=""><a href="../23-lfs/answers.html">23강 해설</a></li></ul></details></nav>
+<main class="main">
+
+<h1>문제 34. Workload 별 Random 비교와 Belady’s anomaly</h1>
+<div class="cram-inline"><div class="kicker">문제</div><div class="cq"><p>Problem 34. Workloads, Random, and Belady’s Anomaly (16 points)</p>
+<p>Write only the requested letters, values, or term. No written explanations are required.</p>
+<p>(a) Match the qualitative hit-rate trends in the slide graphs to these workloads, in order: no-locality; 80-20; looping sequential. In the 80-20 workload, 80% of references go to 20% of pages. Consider cache sizes too small to hold the entire workload. RAND denotes Random. [5 pts]</p>
+<ul>
+<li>A = LRU is above FIFO and RAND because it is more likely to retain hot pages.</li>
+<li>B = RAND is above LRU and FIFO; LRU and FIFO have zero hits.</li>
+<li>C = LRU, FIFO, and RAND have roughly equal hit rates.</li>
+</ul>
+<p>(b) Start each run with 5 empty frames. Reference pages <strong>0 1 2 3 4 5 0 1 2 3 4 5</strong>. Compare FIFO, LRU, and Random. For this Random run, the victims at successive replacements are <strong>0 3 4 5 0</strong>. Consume one victim only on a fault with all frames occupied. Give hit counts in the order FIFO, LRU, Random. Then run LRU independently with 6 empty frames on the same references and give its overall hit rate as a percentage. Count all references, including the initial fills. [6 pts]</p>
+<p>(c) Two FIFO runs start with empty frames and use the same 20-reference string. The measured fault counts are given below. Give the hit rates with 3 and 4 frames, in that order, as percentages. Also give the name of the phenomenon shown when the frame count increases. [5 pts]</p>
+<table>
+<thead>
+<tr>
+<th>Frames</th>
+<th>Faults</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+</div><div class="ctr"><div class="lab">번역</div><p>Problem 34. Workload, Random, Belady’s anomaly (16점)</p>
+<p>요구한 보기 글자 · 값 · 용어만 쓴다. 서술형 설명은 쓰지 않는다.</p>
+<p>(a) 슬라이드 그래프의 hit rate 경향을 no-locality, 80-20, looping sequential 순으로 연결한다. 80-20 workload 에서는 참조의 80% 가 page 의 20% 에 집중된다. cache 에 workload 전체가 들어가지 않는 크기를 비교한다. RAND 는 Random 을 뜻한다. [5점]</p>
+<ul>
+<li>A = LRU 가 hot page 를 남길 가능성이 커서 FIFO · RAND 보다 높다.</li>
+<li>B = RAND 가 LRU · FIFO 보다 높다. LRU · FIFO 의 hit 수는 영이다.</li>
+<li>C = LRU · FIFO · RAND 의 hit rate 가 거의 같다.</li>
+</ul>
+<p>(b) 각 실행은 빈 frame 5개에서 시작한다. page <strong>0 1 2 3 4 5 0 1 2 3 4 5</strong> 를 참조한다. FIFO · LRU · Random 을 비교한다. 이번 Random 실행에서 replacement 때마다 고른 victim 은 <strong>0 3 4 5 0</strong> 순이다. frame 이 꽉 찬 상태의 fault 에서만 victim 하나를 쓴다. FIFO · LRU · Random 순으로 hit 수를 쓴다. 이어서 같은 참조열을 빈 frame 6개에서 LRU 로 따로 실행한다. 전체 hit rate 를 백분율로 쓴다. 처음 빈 frame 을 채우는 접근도 모두 센다. [6점]</p>
+<p>(c) 두 FIFO 실행은 빈 frame 에서 시작하며 같은 참조열을 쓴다. 총 참조 횟수는 20번이다. 측정한 fault 수는 다음과 같다. frame 3개와 4개일 때의 hit rate 를 순서대로 백분율로 쓴다. frame 수를 늘릴 때 나타난 현상의 이름도 쓴다. [5점]</p>
+<table>
+<thead>
+<tr>
+<th>Frame 수</th>
+<th>Fault 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+
+
+<h2 id="이-문제가-묻는-것">이 문제가 묻는 것</h2>
+<div class="box cintent"><ul>
+<li>과거 사용 기록이 도움이 되는 workload 와 그렇지 않은 workload 를 구별하는가.</li>
+<li>Random 에 주어진 victim 선택 결과를 적용하고 looping 에서 정책별 hit 를 비교한다.</li>
+<li>전체 hit rate 를 계산할 때 처음 page 를 가져오는 접근도 포함한다.</li>
+<li>frame 수를 늘린 전후의 hit rate 를 비교해 현상을 판정한다.</li>
+</ul>
+</div>
+<h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
+<div class="box cconcept"><p>no-locality 에서는 다음 참조를 과거 기록으로 예측하기 어렵다.
+슬라이드의 80-20 workload 에서는 LRU 가 hot page 를 남길 가능성이 커서 FIFO · RAND 보다 hit rate 가 높다.
+looping 에서 cache 가 부족하면 LRU 와 FIFO 는 곧 다시 쓸 page 를 내보낸다.
+Random 의 결과는 victim 을 어떻게 골랐는지에 따라 달라진다.</p>
+</div>
+<h2 id="a-workload-와-그래프의-경향을-연결한다">(a) workload 와 그래프의 경향을 연결한다</h2>
+<p><strong>구할 것</strong> 세 workload 에 대응하는 보기 글자를 순서대로 쓴다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>no-locality 에서 최근 사용 기록이 다음 참조를 잘 알려 주나? → 아니다. LRU · FIFO · RAND 의 그래프가 거의 겹친다.</li>
+<li>두 비율은 각각 무엇을 세나? → 참조의 80% 가 page 의 20% 에 집중된다. 나머지 참조 20% 는 나머지 page 80% 로 간다.</li>
+<li>hot page 를 최근에 반복해서 쓰면 LRU 에서 어떻게 되나? → 가장 최근에 쓴 쪽으로 옮긴다. hot page 를 남길 가능성이 커진다.</li>
+<li>looping 에서 가장 오래전에 쓴 page 는 언제 다시 필요한가? → 순서가 돌아오면 곧 필요하다. LRU 와 FIFO 가 그 page 를 내보내면 다음에도 miss 가 이어진다.</li>
+<li>그래프가 비슷하면 짧은 참조열의 hit 수도 항상 같은가? → 아니다. 그래프의 경향을 특정 참조열의 정확한 횟수로 바꾸어 읽지 않는다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 최근 사용 기록이 다음 접근에 도움이 되는지 먼저 본다. hot page 에 참조가 집중되면 그 page 를 남기는 편이 유리하다. 순서대로 반복하는 경우에는 가장 오래전에 쓴 page 를 곧 다시 쓰므로 같은 기준이 불리해진다.</p>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no-locality 의 보기</td>
+<td>다음 참조가 무작위인 그래프와 대응</td>
+<td>LRU · FIFO · RAND 가 거의 같음 → <strong>C</strong></td>
+</tr>
+<tr>
+<td>locality 가 있는 workload 의 보기</td>
+<td>hot page 를 남기는 그래프와 대응</td>
+<td>LRU 가 FIFO · RAND 보다 높음 → <strong>A</strong></td>
+</tr>
+<tr>
+<td>looping sequential 의 보기</td>
+<td>오래된 page 를 곧 다시 쓰는 그래프와 대응</td>
+<td>RAND 가 LRU · FIFO 보다 높음 → <strong>B</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> C, A, B 는 각각 무작위 접근, hot page 에 집중한 접근, 순서대로 반복하는 접근에서 나타나는 경향이다.</p>
+<h2 id="b-looping-에서-실제-선택-결과와-전체-hit-rate-를-센다">(b) looping 에서 실제 선택 결과와 전체 hit rate 를 센다</h2>
+<p><strong>구할 것</strong> 부족한 cache 에서 정책별 hit 수와 workload 전체가 들어갈 때의 LRU hit rate 를 구한다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>처음 빈 frame 을 채울 때도 Random victim 을 하나씩 쓰나? → 아니다. 빈 frame 이 없을 때의 fault 에서만 replacement 하므로 그때 주어진 victim 을 쓴다.</li>
+<li>Random 은 항상 다음 사용이 먼 page 를 고르나? → 아니다. 무작위로 고른다. 이 문제는 선택 결과를 주어 답이 하나로 정해지게 했다.</li>
+<li>이 looping 참조열에서 frame 하나가 부족하면 LRU 와 FIFO 는 무엇을 내보내나? → FIFO 는 가장 먼저 들어온 page 를 내보낸다. 이 참조열에서는 그 page 를 가장 오래전에 썼으므로 LRU 도 같은 page 를 내보낸다.</li>
+<li>workload 전체가 들어가면 처음부터 모든 접근이 hit 인가? → 아니다. 처음 각 page 를 가져올 때는 miss 다. 처음 채우는 접근을 포함한 전체 비율을 계산해야 한다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 같은 참조열에서 FIFO 와 LRU 는 오래된 page 를 계속 내보낸다. Random 은 주어진 victim 만 적용한다. Random 에서 hit 한 행에는 다음 victim 을 쓰지 않는다. cache 를 늘린 실행은 처음 상태부터 다시 시작한다.</p>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<p>아래 손 추적은 한 행이 참조 하나다. H 는 hit, M 은 fault 다. FIFO 는 먼저 들어온 page 부터 적는다. LRU 는 마지막으로 쓴 시점이 오래된 page 부터 적는다. 이 참조열에서는 두 정책의 상태가 같아 한 열에 적었다. Random 상태는 page 번호가 작은 순서로 적는다.</p>
+<table>
+<thead>
+<tr>
+<th>순서 · 참조</th>
+<th>FIFO · LRU</th>
+<th>Random</th>
+<th>Random victim</th>
+<th>적용한 규칙 · 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · 0</td>
+<td>M · 0</td>
+<td>M · 0</td>
+<td>없음</td>
+<td>빈 frame 을 채운다.</td>
+</tr>
+<tr>
+<td>2 · 1</td>
+<td>M · 0 1</td>
+<td>M · 0 1</td>
+<td>없음</td>
+<td>빈 frame 을 채운다.</td>
+</tr>
+<tr>
+<td>3 · 2</td>
+<td>M · 0 1 2</td>
+<td>M · 0 1 2</td>
+<td>없음</td>
+<td>빈 frame 을 채운다.</td>
+</tr>
+<tr>
+<td>4 · 3</td>
+<td>M · 0 1 2 3</td>
+<td>M · 0 1 2 3</td>
+<td>없음</td>
+<td>빈 frame 을 채운다.</td>
+</tr>
+<tr>
+<td>5 · 4</td>
+<td>M · 0 1 2 3 4</td>
+<td>M · 0 1 2 3 4</td>
+<td>없음</td>
+<td>마지막 빈 frame 을 채운다.</td>
+</tr>
+<tr>
+<td>6 · 5</td>
+<td>M · 1 2 3 4 5</td>
+<td>M · 1 2 3 4 5</td>
+<td><strong>0</strong></td>
+<td>모두 replacement 한다.</td>
+</tr>
+<tr>
+<td>7 · 0</td>
+<td>M · 2 3 4 5 0</td>
+<td>M · 0 1 2 4 5</td>
+<td><strong>3</strong></td>
+<td>Random 은 주어진 다음 victim 을 쓴다.</td>
+</tr>
+<tr>
+<td>8 · 1</td>
+<td>M · 3 4 5 0 1</td>
+<td>H · 0 1 2 4 5</td>
+<td>없음</td>
+<td>Random hit 이므로 victim 을 쓰지 않는다.</td>
+</tr>
+<tr>
+<td>9 · 2</td>
+<td>M · 4 5 0 1 2</td>
+<td>H · 0 1 2 4 5</td>
+<td>없음</td>
+<td>Random hit 이므로 victim 을 쓰지 않는다.</td>
+</tr>
+<tr>
+<td>10 · 3</td>
+<td>M · 5 0 1 2 3</td>
+<td>M · 0 1 2 3 5</td>
+<td><strong>4</strong></td>
+<td>Random 은 주어진 다음 victim 을 쓴다.</td>
+</tr>
+<tr>
+<td>11 · 4</td>
+<td>M · 0 1 2 3 4</td>
+<td>M · 0 1 2 3 4</td>
+<td><strong>5</strong></td>
+<td>Random 은 주어진 다음 victim 을 쓴다.</td>
+</tr>
+<tr>
+<td>12 · 5</td>
+<td>M · 1 2 3 4 5</td>
+<td>M · 1 2 3 4 5</td>
+<td><strong>0</strong></td>
+<td>Random 은 주어진 다음 victim 을 쓴다.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO hit 수</td>
+<td>FIFO 의 H 행 수</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>LRU hit 수</td>
+<td>LRU 의 H 행 수</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Random hit 수</td>
+<td>Random 의 H 행 수</td>
+<td>1 + 1 = <strong>2</strong></td>
+</tr>
+<tr>
+<td>늘린 cache 의 LRU miss 수</td>
+<td>처음 가져온 서로 다른 page 수</td>
+<td><strong>6</strong></td>
+</tr>
+<tr>
+<td>늘린 cache 의 LRU hit 수</td>
+<td>전체 참조 수 − miss 수</td>
+<td>12 − 6 = <strong>6</strong></td>
+</tr>
+<tr>
+<td>늘린 cache 의 전체 LRU hit rate</td>
+<td>hit 수 ÷ 전체 참조 수 × 백분율</td>
+<td>6 ÷ 12 × 100% = <strong>50%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> frame 5개에서는 FIFO · LRU · Random 의 hit 수가 각각 0, 0, 2회다. frame 6개에서는 LRU 가 처음 여섯 번만 miss 이므로 전체 hit rate 는 50%다.</p>
+<h2 id="c-frame-을-늘린-전후의-비율을-비교한다">(c) frame 을 늘린 전후의 비율을 비교한다</h2>
+<p><strong>구할 것</strong> 두 hit rate 와 frame 증가로 생긴 현상의 이름을 쓴다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>hit 수와 fault 수를 더하면 무엇인가? → 전체 참조 수다. 같은 참조열의 두 실행은 분모가 같다.</li>
+<li>frame 을 늘리면 FIFO 의 hit rate 는 항상 높아지나? → 아니다. 더 많은 frame 에서 오히려 낮은 hit rate 를 보일 수 있다.</li>
+<li>frame 이 늘었는데 fault 가 늘어난 현상은 무엇인가? → Belady’s anomaly 다. 더 큰 cache 에서 hit rate 가 낮아진 경우다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 같은 참조 수에서 fault 를 빼면 hit 수가 나온다. frame 증가 전후의 hit rate 를 비교한다. 더 많은 frame 에서 hit rate 가 떨어졌는지로 현상을 판정한다.</p>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>작은 cache 의 hit 수</td>
+<td>전체 참조 수 − fault 수</td>
+<td>20 − 11 = <strong>9</strong></td>
+</tr>
+<tr>
+<td>작은 cache 의 hit rate</td>
+<td>hit 수 ÷ 전체 참조 수 × 백분율</td>
+<td>9 ÷ 20 × 100% = <strong>45%</strong></td>
+</tr>
+<tr>
+<td>큰 cache 의 hit 수</td>
+<td>전체 참조 수 − fault 수</td>
+<td>20 − 12 = <strong>8</strong></td>
+</tr>
+<tr>
+<td>큰 cache 의 hit rate</td>
+<td>hit 수 ÷ 전체 참조 수 × 백분율</td>
+<td>8 ÷ 20 × 100% = <strong>40%</strong></td>
+</tr>
+<tr>
+<td>현상 이름</td>
+<td>frame 증가 뒤 hit rate 가 감소하는지 판정</td>
+<td>3 → 4 frame, 45% &gt; 40% → <strong>Belady’s anomaly</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> frame 수가 늘었지만 hit rate 는 45% 에서 40% 로 낮아졌다. 이 FIFO 측정 결과는 Belady’s anomaly 를 보인다.</p>
+<h2 id="정답">정답</h2>
+<div class="box canswer"><p>(a) C, A, B</p>
+<p>(b) 0, 0, 2; 50%</p>
+<p>(c) 45%, 40%; Belady’s anomaly</p>
+</div>
+<h2 id="흔한-실수">흔한 실수</h2>
+<ul>
+<li>LRU 가 모든 workload 에서 Random 보다 좋다고 외우지 않는다. 순서대로 반복하는 workload 에서는 오래된 page 가 곧 필요하다.</li>
+<li>Random 의 선택 결과는 replacement 때만 하나씩 쓴다. hit 나 빈 frame 을 채우는 접근에는 쓰지 않는다.</li>
+<li>전체 hit rate 를 구할 때 처음 page 를 가져오는 miss 를 빠뜨리지 않는다. frame 증가 자체가 FIFO 의 성능 향상을 보장하지도 않는다.</li>
+</ul>
+
+
+
+<div class="pager"><a data-pager="prev" href="../cram/17-3.html">← B17-3 33 · Working set 과 thrashing 판정, watermark 손 추적</a><a data-pager="next" href="../cram/18-3.html">B18-3 35 · RAID 용량과 신뢰성 비교 및 parity 복구 →</a></div>
+</main>
+
+<aside class="panel cram" id="panel"><div class="kicker">문제</div><div class="cq"><p>Problem 34. Workloads, Random, and Belady’s Anomaly (16 points)</p>
+<p>Write only the requested letters, values, or term. No written explanations are required.</p>
+<p>(a) Match the qualitative hit-rate trends in the slide graphs to these workloads, in order: no-locality; 80-20; looping sequential. In the 80-20 workload, 80% of references go to 20% of pages. Consider cache sizes too small to hold the entire workload. RAND denotes Random. [5 pts]</p>
+<ul>
+<li>A = LRU is above FIFO and RAND because it is more likely to retain hot pages.</li>
+<li>B = RAND is above LRU and FIFO; LRU and FIFO have zero hits.</li>
+<li>C = LRU, FIFO, and RAND have roughly equal hit rates.</li>
+</ul>
+<p>(b) Start each run with 5 empty frames. Reference pages <strong>0 1 2 3 4 5 0 1 2 3 4 5</strong>. Compare FIFO, LRU, and Random. For this Random run, the victims at successive replacements are <strong>0 3 4 5 0</strong>. Consume one victim only on a fault with all frames occupied. Give hit counts in the order FIFO, LRU, Random. Then run LRU independently with 6 empty frames on the same references and give its overall hit rate as a percentage. Count all references, including the initial fills. [6 pts]</p>
+<p>(c) Two FIFO runs start with empty frames and use the same 20-reference string. The measured fault counts are given below. Give the hit rates with 3 and 4 frames, in that order, as percentages. Also give the name of the phenomenon shown when the frame count increases. [5 pts]</p>
+<table>
+<thead>
+<tr>
+<th>Frames</th>
+<th>Faults</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+</div><div class="ctr"><div class="lab">번역</div><p>Problem 34. Workload, Random, Belady’s anomaly (16점)</p>
+<p>요구한 보기 글자 · 값 · 용어만 쓴다. 서술형 설명은 쓰지 않는다.</p>
+<p>(a) 슬라이드 그래프의 hit rate 경향을 no-locality, 80-20, looping sequential 순으로 연결한다. 80-20 workload 에서는 참조의 80% 가 page 의 20% 에 집중된다. cache 에 workload 전체가 들어가지 않는 크기를 비교한다. RAND 는 Random 을 뜻한다. [5점]</p>
+<ul>
+<li>A = LRU 가 hot page 를 남길 가능성이 커서 FIFO · RAND 보다 높다.</li>
+<li>B = RAND 가 LRU · FIFO 보다 높다. LRU · FIFO 의 hit 수는 영이다.</li>
+<li>C = LRU · FIFO · RAND 의 hit rate 가 거의 같다.</li>
+</ul>
+<p>(b) 각 실행은 빈 frame 5개에서 시작한다. page <strong>0 1 2 3 4 5 0 1 2 3 4 5</strong> 를 참조한다. FIFO · LRU · Random 을 비교한다. 이번 Random 실행에서 replacement 때마다 고른 victim 은 <strong>0 3 4 5 0</strong> 순이다. frame 이 꽉 찬 상태의 fault 에서만 victim 하나를 쓴다. FIFO · LRU · Random 순으로 hit 수를 쓴다. 이어서 같은 참조열을 빈 frame 6개에서 LRU 로 따로 실행한다. 전체 hit rate 를 백분율로 쓴다. 처음 빈 frame 을 채우는 접근도 모두 센다. [6점]</p>
+<p>(c) 두 FIFO 실행은 빈 frame 에서 시작하며 같은 참조열을 쓴다. 총 참조 횟수는 20번이다. 측정한 fault 수는 다음과 같다. frame 3개와 4개일 때의 hit rate 를 순서대로 백분율로 쓴다. frame 수를 늘릴 때 나타난 현상의 이름도 쓴다. [5점]</p>
+<table>
+<thead>
+<tr>
+<th>Frame 수</th>
+<th>Fault 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+</div></aside>
+
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

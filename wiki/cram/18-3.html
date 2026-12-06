@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문제 35. RAID 용량과 신뢰성 비교 및 parity 복구 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="B18-3" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">문제 35. RAID 용량과 신뢰성 비교 및 parity 복구</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details open><summary>벼락치기 문제</summary><ul><li data-id="B" class=""><a href="../cram/index.html">차례</a></li><li data-id="B13-1" class=""><a href="../cram/13-1.html">1 · 명령어 실행의 메모리 참조와 bounds 경계</a></li><li data-id="B13-2" class=""><a href="../cram/13-2.html">2 · 빈 칸 할당 · PCB 저장과 복원 추적</a></li><li data-id="B14-1" class=""><a href="../cram/14-1.html">3 · segment 주소 변환 · stack 경계 · 접근 권한</a></li><li data-id="B14-2" class=""><a href="../cram/14-2.html">4 · 빈칸 병합 · 네 fit 전략 · 후속 할당 판정</a></li><li data-id="B15-1" class=""><a href="../cram/15-1.html">5 · 주소 변환과 PTE 권한 판정</a></li><li data-id="B15-2" class=""><a href="../cram/15-2.html">6 · page 크기별 공간 비용과 TLB 비교</a></li><li data-id="B16-1" class=""><a href="../cram/16-1.html">7 · 2단계 주소 변환과 invalid entry 추적</a></li><li data-id="B16-2" class=""><a href="../cram/16-2.html">8 · table 크기 · 최소 단계 수와 필요한 table 할당</a></li><li data-id="B17-1" class=""><a href="../cram/17-1.html">9 · Page fault 처리와 dirty page 의 평균 접근 시간</a></li><li data-id="B17-2" class=""><a href="../cram/17-2.html">10 · OPT · FIFO · LRU 비교와 Clock 손 추적</a></li><li data-id="B18-1" class=""><a href="../cram/18-1.html">11 · CPU 비용 비교와 DMA 주소 추적</a></li><li data-id="B18-2" class=""><a href="../cram/18-2.html">12 · HDD 접근 시간과 스케줄링 손 추적</a></li><li data-id="B19-1" class=""><a href="../cram/19-1.html">13 · fd 재사용과 read · lseek 추적</a></li><li data-id="B19-2" class=""><a href="../cram/19-2.html">14 · link 수와 끊어진 symbolic link 복구</a></li><li data-id="B20-1" class=""><a href="../cram/20-1.html">15 · inode 주소 · 다단계 index 와 cache 추적</a></li><li data-id="B20-2" class=""><a href="../cram/20-2.html">16 · create · append · overwrite 의 쓰기 순서와 비용</a></li><li data-id="B21-1" class=""><a href="../cram/21-1.html">17 · directory · file 배치와 group 상태 추적</a></li><li data-id="B21-2" class=""><a href="../cram/21-2.html">18 · 목표 성능에 맞는 chunk 와 indirect 배치</a></li><li data-id="B22-1" class=""><a href="../cram/22-1.html">19 · Crash 조합 판정과 fsck 복구 한계</a></li><li data-id="B22-2" class=""><a href="../cram/22-2.html">20 · Journal 완료 순서와 복구 replay</a></li><li data-id="B23-1" class=""><a href="../cram/23-1.html">21 · segment 크기와 실제 쓰기 속도 계산</a></li><li data-id="B23-2" class=""><a href="../cram/23-2.html">22 · log 배치부터 garbage · liveness · 읽기까지</a></li><li data-id="Bx-1" class=""><a href="../cram/x-1.html">23 · per-CPU 할당과 bcache 재검색 추적</a></li><li data-id="Bx-2" class=""><a href="../cram/x-2.html">24 · COW 참조 수와 superpage offset 추적</a></li><li data-id="B13-3" class=""><a href="../cram/13-3.html">25 · 주소 변환 시점과 call 대상 주소 비교</a></li><li data-id="B13-4" class=""><a href="../cram/13-4.html">26 · 가상 주소 공간의 크기와 code · heap · stack 배치</a></li><li data-id="B14-3" class=""><a href="../cram/14-3.html">27 · header 를 포함한 splitting · free list 내장</a></li><li data-id="B14-4" class=""><a href="../cram/14-4.html">28 · base and bounds 의 낭비 · segment 와 code sharing</a></li><li data-id="B15-3" class=""><a href="../cram/15-3.html">29 · TLB miss 처리 순서와 context switch</a></li><li data-id="B15-4" class=""><a href="../cram/15-4.html">30 · fork 뒤 page 공유와 copy-on-write</a></li><li data-id="B16-3" class=""><a href="../cram/16-3.html">31 · hybrid 의 segment 선택과 bound 검사</a></li><li data-id="B16-4" class=""><a href="../cram/16-4.html">32 · huge page 의 낭비와 THP 동작 순서</a></li><li data-id="B17-3" class=""><a href="../cram/17-3.html">33 · Working set 과 thrashing 판정, watermark 손 추적</a></li><li data-id="B17-4" class=""><a href="../cram/17-4.html">34 · Workload 별 Random 비교와 Belady’s anomaly</a></li><li data-id="B18-3" class="active"><a href="../cram/18-3.html">35 · RAID 용량과 신뢰성 비교 및 parity 복구</a><div class="outline"><a href="#이-문제가-묻는-것">이 문제가 묻는 것</a><a href="#먼저-떠올릴-개념">먼저 떠올릴 개념</a><a href="#a-저장-배치에-맞춰-용량과-성능-배수를-구한다">(a) 저장 배치에 맞춰 용량과 성능 배수를 구한다</a><a href="#b-array-가-고장-나는-조건을-먼저-확인한다">(b) array 가 고장 나는 조건을 먼저 확인한다</a><a href="#c-parity-생성과-복구에-같은-xor-을-쓴다">(c) parity 생성과 복구에 같은 XOR 을 쓴다</a><a href="#d-parity-의-위치와-개수로-level-을-고른다">(d) parity 의 위치와 개수로 level 을 고른다</a><a href="#정답">정답</a><a href="#흔한-실수">흔한 실수</a></div></li><li data-id="B18-4" class=""><a href="../cram/18-4.html">36 · Canonical device 구조와 protocol 및 I/O 주소 판정</a></li><li data-id="B19-3" class=""><a href="../cram/19-3.html">37 · permission 비트 읽기와 바꾸기</a></li><li data-id="B19-4" class=""><a href="../cram/19-4.html">38 · directory API 와 rename 의 atomic update</a></li><li data-id="B20-3" class=""><a href="../cram/20-3.html">39 · directory entry 와 open · read 의 disk I/O 추적</a></li><li data-id="B20-4" class=""><a href="../cram/20-4.html">40 · write buffering 의 disk write 수와 영속성 시점</a></li><li data-id="B21-3" class=""><a href="../cram/21-3.html">41 · extent 매핑과 공간 할당 시점 추적</a></li><li data-id="B21-4" class=""><a href="../cram/21-4.html">42 · path distance 추적과 누적 locality 계산</a></li><li data-id="B22-3" class=""><a href="../cram/22-3.html">43 · Journaling mode 비교와 metadata 쓰기 순서</a></li><li data-id="B23-3" class=""><a href="../cram/23-3.html">44 · timestamp 로 CR 을 고르고 roll forward 따라가기</a></li><li data-id="B23-4" class=""><a href="../cram/23-4.html">45 · cleaning 시기와 hot/cold 청소 순서 판정</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details><details><summary>23강 Log-structured File System</summary><ul><li data-id="23-0" class=""><a href="../23-lfs/overview.html">23강 개요</a></li><li data-id="23-1" class=""><a href="../23-lfs/23-1-sequential.html">LFS 와 순차 쓰기</a></li><li data-id="23-2" class=""><a href="../23-lfs/23-2-segment.html">write buffering 과 segment</a></li><li data-id="23-3" class=""><a href="../23-lfs/23-3-buffer-size.html">얼마나 모아서 쓸까</a></li><li data-id="23-4" class=""><a href="../23-lfs/23-4-imap-cr.html">inode map 과 checkpoint region</a></li><li data-id="23-5" class=""><a href="../23-lfs/23-5-read-dir.html">파일 읽기와 directory</a></li><li data-id="23-6" class=""><a href="../23-lfs/23-6-garbage.html">garbage 와 garbage collection</a></li><li data-id="23-7" class=""><a href="../23-lfs/23-7-liveness.html">block liveness 와 cleaning 정책</a></li><li data-id="23-8" class=""><a href="../23-lfs/23-8-crash-recovery.html">crash recovery 와 roll forward</a></li><li data-id="23-Q" class=""><a href="../23-lfs/problems.html">23강 문제</a></li><li data-id="23-A" class=""><a href="../23-lfs/answers.html">23강 해설</a></li></ul></details></nav>
+<main class="main">
+
+<h1>문제 35. RAID 용량과 신뢰성 비교 및 parity 복구</h1>
+<div class="cram-inline"><div class="kicker">문제</div><div class="cq"><p>Problem 35. RAID Capacity, Reliability, and Parity (15 points)</p>
+<p>Write only the requested values and RAID levels. No written explanations are required.</p>
+<p>For (a) and (b), use n = 4 disks, each of capacity 3 TB. RAID 1 mirrors the same data on every disk. Use the lecture's read and write performance multipliers relative to one disk, and its array failure-rate formulas with drive failure rate r = 0.1. Give failure rates as exact decimals, not percentages.</p>
+<p>(a) For RAID 0, RAID 1, and RAID 4, give (useful capacity in TB, read multiplier, write multiplier), in that order. [6 pts]</p>
+<p>(b) Give the array failure rates for RAID 0 and RAID 1, followed by the number of disk failures RAID 4 can recover. [3 pts]</p>
+<p>(c) A parity block is the bitwise XOR of the data blocks. First, compute the parity of <code>1110</code>, <code>0101</code>, and <code>1001</code>. Independently, another group has three data blocks and one parity block. Its surviving data blocks are <code>1010</code> and <code>0110</code>, and its parity is <code>1101</code>. Recover the missing data block. Give both answers as four-bit strings. [3 pts]</p>
+<p>(d) Give the RAID level matching each design, in A, B, C order. [3 pts]</p>
+<ul>
+<li>A = Block-level striping with parity on a dedicated disk.</li>
+<li>B = Block-level striping with a single parity block per data group, distributed among the disks, avoiding a dedicated parity-disk bottleneck for random writes.</li>
+<li>C = Block-level striping with two distributed parity blocks, a lower failure rate than B, and extra parity-calculation overhead for writes.</li>
+</ul>
+</div><div class="ctr"><div class="lab">번역</div><p>Problem 35. RAID 용량과 신뢰성 및 parity (15점)</p>
+<p>요구한 값과 RAID level 만 쓰시오. 풀이 설명은 쓰지 않는다.</p>
+<p>(a) 와 (b) 에서는 n = 4 이고 disk 하나의 용량은 3 TB 다. RAID 1 은 모든 disk 에 같은 data 를 복제한다. 읽기와 쓰기 성능은 disk 하나를 기준으로 슬라이드에 나온 배수를 쓴다. array 고장 확률도 슬라이드의 식을 쓰며 disk 고장 확률은 r = 0.1 이다. 고장 확률은 백분율 대신 정확한 소수로 쓰시오.</p>
+<p>(a) RAID 0, RAID 1, RAID 4 각각의 (사용 가능 용량(TB), 읽기 배수, 쓰기 배수)를 차례로 쓰시오. [6점]</p>
+<p>(b) RAID 0 과 RAID 1 의 array 고장 확률, RAID 4 가 복구할 수 있는 disk 고장 수를 차례로 쓰시오. [3점]</p>
+<p>(c) parity block 은 data block 들을 bit 단위로 XOR 해서 구한다. 먼저 <code>1110</code>, <code>0101</code>, <code>1001</code> 의 parity 를 구하시오. 이와 별개인 다른 묶음에는 data block 세 개와 parity block 하나가 있다. 살아남은 data block 은 <code>1010</code>, <code>0110</code> 이고 parity 는 <code>1101</code> 이다. 사라진 data block 을 복구하시오. 두 답 모두 네 bit 문자열로 쓰시오. [3점]</p>
+<p>(d) 다음 설계에 맞는 RAID level 을 A, B, C 순서로 쓰시오. [3점]</p>
+<ul>
+<li>A = block 단위로 striping 하고 전용 disk 에 parity 를 둔다.</li>
+<li>B = block 단위로 striping 하고 data 묶음마다 parity block 하나를 둔다. parity 는 여러 disk 에 분산한다. random write 때 전용 parity disk 가 병목이 되는 일을 피한다.</li>
+<li>C = block 단위로 striping 하고 parity block 두 개를 분산한다. B 보다 고장 확률이 낮고 쓰기 때 parity 계산 비용이 더 든다.</li>
+</ul>
+</div></div>
+
+
+<h2 id="이-문제가-묻는-것">이 문제가 묻는 것</h2>
+<div class="box cintent"><ul>
+<li>여러 disk 를 묶을 때 용량 · 신뢰성 · 성능이 어떻게 달라지는지 구별할 수 있는가.</li>
+<li>같은 data 의 복제인지, data 와 parity 를 나눠 두는지 먼저 확인한다.</li>
+<li>배치 확인 → 사용 가능 용량과 성능 식 선택 → 고장 조건 확인 → XOR 계산 순서로 푼다.</li>
+<li>parity 의 개수와 배치 위치를 보고 설계를 고른다.</li>
+</ul>
+</div>
+<h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
+<div class="box cconcept"><p>RAID 는 여러 disk 를 host 에 하나의 큰 disk 처럼 보이게 한다.
+용량은 서로 다른 data 를 얼마나 담는지로 센다. 복제본과 parity 공간을 새 data 공간으로 세지 않는다.
+array 고장 확률은 개별 disk 의 고장 확률과 구별한다.
+성능 배수는 슬라이드의 비교 모형을 따른다. parity 배치에 따른 random write 차이는 따로 판단한다.</p>
+</div>
+<h2 id="a-저장-배치에-맞춰-용량과-성능-배수를-구한다">(a) 저장 배치에 맞춰 용량과 성능 배수를 구한다</h2>
+<p><strong>구할 것</strong> 각 level 의 사용 가능 용량과 읽기 · 쓰기 배수를 구한다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>striping 만 하면 복제본이나 parity 공간을 빼나? → 빼지 않는다. 모든 disk 공간에 서로 다른 data 를 담는다.</li>
+<li>모든 disk 에 같은 data 를 복제하면 용량도 합쳐지나? → 합쳐지지 않는다. 같은 data 의 복제본이므로 사용 가능 용량은 disk 하나의 용량이다.</li>
+<li>mirror 의 읽기와 쓰기 배수는 같은가? → 다르다. 읽기는 여러 복제본을 활용하지만 쓰기는 같은 data 를 복제본에 반영해야 한다.</li>
+<li>전용 parity disk 의 공간도 새 data 를 저장하는 공간인가? → 아니다. 사용 가능 용량을 구할 때 parity disk 의 공간을 뺀다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 용량은 data 를 담는 공간만 센다. 성능은 지문이 지정한 슬라이드 배수를 적용한다. 복제본을 모두 읽기에 활용할 수 있어도 같은 배수를 쓰기에 그대로 적용할 수는 없다.</p>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAID 0 용량</td>
+<td>n × disk 하나의 용량</td>
+<td>4 × 3 TB = <strong>12 TB</strong></td>
+</tr>
+<tr>
+<td>RAID 0 읽기 배수</td>
+<td>n</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td>RAID 0 쓰기 배수</td>
+<td>n</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td>RAID 1 용량</td>
+<td>disk 하나의 용량</td>
+<td><strong>3 TB</strong></td>
+</tr>
+<tr>
+<td>RAID 1 읽기 배수</td>
+<td>n</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td>RAID 1 쓰기 배수</td>
+<td>같은 data 를 모두 복제하는 쓰기 배수</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>RAID 4 용량</td>
+<td>(n − 1) × disk 하나의 용량</td>
+<td>(4 − 1) × 3 TB = <strong>9 TB</strong></td>
+</tr>
+<tr>
+<td>RAID 4 읽기 배수</td>
+<td>n − 1</td>
+<td>4 − 1 = <strong>3</strong></td>
+</tr>
+<tr>
+<td>RAID 4 쓰기 배수</td>
+<td>n − 1</td>
+<td>4 − 1 = <strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> 같은 disk 수라도 복제본과 parity 에 쓰는 공간이 달라 사용 가능 용량이 달라진다. 성능 배수는 이 문제에서 지정한 슬라이드 모형의 값이다.</p>
+<h2 id="b-array-가-고장-나는-조건을-먼저-확인한다">(b) array 가 고장 나는 조건을 먼저 확인한다</h2>
+<p><strong>구할 것</strong> striping 과 mirror 의 array 고장 확률 및 전용 parity 설계의 복구 한계를 구한다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>RAID 0 은 disk 하나가 고장 나도 전체 data 를 유지하나? → 유지하지 못한다. 복제본과 parity 가 없으므로 전체가 정상일 확률을 전체 확률에서 빼서 고장 확률을 구한다.</li>
+<li>RAID 1 은 disk 하나만 고장 나면 array 도 고장 나나? → 아니다. 모든 disk 에 같은 data 가 있으므로 모든 복제본을 잃는 경우가 array 고장이다.</li>
+<li>parity 하나로 같은 묶음에서 사라진 data block 여러 개를 복구할 수 있나? → 각각을 정할 수 없다. 슬라이드의 단일 parity 설계는 disk 고장 하나를 복구한다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 복제나 parity 가 없는 설계에서는 모든 disk 가 살아 있어야 한다. 모든 disk 에 같은 data 를 두는 설계에서는 복제본이 모두 사라져야 data 를 잃는다. 두 고장 조건이 다르므로 같은 disk 고장 확률을 넣어도 array 고장 확률은 달라진다.</p>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAID 0 array 고장 확률</td>
+<td>1 − (1 − r)^n</td>
+<td>1 − (1 − 0.1)^4 = <strong>0.3439</strong></td>
+</tr>
+<tr>
+<td>RAID 1 array 고장 확률</td>
+<td>r^n</td>
+<td>0.1^4 = <strong>0.0001</strong></td>
+</tr>
+<tr>
+<td>RAID 4 복구 가능 disk 고장 수</td>
+<td>단일 parity 로 복구하는 고장 수</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> disk 를 늘리는 효과는 저장 방식에 따라 다르다. striping 만 하면 고장에 노출되는 disk 가 늘고, 같은 data 를 복제하면 살아남은 복제본을 쓸 수 있다.</p>
+<h2 id="c-parity-생성과-복구에-같은-xor-을-쓴다">(c) parity 생성과 복구에 같은 XOR 을 쓴다</h2>
+<p><strong>구할 것</strong> 첫 묶음의 parity 와 별도 묶음의 사라진 data block 을 구한다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>parity 를 만들 때 data block 중 일부만 XOR 하나? → 아니다. 같은 묶음의 모든 data block 을 XOR 한다.</li>
+<li>같은 bit 값을 XOR 하면 무엇이 남나? → 결과는 0 이다. 이 성질로 parity 에서 살아남은 data 를 제거할 수 있다.</li>
+<li>복구할 때 살아남은 data 만 XOR 하면 되나? → parity 도 함께 XOR 해야 한다. parity 에 포함된 data 중 살아남은 것을 지우면 사라진 data 가 남는다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> parity 는 모든 data block 의 XOR 이다. parity 와 살아남은 data block 들을 다시 XOR 하면 살아남은 값들이 지워진다. 지워지지 않은 사라진 block 이 복구 결과다.</p>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>첫 묶음의 중간 XOR</td>
+<td>앞의 두 data block 을 XOR</td>
+<td>1110 XOR 0101 = <strong>1011</strong></td>
+</tr>
+<tr>
+<td>첫 묶음의 parity</td>
+<td>중간 XOR 과 남은 data block 을 XOR</td>
+<td>1011 XOR 1001 = <strong>0010</strong></td>
+</tr>
+<tr>
+<td>복구용 중간 XOR</td>
+<td>살아남은 두 data block 을 XOR</td>
+<td>1010 XOR 0110 = <strong>1100</strong></td>
+</tr>
+<tr>
+<td>사라진 data block</td>
+<td>복구용 중간 XOR 과 parity 를 XOR</td>
+<td>1100 XOR 1101 = <strong>0001</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> 첫 묶음은 parity 를 만들고, 별도 묶음은 parity 를 이용해 data 를 복구한다. 결과 문자열의 앞자리도 생략하지 않고 지문에서 요구한 bit 길이를 유지한다.</p>
+<h2 id="d-parity-의-위치와-개수로-level-을-고른다">(d) parity 의 위치와 개수로 level 을 고른다</h2>
+<p><strong>구할 것</strong> 설계 A · B · C 에 해당하는 level 을 차례로 고른다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>parity 가 전용 disk 에 모이면 random write 때 무엇이 겹치나? → 서로 다른 data 를 쓰더라도 같은 parity disk 를 갱신해야 한다. 이 disk 가 병목이 될 수 있다.</li>
+<li>parity 를 분산하면 무엇이 달라지나? → 서로 다른 write 가 항상 같은 parity disk 로 몰리지 않는다. 슬라이드는 이 점으로 random 성능을 비교한다.</li>
+<li>parity block 을 더 두면 쓰기 비용은 어떻게 되나? → 추가 parity 계산 때문에 쓰기 성능에 손해가 생긴다. 슬라이드는 그 대신 고장 확률이 낮아진다고 설명한다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> striping 은 세 설계에 모두 있으므로 그것만으로 level 을 고를 수 없다. parity 가 한 disk 에 모이는지, 여러 disk 에 분산되는지 먼저 보고 추가 parity 가 있는지 확인한다.</p>
+<p><strong>계산</strong> 설계마다 단서를 적용한 결과를 한 행에 쓴다.</p>
+<table>
+<thead>
+<tr>
+<th>설계</th>
+<th>확인한 단서</th>
+<th>판정</th>
+<th>적용한 규칙 · 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>전용 parity disk</td>
+<td><strong>RAID 4</strong></td>
+<td>parity 를 전용 disk 에 모음</td>
+</tr>
+<tr>
+<td>B</td>
+<td>묶음마다 parity 하나를 분산</td>
+<td><strong>RAID 5</strong></td>
+<td>전용 parity disk 의 random write 병목을 피함</td>
+</tr>
+<tr>
+<td>C</td>
+<td>distributed parity block 두 개</td>
+<td><strong>RAID 6</strong></td>
+<td>추가 parity 계산으로 쓰기 비용이 늘어남</td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> 배치 그림에서는 parity 가 어느 disk 에 놓이는지 본다. 추가 parity 가 있는 설계는 신뢰성과 쓰기 계산 비용을 함께 비교한다.</p>
+<h2 id="정답">정답</h2>
+<div class="box canswer"><p>(a) RAID 0: (12 TB, 4, 4); RAID 1: (3 TB, 4, 1); RAID 4: (9 TB, 3, 3)</p>
+<p>(b) 0.3439; 0.0001; 1</p>
+<p>(c) 0010; 0001</p>
+<p>(d) RAID 4; RAID 5; RAID 6</p>
+</div>
+<h2 id="흔한-실수">흔한 실수</h2>
+<ul>
+<li>모든 disk 에 같은 data 를 두는 mirror 의 용량을 합치지 않는다. 복제본은 서로 다른 새 data 가 아니다.</li>
+<li>array 고장 확률을 구할 때 disk 하나의 고장과 array 전체의 고장을 구별한다.</li>
+<li>XOR 결과의 앞자리를 생략하지 않고 요청한 bit 길이대로 쓴다. 두 묶음의 parity 값을 서로 섞지 않는다.</li>
+<li>parity 를 분산하는 것과 parity block 을 추가하는 것을 구별한다.</li>
+</ul>
+
+
+
+<div class="pager"><a data-pager="prev" href="../cram/17-4.html">← B17-4 34 · Workload 별 Random 비교와 Belady’s anomaly</a><a data-pager="next" href="../cram/18-4.html">B18-4 36 · Canonical device 구조와 protocol 및 I/O 주소 판정 →</a></div>
+</main>
+
+<aside class="panel cram" id="panel"><div class="kicker">문제</div><div class="cq"><p>Problem 35. RAID Capacity, Reliability, and Parity (15 points)</p>
+<p>Write only the requested values and RAID levels. No written explanations are required.</p>
+<p>For (a) and (b), use n = 4 disks, each of capacity 3 TB. RAID 1 mirrors the same data on every disk. Use the lecture's read and write performance multipliers relative to one disk, and its array failure-rate formulas with drive failure rate r = 0.1. Give failure rates as exact decimals, not percentages.</p>
+<p>(a) For RAID 0, RAID 1, and RAID 4, give (useful capacity in TB, read multiplier, write multiplier), in that order. [6 pts]</p>
+<p>(b) Give the array failure rates for RAID 0 and RAID 1, followed by the number of disk failures RAID 4 can recover. [3 pts]</p>
+<p>(c) A parity block is the bitwise XOR of the data blocks. First, compute the parity of <code>1110</code>, <code>0101</code>, and <code>1001</code>. Independently, another group has three data blocks and one parity block. Its surviving data blocks are <code>1010</code> and <code>0110</code>, and its parity is <code>1101</code>. Recover the missing data block. Give both answers as four-bit strings. [3 pts]</p>
+<p>(d) Give the RAID level matching each design, in A, B, C order. [3 pts]</p>
+<ul>
+<li>A = Block-level striping with parity on a dedicated disk.</li>
+<li>B = Block-level striping with a single parity block per data group, distributed among the disks, avoiding a dedicated parity-disk bottleneck for random writes.</li>
+<li>C = Block-level striping with two distributed parity blocks, a lower failure rate than B, and extra parity-calculation overhead for writes.</li>
+</ul>
+</div><div class="ctr"><div class="lab">번역</div><p>Problem 35. RAID 용량과 신뢰성 및 parity (15점)</p>
+<p>요구한 값과 RAID level 만 쓰시오. 풀이 설명은 쓰지 않는다.</p>
+<p>(a) 와 (b) 에서는 n = 4 이고 disk 하나의 용량은 3 TB 다. RAID 1 은 모든 disk 에 같은 data 를 복제한다. 읽기와 쓰기 성능은 disk 하나를 기준으로 슬라이드에 나온 배수를 쓴다. array 고장 확률도 슬라이드의 식을 쓰며 disk 고장 확률은 r = 0.1 이다. 고장 확률은 백분율 대신 정확한 소수로 쓰시오.</p>
+<p>(a) RAID 0, RAID 1, RAID 4 각각의 (사용 가능 용량(TB), 읽기 배수, 쓰기 배수)를 차례로 쓰시오. [6점]</p>
+<p>(b) RAID 0 과 RAID 1 의 array 고장 확률, RAID 4 가 복구할 수 있는 disk 고장 수를 차례로 쓰시오. [3점]</p>
+<p>(c) parity block 은 data block 들을 bit 단위로 XOR 해서 구한다. 먼저 <code>1110</code>, <code>0101</code>, <code>1001</code> 의 parity 를 구하시오. 이와 별개인 다른 묶음에는 data block 세 개와 parity block 하나가 있다. 살아남은 data block 은 <code>1010</code>, <code>0110</code> 이고 parity 는 <code>1101</code> 이다. 사라진 data block 을 복구하시오. 두 답 모두 네 bit 문자열로 쓰시오. [3점]</p>
+<p>(d) 다음 설계에 맞는 RAID level 을 A, B, C 순서로 쓰시오. [3점]</p>
+<ul>
+<li>A = block 단위로 striping 하고 전용 disk 에 parity 를 둔다.</li>
+<li>B = block 단위로 striping 하고 data 묶음마다 parity block 하나를 둔다. parity 는 여러 disk 에 분산한다. random write 때 전용 parity disk 가 병목이 되는 일을 피한다.</li>
+<li>C = block 단위로 striping 하고 parity block 두 개를 분산한다. B 보다 고장 확률이 낮고 쓰기 때 parity 계산 비용이 더 든다.</li>
+</ul>
+</div></aside>
+
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

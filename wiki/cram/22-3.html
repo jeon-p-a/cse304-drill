@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문제 43. Journaling mode 비교와 metadata 쓰기 순서 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="B22-3" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">문제 43. Journaling mode 비교와 metadata 쓰기 순서</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details open><summary>벼락치기 문제</summary><ul><li data-id="B" class=""><a href="../cram/index.html">차례</a></li><li data-id="B13-1" class=""><a href="../cram/13-1.html">1 · 명령어 실행의 메모리 참조와 bounds 경계</a></li><li data-id="B13-2" class=""><a href="../cram/13-2.html">2 · 빈 칸 할당 · PCB 저장과 복원 추적</a></li><li data-id="B14-1" class=""><a href="../cram/14-1.html">3 · segment 주소 변환 · stack 경계 · 접근 권한</a></li><li data-id="B14-2" class=""><a href="../cram/14-2.html">4 · 빈칸 병합 · 네 fit 전략 · 후속 할당 판정</a></li><li data-id="B15-1" class=""><a href="../cram/15-1.html">5 · 주소 변환과 PTE 권한 판정</a></li><li data-id="B15-2" class=""><a href="../cram/15-2.html">6 · page 크기별 공간 비용과 TLB 비교</a></li><li data-id="B16-1" class=""><a href="../cram/16-1.html">7 · 2단계 주소 변환과 invalid entry 추적</a></li><li data-id="B16-2" class=""><a href="../cram/16-2.html">8 · table 크기 · 최소 단계 수와 필요한 table 할당</a></li><li data-id="B17-1" class=""><a href="../cram/17-1.html">9 · Page fault 처리와 dirty page 의 평균 접근 시간</a></li><li data-id="B17-2" class=""><a href="../cram/17-2.html">10 · OPT · FIFO · LRU 비교와 Clock 손 추적</a></li><li data-id="B18-1" class=""><a href="../cram/18-1.html">11 · CPU 비용 비교와 DMA 주소 추적</a></li><li data-id="B18-2" class=""><a href="../cram/18-2.html">12 · HDD 접근 시간과 스케줄링 손 추적</a></li><li data-id="B19-1" class=""><a href="../cram/19-1.html">13 · fd 재사용과 read · lseek 추적</a></li><li data-id="B19-2" class=""><a href="../cram/19-2.html">14 · link 수와 끊어진 symbolic link 복구</a></li><li data-id="B20-1" class=""><a href="../cram/20-1.html">15 · inode 주소 · 다단계 index 와 cache 추적</a></li><li data-id="B20-2" class=""><a href="../cram/20-2.html">16 · create · append · overwrite 의 쓰기 순서와 비용</a></li><li data-id="B21-1" class=""><a href="../cram/21-1.html">17 · directory · file 배치와 group 상태 추적</a></li><li data-id="B21-2" class=""><a href="../cram/21-2.html">18 · 목표 성능에 맞는 chunk 와 indirect 배치</a></li><li data-id="B22-1" class=""><a href="../cram/22-1.html">19 · Crash 조합 판정과 fsck 복구 한계</a></li><li data-id="B22-2" class=""><a href="../cram/22-2.html">20 · Journal 완료 순서와 복구 replay</a></li><li data-id="B23-1" class=""><a href="../cram/23-1.html">21 · segment 크기와 실제 쓰기 속도 계산</a></li><li data-id="B23-2" class=""><a href="../cram/23-2.html">22 · log 배치부터 garbage · liveness · 읽기까지</a></li><li data-id="Bx-1" class=""><a href="../cram/x-1.html">23 · per-CPU 할당과 bcache 재검색 추적</a></li><li data-id="Bx-2" class=""><a href="../cram/x-2.html">24 · COW 참조 수와 superpage offset 추적</a></li><li data-id="B13-3" class=""><a href="../cram/13-3.html">25 · 주소 변환 시점과 call 대상 주소 비교</a></li><li data-id="B13-4" class=""><a href="../cram/13-4.html">26 · 가상 주소 공간의 크기와 code · heap · stack 배치</a></li><li data-id="B14-3" class=""><a href="../cram/14-3.html">27 · header 를 포함한 splitting · free list 내장</a></li><li data-id="B14-4" class=""><a href="../cram/14-4.html">28 · base and bounds 의 낭비 · segment 와 code sharing</a></li><li data-id="B15-3" class=""><a href="../cram/15-3.html">29 · TLB miss 처리 순서와 context switch</a></li><li data-id="B15-4" class=""><a href="../cram/15-4.html">30 · fork 뒤 page 공유와 copy-on-write</a></li><li data-id="B16-3" class=""><a href="../cram/16-3.html">31 · hybrid 의 segment 선택과 bound 검사</a></li><li data-id="B16-4" class=""><a href="../cram/16-4.html">32 · huge page 의 낭비와 THP 동작 순서</a></li><li data-id="B17-3" class=""><a href="../cram/17-3.html">33 · Working set 과 thrashing 판정, watermark 손 추적</a></li><li data-id="B17-4" class=""><a href="../cram/17-4.html">34 · Workload 별 Random 비교와 Belady’s anomaly</a></li><li data-id="B18-3" class=""><a href="../cram/18-3.html">35 · RAID 용량과 신뢰성 비교 및 parity 복구</a></li><li data-id="B18-4" class=""><a href="../cram/18-4.html">36 · Canonical device 구조와 protocol 및 I/O 주소 판정</a></li><li data-id="B19-3" class=""><a href="../cram/19-3.html">37 · permission 비트 읽기와 바꾸기</a></li><li data-id="B19-4" class=""><a href="../cram/19-4.html">38 · directory API 와 rename 의 atomic update</a></li><li data-id="B20-3" class=""><a href="../cram/20-3.html">39 · directory entry 와 open · read 의 disk I/O 추적</a></li><li data-id="B20-4" class=""><a href="../cram/20-4.html">40 · write buffering 의 disk write 수와 영속성 시점</a></li><li data-id="B21-3" class=""><a href="../cram/21-3.html">41 · extent 매핑과 공간 할당 시점 추적</a></li><li data-id="B21-4" class=""><a href="../cram/21-4.html">42 · path distance 추적과 누적 locality 계산</a></li><li data-id="B22-3" class="active"><a href="../cram/22-3.html">43 · Journaling mode 비교와 metadata 쓰기 순서</a><div class="outline"><a href="#이-문제가-묻는-것">이 문제가 묻는 것</a><a href="#먼저-떠올릴-개념">먼저 떠올릴 개념</a><a href="#a-journal-에-남기는-내용-고르기">(a) journal 에 남기는 내용 고르기</a><a href="#b-ordered-의-선행-조건으로-순서-정하기">(b) ordered 의 선행 조건으로 순서 정하기</a><a href="#c-위치별-쓰기를-더하기">(c) 위치별 쓰기를 더하기</a><a href="#d-schedule-을-앞에서부터-검사하기">(d) schedule 을 앞에서부터 검사하기</a><a href="#정답">정답</a><a href="#흔한-실수">흔한 실수</a></div></li><li data-id="B23-3" class=""><a href="../cram/23-3.html">44 · timestamp 로 CR 을 고르고 roll forward 따라가기</a></li><li data-id="B23-4" class=""><a href="../cram/23-4.html">45 · cleaning 시기와 hot/cold 청소 순서 판정</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details><details><summary>23강 Log-structured File System</summary><ul><li data-id="23-0" class=""><a href="../23-lfs/overview.html">23강 개요</a></li><li data-id="23-1" class=""><a href="../23-lfs/23-1-sequential.html">LFS 와 순차 쓰기</a></li><li data-id="23-2" class=""><a href="../23-lfs/23-2-segment.html">write buffering 과 segment</a></li><li data-id="23-3" class=""><a href="../23-lfs/23-3-buffer-size.html">얼마나 모아서 쓸까</a></li><li data-id="23-4" class=""><a href="../23-lfs/23-4-imap-cr.html">inode map 과 checkpoint region</a></li><li data-id="23-5" class=""><a href="../23-lfs/23-5-read-dir.html">파일 읽기와 directory</a></li><li data-id="23-6" class=""><a href="../23-lfs/23-6-garbage.html">garbage 와 garbage collection</a></li><li data-id="23-7" class=""><a href="../23-lfs/23-7-liveness.html">block liveness 와 cleaning 정책</a></li><li data-id="23-8" class=""><a href="../23-lfs/23-8-crash-recovery.html">crash recovery 와 roll forward</a></li><li data-id="23-Q" class=""><a href="../23-lfs/problems.html">23강 문제</a></li><li data-id="23-A" class=""><a href="../23-lfs/answers.html">23강 해설</a></li></ul></details></nav>
+<main class="main">
+
+<h1>문제 43. Journaling mode 비교와 metadata 쓰기 순서</h1>
+<div class="cram-inline"><div class="kicker">문제</div><div class="cq"><p>Problem 43. Journaling Modes and Metadata Write Order (14 points)</p>
+<p>Write only the requested option letters, sequence, and counts. No written explanations are required.</p>
+<p>One transaction updates 2 distinct metadata blocks, I (inode) and B (bitmap), and 2 distinct data blocks, X and Y. Each of I, B, X, and Y occupies one block. TxB and TxE each occupy one additional journal block. Journal mode means data journaling. Apply the ordered-mode ordering stated in the lecture slides.</p>
+<p>(a) Choose the blocks written to the journal for journal, ordered, and writeback mode, in that order. Do not include TxB and TxE. [3 pts]</p>
+<ul>
+<li>P = I,B,X,Y</li>
+<li>Q = I,B</li>
+</ul>
+<p>For (b) and (d), use the following phases in ordered or writeback mode. Phases do not overlap. All writes in a phase complete before the next phase in a sequence starts. Each phase occurs once.</p>
+<ul>
+<li>A = write I and B to their final locations (metadata checkpoint)</li>
+<li>B = write TxE to the journal</li>
+<li>C = write X and Y to their final locations</li>
+<li>D = write TxB, I, and B to the journal</li>
+</ul>
+<p>(b) Give the ordered-mode phase sequence. [4 pts]</p>
+<p>(c) Count block writes through completion of all journal and final-location writes. Write each required block once at each required location. Count TxB and TxE; exclude reads and journal-superblock updates. Give the total for journal, ordered, and writeback mode, then the writes saved by choosing ordered instead of journal mode. [4 pts]</p>
+<p>(d) For each independent schedule, choose which modes permit the entire sequence. [3 pts]</p>
+<ul>
+<li>V = both ordered and writeback</li>
+<li>W = ordered only</li>
+<li>Z = writeback only</li>
+<li>N = neither</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Schedule</th>
+<th>Completed phases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S</td>
+<td>C,D,B,A</td>
+</tr>
+<tr>
+<td>T</td>
+<td>D,C,B,A</td>
+</tr>
+<tr>
+<td>U</td>
+<td>B,D,C,A</td>
+</tr>
+</tbody>
+</table>
+</div><div class="ctr"><div class="lab">번역</div><p>Problem 43. Journaling mode 와 metadata 쓰기 순서 (14점)</p>
+<p>요구한 보기 글자, 순서, 횟수만 쓴다. 설명은 쓰지 않는다.</p>
+<p>Transaction 하나가 서로 다른 metadata block 2개인 I(inode) 와 B(bitmap) 를 갱신한다. 서로 다른 data block 2개인 X 와 Y 도 갱신한다. I · B · X · Y 는 각각 한 block 을 차지한다. TxB 와 TxE 는 journal 에서 각각 별도 block 하나를 차지한다. Journal mode 는 data journaling 을 뜻한다. Ordered 의 순서는 강의 슬라이드에 제시된 순서를 따른다.</p>
+<p>(a) Journal, ordered, writeback 순서로 journal 에 기록할 block 을 고른다. TxB 와 TxE 는 빼고 고른다. P 와 Q 의 내용은 위와 같다. [3점]</p>
+<p>(b) 와 (d) 는 위의 A~D 단계를 쓴다. A 는 I 와 B 를 최종 위치에 쓰는 metadata checkpoint 다. B 는 TxE 를 journal 에 쓴다. C 는 X 와 Y 를 최종 위치에 쓴다. D 는 TxB · I · B 를 journal 에 쓴다. 단계는 겹쳐 실행하지 않는다. 한 단계의 쓰기가 모두 끝나야 순서에서 다음 단계를 시작한다. 각 단계는 한 번씩 실행한다.</p>
+<p>(b) Ordered 의 단계 순서를 쓴다. [4점]</p>
+<p>(c) Journal 과 최종 위치에 필요한 쓰기가 모두 끝날 때까지 block 쓰기를 센다. 필요한 각 block 을 필요한 위치마다 한 번씩 쓴다. TxB 와 TxE 는 센다. 읽기와 journal superblock 갱신은 빼고 센다. Journal, ordered, writeback 의 전체 쓰기 수와 journal 대신 ordered 를 골랐을 때 줄어드는 쓰기 수를 차례로 쓴다. [4점]</p>
+<p>(d) 각 schedule 은 독립적이다. 전체 순서를 허용하는 mode 를 보기에서 고른다. V 는 둘 다, W 는 ordered 만, Z 는 writeback 만, N 은 둘 다 허용하지 않는다는 뜻이다. Schedule 은 위 표와 같다. [3점]</p>
+</div></div>
+
+
+<h2 id="이-문제가-묻는-것">이 문제가 묻는 것</h2>
+<div class="box cintent"><ul>
+<li>mode 에 따라 journal 에 남기는 내용을 구별한다.</li>
+<li>ordered 에서 data 쓰기와 metadata journal write 의 순서를 정한다.</li>
+<li>journal 과 최종 위치를 나눠 센 뒤 mode 별 전체 쓰기 수를 구한다.</li>
+<li>각 schedule 의 앞 단계부터 선행 조건을 확인한다.</li>
+</ul>
+</div>
+<h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
+<div class="box cconcept"><ul>
+<li>journal mode 는 data 와 metadata 를 모두 journal 에 기록한 뒤 최종 위치에 쓴다.</li>
+<li>ordered 와 writeback 은 metadata 만 journal 에 기록한다. 사용자 data 는 최종 위치에 직접 쓴다.</li>
+<li>슬라이드의 ordered 는 data 를 최종 위치에 쓴 뒤 metadata 를 journal 에 쓴다.</li>
+<li>writeback 은 data 쓰기의 순서를 강제하지 않는다. Journal metadata 기록보다 TxE 를 앞세워도 된다는 뜻은 아니다.</li>
+<li>journal 에 기록할 내용을 모두 쓴 뒤 TxE 를 쓴다. Commit 뒤에 metadata 를 checkpoint 한다.</li>
+</ul>
+</div>
+<h2 id="a-journal-에-남기는-내용-고르기">(a) journal 에 남기는 내용 고르기</h2>
+<p><strong>구할 것</strong> 각 mode 에서 journal 에 기록할 block 에 해당하는 보기 글자를 고른다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>inode 와 bitmap 은 어느 종류의 내용인가? → 둘 다 metadata 다. 이 문제에서 사용자 data 는 X 와 Y 다.</li>
+<li>journal mode 는 metadata 만 기록하나? → data 와 metadata 를 모두 journal 에 기록한다. 새 data 도 journal 과 최종 위치에 쓴다.</li>
+<li>ordered 와 writeback 은 journal 에 기록할 block 이 서로 다른가? → 둘 다 metadata 만 기록하므로 같다. 두 mode 는 data 쓰기의 순서에서 차이가 난다.</li>
+<li>TxB 와 TxE 도 이 소문항의 답에 넣나? → 지문에서 둘을 빼라고 했다. Transaction 의 시작과 끝을 표시하는 block 은 갱신할 data · metadata block 과 나눠 본다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 먼저 각 block 을 metadata 와 data 로 나눈다. 각 mode 가 journal 에 어느 종류를 기록하는지 확인하면 답이 정해진다. Data 쓰기의 순서는 별도로 확인한다.</p>
+<p><strong>계산</strong> 각 mode 에 기록 대상 규칙을 적용한다.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>journal 에 기록할 block</th>
+<th>보기</th>
+<th>적용한 규칙 · 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>journal</td>
+<td>I,B,X,Y</td>
+<td><strong>P</strong></td>
+<td>metadata 와 data 모두 기록</td>
+</tr>
+<tr>
+<td>ordered</td>
+<td>I,B</td>
+<td><strong>Q</strong></td>
+<td>metadata 만 기록</td>
+</tr>
+<tr>
+<td>writeback</td>
+<td>I,B</td>
+<td><strong>Q</strong></td>
+<td>metadata 만 기록</td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> ordered 와 writeback 의 journal 내용은 같다. 두 mode 를 구별하려면 data 쓰기와 metadata journal write 의 순서를 확인해야 한다.</p>
+<h2 id="b-ordered-의-선행-조건으로-순서-정하기">(b) ordered 의 선행 조건으로 순서 정하기</h2>
+<p><strong>구할 것</strong> ordered 에서 각 단계가 놓일 순서를 구한다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>ordered 에서 data 는 어디에 먼저 쓰나? → journal 을 거치지 않고 최종 위치에 쓴다. 슬라이드는 이 쓰기를 metadata journal write 보다 앞에 둔다.</li>
+<li>metadata 를 journal 에 썼으면 곧바로 최종 위치에 써도 되나? → 먼저 TxE 를 써서 commit 한다. 그 뒤 metadata 를 checkpoint 한다.</li>
+<li>C 는 metadata checkpoint 에 포함되나? → C 는 사용자 data 를 최종 위치에 직접 쓰는 단계다. Metadata checkpoint 인 A 와 구별한다.</li>
+<li>단계가 앞에 적혀 있으면 요청만 먼저 해도 되나? → 이 문제는 앞 단계의 쓰기가 모두 끝나야 다음 단계를 시작한다. 완료를 기다리는 순서로 읽는다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> data 최종 위치 쓰기와 metadata journal write 의 순서부터 정한다. 그 뒤 journal 내용 완료, commit, metadata checkpoint 를 차례로 연결한다. Data journaling 과 달리 data 를 journal 에 쓰는 단계는 없다.</p>
+<p><strong>계산</strong> 각 사건이 끝난 뒤 다음 사건으로 간다.</p>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>완료한 사건</th>
+<th>적용한 규칙 · 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>C · X,Y 최종 위치 쓰기</strong></td>
+<td>data 를 metadata journal write 보다 먼저 씀</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>D · TxB,I,B journal write</strong></td>
+<td>data 완료 뒤 metadata 를 journal 에 씀</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>B · TxE 쓰기</strong></td>
+<td>journal 내용 완료 뒤 commit</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>A · I,B 최종 위치 쓰기</strong></td>
+<td>commit 뒤 metadata checkpoint</td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> ordered 는 data 의 중복 기록을 줄이면서도 data 쓰기를 앞에 둔다. Metadata checkpoint 때 사용자 data 를 다시 쓰지 않는다.</p>
+<h2 id="c-위치별-쓰기를-더하기">(c) 위치별 쓰기를 더하기</h2>
+<p><strong>구할 것</strong> 각 mode 의 전체 쓰기 수와 ordered 를 골랐을 때 줄어드는 쓰기 수를 구한다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>같은 block 의 내용을 journal 과 최종 위치에 쓰면 몇 번으로 세나? → 서로 다른 위치에 쓰므로 각각 센다. Journal mode 의 data 쓰기가 여기에 해당한다.</li>
+<li>ordered 에서는 data 쓰기를 아예 빼도 되나? → journal 에 쓰는 data 만 빠진다. 최종 위치에는 여전히 새 data 를 써야 한다.</li>
+<li>TxB 와 TxE 는 어디에서 세나? → journal 쓰기에 각각 더한다. 갱신할 data · metadata block 처럼 최종 위치에 다시 쓰지 않는다.</li>
+<li>ordered 와 writeback 은 쓰기 수가 다른가? → 이 문제에서는 같은 block 을 같은 위치에 쓴다. 순서가 달라도 전체 횟수는 같다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> journal 기록과 최종 위치 쓰기를 따로 세면 빠진 항목을 확인할 수 있다. Journal mode 는 data 와 metadata 를 양쪽에 쓴다. 나머지 mode 는 metadata 만 양쪽에 쓰고 data 는 최종 위치에만 쓴다.</p>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>journal 의 log 쓰기 수</td>
+<td>TxB + metadata + data + TxE</td>
+<td>1 + 2 + 2 + 1 = <strong>6회</strong></td>
+</tr>
+<tr>
+<td>journal 의 최종 위치 쓰기 수</td>
+<td>metadata + data</td>
+<td>2 + 2 = <strong>4회</strong></td>
+</tr>
+<tr>
+<td>journal 의 전체 쓰기 수</td>
+<td>log 쓰기 수 + 최종 위치 쓰기 수</td>
+<td>6 + 4 = <strong>10회</strong></td>
+</tr>
+<tr>
+<td>ordered 의 log 쓰기 수</td>
+<td>TxB + metadata + TxE</td>
+<td>1 + 2 + 1 = <strong>4회</strong></td>
+</tr>
+<tr>
+<td>ordered 의 최종 위치 쓰기 수</td>
+<td>직접 data 쓰기 수 + metadata checkpoint 쓰기 수</td>
+<td>2 + 2 = <strong>4회</strong></td>
+</tr>
+<tr>
+<td>ordered 의 전체 쓰기 수</td>
+<td>log 쓰기 수 + 최종 위치 쓰기 수</td>
+<td>4 + 4 = <strong>8회</strong></td>
+</tr>
+<tr>
+<td>writeback 의 전체 쓰기 수</td>
+<td>같은 기록 대상의 log 쓰기 수 + 최종 위치 쓰기 수</td>
+<td>4 + 4 = <strong>8회</strong></td>
+</tr>
+<tr>
+<td>줄어드는 쓰기 수</td>
+<td>journal 의 전체 쓰기 수 − ordered 의 전체 쓰기 수</td>
+<td>10 − 8 = <strong>2회</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> 줄어드는 쓰기는 사용자 data 의 journal 기록이다. Ordered 와 writeback 의 횟수가 같아도 허용하는 순서는 다르다.</p>
+<h2 id="d-schedule-을-앞에서부터-검사하기">(d) schedule 을 앞에서부터 검사하기</h2>
+<p><strong>구할 것</strong> 각 schedule 전체를 허용하는 mode 조합을 고른다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>ordered 의 순서가 맞으면 writeback 도 그 순서를 허용하나? → writeback 은 data 순서를 강제하지 않는다. Metadata 의 journal write, commit, checkpoint 순서를 지켰다면 허용한다.</li>
+<li>data 가 TxE 전에 끝나기만 하면 ordered 의 슬라이드 순서인가? → metadata journal write 보다도 먼저 끝나야 한다. 앞선 metadata 기록이 data 보다 빨랐다면 슬라이드의 순서에 맞지 않는다.</li>
+<li>writeback 은 TxE 를 metadata journal write 보다 먼저 써도 되나? → 안 된다. Data 순서의 자유와 journal 내용의 완료 조건은 별개다.</li>
+<li>뒤에서 빠진 쓰기를 하면 앞선 순서 위반이 없어지나? → 전체 schedule 의 허용 여부를 묻기 때문에 없어지지 않는다. 한 번 위반하면 그 schedule 은 끝까지 허용되지 않는다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> ordered 는 data → journal metadata → commit → metadata checkpoint 를 따른다. Writeback 은 이 중 data 의 선후 조건만 없앤다. 각 사건에서 필요한 앞선 쓰기가 끝났는지 검사하고, 한 번 틀린 schedule 은 이후에도 NO 로 유지한다.</p>
+<p><strong>계산</strong> 사건마다 한 행씩 추적한다. YES 는 그 행까지 순서를 지켰다는 뜻이다. NO 는 앞선 사건을 포함해 순서를 어겼다는 뜻이다.</p>
+<table>
+<thead>
+<tr>
+<th>Schedule</th>
+<th>완료한 사건</th>
+<th>ordered</th>
+<th>writeback</th>
+<th>적용한 규칙 · 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S</td>
+<td>C</td>
+<td><strong>YES</strong></td>
+<td><strong>YES</strong></td>
+<td>data 를 최종 위치에 먼저 씀</td>
+</tr>
+<tr>
+<td>S</td>
+<td>D</td>
+<td><strong>YES</strong></td>
+<td><strong>YES</strong></td>
+<td>data 완료 뒤 metadata 를 journal 에 씀</td>
+</tr>
+<tr>
+<td>S</td>
+<td>B</td>
+<td><strong>YES</strong></td>
+<td><strong>YES</strong></td>
+<td>journal metadata 완료 뒤 commit</td>
+</tr>
+<tr>
+<td>S</td>
+<td>A</td>
+<td><strong>YES</strong></td>
+<td><strong>YES</strong></td>
+<td>commit 뒤 metadata checkpoint</td>
+</tr>
+<tr>
+<td>T</td>
+<td>D</td>
+<td><strong>NO</strong></td>
+<td><strong>YES</strong></td>
+<td>ordered 에 필요한 data 선행 쓰기가 없음</td>
+</tr>
+<tr>
+<td>T</td>
+<td>C</td>
+<td><strong>NO</strong></td>
+<td><strong>YES</strong></td>
+<td>data 를 뒤늦게 써도 앞선 위반은 사라지지 않음</td>
+</tr>
+<tr>
+<td>T</td>
+<td>B</td>
+<td><strong>NO</strong></td>
+<td><strong>YES</strong></td>
+<td>journal metadata 는 이미 완료</td>
+</tr>
+<tr>
+<td>T</td>
+<td>A</td>
+<td><strong>NO</strong></td>
+<td><strong>YES</strong></td>
+<td>commit 뒤 metadata checkpoint</td>
+</tr>
+<tr>
+<td>U</td>
+<td>B</td>
+<td><strong>NO</strong></td>
+<td><strong>NO</strong></td>
+<td>journal metadata 없이 commit</td>
+</tr>
+<tr>
+<td>U</td>
+<td>D</td>
+<td><strong>NO</strong></td>
+<td><strong>NO</strong></td>
+<td>늦은 journal write 로 앞선 위반을 고치지 못함</td>
+</tr>
+<tr>
+<td>U</td>
+<td>C</td>
+<td><strong>NO</strong></td>
+<td><strong>NO</strong></td>
+<td>data 를 써도 앞선 위반은 남음</td>
+</tr>
+<tr>
+<td>U</td>
+<td>A</td>
+<td><strong>NO</strong></td>
+<td><strong>NO</strong></td>
+<td>앞선 commit 순서가 이미 틀림</td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> S 는 V, T 는 Z, U 는 N 이다. T 는 data 가 commit 전에 끝나도 슬라이드의 ordered 순서와 다르다. U 는 data 순서와 관계없이 journal 기록과 commit 의 순서를 어겼다.</p>
+<h2 id="정답">정답</h2>
+<div class="box canswer"><p>(a) P,Q,Q</p>
+<p>(b) C,D,B,A</p>
+<p>(c) 10; 8; 8; 2</p>
+<p>(d) S: V; T: Z; U: N</p>
+</div>
+<h2 id="흔한-실수">흔한 실수</h2>
+<ul>
+<li>(a) 의 답에서 뺀 TxB 와 TxE 도 (c) 의 전체 쓰기 수에는 넣는다. 소문항마다 세는 범위를 확인한다.</li>
+<li>ordered 에서 data 를 journal 에 쓰거나 metadata checkpoint 때 다시 쓰지 않는다.</li>
+<li>ordered 의 판정은 슬라이드의 data 완료 → metadata journal write 순서를 따른다. TxE 전에 data 가 끝났다는 사실만으로 앞선 순서 위반을 지우지 않는다.</li>
+<li>writeback 에서도 metadata journal write → TxE → metadata checkpoint 순서는 지킨다.</li>
+</ul>
+
+
+
+<div class="pager"><a data-pager="prev" href="../cram/21-4.html">← B21-4 42 · path distance 추적과 누적 locality 계산</a><a data-pager="next" href="../cram/23-3.html">B23-3 44 · timestamp 로 CR 을 고르고 roll forward 따라가기 →</a></div>
+</main>
+
+<aside class="panel cram" id="panel"><div class="kicker">문제</div><div class="cq"><p>Problem 43. Journaling Modes and Metadata Write Order (14 points)</p>
+<p>Write only the requested option letters, sequence, and counts. No written explanations are required.</p>
+<p>One transaction updates 2 distinct metadata blocks, I (inode) and B (bitmap), and 2 distinct data blocks, X and Y. Each of I, B, X, and Y occupies one block. TxB and TxE each occupy one additional journal block. Journal mode means data journaling. Apply the ordered-mode ordering stated in the lecture slides.</p>
+<p>(a) Choose the blocks written to the journal for journal, ordered, and writeback mode, in that order. Do not include TxB and TxE. [3 pts]</p>
+<ul>
+<li>P = I,B,X,Y</li>
+<li>Q = I,B</li>
+</ul>
+<p>For (b) and (d), use the following phases in ordered or writeback mode. Phases do not overlap. All writes in a phase complete before the next phase in a sequence starts. Each phase occurs once.</p>
+<ul>
+<li>A = write I and B to their final locations (metadata checkpoint)</li>
+<li>B = write TxE to the journal</li>
+<li>C = write X and Y to their final locations</li>
+<li>D = write TxB, I, and B to the journal</li>
+</ul>
+<p>(b) Give the ordered-mode phase sequence. [4 pts]</p>
+<p>(c) Count block writes through completion of all journal and final-location writes. Write each required block once at each required location. Count TxB and TxE; exclude reads and journal-superblock updates. Give the total for journal, ordered, and writeback mode, then the writes saved by choosing ordered instead of journal mode. [4 pts]</p>
+<p>(d) For each independent schedule, choose which modes permit the entire sequence. [3 pts]</p>
+<ul>
+<li>V = both ordered and writeback</li>
+<li>W = ordered only</li>
+<li>Z = writeback only</li>
+<li>N = neither</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Schedule</th>
+<th>Completed phases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S</td>
+<td>C,D,B,A</td>
+</tr>
+<tr>
+<td>T</td>
+<td>D,C,B,A</td>
+</tr>
+<tr>
+<td>U</td>
+<td>B,D,C,A</td>
+</tr>
+</tbody>
+</table>
+</div><div class="ctr"><div class="lab">번역</div><p>Problem 43. Journaling mode 와 metadata 쓰기 순서 (14점)</p>
+<p>요구한 보기 글자, 순서, 횟수만 쓴다. 설명은 쓰지 않는다.</p>
+<p>Transaction 하나가 서로 다른 metadata block 2개인 I(inode) 와 B(bitmap) 를 갱신한다. 서로 다른 data block 2개인 X 와 Y 도 갱신한다. I · B · X · Y 는 각각 한 block 을 차지한다. TxB 와 TxE 는 journal 에서 각각 별도 block 하나를 차지한다. Journal mode 는 data journaling 을 뜻한다. Ordered 의 순서는 강의 슬라이드에 제시된 순서를 따른다.</p>
+<p>(a) Journal, ordered, writeback 순서로 journal 에 기록할 block 을 고른다. TxB 와 TxE 는 빼고 고른다. P 와 Q 의 내용은 위와 같다. [3점]</p>
+<p>(b) 와 (d) 는 위의 A~D 단계를 쓴다. A 는 I 와 B 를 최종 위치에 쓰는 metadata checkpoint 다. B 는 TxE 를 journal 에 쓴다. C 는 X 와 Y 를 최종 위치에 쓴다. D 는 TxB · I · B 를 journal 에 쓴다. 단계는 겹쳐 실행하지 않는다. 한 단계의 쓰기가 모두 끝나야 순서에서 다음 단계를 시작한다. 각 단계는 한 번씩 실행한다.</p>
+<p>(b) Ordered 의 단계 순서를 쓴다. [4점]</p>
+<p>(c) Journal 과 최종 위치에 필요한 쓰기가 모두 끝날 때까지 block 쓰기를 센다. 필요한 각 block 을 필요한 위치마다 한 번씩 쓴다. TxB 와 TxE 는 센다. 읽기와 journal superblock 갱신은 빼고 센다. Journal, ordered, writeback 의 전체 쓰기 수와 journal 대신 ordered 를 골랐을 때 줄어드는 쓰기 수를 차례로 쓴다. [4점]</p>
+<p>(d) 각 schedule 은 독립적이다. 전체 순서를 허용하는 mode 를 보기에서 고른다. V 는 둘 다, W 는 ordered 만, Z 는 writeback 만, N 은 둘 다 허용하지 않는다는 뜻이다. Schedule 은 위 표와 같다. [3점]</p>
+</div></aside>
+
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

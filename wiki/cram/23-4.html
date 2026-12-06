@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문제 45. cleaning 시기와 hot/cold 청소 순서 판정 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="B23-4" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">문제 45. cleaning 시기와 hot/cold 청소 순서 판정</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details open><summary>벼락치기 문제</summary><ul><li data-id="B" class=""><a href="../cram/index.html">차례</a></li><li data-id="B13-1" class=""><a href="../cram/13-1.html">1 · 명령어 실행의 메모리 참조와 bounds 경계</a></li><li data-id="B13-2" class=""><a href="../cram/13-2.html">2 · 빈 칸 할당 · PCB 저장과 복원 추적</a></li><li data-id="B14-1" class=""><a href="../cram/14-1.html">3 · segment 주소 변환 · stack 경계 · 접근 권한</a></li><li data-id="B14-2" class=""><a href="../cram/14-2.html">4 · 빈칸 병합 · 네 fit 전략 · 후속 할당 판정</a></li><li data-id="B15-1" class=""><a href="../cram/15-1.html">5 · 주소 변환과 PTE 권한 판정</a></li><li data-id="B15-2" class=""><a href="../cram/15-2.html">6 · page 크기별 공간 비용과 TLB 비교</a></li><li data-id="B16-1" class=""><a href="../cram/16-1.html">7 · 2단계 주소 변환과 invalid entry 추적</a></li><li data-id="B16-2" class=""><a href="../cram/16-2.html">8 · table 크기 · 최소 단계 수와 필요한 table 할당</a></li><li data-id="B17-1" class=""><a href="../cram/17-1.html">9 · Page fault 처리와 dirty page 의 평균 접근 시간</a></li><li data-id="B17-2" class=""><a href="../cram/17-2.html">10 · OPT · FIFO · LRU 비교와 Clock 손 추적</a></li><li data-id="B18-1" class=""><a href="../cram/18-1.html">11 · CPU 비용 비교와 DMA 주소 추적</a></li><li data-id="B18-2" class=""><a href="../cram/18-2.html">12 · HDD 접근 시간과 스케줄링 손 추적</a></li><li data-id="B19-1" class=""><a href="../cram/19-1.html">13 · fd 재사용과 read · lseek 추적</a></li><li data-id="B19-2" class=""><a href="../cram/19-2.html">14 · link 수와 끊어진 symbolic link 복구</a></li><li data-id="B20-1" class=""><a href="../cram/20-1.html">15 · inode 주소 · 다단계 index 와 cache 추적</a></li><li data-id="B20-2" class=""><a href="../cram/20-2.html">16 · create · append · overwrite 의 쓰기 순서와 비용</a></li><li data-id="B21-1" class=""><a href="../cram/21-1.html">17 · directory · file 배치와 group 상태 추적</a></li><li data-id="B21-2" class=""><a href="../cram/21-2.html">18 · 목표 성능에 맞는 chunk 와 indirect 배치</a></li><li data-id="B22-1" class=""><a href="../cram/22-1.html">19 · Crash 조합 판정과 fsck 복구 한계</a></li><li data-id="B22-2" class=""><a href="../cram/22-2.html">20 · Journal 완료 순서와 복구 replay</a></li><li data-id="B23-1" class=""><a href="../cram/23-1.html">21 · segment 크기와 실제 쓰기 속도 계산</a></li><li data-id="B23-2" class=""><a href="../cram/23-2.html">22 · log 배치부터 garbage · liveness · 읽기까지</a></li><li data-id="Bx-1" class=""><a href="../cram/x-1.html">23 · per-CPU 할당과 bcache 재검색 추적</a></li><li data-id="Bx-2" class=""><a href="../cram/x-2.html">24 · COW 참조 수와 superpage offset 추적</a></li><li data-id="B13-3" class=""><a href="../cram/13-3.html">25 · 주소 변환 시점과 call 대상 주소 비교</a></li><li data-id="B13-4" class=""><a href="../cram/13-4.html">26 · 가상 주소 공간의 크기와 code · heap · stack 배치</a></li><li data-id="B14-3" class=""><a href="../cram/14-3.html">27 · header 를 포함한 splitting · free list 내장</a></li><li data-id="B14-4" class=""><a href="../cram/14-4.html">28 · base and bounds 의 낭비 · segment 와 code sharing</a></li><li data-id="B15-3" class=""><a href="../cram/15-3.html">29 · TLB miss 처리 순서와 context switch</a></li><li data-id="B15-4" class=""><a href="../cram/15-4.html">30 · fork 뒤 page 공유와 copy-on-write</a></li><li data-id="B16-3" class=""><a href="../cram/16-3.html">31 · hybrid 의 segment 선택과 bound 검사</a></li><li data-id="B16-4" class=""><a href="../cram/16-4.html">32 · huge page 의 낭비와 THP 동작 순서</a></li><li data-id="B17-3" class=""><a href="../cram/17-3.html">33 · Working set 과 thrashing 판정, watermark 손 추적</a></li><li data-id="B17-4" class=""><a href="../cram/17-4.html">34 · Workload 별 Random 비교와 Belady’s anomaly</a></li><li data-id="B18-3" class=""><a href="../cram/18-3.html">35 · RAID 용량과 신뢰성 비교 및 parity 복구</a></li><li data-id="B18-4" class=""><a href="../cram/18-4.html">36 · Canonical device 구조와 protocol 및 I/O 주소 판정</a></li><li data-id="B19-3" class=""><a href="../cram/19-3.html">37 · permission 비트 읽기와 바꾸기</a></li><li data-id="B19-4" class=""><a href="../cram/19-4.html">38 · directory API 와 rename 의 atomic update</a></li><li data-id="B20-3" class=""><a href="../cram/20-3.html">39 · directory entry 와 open · read 의 disk I/O 추적</a></li><li data-id="B20-4" class=""><a href="../cram/20-4.html">40 · write buffering 의 disk write 수와 영속성 시점</a></li><li data-id="B21-3" class=""><a href="../cram/21-3.html">41 · extent 매핑과 공간 할당 시점 추적</a></li><li data-id="B21-4" class=""><a href="../cram/21-4.html">42 · path distance 추적과 누적 locality 계산</a></li><li data-id="B22-3" class=""><a href="../cram/22-3.html">43 · Journaling mode 비교와 metadata 쓰기 순서</a></li><li data-id="B23-3" class=""><a href="../cram/23-3.html">44 · timestamp 로 CR 을 고르고 roll forward 따라가기</a></li><li data-id="B23-4" class="active"><a href="../cram/23-4.html">45 · cleaning 시기와 hot/cold 청소 순서 판정</a><div class="outline"><a href="#이-문제가-묻는-것">이 문제가 묻는 것</a><a href="#먼저-떠올릴-개념">먼저 떠올릴 개념</a><a href="#a-강의에서-나열한-cleaning-시기-고르기">(a) 강의에서 나열한 cleaning 시기 고르기</a><a href="#b-overwrite-특성으로-분류하기">(b) overwrite 특성으로 분류하기</a><a href="#c-청소-순서와-기다리는-이유-고르기">(c) 청소 순서와 기다리는 이유 고르기</a><a href="#정답">정답</a><a href="#흔한-실수">흔한 실수</a></div></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details><details><summary>23강 Log-structured File System</summary><ul><li data-id="23-0" class=""><a href="../23-lfs/overview.html">23강 개요</a></li><li data-id="23-1" class=""><a href="../23-lfs/23-1-sequential.html">LFS 와 순차 쓰기</a></li><li data-id="23-2" class=""><a href="../23-lfs/23-2-segment.html">write buffering 과 segment</a></li><li data-id="23-3" class=""><a href="../23-lfs/23-3-buffer-size.html">얼마나 모아서 쓸까</a></li><li data-id="23-4" class=""><a href="../23-lfs/23-4-imap-cr.html">inode map 과 checkpoint region</a></li><li data-id="23-5" class=""><a href="../23-lfs/23-5-read-dir.html">파일 읽기와 directory</a></li><li data-id="23-6" class=""><a href="../23-lfs/23-6-garbage.html">garbage 와 garbage collection</a></li><li data-id="23-7" class=""><a href="../23-lfs/23-7-liveness.html">block liveness 와 cleaning 정책</a></li><li data-id="23-8" class=""><a href="../23-lfs/23-8-crash-recovery.html">crash recovery 와 roll forward</a></li><li data-id="23-Q" class=""><a href="../23-lfs/problems.html">23강 문제</a></li><li data-id="23-A" class=""><a href="../23-lfs/answers.html">23강 해설</a></li></ul></details></nav>
+<main class="main">
+
+<h1>문제 45. cleaning 시기와 hot/cold 청소 순서 판정</h1>
+<div class="cram-inline"><div class="kicker">문제</div><div class="cq"><p>Problem 45. When and Which Segments to Clean (12 points)</p>
+<p>Write only the requested letters, HOT/COLD labels, or segment names in order. No written explanations are required.</p>
+<p>Use the lecture's cleaning policy. Segment P is relatively stable and has a few dead blocks. Segment Q is frequently overwritten.</p>
+<p>(a) Select all cleaning times explicitly listed in the lecture. Write the letters in alphabetical order. [4 pts]</p>
+<ul>
+<li>A = When the disk is full.</li>
+<li>B = During idle time.</li>
+<li>C = Periodically.</li>
+<li>D = Only when the segment is hot.</li>
+</ul>
+<p>(b) Classify P and Q as HOT or COLD, in that order. [4 pts]</p>
+<p>(c) Give the cleaning order for P and Q as <code>earlier → later</code>. Then choose the lecture's reason for cleaning the later segment later. [4 pts]</p>
+<ul>
+<li>E = Waiting may allow many of its blocks to be overwritten.</li>
+<li>F = Its remaining blocks are relatively stable.</li>
+<li>G = Being hot means it has no dead blocks.</li>
+</ul>
+</div><div class="ctr"><div class="lab">번역</div><p>문제 45. cleaning 시기와 대상 선택 (12점)</p>
+<p>요청한 보기 글자, HOT/COLD 분류, segment 이름만 순서대로 쓴다. 풀이 설명은 쓰지 않는다.</p>
+<p>강의의 cleaning 정책을 적용한다. segment P 는 비교적 안정적이며 dead block 이 조금 있다. segment Q 는 자주 overwrite 된다.</p>
+<p>(a) 강의에서 cleaning 시기로 나열한 보기를 모두 골라라. 알파벳순으로 써라. [4 pts]</p>
+<ul>
+<li>A = disk 가 가득 찼을 때.</li>
+<li>B = idle time 에.</li>
+<li>C = 주기적으로.</li>
+<li>D = segment 가 hot 일 때만.</li>
+</ul>
+<p>(b) P 와 Q 를 순서대로 HOT 또는 COLD 로 분류하라. [4 pts]</p>
+<p>(c) P 와 Q 의 청소 순서를 <code>먼저 → 나중</code> 형식으로 써라. 나중에 청소할 segment 의 청소를 늦추는 이유도 강의에 맞는 보기에서 골라라. [4 pts]</p>
+<ul>
+<li>E = 기다리는 동안 많은 block 이 overwrite 될 수 있다.</li>
+<li>F = 남은 block 들이 비교적 안정적이다.</li>
+<li>G = hot 이면 dead block 이 없다.</li>
+</ul>
+</div></div>
+
+
+<h2 id="이-문제가-묻는-것">이 문제가 묻는 것</h2>
+<div class="box cintent"><ul>
+<li>cleaning 을 수행할 시기와 segment 를 고르는 정책을 구별할 수 있는가.</li>
+<li>cleaning 시기 보기를 강의의 목록과 대조한다 → overwrite 특성으로 segment 를 분류한다.</li>
+<li>분류한 특성에 정책을 적용한다 → 기다리는 이유에 맞는 보기를 고른다.</li>
+</ul>
+</div>
+<h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
+<div class="box cconcept"><p>cleaning 시기는 언제 실행할지에 관한 조건이다. hot/cold 정책은 어떤 segment 를 더 일찍 청소할지에 관한 기준이다.
+hot 은 자주 overwrite 되는 segment 다. cold 는 비교적 안정적인 segment 다. cold 에도 dead block 이 조금 있을 수 있다.
+강의는 cold 를 더 일찍 청소하고 hot 은 더 기다린 뒤 청소하도록 한다. hot 은 기다리는 동안 더 많은 block 이 overwrite 될 수 있다.</p>
+</div>
+<h2 id="a-강의에서-나열한-cleaning-시기-고르기">(a) 강의에서 나열한 cleaning 시기 고르기</h2>
+<p><strong>구할 것</strong> cleaning 시기로 나열된 보기를 모두 고른다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>disk 가 가득 차야만 cleaning 할 수 있나? → 강의는 그때를 cleaning 시기로 들지만 idle time 과 주기적 실행도 함께 나열한다.</li>
+<li>idle time 도 cleaning 시기인가? → 그렇다. 강의의 when to clean 목록에 있다.</li>
+<li>hot/cold 분류는 cleaning 시기 목록인가? → 어떤 segment 를 청소할지에 관한 정책이다. hot 일 때만 실행한다는 제한이 아니다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 보기마다 강의의 cleaning 시기 목록에 들어 있는지 확인한다. 목록의 시기와 hot/cold 분류를 구별해야 빠짐없이 고를 수 있다.</p>
+<p><strong>계산</strong> 보기마다 정책과 대조한다.</p>
+<table>
+<thead>
+<tr>
+<th>확인한 보기</th>
+<th>강의와 대조</th>
+<th>판정</th>
+<th>적용한 규칙 · 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>disk 가 가득 찼을 때</td>
+<td><strong>선택</strong></td>
+<td>cleaning 시기로 나열되어 있다</td>
+</tr>
+<tr>
+<td>B</td>
+<td>idle time</td>
+<td><strong>선택</strong></td>
+<td>cleaning 시기로 나열되어 있다</td>
+</tr>
+<tr>
+<td>C</td>
+<td>주기적으로</td>
+<td><strong>선택</strong></td>
+<td>cleaning 시기로 나열되어 있다</td>
+</tr>
+<tr>
+<td>D</td>
+<td>hot 일 때만</td>
+<td><strong>제외</strong></td>
+<td>hot/cold 는 청소 대상의 순서를 정하는 정책이다</td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> cleaning 을 disk 가 가득 찬 시점에만 묶어 두지 않는다. 실행 시기와 대상의 우선순위는 구별해서 기억한다.</p>
+<h2 id="b-overwrite-특성으로-분류하기">(b) overwrite 특성으로 분류하기</h2>
+<p><strong>구할 것</strong> P 와 Q 의 hot/cold 분류를 정한다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>hot 을 가르는 특성은 무엇인가? → 자주 overwrite 되는지다. 현재 dead block 이 있는지만으로 정하는 분류가 아니다.</li>
+<li>cold 는 모든 block 이 dead 라는 뜻인가? → 아니다. 비교적 안정적인 segment 이며 dead block 이 조금 있을 수 있다.</li>
+<li>cold 에 dead block 이 있으면 hot 으로 바뀌나? → 그 사실만으로 분류하지 않는다. 강의의 기준은 자주 overwrite 되는지, 비교적 안정적인지다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 지문에 주어진 특성을 hot/cold 의 정의와 바로 연결한다. dead block 이 있다는 사실과 자주 overwrite 된다는 사실을 같은 조건으로 읽지 않는다.</p>
+<p><strong>계산</strong> 각 segment 의 특성을 대조한다.</p>
+<table>
+<thead>
+<tr>
+<th>segment</th>
+<th>주어진 특성</th>
+<th>분류</th>
+<th>적용한 규칙 · 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>비교적 안정적이며 dead block 이 조금 있다</td>
+<td><strong>COLD</strong></td>
+<td>cold 의 특성과 일치한다</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>자주 overwrite 된다</td>
+<td><strong>HOT</strong></td>
+<td>hot 의 특성과 일치한다</td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> 분류는 overwrite 특성을 나타낸다. 다음 소문항에서는 이 분류를 청소 순서에 적용한다.</p>
+<h2 id="c-청소-순서와-기다리는-이유-고르기">(c) 청소 순서와 기다리는 이유 고르기</h2>
+<p><strong>구할 것</strong> 먼저 청소할 segment 와 나중에 청소할 segment 를 정하고 이유 보기를 고른다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>자주 overwrite 되면 강의는 더 빨리 청소하라고 하나? → hot 은 더 나중에 청소하도록 한다. 기다리면 더 많은 block 이 overwrite 될 수 있다.</li>
+<li>cold 를 기다려도 hot 과 같은 변화를 기대하나? → cold 의 남은 block 은 비교적 안정적이다. 강의는 cold 를 더 일찍 청소하도록 한다.</li>
+<li>hot 이라는 분류가 dead block 이 없음을 뜻하나? → 아니다. hot 은 overwrite 가 잦다는 뜻이며 dead block 의 부재를 뜻하지 않는다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> (b) 의 분류에 cold 는 먼저, hot 은 나중이라는 정책을 적용한다. 그 뒤 나중에 청소할 segment 의 특성을 설명하는 이유를 고른다.</p>
+<p><strong>계산</strong> 순서를 정한 뒤 기다리는 이유를 확인한다.</p>
+<table>
+<thead>
+<tr>
+<th>판정 사건</th>
+<th>적용한 특성</th>
+<th>결과</th>
+<th>적용한 규칙 · 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>청소 순서 정하기</td>
+<td>P 는 cold, Q 는 hot</td>
+<td><strong>P → Q</strong></td>
+<td>cold 를 먼저, hot 을 나중에 청소한다</td>
+</tr>
+<tr>
+<td>기다리는 이유 고르기</td>
+<td>Q 는 자주 overwrite 된다</td>
+<td><strong>E</strong></td>
+<td>기다리는 동안 많은 block 이 overwrite 될 수 있다</td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> 청소 순서는 이름이나 현재 dead block 의 유무로 고르지 않는다. 강의가 제시한 overwrite 특성과 기다리는 효과를 함께 적용한다.</p>
+<h2 id="정답">정답</h2>
+<div class="box canswer"><p>(a) A, B, C</p>
+<p>(b) COLD, HOT</p>
+<p>(c) P → Q; E</p>
+</div>
+<h2 id="흔한-실수">흔한 실수</h2>
+<ul>
+<li>disk 가 가득 찼을 때만 cleaning 한다고 외우지 않는다. idle time 과 주기적 실행도 강의의 목록에 있다.</li>
+<li>cold 를 모두 dead 인 segment 로 읽지 않는다. 남은 block 은 비교적 안정적일 수 있다.</li>
+<li>hot 을 더 먼저 청소하는 것으로 뒤집지 않는다. 기다리는 동안 더 많은 block 이 overwrite 될 수 있다.</li>
+</ul>
+
+
+
+<div class="pager"><a data-pager="prev" href="../cram/23-3.html">← B23-3 44 · timestamp 로 CR 을 고르고 roll forward 따라가기</a><span></span></div>
+</main>
+
+<aside class="panel cram" id="panel"><div class="kicker">문제</div><div class="cq"><p>Problem 45. When and Which Segments to Clean (12 points)</p>
+<p>Write only the requested letters, HOT/COLD labels, or segment names in order. No written explanations are required.</p>
+<p>Use the lecture's cleaning policy. Segment P is relatively stable and has a few dead blocks. Segment Q is frequently overwritten.</p>
+<p>(a) Select all cleaning times explicitly listed in the lecture. Write the letters in alphabetical order. [4 pts]</p>
+<ul>
+<li>A = When the disk is full.</li>
+<li>B = During idle time.</li>
+<li>C = Periodically.</li>
+<li>D = Only when the segment is hot.</li>
+</ul>
+<p>(b) Classify P and Q as HOT or COLD, in that order. [4 pts]</p>
+<p>(c) Give the cleaning order for P and Q as <code>earlier → later</code>. Then choose the lecture's reason for cleaning the later segment later. [4 pts]</p>
+<ul>
+<li>E = Waiting may allow many of its blocks to be overwritten.</li>
+<li>F = Its remaining blocks are relatively stable.</li>
+<li>G = Being hot means it has no dead blocks.</li>
+</ul>
+</div><div class="ctr"><div class="lab">번역</div><p>문제 45. cleaning 시기와 대상 선택 (12점)</p>
+<p>요청한 보기 글자, HOT/COLD 분류, segment 이름만 순서대로 쓴다. 풀이 설명은 쓰지 않는다.</p>
+<p>강의의 cleaning 정책을 적용한다. segment P 는 비교적 안정적이며 dead block 이 조금 있다. segment Q 는 자주 overwrite 된다.</p>
+<p>(a) 강의에서 cleaning 시기로 나열한 보기를 모두 골라라. 알파벳순으로 써라. [4 pts]</p>
+<ul>
+<li>A = disk 가 가득 찼을 때.</li>
+<li>B = idle time 에.</li>
+<li>C = 주기적으로.</li>
+<li>D = segment 가 hot 일 때만.</li>
+</ul>
+<p>(b) P 와 Q 를 순서대로 HOT 또는 COLD 로 분류하라. [4 pts]</p>
+<p>(c) P 와 Q 의 청소 순서를 <code>먼저 → 나중</code> 형식으로 써라. 나중에 청소할 segment 의 청소를 늦추는 이유도 강의에 맞는 보기에서 골라라. [4 pts]</p>
+<ul>
+<li>E = 기다리는 동안 많은 block 이 overwrite 될 수 있다.</li>
+<li>F = 남은 block 들이 비교적 안정적이다.</li>
+<li>G = hot 이면 dead block 이 없다.</li>
+</ul>
+</div></aside>
+
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

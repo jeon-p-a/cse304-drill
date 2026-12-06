@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문제 26. 가상 주소 공간의 크기와 code · heap · stack 배치 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="B13-4" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">문제 26. 가상 주소 공간의 크기와 code · heap · stack 배치</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details open><summary>벼락치기 문제</summary><ul><li data-id="B" class=""><a href="../cram/index.html">차례</a></li><li data-id="B13-1" class=""><a href="../cram/13-1.html">1 · 명령어 실행의 메모리 참조와 bounds 경계</a></li><li data-id="B13-2" class=""><a href="../cram/13-2.html">2 · 빈 칸 할당 · PCB 저장과 복원 추적</a></li><li data-id="B14-1" class=""><a href="../cram/14-1.html">3 · segment 주소 변환 · stack 경계 · 접근 권한</a></li><li data-id="B14-2" class=""><a href="../cram/14-2.html">4 · 빈칸 병합 · 네 fit 전략 · 후속 할당 판정</a></li><li data-id="B15-1" class=""><a href="../cram/15-1.html">5 · 주소 변환과 PTE 권한 판정</a></li><li data-id="B15-2" class=""><a href="../cram/15-2.html">6 · page 크기별 공간 비용과 TLB 비교</a></li><li data-id="B16-1" class=""><a href="../cram/16-1.html">7 · 2단계 주소 변환과 invalid entry 추적</a></li><li data-id="B16-2" class=""><a href="../cram/16-2.html">8 · table 크기 · 최소 단계 수와 필요한 table 할당</a></li><li data-id="B17-1" class=""><a href="../cram/17-1.html">9 · Page fault 처리와 dirty page 의 평균 접근 시간</a></li><li data-id="B17-2" class=""><a href="../cram/17-2.html">10 · OPT · FIFO · LRU 비교와 Clock 손 추적</a></li><li data-id="B18-1" class=""><a href="../cram/18-1.html">11 · CPU 비용 비교와 DMA 주소 추적</a></li><li data-id="B18-2" class=""><a href="../cram/18-2.html">12 · HDD 접근 시간과 스케줄링 손 추적</a></li><li data-id="B19-1" class=""><a href="../cram/19-1.html">13 · fd 재사용과 read · lseek 추적</a></li><li data-id="B19-2" class=""><a href="../cram/19-2.html">14 · link 수와 끊어진 symbolic link 복구</a></li><li data-id="B20-1" class=""><a href="../cram/20-1.html">15 · inode 주소 · 다단계 index 와 cache 추적</a></li><li data-id="B20-2" class=""><a href="../cram/20-2.html">16 · create · append · overwrite 의 쓰기 순서와 비용</a></li><li data-id="B21-1" class=""><a href="../cram/21-1.html">17 · directory · file 배치와 group 상태 추적</a></li><li data-id="B21-2" class=""><a href="../cram/21-2.html">18 · 목표 성능에 맞는 chunk 와 indirect 배치</a></li><li data-id="B22-1" class=""><a href="../cram/22-1.html">19 · Crash 조합 판정과 fsck 복구 한계</a></li><li data-id="B22-2" class=""><a href="../cram/22-2.html">20 · Journal 완료 순서와 복구 replay</a></li><li data-id="B23-1" class=""><a href="../cram/23-1.html">21 · segment 크기와 실제 쓰기 속도 계산</a></li><li data-id="B23-2" class=""><a href="../cram/23-2.html">22 · log 배치부터 garbage · liveness · 읽기까지</a></li><li data-id="Bx-1" class=""><a href="../cram/x-1.html">23 · per-CPU 할당과 bcache 재검색 추적</a></li><li data-id="Bx-2" class=""><a href="../cram/x-2.html">24 · COW 참조 수와 superpage offset 추적</a></li><li data-id="B13-3" class=""><a href="../cram/13-3.html">25 · 주소 변환 시점과 call 대상 주소 비교</a></li><li data-id="B13-4" class="active"><a href="../cram/13-4.html">26 · 가상 주소 공간의 크기와 code · heap · stack 배치</a><div class="outline"><a href="#이-문제가-묻는-것">이 문제가 묻는 것</a><a href="#먼저-떠올릴-개념">먼저 떠올릴 개념</a><a href="#a-주소-개수와-마지막-주소-구별하기">(a) 주소 개수와 마지막 주소 구별하기</a><a href="#b-저장할-내용으로-구역-고르기">(b) 저장할 내용으로 구역 고르기</a><a href="#c-성장-방향에-따라-경계-옮기기">(c) 성장 방향에 따라 경계 옮기기</a><a href="#d-같은-출력-주소의-의미-판단하기">(d) 같은 출력 주소의 의미 판단하기</a><a href="#정답">정답</a><a href="#흔한-실수">흔한 실수</a></div></li><li data-id="B14-3" class=""><a href="../cram/14-3.html">27 · header 를 포함한 splitting · free list 내장</a></li><li data-id="B14-4" class=""><a href="../cram/14-4.html">28 · base and bounds 의 낭비 · segment 와 code sharing</a></li><li data-id="B15-3" class=""><a href="../cram/15-3.html">29 · TLB miss 처리 순서와 context switch</a></li><li data-id="B15-4" class=""><a href="../cram/15-4.html">30 · fork 뒤 page 공유와 copy-on-write</a></li><li data-id="B16-3" class=""><a href="../cram/16-3.html">31 · hybrid 의 segment 선택과 bound 검사</a></li><li data-id="B16-4" class=""><a href="../cram/16-4.html">32 · huge page 의 낭비와 THP 동작 순서</a></li><li data-id="B17-3" class=""><a href="../cram/17-3.html">33 · Working set 과 thrashing 판정, watermark 손 추적</a></li><li data-id="B17-4" class=""><a href="../cram/17-4.html">34 · Workload 별 Random 비교와 Belady’s anomaly</a></li><li data-id="B18-3" class=""><a href="../cram/18-3.html">35 · RAID 용량과 신뢰성 비교 및 parity 복구</a></li><li data-id="B18-4" class=""><a href="../cram/18-4.html">36 · Canonical device 구조와 protocol 및 I/O 주소 판정</a></li><li data-id="B19-3" class=""><a href="../cram/19-3.html">37 · permission 비트 읽기와 바꾸기</a></li><li data-id="B19-4" class=""><a href="../cram/19-4.html">38 · directory API 와 rename 의 atomic update</a></li><li data-id="B20-3" class=""><a href="../cram/20-3.html">39 · directory entry 와 open · read 의 disk I/O 추적</a></li><li data-id="B20-4" class=""><a href="../cram/20-4.html">40 · write buffering 의 disk write 수와 영속성 시점</a></li><li data-id="B21-3" class=""><a href="../cram/21-3.html">41 · extent 매핑과 공간 할당 시점 추적</a></li><li data-id="B21-4" class=""><a href="../cram/21-4.html">42 · path distance 추적과 누적 locality 계산</a></li><li data-id="B22-3" class=""><a href="../cram/22-3.html">43 · Journaling mode 비교와 metadata 쓰기 순서</a></li><li data-id="B23-3" class=""><a href="../cram/23-3.html">44 · timestamp 로 CR 을 고르고 roll forward 따라가기</a></li><li data-id="B23-4" class=""><a href="../cram/23-4.html">45 · cleaning 시기와 hot/cold 청소 순서 판정</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details><details><summary>23강 Log-structured File System</summary><ul><li data-id="23-0" class=""><a href="../23-lfs/overview.html">23강 개요</a></li><li data-id="23-1" class=""><a href="../23-lfs/23-1-sequential.html">LFS 와 순차 쓰기</a></li><li data-id="23-2" class=""><a href="../23-lfs/23-2-segment.html">write buffering 과 segment</a></li><li data-id="23-3" class=""><a href="../23-lfs/23-3-buffer-size.html">얼마나 모아서 쓸까</a></li><li data-id="23-4" class=""><a href="../23-lfs/23-4-imap-cr.html">inode map 과 checkpoint region</a></li><li data-id="23-5" class=""><a href="../23-lfs/23-5-read-dir.html">파일 읽기와 directory</a></li><li data-id="23-6" class=""><a href="../23-lfs/23-6-garbage.html">garbage 와 garbage collection</a></li><li data-id="23-7" class=""><a href="../23-lfs/23-7-liveness.html">block liveness 와 cleaning 정책</a></li><li data-id="23-8" class=""><a href="../23-lfs/23-8-crash-recovery.html">crash recovery 와 roll forward</a></li><li data-id="23-Q" class=""><a href="../23-lfs/problems.html">23강 문제</a></li><li data-id="23-A" class=""><a href="../23-lfs/answers.html">23강 해설</a></li></ul></details></nav>
+<main class="main">
+
+<h1>문제 26. 가상 주소 공간의 크기와 code · heap · stack 배치</h1>
+<div class="cram-inline"><div class="kicker">문제</div><div class="cq"><p>Problem 26. Virtual Address Space Layout (14 points)</p>
+<p>Write only the requested values, terms, and letter. No written explanations are required.</p>
+<p>Use 15-bit virtual byte addresses and 1 KB = 1024 B. The initial layout is below. Each interval includes its start and excludes its end. In this layout, the heap grows toward higher addresses and the stack grows toward lower addresses.</p>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Initial interval (KB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>code</td>
+<td>[0, 2)</td>
+</tr>
+<tr>
+<td>heap</td>
+<td>[2, 6)</td>
+</tr>
+<tr>
+<td>free</td>
+<td>[6, 28)</td>
+</tr>
+<tr>
+<td>stack</td>
+<td>[28, 32)</td>
+</tr>
+</tbody>
+</table>
+<p>(a) Give the number of virtual addresses, then the largest virtual address in decimal bytes. [3 pts]</p>
+<p>(b) Give the region (code, heap, or stack) for each item, in order: instructions of main; memory obtained from a successful malloc(8); local variable x in main; a return address value saved during a function call. [4 pts]</p>
+<p>(c) The heap region grows by 3 KB and the stack region grows by 2 KB into the free region. Give the new heap end boundary, the new stack start boundary, and the remaining free size, in KB. [4 pts]</p>
+<p>(d) Processes P and Q both print 0x1400 as a heap address. Choose the statement supported by these outputs alone. [3 pts]</p>
+<ul>
+<li>A = Both printed addresses are physical addresses.</li>
+<li>B = Equal printed addresses prove that the heaps use the same physical memory.</li>
+<li>C = Both printed addresses are virtual addresses; their equality does not imply the same physical memory.</li>
+</ul>
+</div><div class="ctr"><div class="lab">번역</div><p>문제 26. virtual address space 배치 (14점)</p>
+<p>요구한 값과 용어, 보기 글자만 쓰시오. 설명은 쓰지 마시오.</p>
+<p>15비트 virtual byte address 를 쓰며 1 KB = 1024 B 다. 초기 배치는 위 표와 같다. 각 구간은 시작 주소를 포함하고 끝 주소는 포함하지 않는다. 이 배치에서 heap 은 큰 주소 쪽으로 자라고 stack 은 작은 주소 쪽으로 자란다.</p>
+<p>(a) virtual address 의 개수와 가장 큰 virtual address 를 순서대로 쓰시오. 주소는 10진수 B 단위로 쓰시오. [3점]</p>
+<p>(b) 다음 항목이 속하는 구역을 code, heap, stack 중에서 순서대로 쓰시오. main 의 instruction, malloc(8) 이 성공해서 얻은 메모리, main 의 지역 변수 x, 함수 호출 때 저장한 return address 값이다. [4점]</p>
+<p>(c) heap 구역이 3 KB 늘고 stack 구역이 2 KB 늘면서 free 구역을 차지한다. 새로운 heap 끝 경계, 새로운 stack 시작 경계, 남은 free 크기를 KB 단위로 쓰시오. [4점]</p>
+<p>(d) process P 와 Q 가 heap 주소로 모두 0x1400 을 출력한다. 이 출력만으로 알 수 있는 사실을 고르시오. [3점]</p>
+<ul>
+<li>A = 출력된 두 주소는 physical address 다.</li>
+<li>B = 출력된 주소가 같으므로 두 heap 은 같은 physical memory 를 쓴다.</li>
+<li>C = 출력된 두 주소는 virtual address 다. 값이 같아도 같은 physical memory 를 뜻하지는 않는다.</li>
+</ul>
+</div></div>
+
+
+<h2 id="이-문제가-묻는-것">이 문제가 묻는 것</h2>
+<div class="box cintent"><ul>
+<li>주소의 비트 수에서 주소 개수와 마지막 주소를 구별해 구할 수 있는가.</li>
+<li>instruction 과 실행 중 쓰는 메모리를 저장 목적에 따라 분류한다.</li>
+<li>heap 과 stack 이 자라는 주소 방향으로 경계를 옮긴 뒤 그 사이 길이를 구한다.</li>
+<li>program 이 출력한 주소가 무엇을 가리키는지 판단한다.</li>
+</ul>
+</div>
+<h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
+<div class="box cconcept"><p>주소가 가리키는 위치와 그 위치에 담긴 값을 구별한다. 주소 공간의 크기는 가능한 주소의 개수에서 구한다. 주소 번호는 0 부터 세므로 마지막 주소는 개수보다 하나 작다.
+code 는 instruction 을 담는다. heap 은 malloc 이나 new 로 얻은 메모리를 담는다. stack 은 지역 변수와 함수 인자, return address 나 값을 담는다.
+이 문제의 배치에서는 heap 과 stack 이 가운데 free 구역을 향해 자란다. 그림에서 위아래만 보지 말고 주소가 커지는 방향을 확인한다.</p>
+</div>
+<h2 id="a-주소-개수와-마지막-주소-구별하기">(a) 주소 개수와 마지막 주소 구별하기</h2>
+<p><strong>구할 것</strong> virtual address 의 개수와 가장 큰 주소다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>주소의 비트 수가 주소의 개수와 같은가? → 다르다. 각 bit 에 가능한 값을 조합해 만들 수 있는 주소의 개수를 센다.</li>
+<li>가장 큰 주소가 주소 개수와 같나? → 아니다. 처음 주소도 개수에 포함하므로 가장 큰 주소는 전체 개수보다 하나 작다.</li>
+<li>byte address 라는 조건은 무엇을 뜻하나? → 주소 하나가 byte 하나를 가리킨다. 주소 개수에 byte 크기를 대응시키면 주소 공간의 용량을 구할 수 있다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 먼저 가능한 bit 조합 수를 구한다. 주소 번호의 시작을 반영해 마지막 주소를 구하고, 지문의 구간 끝 경계와도 비교한다.</p>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>virtual address 개수</td>
+<td>2 를 주소 비트 수만큼 거듭제곱</td>
+<td>2^15 = <strong>32768 개</strong></td>
+</tr>
+<tr>
+<td>가장 큰 virtual address</td>
+<td>주소 개수 − 1</td>
+<td>32768 − 1 = <strong>32767 B</strong></td>
+</tr>
+<tr>
+<td>주소 공간의 KB 크기</td>
+<td>주소 개수 × 주소당 byte 수 ÷ 환산율</td>
+<td>32768 × 1 B ÷ 1024 B/KB = <strong>32 KB</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> 배치의 마지막 경계는 주소 공간의 크기를 나타낸다. 그 경계 자체를 가장 큰 유효 주소로 쓰지 않는다.</p>
+<h2 id="b-저장할-내용으로-구역-고르기">(b) 저장할 내용으로 구역 고르기</h2>
+<p><strong>구할 것</strong> 주어진 항목이 속하는 구역 이름의 순서다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>main 이 실행할 instruction 은 어디에 있나? → code 에 있다. 함수가 실행하면서 쓰는 지역 변수와 instruction 을 구별한다.</li>
+<li>malloc 이 성공해서 얻은 메모리는 어디에 있나? → heap 에 있다. 함수 안에서 malloc 을 불러도 얻은 메모리가 stack 으로 바뀌지는 않는다.</li>
+<li>함수의 지역 변수와 저장한 return address 값은 어디에 있나? → stack 에 있다. 돌아갈 instruction 자체가 있는 구역과 그 위치를 적은 값을 보관하는 구역을 구별한다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 함수 안에서 등장했다는 사실만으로 같은 구역에 넣지 않는다. instruction 인지, 동적으로 얻은 메모리인지, 호출에 필요한 값인지 확인한다.</p>
+<p><strong>계산</strong> 항목을 지문 순서대로 분류한다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>구역</th>
+<th>적용한 규칙 · 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>main 의 instruction</td>
+<td><strong>code</strong></td>
+<td>실행할 instruction 을 담음</td>
+</tr>
+<tr>
+<td>malloc 으로 얻은 메모리</td>
+<td><strong>heap</strong></td>
+<td>동적으로 얻은 메모리를 담음</td>
+</tr>
+<tr>
+<td>main 의 지역 변수 x</td>
+<td><strong>stack</strong></td>
+<td>함수의 지역 변수를 담음</td>
+</tr>
+<tr>
+<td>저장한 return address 값</td>
+<td><strong>stack</strong></td>
+<td>함수 호출 뒤 돌아갈 위치를 보관함</td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> 함수의 instruction, 함수 안에서 얻은 메모리, 함수의 지역 변수가 모두 같은 구역에 있는 것은 아니다.</p>
+<h2 id="c-성장-방향에-따라-경계-옮기기">(c) 성장 방향에 따라 경계 옮기기</h2>
+<p><strong>구할 것</strong> 성장 뒤 heap 끝 경계와 stack 시작 경계, 남은 free 크기다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>heap 이 큰 주소로 자라면 어느 경계가 움직이나? → free 구역과 맞닿은 heap 끝 경계가 커진다. heap 시작 경계는 그대로다.</li>
+<li>stack 이 작은 주소로 자라면 어느 경계가 움직이나? → free 구역과 맞닿은 stack 시작 경계가 작아진다. stack 끝 경계는 그대로다.</li>
+<li>남은 free 크기는 어떻게 구하나? → 새 stack 시작 경계에서 새 heap 끝 경계를 뺀다. 두 구역 사이에 남은 길이다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> heap 과 stack 은 서로 반대 방향으로 자라면서 같은 free 구역을 줄인다. 각각 움직이는 경계를 계산한 뒤 두 경계 사이의 길이를 구한다.</p>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>새 heap 끝 경계</td>
+<td>기존 heap 끝 + heap 성장량</td>
+<td>6 KB + 3 KB = <strong>9 KB</strong></td>
+</tr>
+<tr>
+<td>새 stack 시작 경계</td>
+<td>기존 stack 시작 − stack 성장량</td>
+<td>28 KB − 2 KB = <strong>26 KB</strong></td>
+</tr>
+<tr>
+<td>남은 free 크기</td>
+<td>새 stack 시작 − 새 heap 끝</td>
+<td>26 KB − 9 KB = <strong>17 KB</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> 양쪽 구역이 자란 뒤에도 가운데 free 구역이 남는다. heap 과 stack 의 크기를 묻는 것이 아니라 서로 맞닿은 쪽 경계를 묻는다는 점을 확인한다.</p>
+<h2 id="d-같은-출력-주소의-의미-판단하기">(d) 같은 출력 주소의 의미 판단하기</h2>
+<p><strong>구할 것</strong> 출력만으로 뒷받침할 수 있는 보기 글자다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>실행 중 program 이 쓰는 주소는 virtual address 인가? → 그렇다. program 이 출력한 주소도 virtual address 다.</li>
+<li>process 가 다르면 virtual address space 도 따로 있나? → 각 process 는 자기 virtual address space 를 가진다. 주소 값이 같아도 각자의 공간 안에서 같은 위치를 뜻할 수 있다.</li>
+<li>출력 값이 같으면 physical memory 도 같다고 결론 낼 수 있나? → 결론 낼 수 없다. virtual address 의 값만으로 physical 위치가 같다는 사실을 알 수 없다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 먼저 출력한 주소의 종류를 확인한다. 서로 다른 process 의 주소를 비교할 때는 값이 같다는 사실과 physical 위치가 같다는 주장을 구별한다.</p>
+<p><strong>계산</strong> 출력에서 알 수 있는 사실을 차례로 판정한다.</p>
+<table>
+<thead>
+<tr>
+<th>확인할 사실</th>
+<th>판정</th>
+<th>적용한 규칙 · 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>출력된 주소의 종류</td>
+<td><strong>virtual address</strong></td>
+<td>실행 중 program 이 쓰는 주소임</td>
+</tr>
+<tr>
+<td>같은 physical memory 사용을 증명하는가</td>
+<td><strong>아니오</strong></td>
+<td>각 process 의 virtual address space 는 따로 있음</td>
+</tr>
+<tr>
+<td>위 판정에 맞는 보기</td>
+<td><strong>C</strong></td>
+<td>virtual address 임을 밝히고 physical 공유를 단정하지 않음</td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> 같은 virtual address 가 출력될 수 있다. 이 출력만으로 두 process 의 heap 이 같은 physical 위치라고 판단할 수는 없다.</p>
+<h2 id="정답">정답</h2>
+<div class="box canswer"><p>(a) 32768 개, 32767 B</p>
+<p>(b) code, heap, stack, stack</p>
+<p>(c) 9 KB, 26 KB, 17 KB</p>
+<p>(d) C</p>
+</div>
+<h2 id="흔한-실수">흔한 실수</h2>
+<ul>
+<li>주소 개수와 가장 큰 주소를 같은 값으로 쓰지 않는다.</li>
+<li>return address 라는 이름만 보고 code 를 고르지 않는다. 이 문제는 호출 때 저장한 주소 값을 묻는다.</li>
+<li>stack 의 시작 경계에 성장량을 더하지 않는다. 이 배치에서는 작은 주소 쪽으로 자란다.</li>
+<li>주소가 화면에 출력되었다고 physical address 로 바뀌지는 않는다.</li>
+</ul>
+
+
+
+<div class="pager"><a data-pager="prev" href="../cram/13-3.html">← B13-3 25 · 주소 변환 시점과 call 대상 주소 비교</a><a data-pager="next" href="../cram/14-3.html">B14-3 27 · header 를 포함한 splitting · free list 내장 →</a></div>
+</main>
+
+<aside class="panel cram" id="panel"><div class="kicker">문제</div><div class="cq"><p>Problem 26. Virtual Address Space Layout (14 points)</p>
+<p>Write only the requested values, terms, and letter. No written explanations are required.</p>
+<p>Use 15-bit virtual byte addresses and 1 KB = 1024 B. The initial layout is below. Each interval includes its start and excludes its end. In this layout, the heap grows toward higher addresses and the stack grows toward lower addresses.</p>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Initial interval (KB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>code</td>
+<td>[0, 2)</td>
+</tr>
+<tr>
+<td>heap</td>
+<td>[2, 6)</td>
+</tr>
+<tr>
+<td>free</td>
+<td>[6, 28)</td>
+</tr>
+<tr>
+<td>stack</td>
+<td>[28, 32)</td>
+</tr>
+</tbody>
+</table>
+<p>(a) Give the number of virtual addresses, then the largest virtual address in decimal bytes. [3 pts]</p>
+<p>(b) Give the region (code, heap, or stack) for each item, in order: instructions of main; memory obtained from a successful malloc(8); local variable x in main; a return address value saved during a function call. [4 pts]</p>
+<p>(c) The heap region grows by 3 KB and the stack region grows by 2 KB into the free region. Give the new heap end boundary, the new stack start boundary, and the remaining free size, in KB. [4 pts]</p>
+<p>(d) Processes P and Q both print 0x1400 as a heap address. Choose the statement supported by these outputs alone. [3 pts]</p>
+<ul>
+<li>A = Both printed addresses are physical addresses.</li>
+<li>B = Equal printed addresses prove that the heaps use the same physical memory.</li>
+<li>C = Both printed addresses are virtual addresses; their equality does not imply the same physical memory.</li>
+</ul>
+</div><div class="ctr"><div class="lab">번역</div><p>문제 26. virtual address space 배치 (14점)</p>
+<p>요구한 값과 용어, 보기 글자만 쓰시오. 설명은 쓰지 마시오.</p>
+<p>15비트 virtual byte address 를 쓰며 1 KB = 1024 B 다. 초기 배치는 위 표와 같다. 각 구간은 시작 주소를 포함하고 끝 주소는 포함하지 않는다. 이 배치에서 heap 은 큰 주소 쪽으로 자라고 stack 은 작은 주소 쪽으로 자란다.</p>
+<p>(a) virtual address 의 개수와 가장 큰 virtual address 를 순서대로 쓰시오. 주소는 10진수 B 단위로 쓰시오. [3점]</p>
+<p>(b) 다음 항목이 속하는 구역을 code, heap, stack 중에서 순서대로 쓰시오. main 의 instruction, malloc(8) 이 성공해서 얻은 메모리, main 의 지역 변수 x, 함수 호출 때 저장한 return address 값이다. [4점]</p>
+<p>(c) heap 구역이 3 KB 늘고 stack 구역이 2 KB 늘면서 free 구역을 차지한다. 새로운 heap 끝 경계, 새로운 stack 시작 경계, 남은 free 크기를 KB 단위로 쓰시오. [4점]</p>
+<p>(d) process P 와 Q 가 heap 주소로 모두 0x1400 을 출력한다. 이 출력만으로 알 수 있는 사실을 고르시오. [3점]</p>
+<ul>
+<li>A = 출력된 두 주소는 physical address 다.</li>
+<li>B = 출력된 주소가 같으므로 두 heap 은 같은 physical memory 를 쓴다.</li>
+<li>C = 출력된 두 주소는 virtual address 다. 값이 같아도 같은 physical memory 를 뜻하지는 않는다.</li>
+</ul>
+</div></aside>
+
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>
