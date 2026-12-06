@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>문제 20. Journal 완료 순서와 반복 복구 · CSE304 기말 위키</title>
+<title>문제 20. Journal 완료 순서와 복구 replay · CSE304 기말 위키</title>
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/wiki.css">
 <meta name="robots" content="noindex, nofollow">
 </head>
 <body data-rel="../" data-page="B22-2" data-app="1">
-<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">문제 20. Journal 완료 순서와 반복 복구</button><button type="button" class="mb-gl">용어</button></header>
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">문제 20. Journal 완료 순서와 복구 replay</button><button type="button" class="mb-gl">용어</button></header>
 <div class="layout">
-<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details open><summary>벼락치기 문제</summary><ul><li data-id="B" class=""><a href="../cram/index.html">차례</a></li><li data-id="B13-1" class=""><a href="../cram/13-1.html">1 · 명령어 실행의 메모리 참조와 bounds 경계</a></li><li data-id="B13-2" class=""><a href="../cram/13-2.html">2 · 빈 칸 할당 · PCB 저장과 복원 추적</a></li><li data-id="B14-1" class=""><a href="../cram/14-1.html">3 · segment 주소 변환 · stack 경계 · 접근 권한</a></li><li data-id="B14-2" class=""><a href="../cram/14-2.html">4 · 빈칸 병합 · 네 fit 전략 · 후속 할당 판정</a></li><li data-id="B15-1" class=""><a href="../cram/15-1.html">5 · 주소 변환과 PTE 권한 판정</a></li><li data-id="B15-2" class=""><a href="../cram/15-2.html">6 · page 크기별 공간 비용과 TLB 비교</a></li><li data-id="B16-1" class=""><a href="../cram/16-1.html">7 · 2단계 주소 변환과 invalid entry 추적</a></li><li data-id="B16-2" class=""><a href="../cram/16-2.html">8 · 표 크기 · 최소 단계 수와 빈 하위 표 해제</a></li><li data-id="B17-1" class=""><a href="../cram/17-1.html">9 · Page fault 처리와 dirty page 의 평균 접근 시간</a></li><li data-id="B17-2" class=""><a href="../cram/17-2.html">10 · OPT · FIFO · LRU 비교와 Clock 손 추적</a></li><li data-id="B18-1" class=""><a href="../cram/18-1.html">11 · CPU 비용 비교와 DMA 주소 추적</a></li><li data-id="B18-2" class=""><a href="../cram/18-2.html">12 · HDD 접근 시간과 스케줄링 손 추적</a></li><li data-id="B19-1" class=""><a href="../cram/19-1.html">13 · fd 재사용과 read · lseek 추적</a></li><li data-id="B19-2" class=""><a href="../cram/19-2.html">14 · link 수와 끊어진 symbolic link 복구</a></li><li data-id="B20-1" class=""><a href="../cram/20-1.html">15 · inode 주소 · 다단계 index 와 cache 추적</a></li><li data-id="B20-2" class=""><a href="../cram/20-2.html">16 · create · append · overwrite 의 쓰기 순서와 비용</a></li><li data-id="B21-1" class=""><a href="../cram/21-1.html">17 · directory · file 배치와 group 상태 추적</a></li><li data-id="B21-2" class=""><a href="../cram/21-2.html">18 · 목표 성능에 맞는 chunk 와 indirect 배치</a></li><li data-id="B22-1" class=""><a href="../cram/22-1.html">19 · Crash 조합 판정과 fsck 복구 한계</a></li><li data-id="B22-2" class="active"><a href="../cram/22-2.html">20 · Journal 완료 순서와 반복 복구</a><div class="outline"><a href="#이-문제가-묻는-것">이 문제가 묻는 것</a><a href="#먼저-떠올릴-개념">먼저 떠올릴 개념</a><a href="#a-사본을-버려도-되는-경계">(a) 사본을 버려도 되는 경계</a><a href="#b-commit-으로-대상-고르기">(b) commit 으로 대상 고르기</a><a href="#c-첫-recovery-의-crash-경계">(c) 첫 recovery 의 crash 경계</a><a href="#d-전체-replay-다시-시작">(d) 전체 replay 다시 시작</a><a href="#정답">정답</a><a href="#흔한-실수">흔한 실수</a></div></li><li data-id="B23-1" class=""><a href="../cram/23-1.html">21 · segment 크기와 실제 쓰기 속도 계산</a></li><li data-id="B23-2" class=""><a href="../cram/23-2.html">22 · log 배치부터 garbage · liveness · 읽기까지</a></li><li data-id="Bx-1" class=""><a href="../cram/x-1.html">23 · per-CPU 할당과 bcache 재검색 추적</a></li><li data-id="Bx-2" class=""><a href="../cram/x-2.html">24 · COW 참조 수와 superpage offset 추적</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details><details><summary>23강 Log-structured File System</summary><ul><li data-id="23-0" class=""><a href="../23-lfs/overview.html">23강 개요</a></li><li data-id="23-1" class=""><a href="../23-lfs/23-1-sequential.html">LFS 와 순차 쓰기</a></li><li data-id="23-2" class=""><a href="../23-lfs/23-2-segment.html">write buffering 과 segment</a></li><li data-id="23-3" class=""><a href="../23-lfs/23-3-buffer-size.html">얼마나 모아서 쓸까</a></li><li data-id="23-4" class=""><a href="../23-lfs/23-4-imap-cr.html">inode map 과 checkpoint region</a></li><li data-id="23-5" class=""><a href="../23-lfs/23-5-read-dir.html">파일 읽기와 directory</a></li><li data-id="23-6" class=""><a href="../23-lfs/23-6-garbage.html">garbage 와 garbage collection</a></li><li data-id="23-7" class=""><a href="../23-lfs/23-7-liveness.html">block liveness 와 cleaning 정책</a></li><li data-id="23-8" class=""><a href="../23-lfs/23-8-crash-recovery.html">crash recovery 와 roll forward</a></li><li data-id="23-Q" class=""><a href="../23-lfs/problems.html">23강 문제</a></li><li data-id="23-A" class=""><a href="../23-lfs/answers.html">23강 해설</a></li></ul></details></nav>
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details open><summary>벼락치기 문제</summary><ul><li data-id="B" class=""><a href="../cram/index.html">차례</a></li><li data-id="B13-1" class=""><a href="../cram/13-1.html">1 · 명령어 실행의 메모리 참조와 bounds 경계</a></li><li data-id="B13-2" class=""><a href="../cram/13-2.html">2 · 빈 칸 할당 · PCB 저장과 복원 추적</a></li><li data-id="B14-1" class=""><a href="../cram/14-1.html">3 · segment 주소 변환 · stack 경계 · 접근 권한</a></li><li data-id="B14-2" class=""><a href="../cram/14-2.html">4 · 빈칸 병합 · 네 fit 전략 · 후속 할당 판정</a></li><li data-id="B15-1" class=""><a href="../cram/15-1.html">5 · 주소 변환과 PTE 권한 판정</a></li><li data-id="B15-2" class=""><a href="../cram/15-2.html">6 · page 크기별 공간 비용과 TLB 비교</a></li><li data-id="B16-1" class=""><a href="../cram/16-1.html">7 · 2단계 주소 변환과 invalid entry 추적</a></li><li data-id="B16-2" class=""><a href="../cram/16-2.html">8 · table 크기 · 최소 단계 수와 필요한 table 할당</a></li><li data-id="B17-1" class=""><a href="../cram/17-1.html">9 · Page fault 처리와 dirty page 의 평균 접근 시간</a></li><li data-id="B17-2" class=""><a href="../cram/17-2.html">10 · OPT · FIFO · LRU 비교와 Clock 손 추적</a></li><li data-id="B18-1" class=""><a href="../cram/18-1.html">11 · CPU 비용 비교와 DMA 주소 추적</a></li><li data-id="B18-2" class=""><a href="../cram/18-2.html">12 · HDD 접근 시간과 스케줄링 손 추적</a></li><li data-id="B19-1" class=""><a href="../cram/19-1.html">13 · fd 재사용과 read · lseek 추적</a></li><li data-id="B19-2" class=""><a href="../cram/19-2.html">14 · link 수와 끊어진 symbolic link 복구</a></li><li data-id="B20-1" class=""><a href="../cram/20-1.html">15 · inode 주소 · 다단계 index 와 cache 추적</a></li><li data-id="B20-2" class=""><a href="../cram/20-2.html">16 · create · append · overwrite 의 쓰기 순서와 비용</a></li><li data-id="B21-1" class=""><a href="../cram/21-1.html">17 · directory · file 배치와 group 상태 추적</a></li><li data-id="B21-2" class=""><a href="../cram/21-2.html">18 · 목표 성능에 맞는 chunk 와 indirect 배치</a></li><li data-id="B22-1" class=""><a href="../cram/22-1.html">19 · Crash 조합 판정과 fsck 복구 한계</a></li><li data-id="B22-2" class="active"><a href="../cram/22-2.html">20 · Journal 완료 순서와 복구 replay</a><div class="outline"><a href="#이-문제가-묻는-것">이 문제가 묻는 것</a><a href="#먼저-떠올릴-개념">먼저 떠올릴 개념</a><a href="#a-사본을-버려도-되는-경계">(a) 사본을 버려도 되는 경계</a><a href="#b-commit-으로-대상-고르기">(b) commit 으로 대상 고르기</a><a href="#c-전체-쓰기-수와-첫-record-직후-상태">(c) 전체 쓰기 수와 첫 record 직후 상태</a><a href="#d-recovery-가-끝난-home-값">(d) recovery 가 끝난 home 값</a><a href="#정답">정답</a><a href="#흔한-실수">흔한 실수</a></div></li><li data-id="B23-1" class=""><a href="../cram/23-1.html">21 · segment 크기와 실제 쓰기 속도 계산</a></li><li data-id="B23-2" class=""><a href="../cram/23-2.html">22 · log 배치부터 garbage · liveness · 읽기까지</a></li><li data-id="Bx-1" class=""><a href="../cram/x-1.html">23 · per-CPU 할당과 bcache 재검색 추적</a></li><li data-id="Bx-2" class=""><a href="../cram/x-2.html">24 · COW 참조 수와 superpage offset 추적</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details><details><summary>23강 Log-structured File System</summary><ul><li data-id="23-0" class=""><a href="../23-lfs/overview.html">23강 개요</a></li><li data-id="23-1" class=""><a href="../23-lfs/23-1-sequential.html">LFS 와 순차 쓰기</a></li><li data-id="23-2" class=""><a href="../23-lfs/23-2-segment.html">write buffering 과 segment</a></li><li data-id="23-3" class=""><a href="../23-lfs/23-3-buffer-size.html">얼마나 모아서 쓸까</a></li><li data-id="23-4" class=""><a href="../23-lfs/23-4-imap-cr.html">inode map 과 checkpoint region</a></li><li data-id="23-5" class=""><a href="../23-lfs/23-5-read-dir.html">파일 읽기와 directory</a></li><li data-id="23-6" class=""><a href="../23-lfs/23-6-garbage.html">garbage 와 garbage collection</a></li><li data-id="23-7" class=""><a href="../23-lfs/23-7-liveness.html">block liveness 와 cleaning 정책</a></li><li data-id="23-8" class=""><a href="../23-lfs/23-8-crash-recovery.html">crash recovery 와 roll forward</a></li><li data-id="23-Q" class=""><a href="../23-lfs/problems.html">23강 문제</a></li><li data-id="23-A" class=""><a href="../23-lfs/answers.html">23강 해설</a></li></ul></details></nav>
 <main class="main">
 
-<h1>문제 20. Journal 완료 순서와 반복 복구</h1>
-<div class="cram-inline"><div class="kicker">문제</div><div class="cq"><p>Problem 20. Durable Logging and Recovery (14 points)</p>
+<h1>문제 20. Journal 완료 순서와 복구 replay</h1>
+<div class="cram-inline"><div class="kicker">문제</div><div class="cq"><p>Problem 20. Journaling and Recovery (14 points)</p>
 <p>Write only the requested sequence, actions, and values. No written explanations are required.</p>
-<p>(a) Order the phases of safe data journaling: A=durably free log space; B=finish all home checkpoint writes; C=durably write atomic TxE; D=durably write TxB and all payload. Finish each phase before starting the next. Reuse follows A. [2 pts]</p>
-<p>For (b)–(d), safe physical redo logging is used. All TxB/payload blocks are durable; all records stay active across crashes. Entries are complete block images. I stores size in blocks; B is a bitmap block. Each boot replays every record with valid TxE in table order, writing every payload block in listed order even if unchanged; otherwise skip. Each replay write is atomic and durable before the next begins.</p>
+<p>(a) Order the phases of data journaling: A=mark the transaction free in the journal superblock; B=write all pending updates to their final locations (home); C=write TxE; D=write TxB and all pending data and metadata to the journal. Each phase waits for the previous phase's writes to complete. The log space is reused only after A. [2 pts]</p>
+<p>For (b)–(d), the journal uses physical logging: each payload entry is a complete block image. The system crashed while writing T33 to the log, before its TxE; T31 and T32 had committed, but their checkpoints may be incomplete. I stores size in blocks; B is a bitmap block. Recovery scans the log in table order. It replays each record with a valid TxE by writing every payload block home in the listed replay order, even if unchanged, and skips the rest. Count only replay block writes; exclude reads and log updates.</p>
+<p>Home at the start of recovery: <code>I=6,B=B1,X=x1,Y=y0,Z=z0</code>.</p>
 <table>
 <thead>
 <tr>
@@ -49,27 +50,26 @@
 </tr>
 </tbody>
 </table>
-<p>Initial home: <code>I=6,B=B1,X=x1,Y=y0,Z=z0</code>. Only replay writes occur. Recovery crashes just after T32 writes I; the next boot restarts at T31 and finishes. Count only completed replay block writes; exclude reads, barriers, and log updates.</p>
 <p>(b) Give replay/skip for T31,T32,T33. [3 pts]</p>
-<p>(c) Give completed replay-write count before that crash, then home I and B. [3 pts]</p>
-<p>(d) Give next-boot replay-write count; final I,B,Z; and final I after one more full replay of the same log. [6 pts]</p>
-</div><div class="ctr"><div class="lab">번역</div><p>Problem 20. durable logging 과 recovery (14점)</p>
+<p>(c) Give the total replay-write count, then home I and B just after T31's replay finishes. [3 pts]</p>
+<p>(d) Give final home I, B, X, Y, Z after recovery. [6 pts]</p>
+</div><div class="ctr"><div class="lab">번역</div><p>Problem 20. journaling 과 recovery (14점)</p>
 <p>요구한 순서, 동작, 값만 쓴다. 설명은 쓰지 않는다.</p>
-<p>(a) 안전한 data journaling 의 단계 순서를 쓴다. A 는 log 공간 free 를 영속 완료하는 단계다. B 는 모든 home checkpoint 쓰기를 완료하는 단계다. C 는 atomic TxE 쓰기를 영속 완료하는 단계다. D 는 TxB 와 모든 payload 쓰기를 영속 완료하는 단계다. 각 단계가 끝나야 다음 단계를 시작한다. 재사용은 A 뒤에 한다. [2점]</p>
-<p>(b)–(d)에서는 안전한 physical redo logging 을 쓴다. 모든 TxB 와 payload block 은 영속 완료됐다. 모든 record 는 매 crash 뒤에도 active log 에 남는다. 각 entry 는 완전한 block image 다. I 는 block 단위 size 를 저장하고 B 는 bitmap block 이다. 매 boot 는 유효한 TxE 가 있는 모든 record 를 표 순서로 replay 한다. 각 payload 도 표의 순서로 전부 다시 쓴다. 이미 같은 내용이어도 쓴다. 유효한 TxE 가 없으면 skip 한다. 각 replay 쓰기는 atomic 하며 영속 완료된 뒤 다음 쓰기를 시작한다. 표는 위와 같다.</p>
-<p>초기 home 값은 위와 같다. Replay 쓰기만 일어난다. 첫 recovery 는 T32 의 I 쓰기 직후 crash 가 난다. 다음 boot 는 T31 부터 다시 시작해 끝까지 복구한다. 완료한 replay block 쓰기만 센다. 읽기, barrier, log 갱신은 세지 않는다.</p>
+<p>(a) data journaling 의 단계 순서를 쓴다. A 는 journal superblock 에서 transaction 을 free 로 표시하는 단계다. B 는 기다리던 모든 갱신을 최종 위치(home)에 쓰는 단계다. C 는 TxE 를 쓰는 단계다. D 는 TxB 와 기다리던 모든 data · metadata 를 journal 에 쓰는 단계다. 각 단계는 앞 단계의 쓰기가 끝나기를 기다린다. log 공간은 A 뒤에만 다시 쓴다. [2점]</p>
+<p>(b)–(d) 에서는 journal 이 physical logging 을 쓴다. 각 payload entry 는 완전한 block image 다. T33 을 log 에 쓰던 중 TxE 를 쓰기 전에 system 에 crash 가 났다. T31 과 T32 는 commit 됐지만 checkpoint 는 끝나지 않았을 수 있다. I 는 block 단위 size 를 저장한다. B 는 bitmap block 이다. Recovery 는 log 를 표 순서로 훑는다. 유효한 TxE 가 있는 각 record 의 payload block 을 지정된 replay order 에 따라 모두 home 에 쓴다. 이미 같은 내용이어도 쓴다. 나머지 record 는 skip 한다. Replay block 쓰기만 센다. 읽기와 log 갱신은 세지 않는다.</p>
+<p>Recovery 를 시작할 때 home 값은 <code>I=6,B=B1,X=x1,Y=y0,Z=z0</code> 이다. 표는 위와 같다.</p>
 <p>(b) T31,T32,T33 의 replay/skip 을 쓴다. [3점]</p>
-<p>(c) 그 crash 전 완료한 replay 쓰기 수와 crash 직후 home 의 I,B 를 쓴다. [3점]</p>
-<p>(d) 다음 boot 의 replay 쓰기 수, 최종 I,B,Z, 같은 log 를 한 번 더 전부 replay 한 뒤 I 를 쓴다. [6점]</p>
+<p>(c) 전체 replay 쓰기 수와 T31 의 replay 가 끝난 직후 home 의 I 와 B 를 쓴다. [3점]</p>
+<p>(d) Recovery 가 끝난 뒤 home 의 최종 I, B, X, Y, Z 를 쓴다. [6점]</p>
 </div></div>
 
 
 <h2 id="이-문제가-묻는-것">이 문제가 묻는 것</h2>
 <div class="box cintent"><ul>
-<li>journal 완료 순서와 반복 redo 를 추적할 수 있는가.</li>
-<li>TxE · active log · block image 가 이 유형의 신호다.</li>
-<li>완료 순서 → replay 대상 → crash 상태 → 전체 replay 순서로 푼다.</li>
-<li>(a) 는 안전 조건, (b) 는 대상 선택이다. (c) 의 결과로 (d) 를 시작한다.</li>
+<li>journal 완료 순서와 recovery 의 replay 를 추적할 수 있는가.</li>
+<li>TxE · physical logging · block image 가 이 유형의 신호다.</li>
+<li>완료 순서 → replay 대상 → 쓰기 수와 중간 상태 → 최종 상태 순서로 푼다.</li>
+<li>(a) 는 안전 조건, (b) 는 대상 선택이다. (c) 는 전체 쓰기 수와 중간 상태, (d) 는 최종 상태를 묻는다.</li>
 </ul>
 </div>
 <h2 id="먼저-떠올릴-개념">먼저 떠올릴 개념</h2>
@@ -77,18 +77,18 @@
 <li>journal 은 home 을 덮어쓰기 전에 새 내용의 사본을 남기는 곳이다. home 은 각 block 의 최종 저장 위치다.</li>
 <li>TxE 는 commit 을 표시한다. journal 기록을 끝냈다는 뜻이며 home 에 반영하는 checkpoint 와 완료 지점이 다르다.</li>
 <li>free 는 log record 를 유효 범위에서 빼는 일이다. file 의 data block 을 지우는 일이 아니다.</li>
-<li>redo 는 journal 에 남은 새 내용을 home 에 다시 반영하는 recovery 방식이다.</li>
-<li>active log 는 아직 free 하지 않아 recovery 대상으로 남은 record 다.</li>
+<li>physical logging 은 block 의 내용 전체를 log 에 저장한다. replay 는 그 image 를 home 에 쓴다.</li>
+<li>recovery 는 log 를 훑어 commit 된 transaction 을 replay 한다. TxE 전에 log 쓰기가 끝나지 않은 transaction 은 skip 한다.</li>
 </ul>
 </div>
 <h2 id="a-사본을-버려도-되는-경계">(a) 사본을 버려도 되는 경계</h2>
 <p><strong>구할 것</strong> 네 단계의 완료 순서를 쓴다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>TxE 가 있으면 payload 가 덜 남아도 commit 으로 봐도 되나? → 안 된다. recovery 가 TxE 를 믿으려면 TxB 와 모든 payload 의 영속 완료를 먼저 보장해야 한다.</li>
+<li>TxE 가 있으면 payload 가 덜 남아도 commit 으로 봐도 되나? → 안 된다. recovery 가 TxE 를 믿으려면 TxB 와 모든 payload 쓰기가 먼저 끝나 있어야 한다.</li>
 <li>commit 이 끝났으면 home 도 전부 새 내용인가? → commit 은 journal 쪽 완료다. home 에 새 내용을 쓰는 checkpoint 는 그 뒤에 한다.</li>
 <li>checkpoint 를 요청했으면 log 를 바로 재사용해도 되나? → home 쓰기가 덜 끝났을 때 crash 가 나면 log 사본이 필요하다. 모두 완료한 뒤 free 하고 그 완료 뒤 재사용한다.</li>
-<li>이 순서는 요청 순서만 맞추면 되나? → 문제는 각 단계의 영속 완료를 기다리라고 했다. 요청한 쓰기가 disk 에 남기 전에 다음 단계로 가면 필요한 사본을 잃을 수 있다.</li>
+<li>쓰기를 요청만 하고 다음 단계로 가도 되나? → 안 된다. disk 는 요청을 아무 순서로나 처리할 수 있어서, 앞 단계가 끝나기를 기다리지 않으면 TxE 만 먼저 남을 수 있다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> TxE 가 먼저 남으면 미완성 내용을 commit 으로 오인한다. commit 전에는 home 을 바꾸지 않아야 미완료 record 를 skip 해도 옛 상태가 남는다. commit 뒤에는 log 사본으로 home 쓰기를 마칠 수 있다. 그 사본이 더는 필요 없을 만큼 checkpoint 를 끝낸 뒤 free 해야 한다.</p>
 <p><strong>계산</strong> 각 단계의 완료를 기다린다.</p>
@@ -129,11 +129,11 @@
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
 <li>payload 가 모두 남으면 TxE 없이도 replay 하나? → 새 내용의 존재와 commit 은 다르다. 유효한 TxE 가 있어야 완료한 record 로 골라 replay 한다.</li>
-<li>home 값이 이미 같으면 그 record 는 skip 하나? → 이 문제는 committed active record 의 모든 payload 를 다시 쓰라고 했다. 값 비교로 replay 대상을 줄이지 않는다.</li>
+<li>home 값이 이미 같으면 그 record 는 skip 하나? → 이 문제는 유효한 TxE 가 있는 record 의 모든 payload 를 쓰라고 했다. 값 비교로 replay 대상을 줄이지 않는다.</li>
 <li>record 하나의 replay/skip 과 block 쓰기 수는 같은가? → replay 할 record 를 먼저 고르고 그 안의 payload block 을 하나씩 센다. skip 한 record 의 payload 는 쓰지 않는다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> payload 만으로 commit 은 아니다. 먼저 유효한 TxE 로 대상 record 를 고른다. 이 문제는 선택된 record 의 모든 payload 를 쓰므로 home 값이 이미 같은지는 대상 판정에 쓰지 않는다.</p>
-<p><strong>계산</strong> 초기 home I 의 size 는 6 blocks, T31 의 I image 에 든 size 는 5 blocks 다. B · X 만 이미 같아도 모두 쓴다.</p>
+<p><strong>계산</strong> 유효한 TxE 가 있는지로 각 record 의 동작을 정한다.</p>
 <table>
 <thead>
 <tr>
@@ -160,17 +160,69 @@
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> T31 · T32 만 쓰며, 안전한 protocol 에서 home 을 안 바꾼 T33 은 건너뛴다. (c) 에서는 선택한 record 안의 replay order 를 따라 실제 쓰기 수를 센다.</p>
-<h2 id="c-첫-recovery-의-crash-경계">(c) 첫 recovery 의 crash 경계</h2>
-<p><strong>구할 것</strong> crash 전 쓰기 수와 I · B 를 구한다.</p>
+<p><strong>이 값의 뜻</strong> T31 · T32 는 replay 하고 TxE 가 없는 T33 은 skip 한다. (c) 에서는 선택한 record 안의 payload block 수를 센다.</p>
+<h2 id="c-전체-쓰기-수와-첫-record-직후-상태">(c) 전체 쓰기 수와 첫 record 직후 상태</h2>
+<p><strong>구할 것</strong> 전체 replay 쓰기 수와 T31 의 replay 직후 I · B 를 구한다.</p>
 <p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
 <ul>
-<li>atomic 쓰기라면 record 전체가 한꺼번에 남나? → atomic 단위는 block 하나이므로 그 쓰기가 일부만 반영되지는 않는다. record 전체의 완료를 뜻하지 않으므로 중간에 crash 가 나면 그 record 의 일부 쓰기만 완료됐을 수 있다.</li>
-<li>I 가 바뀌면 같은 record 의 B 도 바뀐 것으로 보나? → replay order 에 따라 따로 쓴다. I 직후 crash 라면 뒤에 예정된 B 는 아직 쓰지 않았다.</li>
-<li>같은 값을 다시 써도 누적 쓰기를 늘리나? → 늘린다. 바뀐 값의 수가 아니라 완료한 replay block 쓰기 수를 묻기 때문이다.</li>
+<li>home 과 같은 image 를 써도 쓰기 수에 넣나? → 넣는다. 이 문제는 값이 바뀌는 block 수가 아니라 replay 로 쓰는 block 수를 묻는다.</li>
+<li>replay 하지 않는 record 의 payload 도 세나? → 세지 않는다. 유효한 TxE 가 없는 record 는 skip 하므로 home 쓰기가 없다.</li>
+<li>첫 record 의 replay 직후 값을 구할 때 다음 record 의 image 도 반영하나? → 반영하지 않는다. 지정한 시점까지 쓴 image 만 home 에 반영한다.</li>
 </ul>
-<p><strong>왜 이렇게 구하나</strong> block 단위로 atomic 하므로 record 일부만 남을 수 있다. 따라서 record 를 한 줄로 끝냈다고 처리하지 않고, 쓰기를 하나씩 반영한다. 완료한 쓰기마다 해당 block 의 home 값만 바꾸고 누적 횟수를 늘린다. crash 경계에서 멈춰 아직 쓰지 않은 B 는 직전 값을 유지한다.</p>
-<p><strong>계산</strong> 표의 상태는 각 행의 쓰기 완료 직후다.</p>
+<p><strong>왜 이렇게 구하나</strong> 전체 쓰기 수는 replay 하는 각 record 의 payload block 수를 더해 구한다. 중간 상태는 그 시점까지 쓴 image 로 구한다. T31 의 B · X 는 초기 home 과 같아도 쓰기 수에 넣는다. T31 이 끝난 직후 I · B 는 T31 의 image 값이다.</p>
+<p><strong>계산</strong> 한 행이 값 하나다. 식 칸은 그 값을 구하는 방법이고, 오른쪽 칸은 식에 값을 넣은 것이다. 굵은 글자가 결과다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>값 넣기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T31 쓰기 수</td>
+<td>replay 하는 payload block 수</td>
+<td>I, B, X → <strong>3회</strong></td>
+</tr>
+<tr>
+<td>T32 쓰기 수</td>
+<td>replay 하는 payload block 수</td>
+<td>Y, I, B → <strong>3회</strong></td>
+</tr>
+<tr>
+<td>T33 쓰기 수</td>
+<td>skip 한 record 의 쓰기 수</td>
+<td>유효 TxE 없음 → <strong>0회</strong></td>
+</tr>
+<tr>
+<td>전체 replay 쓰기 수</td>
+<td>각 record 의 replay 쓰기 수 합</td>
+<td>3 + 3 + 0 = <strong>6회</strong></td>
+</tr>
+<tr>
+<td>T31 직후 I</td>
+<td>T31 의 I image 를 home 에 씀</td>
+<td>I:=5 → <strong>I=5</strong></td>
+</tr>
+<tr>
+<td>T31 직후 B</td>
+<td>T31 의 B image 를 home 에 씀</td>
+<td>B:=B1 → <strong>B=B1</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>이 값의 뜻</strong> 전체 replay 쓰기는 6회다. T31 이 끝난 직후에는 I=5, B=B1 이다. 초기 I=6 이어도 T31 의 image 를 쓰므로 I 는 잠시 5 가 된다.</p>
+<h2 id="d-recovery-가-끝난-home-값">(d) recovery 가 끝난 home 값</h2>
+<p><strong>구할 것</strong> recovery 가 끝난 뒤 I · B · X · Y · Z 를 구한다.</p>
+<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
+<ul>
+<li>block image 를 쓰면 기존 size 에 image 의 size 를 더하나? → 더하지 않는다. image 의 내용으로 home block 을 덮어쓴다.</li>
+<li>같은 block 에 여러 record 의 image 를 쓰면 무엇이 남나? → replay 순서에서 나중에 쓴 image 가 남는다. 중간 상태와 최종 상태를 구별한다.</li>
+<li>skip 한 record 의 Z 는 무엇이 되나? → 시작할 때 home 에 있던 값을 유지한다. replay 하지 않은 payload 의 새 값은 home 에 복사하지 않는다.</li>
+</ul>
+<p><strong>왜 이렇게 구하나</strong> 초기 home 에서 시작해 record 와 payload 의 replay order 를 차례로 따른다. 각 쓰기는 해당 block 만 바꾼다. T31 의 I image 를 쓰면 I 는 5 가 된다. 뒤에 T32 의 I image 를 쓰면 I 는 6 이 된다. T33 은 TxE 가 없어 skip 하므로 Z 는 z0 으로 남는다.</p>
+<p><strong>계산</strong> 초기 상태부터 쓰기마다 한 행씩 추적한다. 각 행의 상태는 그 사건 직후다.</p>
 <table>
 <thead>
 <tr>
@@ -201,88 +253,21 @@
 <td>I 5 · B B1</td>
 <td>X x1 · Y y0 · Z z0</td>
 <td style="text-align:right">2회</td>
-<td>같은 값이어도 완료한 쓰기로 셈</td>
+<td>같은 값이어도 쓰기로 셈</td>
 </tr>
 <tr>
 <td>T31 의 X:=x1</td>
 <td>I 5 · B B1</td>
 <td>X x1 · Y y0 · Z z0</td>
 <td style="text-align:right">3회</td>
-<td>같은 값이어도 완료한 쓰기로 셈</td>
+<td>같은 값이어도 쓰기로 셈</td>
 </tr>
 <tr>
 <td>T32 의 Y:=y1</td>
 <td>I 5 · B B1</td>
 <td>X x1 · Y y1 · Z z0</td>
 <td style="text-align:right">4회</td>
-<td>순서상 Y 만 먼저 바뀜</td>
-</tr>
-<tr>
-<td>T32 의 I:=6 → crash</td>
-<td><strong>I 6 · B B1</strong></td>
-<td>X x1 · Y y1 · Z z0</td>
-<td style="text-align:right"><strong>5회</strong></td>
-<td>I 쓰기 완료, B 쓰기는 아직</td>
-</tr>
-</tbody>
-</table>
-<p><strong>이 값의 뜻</strong> T32 의 B 는 아직 안 썼으므로 5회 뒤 I=6, B=B1 이 남아 다음 boot 의 출발점이 된다. record 의 I 가 새 값이라는 사실만으로 B 까지 완료됐다고 볼 수 없다.</p>
-<h2 id="d-전체-replay-다시-시작">(d) 전체 replay 다시 시작</h2>
-<p><strong>구할 것</strong> 다음 boot 의 쓰기 수 · I,B,Z 와 반복 후 I 를 구한다.</p>
-<p><strong>개념 점검</strong> 답을 가리고 먼저 떠올려 본다.</p>
-<ul>
-<li>다음 boot 는 지난번에 못 쓴 B 부터 이어 쓰나? → 모든 record 가 active 로 남아 매 boot 에 처음부터 replay 한다는 조건이다. 이미 완료한 payload 도 다시 쓴다.</li>
-<li>I:=6 은 현재 size 에 6 을 더한다는 뜻인가? → 완전한 block image 를 복사해 size 를 6 으로 대입한다. 같은 image 를 다시 써도 값이 누적되지 않는다.</li>
-<li>recovery 중 I 가 작아졌다가 커지면 잘못된 recovery 인가? → 아니다. recovery 가 끝나기 전의 중간 상태이며, 같은 block 에 쓴 여러 image 중 나중 record 의 image 가 최종값으로 남는다.</li>
-<li>skip 한 record 의 Z 는 무엇이 되나? → 시작할 때 home 에 있던 값을 유지한다. replay 하지 않은 payload 의 새 값은 home 에 복사하지 않는다.</li>
-</ul>
-<p><strong>왜 이렇게 구하나</strong> active record 는 T31 부터 다시 쓴다. 나중 T32 의 image 가 최종값으로 남는다. image 를 대입하므로 replay 횟수만큼 size 를 더하지 않는다. 따라서 첫 recovery 뒤 남은 home 값으로 시작하되, 쓰기 수는 새 boot 에서 다시 세어야 한다.</p>
-<p><strong>계산</strong> 쓰기는 boot 마다 새로 센다.</p>
-<table>
-<thead>
-<tr>
-<th>완료한 쓰기</th>
-<th>home I(blocks), B</th>
-<th>home X,Y,Z</th>
-<th style="text-align:right">누적 쓰기</th>
-<th>적용한 규칙 · 이유</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>다음 boot 시작</td>
-<td>I 6 · B B1</td>
-<td>X x1 · Y y1 · Z z0</td>
-<td style="text-align:right">0회</td>
-<td>(c) 의 crash 상태 유지</td>
-</tr>
-<tr>
-<td>T31 의 I:=5</td>
-<td>I 5 · B B1</td>
-<td>X x1 · Y y1 · Z z0</td>
-<td style="text-align:right">1회</td>
-<td>처음 record 부터 I image 를 다시 대입</td>
-</tr>
-<tr>
-<td>T31 의 B:=B1</td>
-<td>I 5 · B B1</td>
-<td>X x1 · Y y1 · Z z0</td>
-<td style="text-align:right">2회</td>
-<td>이미 썼어도 다시 씀</td>
-</tr>
-<tr>
-<td>T31 의 X:=x1</td>
-<td>I 5 · B B1</td>
-<td>X x1 · Y y1 · Z z0</td>
-<td style="text-align:right">3회</td>
-<td>이미 썼어도 다시 씀</td>
-</tr>
-<tr>
-<td>T32 의 Y:=y1</td>
-<td>I 5 · B B1</td>
-<td>X x1 · Y y1 · Z z0</td>
-<td style="text-align:right">4회</td>
-<td>지정된 첫 payload 부터 다시 씀</td>
+<td>지정 순서에 따라 Y 를 먼저 씀</td>
 </tr>
 <tr>
 <td>T32 의 I:=6</td>
@@ -307,18 +292,18 @@
 </tr>
 </tbody>
 </table>
-<p><strong>이 값의 뜻</strong> 다음 boot 는 6회 쓰고 I=6, B=B2, Z=z0 으로 끝나며, 추가 replay 뒤에도 I=6 이다. 반복 후 같은 결과가 되는 idempotence 는 같은 log 를 같은 순서로 끝까지 replay 한다는 조건에서 확인한다.</p>
+<p><strong>이 값의 뜻</strong> 최종값은 I=6, B=B2, X=x1, Y=y1, Z=z0 이다. I · B 는 나중에 쓴 T32 의 image 가 남는다. X 는 T31 의 image 값이고 Y 는 T32 의 image 값이다. T33 의 Z image 는 쓰지 않았다.</p>
 <h2 id="정답">정답</h2>
 <div class="box canswer"><p>(a) D,C,B,A</p>
 <p>(b) replay,replay,skip</p>
-<p>(c) 5; I=6, B=B1</p>
-<p>(d) 6; I=6, B=B2, Z=z0; I=6</p>
+<p>(c) 6; I=5, B=B1</p>
+<p>(d) I=6, B=B2, X=x1, Y=y1, Z=z0</p>
 </div>
 <h2 id="흔한-실수">흔한 실수</h2>
 <ul>
 <li>record 의 처리 순서와 record 안 payload 의 쓰기 순서를 따로 읽는다. payload 에 적힌 나열 순서 대신 Replay order 열을 따른다.</li>
 <li>replay 쓰기 표에 TxB · TxE 쓰기를 끼워 넣지 않는다. 이 문제에서 세는 것은 recovery 때 완료한 payload 의 home 쓰기다.</li>
-<li>다음 boot 의 쓰기 수에 첫 boot 의 누적 횟수를 더하지 않는다. (d) 는 그 boot 에서 한 쓰기만 묻는다.</li>
+<li>전체 replay 쓰기 수와 T31 직후 상태는 서로 다른 범위를 묻는다. 최종 상태를 중간 상태의 답으로 쓰지 않는다.</li>
 </ul>
 
 
@@ -326,10 +311,11 @@
 <div class="pager"><a data-pager="prev" href="../cram/22-1.html">← B22-1 19 · Crash 조합 판정과 fsck 복구 한계</a><a data-pager="next" href="../cram/23-1.html">B23-1 21 · segment 크기와 실제 쓰기 속도 계산 →</a></div>
 </main>
 
-<aside class="panel cram" id="panel"><div class="kicker">문제</div><div class="cq"><p>Problem 20. Durable Logging and Recovery (14 points)</p>
+<aside class="panel cram" id="panel"><div class="kicker">문제</div><div class="cq"><p>Problem 20. Journaling and Recovery (14 points)</p>
 <p>Write only the requested sequence, actions, and values. No written explanations are required.</p>
-<p>(a) Order the phases of safe data journaling: A=durably free log space; B=finish all home checkpoint writes; C=durably write atomic TxE; D=durably write TxB and all payload. Finish each phase before starting the next. Reuse follows A. [2 pts]</p>
-<p>For (b)–(d), safe physical redo logging is used. All TxB/payload blocks are durable; all records stay active across crashes. Entries are complete block images. I stores size in blocks; B is a bitmap block. Each boot replays every record with valid TxE in table order, writing every payload block in listed order even if unchanged; otherwise skip. Each replay write is atomic and durable before the next begins.</p>
+<p>(a) Order the phases of data journaling: A=mark the transaction free in the journal superblock; B=write all pending updates to their final locations (home); C=write TxE; D=write TxB and all pending data and metadata to the journal. Each phase waits for the previous phase's writes to complete. The log space is reused only after A. [2 pts]</p>
+<p>For (b)–(d), the journal uses physical logging: each payload entry is a complete block image. The system crashed while writing T33 to the log, before its TxE; T31 and T32 had committed, but their checkpoints may be incomplete. I stores size in blocks; B is a bitmap block. Recovery scans the log in table order. It replays each record with a valid TxE by writing every payload block home in the listed replay order, even if unchanged, and skips the rest. Count only replay block writes; exclude reads and log updates.</p>
+<p>Home at the start of recovery: <code>I=6,B=B1,X=x1,Y=y0,Z=z0</code>.</p>
 <table>
 <thead>
 <tr>
@@ -360,18 +346,17 @@
 </tr>
 </tbody>
 </table>
-<p>Initial home: <code>I=6,B=B1,X=x1,Y=y0,Z=z0</code>. Only replay writes occur. Recovery crashes just after T32 writes I; the next boot restarts at T31 and finishes. Count only completed replay block writes; exclude reads, barriers, and log updates.</p>
 <p>(b) Give replay/skip for T31,T32,T33. [3 pts]</p>
-<p>(c) Give completed replay-write count before that crash, then home I and B. [3 pts]</p>
-<p>(d) Give next-boot replay-write count; final I,B,Z; and final I after one more full replay of the same log. [6 pts]</p>
-</div><div class="ctr"><div class="lab">번역</div><p>Problem 20. durable logging 과 recovery (14점)</p>
+<p>(c) Give the total replay-write count, then home I and B just after T31's replay finishes. [3 pts]</p>
+<p>(d) Give final home I, B, X, Y, Z after recovery. [6 pts]</p>
+</div><div class="ctr"><div class="lab">번역</div><p>Problem 20. journaling 과 recovery (14점)</p>
 <p>요구한 순서, 동작, 값만 쓴다. 설명은 쓰지 않는다.</p>
-<p>(a) 안전한 data journaling 의 단계 순서를 쓴다. A 는 log 공간 free 를 영속 완료하는 단계다. B 는 모든 home checkpoint 쓰기를 완료하는 단계다. C 는 atomic TxE 쓰기를 영속 완료하는 단계다. D 는 TxB 와 모든 payload 쓰기를 영속 완료하는 단계다. 각 단계가 끝나야 다음 단계를 시작한다. 재사용은 A 뒤에 한다. [2점]</p>
-<p>(b)–(d)에서는 안전한 physical redo logging 을 쓴다. 모든 TxB 와 payload block 은 영속 완료됐다. 모든 record 는 매 crash 뒤에도 active log 에 남는다. 각 entry 는 완전한 block image 다. I 는 block 단위 size 를 저장하고 B 는 bitmap block 이다. 매 boot 는 유효한 TxE 가 있는 모든 record 를 표 순서로 replay 한다. 각 payload 도 표의 순서로 전부 다시 쓴다. 이미 같은 내용이어도 쓴다. 유효한 TxE 가 없으면 skip 한다. 각 replay 쓰기는 atomic 하며 영속 완료된 뒤 다음 쓰기를 시작한다. 표는 위와 같다.</p>
-<p>초기 home 값은 위와 같다. Replay 쓰기만 일어난다. 첫 recovery 는 T32 의 I 쓰기 직후 crash 가 난다. 다음 boot 는 T31 부터 다시 시작해 끝까지 복구한다. 완료한 replay block 쓰기만 센다. 읽기, barrier, log 갱신은 세지 않는다.</p>
+<p>(a) data journaling 의 단계 순서를 쓴다. A 는 journal superblock 에서 transaction 을 free 로 표시하는 단계다. B 는 기다리던 모든 갱신을 최종 위치(home)에 쓰는 단계다. C 는 TxE 를 쓰는 단계다. D 는 TxB 와 기다리던 모든 data · metadata 를 journal 에 쓰는 단계다. 각 단계는 앞 단계의 쓰기가 끝나기를 기다린다. log 공간은 A 뒤에만 다시 쓴다. [2점]</p>
+<p>(b)–(d) 에서는 journal 이 physical logging 을 쓴다. 각 payload entry 는 완전한 block image 다. T33 을 log 에 쓰던 중 TxE 를 쓰기 전에 system 에 crash 가 났다. T31 과 T32 는 commit 됐지만 checkpoint 는 끝나지 않았을 수 있다. I 는 block 단위 size 를 저장한다. B 는 bitmap block 이다. Recovery 는 log 를 표 순서로 훑는다. 유효한 TxE 가 있는 각 record 의 payload block 을 지정된 replay order 에 따라 모두 home 에 쓴다. 이미 같은 내용이어도 쓴다. 나머지 record 는 skip 한다. Replay block 쓰기만 센다. 읽기와 log 갱신은 세지 않는다.</p>
+<p>Recovery 를 시작할 때 home 값은 <code>I=6,B=B1,X=x1,Y=y0,Z=z0</code> 이다. 표는 위와 같다.</p>
 <p>(b) T31,T32,T33 의 replay/skip 을 쓴다. [3점]</p>
-<p>(c) 그 crash 전 완료한 replay 쓰기 수와 crash 직후 home 의 I,B 를 쓴다. [3점]</p>
-<p>(d) 다음 boot 의 replay 쓰기 수, 최종 I,B,Z, 같은 log 를 한 번 더 전부 replay 한 뒤 I 를 쓴다. [6점]</p>
+<p>(c) 전체 replay 쓰기 수와 T31 의 replay 가 끝난 직후 home 의 I 와 B 를 쓴다. [3점]</p>
+<p>(d) Recovery 가 끝난 뒤 home 의 최종 I, B, X, Y, Z 를 쓴다. [6점]</p>
 </div></aside>
 
 </div>
