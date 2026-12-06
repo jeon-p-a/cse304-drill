@@ -58,12 +58,29 @@ root · middle · bottom 은 각 단계의 table 를 부르는 이름이다. 위
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 먼저 전체 address space 를 page 로 나눠 필요한 PTE 수를 정한다. linear page table 는 그 PTE 를 모두 이어 둔 크기다. 두 단계에서는 bottom table 의 entry 수만큼 PTE 를 묶으므로, VPN 중 그 entry 번호를 빼고 남은 bit 로 PDE 수를 센다.</p>
 <p><strong>계산</strong> 단위는 거듭제곱으로 맞춰 곱셈과 나눗셈을 지수 계산으로 바꾼다.</p>
-<pre><code class="language-text">address space = 1 GB = 2³⁰ B, page = 512 B = 2⁹ B
-VPN 폭 = 30 − 9 = 21 bits → virtual page 수 = 2²¹
-linear page table = 2²¹ × 4 B = 2²³ B = 8 MB
-table 의 entry 수 = 512 ÷ 4 = 128 = 2⁷ → index 7 bits
-2단계 PD 폭 = 21 − 7 = 14 bits
-전체 directory = 2¹⁴ × 4 B = 2¹⁶ B = 64 KB
+<pre><code class="language-text">VA 폭 = log₂(address space 크기)
+offset 폭 = log₂(page 크기)
+VPN 폭 = VA 폭 − offset 폭
+virtual page 수 = 2^(VPN 폭)
+linear table 크기 = virtual page 수 × entry 크기
+table 의 entry 수 = page 크기 ÷ entry 크기
+index 폭 = log₂(table 의 entry 수)
+2단계 PD 폭 = VPN 폭 − index 폭
+전체 directory 크기 = 2^(PD 폭) × entry 크기
+address space 크기 = 1 GB = 2³⁰ B
+page 크기 = 512 B = 2⁹ B
+VA 폭 = log₂(address space 2³⁰ B) = 30 bits
+offset 폭 = log₂(page 512 B) = 9 bits
+VPN 폭 = VA 30 − offset 9 = 21 bits
+virtual page 수 = 2^(VPN 21 bits) = 2²¹ pages
+linear table 크기 = virtual page 2²¹ 개 × entry 4 B
+                  = 2²³ B = 8 MB
+table 의 entry 수 = page 512 B ÷ entry 4 B
+                  = 128 entries = 2⁷ entries
+index 폭 = log₂(entry 128개) = 7 bits
+2단계 PD 폭 = VPN 21 − index 7 = 14 bits
+전체 directory 크기 = PDE 2¹⁴ 개 × entry 4 B
+                    = 2¹⁶ B = 64 KB
 </code></pre>
 <p><strong>이 값의 뜻</strong> directory 만 해도 page 보다 크다. (a)는 두 단계로 강제한 크기라서 이 결과를 그대로 답한다. 각 table 가 page 하나에 들어가야 하는 (b)에서는 이 directory 를 다시 나눠야 한다.</p>
 <h2 id="b-vpn-bit-를-담는-최소-단계-수">(b) VPN bit 를 담는 최소 단계 수</h2>
@@ -76,10 +93,15 @@ table 의 entry 수 = 512 ÷ 4 = 128 = 2⁷ → index 7 bits
 </ul>
 <p><strong>왜 이렇게 구하나</strong> (a)에서 구한 entry 수로 table 하나가 맡을 최대 index 폭을 안다. 그 폭을 단계마다 더해서 전체 VPN 폭을 덮을 수 있는지 확인한다. 더 적은 단계가 불가능함을 먼저 확인하고, 선택한 단계 수에서는 root 도 page 하나에 들어가는지 확인하면 최소임을 알 수 있다.</p>
 <p><strong>계산</strong></p>
-<pre><code class="language-text">2단계가 담는 VPN 폭 = 2 × 7 = 14 bits &lt; 21 bits
-최소 단계 수 = 21 ÷ 7 = 3
-단계별 table 크기 = 128 × 4 B = 512 B
-VA 분할 = root 7 | middle 7 | bottom 7 | offset 9
+<pre><code class="language-text">담을 수 있는 최대 VPN 폭 = 단계 수 × 최대 index 폭
+최소 단계 수 = VPN 폭 ÷ 최대 index 폭 을 올림
+단계별 table 크기 = entry 수 × entry 크기
+2단계의 최대 VPN 폭 = 단계 2 × 최대 index 7 bits
+                    = 14 bits &lt; 필요한 VPN 21 bits
+최소 단계 수 = VPN 21 bits ÷ index 7 bits = 3단계
+단계별 table 크기 = entry 128개 × entry 크기 4 B
+                  = 512 B
+VA 분할 = root 7 | middle 7 | bottom 7 | offset 9 bits
 </code></pre>
 <p><strong>이 값의 뜻</strong> 단계 수는 root 에서 bottom 까지 내려가는 경로 길이다. 같은 단계에도 table 가 여럿 있을 수 있다. 전체 할당량을 구하는 (c)에서는 각 단계에 필요한 table 를 모두 세어야 한다.</p>
 <h2 id="c-같은-prefix-가-쓰는-table-묶기">(c) 같은 prefix 가 쓰는 table 묶기</h2>
@@ -94,6 +116,16 @@ VA 분할 = root 7 | middle 7 | bottom 7 | offset 9
 <p><strong>왜 이렇게 구하나</strong> bottom table 는 연속한 VPN 128개를 맡고, middle table 는 그런 bottom table 128개를 연결하므로 VPN 16384개를 맡는다. bottom group = ⌊VPN ÷ 128⌋, middle group = ⌊VPN ÷ 16384⌋ 이며, ⌊ ⌋ 는 나눗셈의 나머지를 버리고 몫만 취하라는 뜻이다. 나머지는 해당 구간 안의 VPN 위치이고, 몫은 어느 table 가 그 구간을 맡는지 가르는 번호다. 그래서 같은 몫이 다시 나와도 table 를 추가하지 않는다.</p>
 <p>큰 VPN 도 경계에서 얼마나 떨어졌는지 보면 계산할 수 있다. 2097151 = 2²¹ − 1 이므로 bottom group 은 2¹⁴ − 1 = 16383, middle group 은 2⁷ − 1 = 127 이다. 두 나눗셈 모두 다음 group 의 첫 VPN 보다 하나 작으므로 몫도 하나 작다.</p>
 <p><strong>계산</strong> 각 VPN 을 한 행씩 따라간다. 앞에서 나온 group 이면 table 를 추가하지 않는다.</p>
+<pre><code class="language-text">bottom 담당 VPN 수 = table 당 entry 수
+middle 담당 VPN 수 = middle entry 수 × bottom 담당 VPN 수
+bottom group = ⌊VPN ÷ bottom 담당 VPN 수⌋
+middle group = ⌊VPN ÷ middle 담당 VPN 수⌋
+전체 table page 수 = root 수 + middle 수 + bottom 수
+전체 table 크기 = 전체 table page 수 × page 크기
+bottom 담당 VPN 수 = bottom entry 128개 → VPN 128개
+middle 담당 VPN 수 = middle entry 128개
+                   × bottom 담당 VPN 128개 = VPN 16384개
+</code></pre>
 <table>
 <thead>
 <tr>
@@ -160,8 +192,8 @@ VA 분할 = root 7 | middle 7 | bottom 7 | offset 9
 </tr>
 <tr>
 <td>전체 크기</td>
-<td>1 + 3 + 5 = 9 page</td>
-<td>9 × 512 B = 4608 B</td>
+<td>table page 수 = root 1 + middle 3 + bottom 5 = 9 pages</td>
+<td>table 크기 = table 9 pages × page 512 B = 4608 B</td>
 <td>빈 entry 도 table 공간에 포함</td>
 </tr>
 </tbody>
@@ -178,6 +210,9 @@ VA 분할 = root 7 | middle 7 | bottom 7 | offset 9
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 삭제할 VPN 이 속한 bottom group 을 (c)에서 찾는다. 그 table 에 다른 mapping 이 남으면 table 수는 그대로다. 마지막 mapping 을 지웠다면 bottom table 를 해제하고 같은 판단을 부모에도 적용한다. 요청한 순서대로 상태를 갱신해야 다음 삭제에서 무엇이 남았는지 알 수 있다.</p>
 <p><strong>계산</strong> table 수는 root · middle · bottom 순서다. 각 행은 바로 앞 행의 상태에서 이어진다.</p>
+<pre><code class="language-text">남은 table page 수 = root 수 + middle 수 + bottom 수
+전체 table 크기 = 남은 table page 수 × page 크기
+</code></pre>
 <table>
 <thead>
 <tr>
@@ -214,8 +249,8 @@ VA 분할 = root 7 | middle 7 | bottom 7 | offset 9
 <td>최종</td>
 <td>bottom {0, 127, 128}, middle {0, 1}</td>
 <td>root 유지</td>
-<td>합계 6 page</td>
-<td>6 × 512 B = 3072 B</td>
+<td>table page 수 = root 1 + middle 2 + bottom 3 = 6 pages</td>
+<td>table 크기 = table 6 pages × page 512 B = 3072 B</td>
 </tr>
 </tbody>
 </table>

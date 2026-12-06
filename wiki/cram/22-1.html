@@ -85,12 +85,18 @@
 </ul>
 <p><strong>왜 이렇게 구하나</strong> append 이므로 기존 참조에 새 참조를 더한다. 그 참조 집합에서 size 와 bitmap 을 함께 정하면 정상 완료의 기준이 된다. 쓰기 수는 바뀐 field 수가 아니라 I · B 와 각 data block 을 따로 센다.</p>
 <p><strong>계산</strong> bitmap 은 왼쪽부터 b0..b7 이므로 사용 중인 번호의 자리만 1 로 쓴다.</p>
-<pre><code class="language-text">완료 block 수 = 1 + 2 = 3 blocks
-완료 size = 3 × 4 = 12 KB
+<pre><code class="language-text">완료 block 수 = 기존 data block 수 + append data block 수
+완료 size = 완료 data block 수 × data block 크기
+완료 block 수 = 기존 1 block + append 2 blocks = 3 blocks
+완료 size = data 3 blocks × block 크기 4 KB = 12 KB
+</code></pre>
+<pre><code class="language-text">완료 pointer = 기존 참조 뒤에 append 참조를 순서대로 붙임
+완료 할당 집합 = 완료 pointer 가 참조하는 block 번호의 집합
+전체 쓰기 = inode 쓰기 수 + bitmap 쓰기 수 + 새 data 쓰기 수
 완료 pointer = [2,6,7]
 완료 할당 집합 = {2,6,7}
 완료 bitmap b0..b7 = 00100011
-전체 쓰기 = I 1 + B 1 + data 2 = 4 writes
+전체 쓰기 = inode I 1회 + bitmap B 1회 + 새 data 2회 = 4 writes
 </code></pre>
 <p><strong>이 값의 뜻</strong> 참조 · 할당 · 내용이 모두 남은 이 상태를 기준으로 (b) 에서 빠진 쓰기의 영향을 본다. block 하나의 쓰기가 atomic 하다는 조건은 I 안의 size 와 pointer 일부만 바뀌는 경우를 제외한다.</p>
 <h2 id="b-참조-할당-새-내용을-따로-비교하기">(b) 참조 · 할당 · 새 내용을 따로 비교하기</h2>
@@ -104,14 +110,19 @@
 </ul>
 <p><strong>왜 이렇게 구하나</strong> I 는 참조, B 는 할당, D6 · D7 은 각자의 내용을 바꾼다. 그래서 남은 쓰기로 세 집합을 먼저 만들고, 참조와 할당이 같은지 비교해 M 을 정한다. 이어 참조 중 옛 내용은 G, 참조 중 free 는 R, 할당 중 참조 없음은 L 로 센다. 앞 trial 의 결과를 다음 trial 에 넘기지 않는다.</p>
 <p><strong>계산</strong> 상태 칸에는 block 6 · 7 만 넣는다. <code>참조 / 할당 / 새 내용</code> 집합 순서이며, <code>∅</code> 는 이 두 block 중 해당하는 것이 없다는 뜻이다. 기존 block 2 의 참조와 할당은 그대로다.</p>
+<pre><code class="language-text">M = 참조 집합과 할당 집합이 같으면 C, 다르면 INC
+G = 참조 집합에서 새 내용 집합을 뺀 block 수
+R = 참조 집합에서 할당 집합을 뺀 block 수
+L = 할당 집합에서 참조 집합을 뺀 block 수
+</code></pre>
 <p>Trial 2 에서는 I 가 남아 두 block 을 참조하지만 B 가 없어 둘 다 free 다. D6 만 남았으므로 참조한 block 중 7 만 옛 내용이다. 그래서 G 는 1, R 은 2 다. 참조 없이 할당된 block 은 없으므로 L 은 0 이다. 같은 방식으로 각 행을 독립적으로 판정한다.</p>
 <table>
 <thead>
 <tr>
 <th>Trial</th>
-<th>상태</th>
+<th>block 번호: 참조 / 할당 / 새 내용</th>
 <th>M</th>
-<th>G,R,L</th>
+<th>G,R,L (blocks)</th>
 <th>적용한 규칙 · 이유</th>
 </tr>
 </thead>
@@ -172,13 +183,13 @@
 <td>2</td>
 <td>{2,6,7}</td>
 <td>00100011</td>
-<td>6 · 7 을 0 → 1, 참조한 공간의 재할당 방지</td>
+<td>block 6 · 7 의 bit: free 0 → 할당 1, 참조한 공간의 재할당 방지</td>
 </tr>
 <tr>
 <td>3</td>
 <td>{2}</td>
 <td>00100000</td>
-<td>6 · 7 을 1 → 0, 참조 없는 공간 반환</td>
+<td>block 6 · 7 의 bit: 할당 1 → free 0, 참조 없는 공간 반환</td>
 </tr>
 </tbody>
 </table>

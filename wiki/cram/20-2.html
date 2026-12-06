@@ -136,12 +136,24 @@
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 먼저 create 의 name lookup 과 inode 할당 비용을 지문에서 가져온다. 나머지 호출은 새 공간이 필요한 append 와 기존 공간을 쓰는 overwrite 로 나눈다. (a) 의 절차에서 R 과 W 를 세어 append 에 적용하고, overwrite 에는 지문이 정한 별도 절차를 쓴다. 비용 합계와 file 크기는 따로 구해야 overwrite 를 크기 증가로 잘못 세지 않는다.</p>
 <p><strong>계산</strong> create 의 R 은 root inode · root data · lab inode · lab data · inode bitmap · 새 inode block 이다. W 는 inode bitmap · lab data · 새 inode · lab inode 다. 새 inode block 은 다른 inode 를 보존하려고 읽고 해당 자리만 초기화한다.</p>
+<pre><code class="language-text">총 R = create R + append 횟수 × append 당 R + overwrite R
+총 W = create W + append 횟수 × append 당 W + overwrite W
+총 R = create R 6 + append 3회 × 회당 R 2 + overwrite R 1
+     = 13 reads
+총 W = create W 4 + append 3회 × 회당 W 3 + overwrite W 2
+     = 15 writes
+</code></pre>
+<pre><code class="language-text">총 I/O = 총 R + 총 W
+최종 크기 = 할당 data block 수 × block 크기
+총 I/O = R 13 + W 15 = 28 I/Os
+최종 크기 = data 3 blocks × block 4096 B = 12288 B
+</code></pre>
 <table>
 <thead>
 <tr>
 <th>호출</th>
 <th>R · W</th>
-<th>직후 data block</th>
+<th>보유 logical block 번호</th>
 <th style="text-align:right">크기(B)</th>
 <th>규칙 · 이유</th>
 </tr>
@@ -181,27 +193,6 @@
 <td>0, 1, 2</td>
 <td style="text-align:right">12288</td>
 <td>새 block 추가, overwrite 는 크기 유지</td>
-</tr>
-<tr>
-<td>총 R</td>
-<td>6 + 3 × 2 + 1 = 13</td>
-<td>—</td>
-<td style="text-align:right">—</td>
-<td>호출별 read 합산</td>
-</tr>
-<tr>
-<td>총 W</td>
-<td>4 + 3 × 3 + 2 = 15</td>
-<td>—</td>
-<td style="text-align:right">—</td>
-<td>호출별 write 합산</td>
-</tr>
-<tr>
-<td>총 I/O · 최종 크기</td>
-<td>13 + 15 = 28</td>
-<td>3 blocks</td>
-<td style="text-align:right">3 × 4096 = 12288</td>
-<td>새로 붙인 block 만 크기에 더함</td>
 </tr>
 </tbody>
 </table>

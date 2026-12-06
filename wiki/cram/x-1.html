@@ -82,6 +82,7 @@ per-CPU free list 와 bucket cache 는 자주 쓰는 자료를 나눠 lock conte
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 매 사건을 시작할 때 local 이 비었는지 먼저 본다. 비었으면 donor 에서 batch 를 떼고 첫 page 를 반환하며, 비어 있지 않으면 head 만 꺼낸다. free 사건은 그 시점의 CPU head 에 넣은 뒤 다음 사건으로 넘어간다. 따라서 반환값과 사건 뒤 남은 free list 를 서로 다른 칸에 적어야 한다.</p>
 <p><strong>계산</strong></p>
+<p>steal page 수 = min(batch 상한, donor 의 남은 page 수).</p>
 <table>
 <thead>
 <tr>
@@ -105,7 +106,7 @@ per-CPU free list 와 bucket cache 는 자주 쓰는 자료를 나눠 lock conte
 <td>A</td>
 <td>D→E→F</td>
 <td>B→C</td>
-<td>local 이 비어 min(3,6)=3장 steal</td>
+<td>steal page 수 = min(상한 3, donor 6 pages) = 3 pages</td>
 </tr>
 <tr>
 <td>CPU0 free(A)</td>
@@ -133,7 +134,7 @@ per-CPU free list 와 bucket cache 는 자주 쓰는 자료를 나눠 lock conte
 <td>A</td>
 <td>F</td>
 <td>D→E</td>
-<td>다시 비어 min(3,4)=3장 steal</td>
+<td>steal page 수 = min(상한 3, donor 4 pages) = 3 pages</td>
 </tr>
 </tbody>
 </table>
@@ -190,6 +191,7 @@ per-CPU free list 와 bucket cache 는 자주 쓰는 자료를 나눠 lock conte
 </ul>
 <p><strong>왜 이렇게 구하나</strong> Q 는 bucket lock 을 쥔 지금 b 를 다시 찾고 refcnt 를 올려 reference 를 확보해야 한다. 그다음 두 spinlock 을 놓아도 refcnt 가 b 의 재사용을 막으므로 sleeplock 에서 안전하게 기다릴 수 있다. P 가 아직 sleeplock 을 쥐고 있으므로 마지막 A 에서 대기한다. D 를 고르면 이미 있는 key 의 buffer 를 하나 더 만들어 조건을 어긴다.</p>
 <p><strong>계산</strong></p>
+<p>대기 때 refcnt = P 의 reference 수 + Q 가 확보할 reference 수.</p>
 <table>
 <thead>
 <tr>
@@ -218,7 +220,7 @@ per-CPU free list 와 bucket cache 는 자주 쓰는 자료를 나눠 lock conte
 <tr>
 <td>E</td>
 <td>b 의 reference 확보</td>
-<td>2</td>
+<td>P 1 + Q 1 = 2</td>
 <td>eviction · bucket</td>
 <td>P 의 reference 에 Q 의 reference 를 더한다</td>
 </tr>

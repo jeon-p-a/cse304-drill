@@ -141,6 +141,10 @@
 </ul>
 <p><strong>왜 이렇게 구하나</strong> directory 는 뒤에 생길 file 을 위한 공간을 나누고, regular file 은 부모 가까이에 모은다. 따라서 종류를 먼저 가른 뒤 그에 맞는 규칙으로 group 을 고른다. G3 는 D 가 가장 작지만 I 가 0 이라 inode 를 줄 수 없다. 선택한 group 만 갱신해야 뒤의 directory 비교에 앞선 할당이 반영된다.</p>
 <p><strong>계산</strong> 상태는 <code>(D, I, B)</code> 순서다. directory 는 inode 와 data block 을 하나씩 쓰고 D 도 하나 늘린다. regular file 은 inode 하나와 주어진 수의 data blocks 를 쓴다. 표에 없는 group 은 그대로다.</p>
+<pre><code class="language-text">directory 수 D = 직전 D + 이번에 만든 directory 수
+빈 inode 수 I = 직전 I − 이번에 쓴 inode 수
+빈 data block 수 B = 직전 B − 이번에 쓴 data block 수
+</code></pre>
 <table>
 <thead>
 <tr>
@@ -155,43 +159,43 @@
 <tr>
 <td>1 · directory n</td>
 <td>G2</td>
-<td>(1, 6, 10)</td>
-<td>(2, 5, 9)</td>
+<td>(D 1, I 6, B 10)</td>
+<td>(D 2, I 5, B 9)</td>
 <td>D 가 1 인 G1 · G2 중 I 가 큰 곳</td>
 </tr>
 <tr>
 <td>2 · file x</td>
 <td>G2</td>
-<td>(2, 5, 9)</td>
-<td>(2, 4, 6)</td>
+<td>(D 2, I 5, B 9)</td>
+<td>(D 2, I 4, B 6)</td>
 <td>부모 n 을 따름, data 3 blocks 사용</td>
 </tr>
 <tr>
 <td>3 · file y</td>
 <td>G1</td>
-<td>(1, 4, 9)</td>
-<td>(1, 3, 7)</td>
+<td>(D 1, I 4, B 9)</td>
+<td>(D 1, I 3, B 7)</td>
 <td>부모 media 를 따름, data 2 blocks 사용</td>
 </tr>
 <tr>
 <td>4 · directory m</td>
 <td>G1</td>
-<td>(1, 3, 7)</td>
-<td>(2, 2, 6)</td>
+<td>(D 1, I 3, B 7)</td>
+<td>(D 2, I 2, B 6)</td>
 <td>G0 · G2 의 D 는 2, G1 만 1</td>
 </tr>
 <tr>
 <td>5 · file z</td>
 <td>G1</td>
-<td>(2, 2, 6)</td>
-<td>(2, 1, 2)</td>
+<td>(D 2, I 2, B 6)</td>
+<td>(D 2, I 1, B 2)</td>
 <td>부모 m 을 따름, data 4 blocks 사용</td>
 </tr>
 <tr>
 <td>6 · directory t</td>
 <td>G0</td>
-<td>(2, 6, 12)</td>
-<td>(3, 5, 11)</td>
+<td>(D 2, I 6, B 12)</td>
+<td>(D 3, I 5, B 11)</td>
 <td>후보의 D 는 모두 2, I 는 G0 · G1 · G2 순 6 · 1 · 4</td>
 </tr>
 </tbody>
@@ -211,9 +215,9 @@
 <thead>
 <tr>
 <th>Group</th>
-<th style="text-align:right">D</th>
-<th style="text-align:right">I</th>
-<th style="text-align:right">B</th>
+<th style="text-align:right">directory 수 D</th>
+<th style="text-align:right">빈 inode 수 I</th>
+<th style="text-align:right">빈 data block 수 B</th>
 <th>적용한 규칙 · 이유</th>
 </tr>
 </thead>
@@ -259,11 +263,15 @@
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 둘 다 <code>/work</code> 아래지만 바로 위 부모는 n 과 m 으로 다르다. 새 directory 를 분산한 뒤 file 을 각 부모에 모았으므로 전체 path 의 공통 조상으로 위치를 정하면 안 된다. (a) 의 file 생성 행에서 group 을 읽은 뒤 서로 다른 이름만 센다.</p>
 <p><strong>계산</strong> (a) 에서 기록한 부모와 file 위치를 읽는다.</p>
+<pre><code class="language-text">서로 다른 group 수 = 중복을 뺀 배치 group 집합의 원소 수
+배치 group 집합 = x 의 G2, z 의 G1 → {G2,G1}
+서로 다른 group 수 = {G2,G1} 의 원소 수 = 2 groups
+</code></pre>
 <table>
 <thead>
 <tr>
 <th>file</th>
-<th>group</th>
+<th>배치 group</th>
 <th>적용한 규칙 · 이유</th>
 </tr>
 </thead>

@@ -80,6 +80,11 @@ MMU 는 범위 검사와 주소 덧셈을 맡는다. OS 는 그때 쓸 base 와 
 <p><strong>왜 이렇게 구하나</strong> instruction 하나마다 fetch 를 먼저 세고, 그 instruction 이 memory 에 접근하면 load 나 store 를 더한다. <code>0x0(%ebx)</code> 는 %ebx 에 든 VA 에 0 B 를 더한 곳의 memory 이고, <code>%eax</code> 는 register operand 이다.
 그래서 instruction 이름만 세지 말고 operand 이 memory 인지까지 확인한다.</p>
 <p><strong>계산</strong></p>
+<pre><code class="language-text">reference 수 = fetch 수 + data reference 수
+data reference 수 = load 수 + store 수
+data reference 수 = load 2 회 + store 1 회 = 3 회
+전체 reference 수 = fetch 4 회 + data 3 회 = 7 회
+</code></pre>
 <table>
 <thead>
 <tr>
@@ -138,7 +143,21 @@ MMU 는 범위 검사와 주소 덧셈을 맡는다. OS 는 그때 쓸 base 와 
 <li>bounds 12 KB 와 각 VA 를 비교한다. 가장 큰 y 의 VA 9 KB 도 그보다 작아 모든 reference 가 통과한다.</li>
 <li>첫 fetch 의 VA 1000 에 base 를 더한 뒤 load x 로 넘어간다. 같은 순서를 끝까지 지켜야 PA 목록이 실제 실행 순서와 일치한다.</li>
 </ol>
-<p><strong>계산</strong> 단위 변환은 base = 16 × (1000 + 24) = 16384 B 처럼 한다. 나머지는 bounds = 12288 B, x VA = 8192 B, y VA = 9216 B 다. 모든 reference VA 가 0 이상이고 최댓값도 9216 &lt; 12288 이므로 모두 통과한다. 표의 x · y 는 처음 저장된 data 값이다.</p>
+<p><strong>계산</strong></p>
+<pre><code class="language-text">B 단위 크기 = KB 단위 크기 × 환산율
+환산율 = 큰 묶음 1000 B/KB + 나머지 24 B/KB
+       = 1024 B/KB
+base = base 16 KB × 환산 1024 B/KB = 16384 B
+</code></pre>
+<pre><code class="language-text">PA = base + VA
+범위 조건 = 허용 하한 ≤ VA &lt; bounds
+bounds = 12288 B
+x VA = 8192 B
+y VA = 9216 B
+범위 검사 = 허용 하한 0 B ≤ 모든 reference VA
+          ≤ 최대 VA 9216 B &lt; bounds 12288 B → 통과
+</code></pre>
+<p>표의 x · y 는 처음 저장된 data 값이다.</p>
 <table>
 <thead>
 <tr>
@@ -153,35 +172,35 @@ MMU 는 범위 검사와 주소 덧셈을 맡는다. OS 는 그때 쓸 base 와 
 <tr>
 <td>1 fetch</td>
 <td>1000</td>
-<td>16384 + 1000 = 17384</td>
+<td>base 16384 + VA 1000 = 17384 B</td>
 <td>첫 movl 준비</td>
 <td>instruction 부터 읽음</td>
 </tr>
 <tr>
 <td>2 load</td>
 <td>8192</td>
-<td>16384 + 8192 = 24576</td>
+<td>base 16384 + VA 8192 = 24576 B</td>
 <td>%eax = x</td>
 <td>x 를 읽음</td>
 </tr>
 <tr>
 <td>3 fetch</td>
 <td>1004</td>
-<td>16384 + 1004 = 17388</td>
+<td>base 16384 + VA 1004 = 17388 B</td>
 <td>둘째 movl 준비</td>
 <td>다음 instruction 을 읽음</td>
 </tr>
 <tr>
 <td>4 load</td>
 <td>9216</td>
-<td>16384 + 9216 = 25600</td>
+<td>base 16384 + VA 9216 = 25600 B</td>
 <td>%edx = y</td>
 <td>y 를 읽음</td>
 </tr>
 <tr>
 <td>5 fetch</td>
 <td>1008</td>
-<td>16384 + 1008 = 17392</td>
+<td>base 16384 + VA 1008 = 17392 B</td>
 <td>addl 준비</td>
 <td>instruction 만 읽음</td>
 </tr>
@@ -195,14 +214,14 @@ MMU 는 범위 검사와 주소 덧셈을 맡는다. OS 는 그때 쓸 base 와 
 <tr>
 <td>6 fetch</td>
 <td>1010</td>
-<td>16384 + 1010 = 17394</td>
+<td>base 16384 + VA 1010 = 17394 B</td>
 <td>마지막 movl 준비</td>
 <td>저장 instruction 을 읽음</td>
 </tr>
 <tr>
 <td>7 store</td>
 <td>8192</td>
-<td>16384 + 8192 = 24576</td>
+<td>base 16384 + VA 8192 = 24576 B</td>
 <td>memory x 에 합 저장</td>
 <td>%ebx 가 그대로여서 같은 곳에 씀</td>
 </tr>
@@ -220,6 +239,10 @@ MMU 는 범위 검사와 주소 덧셈을 맡는다. OS 는 그때 쓸 base 와 
 <p><strong>왜 이렇게 구하나</strong> 새 bounds = 9 KB = 9216 B 만 적용하고 (b) 의 reference 순서를 따라간다. 끝 경계를 제외하므로 VA ≥ bounds 이면 멈춘다. 여기서는 y 의 VA 가 경계와 같다.
 base 는 그대로여도 허용 길이가 줄었으므로 이전에 가능했던 접근이 실패할 수 있다.</p>
 <p><strong>계산</strong></p>
+<pre><code class="language-text">범위 조건 = 허용 하한 ≤ VA &lt; bounds
+허용 하한 = 0 B
+bounds = 9216 B
+</code></pre>
 <table>
 <thead>
 <tr>
@@ -233,25 +256,25 @@ base 는 그대로여도 허용 길이가 줄었으므로 이전에 가능했던
 <tr>
 <td>1 fetch</td>
 <td>1000</td>
-<td>0 ≤ 1000 &lt; 9216 → 통과</td>
+<td>허용 하한 0 ≤ VA 1000 &lt; bounds 9216 B → 통과</td>
 <td>첫 instruction 은 범위 안</td>
 </tr>
 <tr>
 <td>2 load</td>
 <td>8192</td>
-<td>0 ≤ 8192 &lt; 9216 → 통과</td>
+<td>허용 하한 0 ≤ VA 8192 &lt; bounds 9216 B → 통과</td>
 <td>x 는 범위 안</td>
 </tr>
 <tr>
 <td>3 fetch</td>
 <td>1004</td>
-<td>0 ≤ 1004 &lt; 9216 → 통과</td>
+<td>허용 하한 0 ≤ VA 1004 &lt; bounds 9216 B → 통과</td>
 <td>둘째 instruction 도 범위 안</td>
 </tr>
 <tr>
 <td>4 load</td>
 <td>9216</td>
-<td>9216 &lt; 9216 은 거짓 → exception</td>
+<td>VA 9216 &lt; bounds 9216 B 는 거짓 → exception</td>
 <td>y 는 끝 경계에 있음</td>
 </tr>
 </tbody>

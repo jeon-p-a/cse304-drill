@@ -57,9 +57,14 @@
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 먼저 inode 번호를 table 안의 byte 거리로 바꾼다. table 시작 주소를 더하면 기준이 partition 시작으로 바뀐다. 그 주소를 block 크기로 나눈 몫이 inode 를 담은 block 번호다. 단위를 바꾸는 계산보다 기준점을 맞추는 계산이 먼저다.</p>
 <p><strong>계산</strong></p>
-<pre><code class="language-text">table 내 offset = 32 × 256 B = 8192 B
-inode byte 주소 = 12288 B + 8192 B = 20480 B
-partition 기준 block 번호 = 20480 B ÷ 4096 B = 5
+<pre><code class="language-text">table 내 offset = inode 번호 × inode 크기
+inode byte 주소 = table 시작 주소 + table 내 offset
+partition 기준 block 번호 = inode byte 주소 ÷ block 크기 의 몫
+table 내 offset = inode 번호 32 × inode 크기 256 B = 8192 B
+inode byte 주소 = table 시작 12288 B + table 내 offset 8192 B
+                = 20480 B
+partition 기준 block 번호 = inode 주소 20480 B ÷ block 4096 B
+                         = block 5
 </code></pre>
 <p><strong>이 값의 뜻</strong> 이 inode 는 구한 block 의 첫 byte 에 놓인다. 이 주소는 inode 를 꺼낼 위치이며 file data 의 주소는 아니다. 내용은 inode 안의 pointer 를 따라가야 찾을 수 있다.</p>
 <h2 id="b-data-를-가리키는-index-공간-세기">(b) data 를 가리키는 index 공간 세기</h2>
@@ -73,11 +78,18 @@ partition 기준 block 번호 = 20480 B ÷ 4096 B = 5
 </ul>
 <p><strong>왜 이렇게 구하나</strong> file 앞부분은 direct, 그다음은 single 이 맡으므로 이들이 담당한 data 수를 먼저 뺀다. 남은 data 를 leaf 하나의 용량으로 나누고 올림하면 필요한 leaf 수가 나온다. 마지막에 leaf 들을 가리키는 double root 와 single index 도 더한다. root 는 leaf 마다 새로 만드는 block 이 아니라 함께 쓰는 바깥 목록이다.</p>
 <p><strong>계산</strong></p>
-<pre><code class="language-text">K = 4096 B ÷ 4 B/pointer = 1024 pointers
-direct 와 single 의 data 수 = 12 + 1024 = 1036 blocks
-double 이 맡을 data 수 = 2062 − 1036 = 1026 blocks
-필요한 leaf 수 = ⌈1026 ÷ 1024⌉ = 2 blocks
-전체 index 수 = single 1 + double root 1 + leaf 2 = 4 blocks
+<pre><code class="language-text">K = block 크기 ÷ pointer 크기
+앞 구간 data 수 = direct 수 + single 용량
+double data 수 = 전체 data 수 − 앞 구간 data 수
+K = block 4096 B ÷ pointer 4 B/pointer = 1024 pointers
+앞 구간 data 수 = direct 12 + single 1024 = 1036 blocks
+double data 수 = 전체 2062 − 앞 구간 1036 = 1026 blocks
+</code></pre>
+<pre><code class="language-text">leaf 수 = double data 수 ÷ leaf 용량 을 올림
+전체 index 수 = single index 수 + double root 수 + leaf 수
+leaf 수 = ⌈double data 1026 ÷ leaf 용량 1024⌉ = 2 blocks
+전체 index 수 = single 1 + double root 1 + leaf 2
+              = 4 blocks
 </code></pre>
 <p><strong>이 값의 뜻</strong> double 의 data 1026개는 첫 leaf 의 1024개와 다음 leaf 의 2개로 나뉜다. 덜 찬 leaf 도 하나를 할당하므로 실제 index 수는 4개다. inode-table block 은 문제에서 제외했다.</p>
 <h2 id="c-byte-위치를-pointer-경로로-바꾸기">(c) byte 위치를 pointer 경로로 바꾸기</h2>
@@ -92,15 +104,42 @@ double 이 맡을 data 수 = 2062 − 1036 = 1026 blocks
 </ul>
 <p><strong>왜 이렇게 구하나</strong> 먼저 byte 위치에서 data block 번호와 내부 위치를 분리한다. 그 번호가 어느 구간에 드는지 판단한 뒤, 앞 구간을 빼서 해당 index 안의 순번으로 바꾼다. 뒤의 두 offset 은 첫 leaf 에서 다음 leaf 로 넘어가는 경계 가까이에 있으므로 경계에서 얼마나 떨어졌는지 보면 손으로 계산하기 쉽다. 경계 block 번호를 큰 거듭제곱 부분과 direct 개수로 나누면 앞서 구한 direct 구간 크기를 다시 쓸 수 있다.</p>
 <p><strong>계산</strong> direct 구간 다음에 single 구간이 시작한다. leaf 경계는 direct · single · 첫 leaf 가 맡은 data block 을 모두 지난 위치다. 경계 byte 는 다음 block 의 시작이므로 바로 앞 byte 는 이전 block 의 마지막 위치다.</p>
-<p>경계 계산의 큰 부분은 2048 × 4096 B = 2¹¹ × 2¹² B = 2²³ B = 8388608 B 다. 여기에 아래에서 구한 single 시작 주소를 더한다.</p>
-<pre><code class="language-text">single 시작 = 12 × 4096 B = 49152 B
-49161 B = 49152 B + 9 B → single[0], 내부 9 B
-leaf 경계 block = 12 + 1024 + 1024 = 2060
-leaf 경계 = (2048 + 12) × 4096 B = 8437760 B
-8437759 B = 경계 − 1 B → block 2059, 내부 4095 B
-8437777 B = 경계 + 17 B → block 2060, 내부 17 B
-둘째 순번 = 2059 − 1036 = 1023 = 0 × 1024 + 1023
-셋째 순번 = 2060 − 1036 = 1024 = 1 × 1024 + 0
+<pre><code class="language-text">single 시작 = direct 수 × block 크기
+첫 offset = single 시작 + block 내부 offset
+single entry index = logical block − direct 수
+single 시작 = direct 12 × block 4096 B = 49152 B
+첫 offset = single 시작 49152 B + 내부 9 B = 49161 B
+single entry index = logical 12 − direct 12 = 0 → single[0]
+</code></pre>
+<pre><code class="language-text">leaf 경계 logical block = direct 수 + single 용량 + 첫 leaf 용량
+leaf 경계 logical block = direct 12 + single 1024
+                       + 첫 leaf 1024
+                = block 2060
+</code></pre>
+<pre><code class="language-text">큰 부분 크기 = (single 용량 + 첫 leaf 용량) × block 크기
+leaf 경계 = leaf 경계 logical block × block 크기
+큰 부분 크기 = single·첫 leaf 합 2048 × block 4096 B
+             = single·첫 leaf 합 2¹¹ × block 2¹² B = 2²³ B
+             = 8388608 B
+leaf 경계 = (큰 부분 data 수 2048 + direct 수 12) × block 4096 B
+          = 8437760 B
+</code></pre>
+<pre><code class="language-text">offset = leaf 경계 ± 거리 (앞이면 −, 뒤면 +)
+경계 앞 offset:
+  offset = 경계 8437760 B − 거리 1 B = 8437759 B
+  logical block = 2059, 내부 offset = 4095 B
+경계 뒤 offset:
+  offset = 경계 8437760 B + 거리 17 B = 8437777 B
+  logical block = 2060, 내부 offset = 17 B
+</code></pre>
+<pre><code class="language-text">double 순번 = logical block − 앞 구간 data 수
+double 순번 = outer × leaf 용량 + inner
+둘째 offset:
+  double 순번 = logical 2059 − 앞 구간 1036 = 1023
+              = outer 0 × leaf 용량 1024 + inner 1023
+셋째 offset:
+  double 순번 = logical 2060 − 앞 구간 1036 = 1024
+              = outer 1 × leaf 용량 1024 + inner 0
 </code></pre>
 <table>
 <thead>
@@ -146,7 +185,8 @@ leaf 경계 = (2048 + 12) × 4096 B = 8437760 B
 <li>double 을 거치면 매번 같은 read 수인가? → 앞 접근에서 읽은 root 가 cache 에 남으면 다시 disk 에 가지 않는다. leaf 와 data 도 각각 이미 있는지 확인한다.</li>
 </ul>
 <p><strong>왜 이렇게 구하나</strong> (c) 의 경로를 inode 에서 data 까지 따라가며 필요한 block 을 나열한다. 그중 현재 cache 에 없는 block 만 읽고, 읽은 직후 cache 에 넣는다. 다음 접근은 이 상태에서 이어 가므로 경로의 층수만 세어 비용을 고정하면 root 재사용을 놓친다.</p>
-<p><strong>계산</strong> S 는 single index, R 은 double root, L 은 leaf, D 는 logical data block 이다. 숫자는 physical disk 주소가 아닌 leaf · logical block 번호다.</p>
+<p><strong>계산</strong> S 는 single index, R 은 double root, L 은 leaf, D 는 logical data block 이다. 숫자는 physical disk 주소가 아닌 leaf · logical block 번호다.
+총 disk read = 접근별 추가 disk read 의 합이다.</p>
 <table>
 <thead>
 <tr>
@@ -177,7 +217,7 @@ leaf 경계 = (2048 + 12) × 4096 B = 8437760 B
 </tr>
 <tr>
 <td>합계</td>
-<td>2 + 3 + 2 = 7회</td>
+<td>첫 접근 2 + 둘째 접근 3 + 셋째 접근 2 = 7 reads</td>
 <td>위와 같음</td>
 <td>새로 읽은 block 만 합산</td>
 </tr>
