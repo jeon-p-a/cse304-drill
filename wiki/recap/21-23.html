@@ -193,7 +193,7 @@
 </tr>
 </tbody>
 </table>
-<p>journal mode 는 data 를 두 번 써서 가장 느리다. 횟수를 물으면 metadata m 개, data d 개일 때 journal 은 2(m + d) + 2, 나머지 둘은 2m + d + 2 다.</p>
+<p>journal mode 는 data 도 두 번 쓰므로 write 가 가장 많다. 횟수를 물으면 metadata m 개, data d 개일 때 journal 은 2(m + d) + 2, 나머지 둘은 2m + d + 2 다.</p>
 <h2 id="23강-lfs-모두-이어서-쓴다">23강 LFS: 모두 이어서 쓴다</h2>
 <p><strong>문제.</strong> disk 는 이어서 쓸 때 빠르다. 그런데 보통 file system 은 inode, bitmap, data 자리를 오가며 쓴다.</p>
 <p><strong>해결.</strong> LFS 는 disk 전체를 log 하나로 본다. 고친 것을 <strong>제자리에 덮어쓰지 않고 늘 끝에 붙인다</strong>.</p>
@@ -278,7 +278,7 @@ log:  [ D ][ I ][ imap ]              쓰는 순서
 <ul>
 <li>CR 은 <strong>둘</strong>을 두고 번갈아 쓴다. 쓰는 순서는 <strong>앞 timestamp → 내용 → 뒤 timestamp</strong> 다.</li>
 <li>앞뒤 timestamp 가 <strong>같은</strong> CR 가운데 <strong>가장 최근</strong> 것을 쓴다. 다르면 쓰다가 만 것이다.</li>
-<li>CR 뒤에 쓴 segment 는 log 끝에서부터 따라가며 되살린다. 이것이 <strong>roll forward</strong> 다.</li>
+<li>CR 을 쓴 뒤에 쓴 segment 는 <strong>CR 에 적힌 log 의 끝</strong>에서 다음 segment 를 따라가며 되살린다. 이것이 <strong>roll forward</strong> 다.</li>
 </ul>
 <h2 id="정의를-보고-용어-쓰기">정의를 보고 용어 쓰기</h2>
 <table>
