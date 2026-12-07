@@ -61,7 +61,7 @@
 </tr>
 <tr>
 <td>&quot;table 이 몇 개 필요한가&quot;</td>
-<td>맨 아래부터 센다. 서로 다른 윗부분 index 의 수가 table 수다</td>
+<td>단계마다 그 table 까지 오는 <strong>윗 index 묶음</strong>이 몇 가지인지 센다. root 는 1개다</td>
 </tr>
 <tr>
 <td>segment 마다 base 와 bound (hybrid)</td>
@@ -181,7 +181,7 @@
 <ul>
 <li>좋은 점: TLB miss 가 줄고 page table 이 작아진다.</li>
 <li>나쁜 점: memory 를 더 쓰고, tail latency 가 커지고, 이어진 2 MB 를 구하기 어렵다.</li>
-<li><strong>promotion</strong>: 4 KB page 512개를 2 MB 하나로 바꾼다. physical 에서 이어져 있지 않으면 <strong>compaction</strong> 을 먼저 한다.</li>
+<li><strong>promotion</strong>: virtual 에서 이어진 4 KB page 512개를 2 MB 하나로 바꾼다. physical 에서 같은 순서로 이어져 있지 않으면 <strong>compaction</strong> 을 먼저 한다.</li>
 <li><strong>demotion</strong>: 2 MB 를 다시 4 KB 512개로 나눈다. 일부만 돌려줄 때 필요하다.</li>
 <li><strong>THP</strong> (Transparent Huge Page) 는 이 일을 OS 가 알아서 한다.</li>
 </ul>

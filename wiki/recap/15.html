@@ -49,10 +49,10 @@
 </tr>
 <tr>
 <td>배열 loop 와 TLB</td>
-<td>시작 VA 부터 page 경계를 긋는다. <strong>page 마다 첫 접근만 miss</strong> 다</td>
+<td>시작 VA 부터 page 경계를 긋는다. TLB 가 빈 채로 시작하면 <strong>page 마다 첫 접근만 miss</strong> 다</td>
 </tr>
 <tr>
-<td>memory access 횟수</td>
+<td>memory access 횟수 (1단계 page table)</td>
 <td>TLB hit 는 1번, miss 는 2번 (PTE 와 data)</td>
 </tr>
 <tr>
@@ -70,6 +70,10 @@
 <tr>
 <td>공유 page 에 처음 write</td>
 <td>그 page 하나만 복사하고 <strong>쓴 쪽의 PTE</strong> 만 바꾼다</td>
+</tr>
+<tr>
+<td>code page (RE) 에 write</td>
+<td>복사하지 않는다. MMU 가 막는다</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +134,7 @@
 </tr>
 </tbody>
 </table>
-<p>page 를 두 배로 키우면 page table 은 절반이 되고 internal fragmentation 은 커진다.</p>
+<p>page 를 두 배로 키우면 page table 은 절반이 되고 internal fragmentation 은 커지기 쉽다.</p>
 <h2 id="tlb-miss-처리-순서">TLB miss 처리 순서</h2>
 <div class="card" id="card-undefined"><div class="head">Hardware-managed TLB</div><ol>
 <li>Jump to the current page table (PTBR)</li>
@@ -212,7 +216,7 @@
 <ol>
 <li>32-bit VA, 8 KB page, 4 B PTE 이면 page table 은 몇 MB 인가?</li>
 <li>다른 process 의 같은 VPN 이 TLB 에 있다. ASID 가 있으면 hit 인가?</li>
-<li><code>fork</code> 뒤 같은 page 에 두 번 쓰면 복사는 몇 번인가?</li>
+<li><code>fork</code> 뒤 child 가 같은 data page 에 두 번 쓰면 복사는 몇 번인가?</li>
 </ol>
 <details class="answer"><summary>답과 해설 보기</summary><ol>
 <li>offset 13 bit, VPN 19 bit. 2¹⁹ × 4 B = 2 MB.</li>

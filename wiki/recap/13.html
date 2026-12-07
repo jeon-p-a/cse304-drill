@@ -37,7 +37,7 @@
 </tr>
 <tr>
 <td>assembly 와 &quot;memory reference 몇 번&quot;</td>
-<td>한 줄마다 fetch 1번. 괄호 <code>0x0(%ebx)</code> 가 있으면 data 접근 1번을 더한다</td>
+<td>한 줄마다 fetch 1번. <code>0x0(%ebx)</code> 처럼 memory 를 읽거나 쓰면 data 접근 1번을 더한다</td>
 </tr>
 <tr>
 <td>괄호가 왼쪽에 있다 <code>movl 0x0(%ebx), %eax</code></td>
@@ -82,7 +82,7 @@
 </tr>
 <tr>
 <td>reference 횟수</td>
-<td>명령어 수 + 괄호가 있는 명령어 수</td>
+<td>명령어 수 + load 와 store 의 수</td>
 <td>4 + 3 = <strong>7</strong></td>
 </tr>
 <tr>

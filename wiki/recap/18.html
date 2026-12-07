@@ -36,7 +36,7 @@
 <td>sector 하나의 transfer = 한 바퀴 ÷ sectors/track</td>
 </tr>
 <tr>
-<td>이어진 sector k 개</td>
+<td>같은 track 의 이어진 sector k 개</td>
 <td>seek 와 rotation 은 1번, transfer 만 k 배</td>
 </tr>
 <tr>
@@ -53,7 +53,7 @@
 </tr>
 <tr>
 <td>느린 device</td>
-<td>interrupt. device 시간이 context switch 비용보다 길 때 이득이다</td>
+<td>interrupt. device 시간이 <strong>context switch 두 번</strong>보다 길 때 이득이다</td>
 </tr>
 <tr>
 <td>CPU 가 data 를 옮긴다</td>

@@ -118,7 +118,7 @@
 </tr>
 </tbody>
 </table>
-<p>고른 chunk 를 나누면 남은 chunk 의 start 는 요청만큼 커지고 length 는 요청만큼 작아진다. best 와 worst 는 list 를 끝까지 봐야 한다.</p>
+<p>header 를 무시하는 문제에서는 남은 chunk 의 start 가 요청만큼 커지고 length 가 요청만큼 작아진다. header 가 있으면 아래처럼 요청 + 8 만큼 바뀐다. best 와 worst 는 list 를 끝까지 봐야 한다.</p>
 <h2 id="header-가-있는-heap">header 가 있는 heap</h2>
 <p>heap 4096 B 에 처음 free node 8 B 를 두면 free size 는 4088 이다.</p>
 <table>
@@ -175,7 +175,7 @@
 </tr>
 </tbody>
 </table>
-<p>external fragmentation 은 compaction 으로 없앨 수 있다. 대신 process 를 멈추고 data 를 복사하고 segment register 를 고쳐야 해서 비싸다.</p>
+<p>segment 때문에 생긴 external fragmentation 은 compaction 으로 없앨 수 있다. 대신 process 를 멈추고 data 를 복사하고 segment register 를 고쳐야 해서 비싸다.</p>
 <div class="box trap"><div class="lab">⚠️ 함정</div><p>빈칸의 합이 요청보다 커도 <strong>이어진 한 덩어리</strong>가 모자라면 실패한다. 10 B 짜리 둘이 떨어져 있으면 15 B 요청은 실패한다.</p>
 </div>
 <h2 id="가리고-답하기">가리고 답하기</h2>
