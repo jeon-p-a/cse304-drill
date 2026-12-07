@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 · 22 · 23강 처음 보는 사람용 압축본 · CSE304 기말 위키</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-rel="../" data-page="RX" data-app="1">
+<header class="mbar"><button type="button" class="mb-nav" aria-label="목차" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="mb-t">21 · 22 · 23강 처음 보는 사람용 압축본</button><button type="button" class="mb-gl">용어</button></header>
+<div class="layout nopanel">
+<nav class="nav" id="nav"><div class="brand"><a href="../index.html">CSE304 기말 위키</a></div><details open><summary>시작</summary><ul><li data-id="index" class=""><a href="../index.html">대문</a></li><li data-id="map" class=""><a href="../map.html">전체 지도</a></li></ul></details><details open><summary>벼락치기 정리본</summary><ul><li data-id="R" class=""><a href="../recap/index.html">2시간 계획</a></li><li data-id="RX" class="active"><a href="../recap/21-23.html">21 · 22 · 23강 압축본</a><div class="outline"><a href="#21강-ffs-가까이-놓는다">21강 FFS</a><a href="#22강-journaling-꺼져도-복구한다">22강 Journaling</a><a href="#23강-lfs-모두-이어서-쓴다">23강 LFS</a><a href="#정의를-보고-용어-쓰기">정의를 보고 용어 쓰기</a><a href="#1분-점검">1분 점검</a></div></li><li data-id="R13" class=""><a href="../recap/13.html">13강 · base and bounds</a></li><li data-id="R14" class=""><a href="../recap/14.html">14강 · segment 와 free list</a></li><li data-id="R15" class=""><a href="../recap/15.html">15강 · paging 과 TLB</a></li><li data-id="R16" class=""><a href="../recap/16.html">16강 · multi-level page table</a></li><li data-id="R17" class=""><a href="../recap/17.html">17강 · page fault 와 교체 정책</a></li><li data-id="R18" class=""><a href="../recap/18.html">18강 · I/O, HDD, RAID</a></li><li data-id="R19" class=""><a href="../recap/19.html">19강 · fd, offset, link</a></li><li data-id="R20" class=""><a href="../recap/20.html">20강 · inode 와 I/O 횟수</a></li><li data-id="R21" class=""><a href="../recap/21.html">21강 · FFS 와 extent</a></li><li data-id="R22" class=""><a href="../recap/22.html">22강 · crash 와 journaling</a></li><li data-id="R23" class=""><a href="../recap/23.html">23강 · LFS</a></li><li data-id="RQ" class=""><a href="../recap/check.html">마지막 점검</a></li></ul></details><details><summary>벼락치기 문제</summary><ul><li data-id="B" class=""><a href="../cram/index.html">차례</a></li><li data-id="B13-1" class=""><a href="../cram/13-1.html">1 · 명령어 실행의 메모리 참조와 bounds 경계</a></li><li data-id="B13-2" class=""><a href="../cram/13-2.html">2 · 빈 칸 할당 · PCB 저장과 복원 추적</a></li><li data-id="B14-1" class=""><a href="../cram/14-1.html">3 · segment 주소 변환 · stack 경계 · 접근 권한</a></li><li data-id="B14-2" class=""><a href="../cram/14-2.html">4 · 빈칸 병합 · 네 fit 전략 · 후속 할당 판정</a></li><li data-id="B15-1" class=""><a href="../cram/15-1.html">5 · 주소 변환과 PTE 권한 판정</a></li><li data-id="B15-2" class=""><a href="../cram/15-2.html">6 · page 크기별 공간 비용과 TLB 비교</a></li><li data-id="B16-1" class=""><a href="../cram/16-1.html">7 · 2단계 주소 변환과 invalid entry 추적</a></li><li data-id="B16-2" class=""><a href="../cram/16-2.html">8 · table 크기 · 최소 단계 수와 필요한 table 할당</a></li><li data-id="B17-1" class=""><a href="../cram/17-1.html">9 · Page fault 처리와 dirty page 의 평균 접근 시간</a></li><li data-id="B17-2" class=""><a href="../cram/17-2.html">10 · OPT · FIFO · LRU 비교와 Clock 손 추적</a></li><li data-id="B18-1" class=""><a href="../cram/18-1.html">11 · CPU 비용 비교와 DMA 주소 추적</a></li><li data-id="B18-2" class=""><a href="../cram/18-2.html">12 · HDD 접근 시간과 스케줄링 손 추적</a></li><li data-id="B19-1" class=""><a href="../cram/19-1.html">13 · fd 재사용과 read · lseek 추적</a></li><li data-id="B19-2" class=""><a href="../cram/19-2.html">14 · link 수와 끊어진 symbolic link 복구</a></li><li data-id="B20-1" class=""><a href="../cram/20-1.html">15 · inode 주소 · 다단계 index 와 cache 추적</a></li><li data-id="B20-2" class=""><a href="../cram/20-2.html">16 · create · append · overwrite 의 쓰기 순서와 비용</a></li><li data-id="B21-1" class=""><a href="../cram/21-1.html">17 · directory · file 배치와 group 상태 추적</a></li><li data-id="B21-2" class=""><a href="../cram/21-2.html">18 · 목표 성능에 맞는 chunk 와 indirect 배치</a></li><li data-id="B22-1" class=""><a href="../cram/22-1.html">19 · Crash 조합 판정과 fsck 복구 한계</a></li><li data-id="B22-2" class=""><a href="../cram/22-2.html">20 · Journal 완료 순서와 복구 replay</a></li><li data-id="B23-1" class=""><a href="../cram/23-1.html">21 · segment 크기와 실제 쓰기 속도 계산</a></li><li data-id="B23-2" class=""><a href="../cram/23-2.html">22 · log 배치부터 garbage · liveness · 읽기까지</a></li><li data-id="Bx-1" class=""><a href="../cram/x-1.html">23 · per-CPU 할당과 bcache 재검색 추적</a></li><li data-id="Bx-2" class=""><a href="../cram/x-2.html">24 · COW 참조 수와 superpage offset 추적</a></li><li data-id="B13-3" class=""><a href="../cram/13-3.html">25 · 주소 변환 시점과 call 대상 주소 비교</a></li><li data-id="B13-4" class=""><a href="../cram/13-4.html">26 · 가상 주소 공간의 크기와 code · heap · stack 배치</a></li><li data-id="B14-3" class=""><a href="../cram/14-3.html">27 · header 를 포함한 splitting · free list 내장</a></li><li data-id="B14-4" class=""><a href="../cram/14-4.html">28 · base and bounds 의 낭비 · segment 와 code sharing</a></li><li data-id="B15-3" class=""><a href="../cram/15-3.html">29 · TLB miss 처리 순서와 context switch</a></li><li data-id="B15-4" class=""><a href="../cram/15-4.html">30 · fork 뒤 page 공유와 copy-on-write</a></li><li data-id="B16-3" class=""><a href="../cram/16-3.html">31 · hybrid 의 segment 선택과 bound 검사</a></li><li data-id="B16-4" class=""><a href="../cram/16-4.html">32 · huge page 의 낭비와 THP 동작 순서</a></li><li data-id="B17-3" class=""><a href="../cram/17-3.html">33 · Working set 과 thrashing 판정, watermark 손 추적</a></li><li data-id="B17-4" class=""><a href="../cram/17-4.html">34 · Workload 별 Random 비교와 Belady’s anomaly</a></li><li data-id="B18-3" class=""><a href="../cram/18-3.html">35 · RAID 용량과 신뢰성 비교 및 parity 복구</a></li><li data-id="B18-4" class=""><a href="../cram/18-4.html">36 · Canonical device 구조와 protocol 및 I/O 주소 판정</a></li><li data-id="B19-3" class=""><a href="../cram/19-3.html">37 · permission 비트 읽기와 바꾸기</a></li><li data-id="B19-4" class=""><a href="../cram/19-4.html">38 · directory API 와 rename 의 atomic update</a></li><li data-id="B20-3" class=""><a href="../cram/20-3.html">39 · directory entry 와 open · read 의 disk I/O 추적</a></li><li data-id="B20-4" class=""><a href="../cram/20-4.html">40 · write buffering 의 disk write 수와 영속성 시점</a></li><li data-id="B21-3" class=""><a href="../cram/21-3.html">41 · extent 매핑과 공간 할당 시점 추적</a></li><li data-id="B21-4" class=""><a href="../cram/21-4.html">42 · path distance 추적과 누적 locality 계산</a></li><li data-id="B22-3" class=""><a href="../cram/22-3.html">43 · Journaling mode 비교와 metadata 쓰기 순서</a></li><li data-id="B23-3" class=""><a href="../cram/23-3.html">44 · timestamp 로 CR 을 고르고 roll forward 따라가기</a></li><li data-id="B23-4" class=""><a href="../cram/23-4.html">45 · cleaning 시기와 hot/cold 청소 순서 판정</a></li></ul></details><details><summary>13강 Virtual Memory</summary><ul><li data-id="13-0" class=""><a href="../13-virtual-memory/overview.html">13강 개요</a></li><li data-id="13-1" class=""><a href="../13-virtual-memory/13-1-memory-hierarchy.html">메모리는 왜 계층으로 나뉘나</a></li><li data-id="13-2" class=""><a href="../13-virtual-memory/13-2-why-virtualize.html">왜 메모리를 가상화해야 하나</a></li><li data-id="13-3" class=""><a href="../13-virtual-memory/13-3-address-space.html">프로세스가 보는 메모리</a></li><li data-id="13-4" class=""><a href="../13-virtual-memory/13-4-when-translate.html">주소는 언제, 누가 바꾸나</a></li><li data-id="13-5" class=""><a href="../13-virtual-memory/13-5-base-and-bounds.html">base and bounds</a></li><li data-id="13-6" class=""><a href="../13-virtual-memory/13-6-os-issues.html">OS 가 할 일과 남는 문제</a></li><li data-id="13-Q" class=""><a href="../13-virtual-memory/problems.html">13강 문제</a></li><li data-id="13-A" class=""><a href="../13-virtual-memory/answers.html">13강 해설</a></li></ul></details><details><summary>14강 Segmentation</summary><ul><li data-id="14-0" class=""><a href="../14-segmentation/overview.html">14강 개요</a></li><li data-id="14-1" class=""><a href="../14-segmentation/14-1-why-segments.html">base and bounds 의 낭비를 segment 로 줄인다</a></li><li data-id="14-2" class=""><a href="../14-segmentation/14-2-segment-translation.html">segment 주소 변환: 위 2비트와 offset</a></li><li data-id="14-3" class=""><a href="../14-segmentation/14-3-stack-segment.html">거꾸로 자라는 stack 을 변환한다</a></li><li data-id="14-4" class=""><a href="../14-segmentation/14-4-sharing-protection.html">나눠 쓰고 지킨다: sharing 과 protection</a></li><li data-id="14-5" class=""><a href="../14-segmentation/14-5-fragmentation.html">빈 틈이 생긴다: external fragmentation</a></li><li data-id="14-6" class=""><a href="../14-segmentation/14-6-free-space.html">빈 공간 관리: free list 와 header</a></li><li data-id="14-7" class=""><a href="../14-segmentation/14-7-fit-strategies.html">어느 빈칸을 줄까: fit 전략</a></li><li data-id="14-Q" class=""><a href="../14-segmentation/problems.html">14강 문제</a></li><li data-id="14-A" class=""><a href="../14-segmentation/answers.html">14강 해설</a></li></ul></details><details><summary>15강 Paging</summary><ul><li data-id="15-0" class=""><a href="../15-paging/overview.html">15강 개요</a></li><li data-id="15-1" class=""><a href="../15-paging/15-1-why-paging.html">segmentation 의 문제와 paging 의 발상</a></li><li data-id="15-2" class=""><a href="../15-paging/15-2-vpn-offset.html">VA 를 VPN 과 offset 으로 나눈다</a></li><li data-id="15-3" class=""><a href="../15-paging/15-3-page-table.html">page table 은 어디에 두고, 무엇을 담나</a></li><li data-id="15-4" class=""><a href="../15-paging/15-4-sharing-cow.html">page 공유와 copy-on-write</a></li><li data-id="15-5" class=""><a href="../15-paging/15-5-paging-problems.html">paging 의 문제 세 가지</a></li><li data-id="15-6" class=""><a href="../15-paging/15-6-tlb.html">TLB: 변환을 캐시한다</a></li><li data-id="15-7" class=""><a href="../15-paging/15-7-tlb-miss.html">TLB miss 는 누가 처리하나</a></li><li data-id="15-8" class=""><a href="../15-paging/15-8-context-switch-asid.html">context switch 와 TLB: flush 와 ASID</a></li><li data-id="15-Q" class=""><a href="../15-paging/problems.html">15강 문제</a></li><li data-id="15-A" class=""><a href="../15-paging/answers.html">15강 해설</a></li></ul></details><details><summary>16강 Advanced Page Table</summary><ul><li data-id="16-0" class=""><a href="../16-adv-page-table/overview.html">16강 개요</a></li><li data-id="16-1" class=""><a href="../16-adv-page-table/16-1-linear-too-big.html">linear page table 은 왜 너무 큰가</a></li><li data-id="16-2" class=""><a href="../16-adv-page-table/16-2-hybrid.html">hybrid: segment 마다 page table</a></li><li data-id="16-3" class=""><a href="../16-adv-page-table/16-3-multi-level.html">multi-level page table 과 page directory</a></li><li data-id="16-4" class=""><a href="../16-adv-page-table/16-4-two-level-walk.html">2단계 변환을 손으로 계산한다</a></li><li data-id="16-5" class=""><a href="../16-adv-page-table/16-5-more-levels.html">3단계 이상으로 늘린다</a></li><li data-id="16-6" class=""><a href="../16-adv-page-table/16-6-inverted.html">inverted page table 과 hash collision</a></li><li data-id="16-7" class=""><a href="../16-adv-page-table/16-7-huge-page-thp.html">huge page 와 THP</a></li><li data-id="16-8" class=""><a href="../16-adv-page-table/16-8-real-hardware.html">실제 하드웨어: x86_64 와 RISC-V</a></li><li data-id="16-Q" class=""><a href="../16-adv-page-table/problems.html">16강 문제</a></li><li data-id="16-A" class=""><a href="../16-adv-page-table/answers.html">16강 해설</a></li></ul></details><details><summary>17강 Swapping</summary><ul><li data-id="17-0" class=""><a href="../17-swapping/overview.html">17강 개요</a></li><li data-id="17-1" class=""><a href="../17-swapping/17-1-swap-space.html">swap space 와 present bit</a></li><li data-id="17-2" class=""><a href="../17-swapping/17-2-page-fault.html">page fault 한 번의 흐름</a></li><li data-id="17-3" class=""><a href="../17-swapping/17-3-eat.html">page fault 는 얼마나 비싼가: EAT</a></li><li data-id="17-4" class=""><a href="../17-swapping/17-4-when-replace.html">working set, thrashing, watermark</a></li><li data-id="17-5" class=""><a href="../17-swapping/17-5-opt-fifo-random.html">누구를 내보내나 1: OPT · FIFO · Random</a></li><li data-id="17-6" class=""><a href="../17-swapping/17-6-lru-workload.html">누구를 내보내나 2: LRU 와 workload</a></li><li data-id="17-7" class=""><a href="../17-swapping/17-7-clock.html">Clock: LRU 를 싸게 흉내 낸다</a></li><li data-id="17-8" class=""><a href="../17-swapping/17-8-dirty-prefetch.html">dirty page 와 page 를 들이는 시점</a></li><li data-id="17-Q" class=""><a href="../17-swapping/problems.html">17강 문제</a></li><li data-id="17-A" class=""><a href="../17-swapping/answers.html">17강 해설</a></li></ul></details><details><summary>18강 I/O Devices and HDD</summary><ul><li data-id="18-0" class=""><a href="../18-io-hdd/overview.html">18강 개요</a></li><li data-id="18-1" class=""><a href="../18-io-hdd/18-1-io-structure.html">I/O 구조와 canonical device</a></li><li data-id="18-2" class=""><a href="../18-io-hdd/18-2-polling-interrupt.html">polling 과 interrupt</a></li><li data-id="18-3" class=""><a href="../18-io-hdd/18-3-pio-dma.html">PIO 와 DMA</a></li><li data-id="18-4" class=""><a href="../18-io-hdd/18-4-port-mmio.html">port-mapped 와 memory-mapped I/O</a></li><li data-id="18-5" class=""><a href="../18-io-hdd/18-5-hdd.html">HDD 의 구조와 접근 시간</a></li><li data-id="18-6" class=""><a href="../18-io-hdd/18-6-disk-scheduling.html">디스크 스케줄링</a></li><li data-id="18-7" class=""><a href="../18-io-hdd/18-7-raid.html">RAID</a></li><li data-id="18-Q" class=""><a href="../18-io-hdd/problems.html">18강 문제</a></li><li data-id="18-A" class=""><a href="../18-io-hdd/answers.html">18강 해설</a></li></ul></details><details><summary>19강 File and Directory</summary><ul><li data-id="19-0" class=""><a href="../19-file-dir/overview.html">19강 개요</a></li><li data-id="19-1" class=""><a href="../19-file-dir/19-1-storage-virt.html">저장장치의 가상화: file 과 directory</a></li><li data-id="19-2" class=""><a href="../19-file-dir/19-2-path-tree.html">경로와 Unix 의 directory tree</a></li><li data-id="19-3" class=""><a href="../19-file-dir/19-3-permissions.html">소유자와 권한 비트</a></li><li data-id="19-4" class=""><a href="../19-file-dir/19-4-fd.html">file descriptor 와 open · close</a></li><li data-id="19-5" class=""><a href="../19-file-dir/19-5-offset.html">read · write 와 offset, lseek</a></li><li data-id="19-6" class=""><a href="../19-file-dir/19-6-rename-stat.html">rename 의 atomic update 와 stat</a></li><li data-id="19-7" class=""><a href="../19-file-dir/19-7-dir-api.html">directory API: unlink · mkdir · readdir · rmdir</a></li><li data-id="19-8" class=""><a href="../19-file-dir/19-8-links.html">hard link 와 symbolic link</a></li><li data-id="19-Q" class=""><a href="../19-file-dir/problems.html">19강 문제</a></li><li data-id="19-A" class=""><a href="../19-file-dir/answers.html">19강 해설</a></li></ul></details><details><summary>20강 File System Implementation</summary><ul><li data-id="20-0" class=""><a href="../20-fs-implementation/overview.html">20강 개요</a></li><li data-id="20-1" class=""><a href="../20-fs-implementation/20-1-layout.html">파일 시스템의 전체 배치</a></li><li data-id="20-2" class=""><a href="../20-fs-implementation/20-2-inode-address.html">inode 와 주소 계산</a></li><li data-id="20-3" class=""><a href="../20-fs-implementation/20-3-multilevel-index.html">multi-level index</a></li><li data-id="20-4" class=""><a href="../20-fs-implementation/20-4-directory-free.html">directory 구조</a></li><li data-id="20-5" class=""><a href="../20-fs-implementation/20-5-read-path.html">읽기 경로</a></li><li data-id="20-6" class=""><a href="../20-fs-implementation/20-6-write-path.html">쓰기 경로</a></li><li data-id="20-7" class=""><a href="../20-fs-implementation/20-7-cache-buffer.html">caching 과 buffering</a></li><li data-id="20-Q" class=""><a href="../20-fs-implementation/problems.html">20강 문제</a></li><li data-id="20-A" class=""><a href="../20-fs-implementation/answers.html">20강 해설</a></li></ul></details><details><summary>21강 Fast File System</summary><ul><li data-id="21-0" class=""><a href="../21-ffs/overview.html">21강 개요</a></li><li data-id="21-1" class=""><a href="../21-ffs/21-1-old-fs.html">old Unix file system 의 문제</a></li><li data-id="21-2" class=""><a href="../21-ffs/21-2-cylinder-group.html">cylinder group</a></li><li data-id="21-3" class=""><a href="../21-ffs/21-3-placement.html">배치 정책</a></li><li data-id="21-4" class=""><a href="../21-ffs/21-4-locality.html">file locality 측정</a></li><li data-id="21-5" class=""><a href="../21-ffs/21-5-large-file.html">large-file exception</a></li><li data-id="21-6" class=""><a href="../21-ffs/21-6-ssd-extent.html">SSD 와 ext4 extent</a></li><li data-id="21-7" class=""><a href="../21-ffs/21-7-prealloc-delayed.html">preallocation 과 delayed allocation</a></li><li data-id="21-Q" class=""><a href="../21-ffs/problems.html">21강 문제</a></li><li data-id="21-A" class=""><a href="../21-ffs/answers.html">21강 해설</a></li></ul></details><details><summary>22강 FSCK and Journaling</summary><ul><li data-id="22-0" class=""><a href="../22-crash-consistency/overview.html">22강 개요</a></li><li data-id="22-1" class=""><a href="../22-crash-consistency/22-1-crash-problem.html">crash consistency 문제</a></li><li data-id="22-2" class=""><a href="../22-crash-consistency/22-2-crash-cases.html">crash 시나리오 여섯 가지</a></li><li data-id="22-3" class=""><a href="../22-crash-consistency/22-3-fsck.html">fsck</a></li><li data-id="22-4" class=""><a href="../22-crash-consistency/22-4-journaling.html">journaling 과 WAL</a></li><li data-id="22-5" class=""><a href="../22-crash-consistency/22-5-data-journal.html">data journaling</a></li><li data-id="22-6" class=""><a href="../22-crash-consistency/22-6-recovery.html">journal commit 과 recovery</a></li><li data-id="22-7" class=""><a href="../22-crash-consistency/22-7-circular-log.html">log 를 유한하게</a></li><li data-id="22-8" class=""><a href="../22-crash-consistency/22-8-journal-modes.html">ext3/4 journaling mode</a></li><li data-id="22-Q" class=""><a href="../22-crash-consistency/problems.html">22강 문제</a></li><li data-id="22-A" class=""><a href="../22-crash-consistency/answers.html">22강 해설</a></li></ul></details><details><summary>23강 Log-structured File System</summary><ul><li data-id="23-0" class=""><a href="../23-lfs/overview.html">23강 개요</a></li><li data-id="23-1" class=""><a href="../23-lfs/23-1-sequential.html">LFS 와 순차 쓰기</a></li><li data-id="23-2" class=""><a href="../23-lfs/23-2-segment.html">write buffering 과 segment</a></li><li data-id="23-3" class=""><a href="../23-lfs/23-3-buffer-size.html">얼마나 모아서 쓸까</a></li><li data-id="23-4" class=""><a href="../23-lfs/23-4-imap-cr.html">inode map 과 checkpoint region</a></li><li data-id="23-5" class=""><a href="../23-lfs/23-5-read-dir.html">파일 읽기와 directory</a></li><li data-id="23-6" class=""><a href="../23-lfs/23-6-garbage.html">garbage 와 garbage collection</a></li><li data-id="23-7" class=""><a href="../23-lfs/23-7-liveness.html">block liveness 와 cleaning 정책</a></li><li data-id="23-8" class=""><a href="../23-lfs/23-8-crash-recovery.html">crash recovery 와 roll forward</a></li><li data-id="23-Q" class=""><a href="../23-lfs/problems.html">23강 문제</a></li><li data-id="23-A" class=""><a href="../23-lfs/answers.html">23강 해설</a></li></ul></details></nav>
+<main class="main">
+
+<h1>21 · 22 · 23강 처음 보는 사람용 압축본</h1>
+
+<div class="oneline"><span class="lab">한 줄로 말하면</span><p>세 강의는 한 이야기다. <strong>21강</strong>은 가까이 놓아 빨리 읽고, <strong>22강</strong>은 쓰다가 꺼져도 복구하고, <strong>23강</strong>은 모든 write 를 이어서 쓴다. 강의마다 8분, 모두 25분.</p>
+</div>
+<h2 id="21강-ffs-가까이-놓는다">21강 FFS: 가까이 놓는다</h2>
+<p><strong>문제.</strong> 옛 Unix file system 은 disk 를 RAM 처럼 다뤘다. inode 와 data 가 멀리 떨어져 file 하나를 읽을 때마다 긴 seek 가 생겼다.</p>
+<p><strong>해결.</strong> FFS 는 disk 를 <strong>cylinder group</strong> 으로 나누고, 관련 있는 것을 같은 group 에 둔다. API 는 그대로 두고 안쪽 배치만 바꿨다.</p>
+<h3 id="배치-규칙-셋">배치 규칙 셋</h3>
+<table>
+<thead>
+<tr>
+<th>만드는 것</th>
+<th>놓는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>directory</td>
+<td>directory 가 <strong>적고</strong> free inode 가 <strong>많은</strong> group</td>
+</tr>
+<tr>
+<td>file</td>
+<td><strong>부모 directory 와 같은 group</strong>. inode 와 data 를 함께</td>
+</tr>
+<tr>
+<td>큰 file</td>
+<td>처음 <strong>12 block</strong> 은 inode 의 group. 그 뒤 <strong>1024 block (4 MB)</strong> 마다 다른 group</td>
+</tr>
+</tbody>
+</table>
+<p>예: <code>/a/b</code>, <code>/a/c</code>, <code>/a/d</code> 는 <code>/a</code> 의 group 에 모인다. <code>/b/f</code> 는 <code>/b</code> 의 group 으로 간다.</p>
+<p>큰 file 을 나누는 까닭은 file 하나가 group 을 다 채우면 같은 directory 의 다른 file 이 밀려나기 때문이다.</p>
+<h3 id="계산-chunk-크기">계산: chunk 크기</h3>
+<p>나눠 놓으면 chunk 마다 seek 를 한 번 한다. chunk 가 크면 그 비용이 묻힌다 (<strong>amortization</strong>).</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>50%, 10 ms, 40 MB/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>transfer 시간</td>
+<td>positioning × f ÷ (1 − f)</td>
+<td>10 × 1 = <strong>10 ms</strong></td>
+</tr>
+<tr>
+<td>chunk 크기</td>
+<td>bandwidth × transfer 시간</td>
+<td>40 MB/s × 10 ms = <strong>409.6 KB</strong></td>
+</tr>
+</tbody>
+</table>
+<p>f ÷ (1 − f) 는 50% → 1, 80% → 4, 90% → 9 다.</p>
+<h3 id="ext4-의-용어">ext4 의 용어</h3>
+<table>
+<thead>
+<tr>
+<th>뜻</th>
+<th>용어</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이어진 block 을 묶어 하나로 적는다. 최대 2¹⁵ block = 128 MB</td>
+<td><strong>extent</strong></td>
+</tr>
+<tr>
+<td><code>fallocate()</code> 로 block 을 미리 잡는다</td>
+<td><strong>preallocation</strong></td>
+</tr>
+<tr>
+<td><code>write()</code> 때가 아니라 page flush 때 block 을 잡는다</td>
+<td><strong>delayed allocation</strong></td>
+</tr>
+</tbody>
+</table>
+<p>extent 는 큰 file 에 좋다. 조각난 file 이면 block 마다 extent 가 하나씩 필요해 오히려 나쁘다.</p>
+<h2 id="22강-journaling-꺼져도-복구한다">22강 Journaling: 꺼져도 복구한다</h2>
+<p><strong>문제.</strong> file 끝에 block 하나를 붙이면 disk 에 세 번 쓴다. <strong>inode(I), data bitmap(B), data(D)</strong> 다. disk 는 한 번에 하나씩 쓰므로 중간에 전원이 꺼지면 일부만 남는다.</p>
+<h3 id="일부만-남았을-때">일부만 남았을 때</h3>
+<table>
+<thead>
+<tr>
+<th>남은 것</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td>문제없다. write 가 없었던 것과 같다</td>
+</tr>
+<tr>
+<td>I</td>
+<td>inconsistent, garbage 를 읽는다</td>
+</tr>
+<tr>
+<td>B</td>
+<td>inconsistent, <strong>space leak</strong></td>
+</tr>
+<tr>
+<td>I, B</td>
+<td>metadata 는 <strong>consistent</strong>. 그런데 <strong>garbage</strong> 를 읽는다</td>
+</tr>
+<tr>
+<td>I, D</td>
+<td>inconsistent, 다른 file 이 그 block 을 가져갈 수 있다</td>
+</tr>
+<tr>
+<td>B, D</td>
+<td>inconsistent, 어느 file 것인지 모른다</td>
+</tr>
+</tbody>
+</table>
+<p>외우는 법은 두 줄이다.</p>
+<ul>
+<li><strong>I 와 B 가 둘 다 있거나 둘 다 없으면 consistent</strong> 다.</li>
+<li><strong>I 가 있는데 D 가 없으면 garbage</strong> 다.</li>
+</ul>
+<h3 id="해결-1-fsck">해결 1: fsck</h3>
+<p>mount 하기 <strong>전에</strong> disk 전체를 훑는다. inode 를 믿고 bitmap 을 고친다. 단점은 둘이다. <strong>너무 느리고</strong>, I 와 B 만 남은 경우의 garbage 는 못 고친다.</p>
+<h3 id="해결-2-journaling-write-ahead-logging">해결 2: journaling (write-ahead logging)</h3>
+<p>원래 자리에 쓰기 전에 무엇을 쓸지 <strong>log 에 먼저</strong> 적는다. 꺼지면 log 만 보고 다시 쓴다.</p>
+<div class="card" id="card-undefined"><div class="head">Data journaling 순서 (꼭 외운다)</div><ol>
+<li><strong>Journal write</strong>: TxB, metadata, data 를 log 에 쓴다</li>
+<li><strong>Journal commit</strong>: TxE 를 쓴다</li>
+<li><strong>Checkpoint</strong>: 원래 자리에 쓴다</li>
+<li><strong>Free</strong>: journal superblock 을 고쳐 log 자리를 비운다</li>
+</ol>
+</div>
+<p>TxE 는 &quot;여기까지 다 썼다&quot; 는 표시다. 그래서 앞의 것이 다 끝난 <strong>다음에</strong> 쓴다.</p>
+<table>
+<thead>
+<tr>
+<th>crash 뒤 log 에</th>
+<th>복구</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TxE 가 <strong>있다</strong></td>
+<td><strong>replay</strong>. log 순서대로 원래 자리에 다시 쓴다</td>
+</tr>
+<tr>
+<td>TxE 가 <strong>없다</strong></td>
+<td>건너뛴다</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mode-셋">mode 셋</h3>
+<table>
+<thead>
+<tr>
+<th>mode</th>
+<th>log 에 쓰는 것</th>
+<th>data 는 언제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>journal</strong></td>
+<td>data + metadata</td>
+<td>log 에 먼저, 그다음 원래 자리</td>
+</tr>
+<tr>
+<td><strong>ordered</strong> (default)</td>
+<td>metadata 만</td>
+<td>metadata 를 log 에 쓰기 <strong>전에</strong> 원래 자리로</td>
+</tr>
+<tr>
+<td><strong>writeback</strong></td>
+<td>metadata 만</td>
+<td><strong>아무 때나</strong></td>
+</tr>
+</tbody>
+</table>
+<p>journal mode 는 data 를 두 번 써서 가장 느리다. 횟수를 물으면 metadata m 개, data d 개일 때 journal 은 2(m + d) + 2, 나머지 둘은 2m + d + 2 다.</p>
+<h2 id="23강-lfs-모두-이어서-쓴다">23강 LFS: 모두 이어서 쓴다</h2>
+<p><strong>문제.</strong> disk 는 이어서 쓸 때 빠르다. 그런데 보통 file system 은 inode, bitmap, data 자리를 오가며 쓴다.</p>
+<p><strong>해결.</strong> LFS 는 disk 전체를 log 하나로 본다. 고친 것을 <strong>제자리에 덮어쓰지 않고 늘 끝에 붙인다</strong>.</p>
+<h3 id="inode-를-어떻게-찾나">inode 를 어떻게 찾나</h3>
+<p>inode 도 끝에 붙으니 자리가 계속 바뀐다. 그래서 위치를 알려 주는 표를 둔다.</p>
+<table>
+<thead>
+<tr>
+<th>이름</th>
+<th>알려 주는 것</th>
+<th>있는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>imap</strong> (inode map)</td>
+<td>inode 번호 → 최신 inode 의 위치</td>
+<td>log 안, data 와 inode 바로 옆</td>
+</tr>
+<tr>
+<td><strong>CR</strong> (checkpoint region)</td>
+<td>최신 imap 의 위치</td>
+<td>disk 의 <strong>고정된 자리</strong>. 30초쯤마다 고친다</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">CR ──→ imap ──→ inode ──→ data        읽는 순서
+
+log:  [ D ][ I ][ imap ]              쓰는 순서
+       A0   A1    A2
+</code></pre>
+<h3 id="garbage">garbage</h3>
+<p>file k 의 block 을 덮어쓰면 새 것이 뒤에 붙고 옛것이 남는다.</p>
+<pre><code class="language-text">[ D ][ I ][ imap ][ D' ][ I' ][ imap' ]
+ A0   A1    A2      A3    A4     A5
+ └ 옛것 ┘           └ 최신 ┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>한 일</th>
+<th>garbage 가 되는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>덮어쓰기</strong></td>
+<td>옛 data 와 옛 inode</td>
+</tr>
+<tr>
+<td><strong>덧붙이기</strong></td>
+<td>옛 inode 만. 옛 data 는 새 inode 도 가리킨다</td>
+</tr>
+</tbody>
+</table>
+<div class="card" id="card-undefined"><div class="head">block 이 살아 있나 (liveness)</div><ol>
+<li><strong>segment summary block (SS)</strong> 에서 inode 번호와 offset 을 읽는다</li>
+<li><strong>imap</strong> 에서 최신 inode 를 찾는다</li>
+<li>그 inode 의 pointer 가 이 block 의 주소와 <strong>같으면 live</strong>, 다르면 dead</li>
+</ol>
+</div>
+<p>청소(cleaning)는 <strong>cold segment 를 먼저, hot segment 를 나중에</strong> 한다. hot 은 기다리면 저절로 더 많이 garbage 가 된다.</p>
+<h3 id="계산-segment-크기">계산: segment 크기</h3>
+<p>write 를 <strong>segment</strong> 로 모아 한 번에 쓴다. 식은 21강의 chunk 와 같다.</p>
+<table>
+<thead>
+<tr>
+<th>구하는 값</th>
+<th>식</th>
+<th>90%, 10 ms, 100 MB/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td>F ÷ (1 − F) × R_peak × T_position</td>
+<td>9 × 100 × 0.01 = <strong>9 MB</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="crash-복구">crash 복구</h3>
+<ul>
+<li>CR 은 <strong>둘</strong>을 두고 번갈아 쓴다. 쓰는 순서는 <strong>앞 timestamp → 내용 → 뒤 timestamp</strong> 다.</li>
+<li>앞뒤 timestamp 가 <strong>같은</strong> CR 가운데 <strong>가장 최근</strong> 것을 쓴다. 다르면 쓰다가 만 것이다.</li>
+<li>CR 뒤에 쓴 segment 는 log 끝에서부터 따라가며 되살린다. 이것이 <strong>roll forward</strong> 다.</li>
+</ul>
+<h2 id="정의를-보고-용어-쓰기">정의를 보고 용어 쓰기</h2>
+<table>
+<thead>
+<tr>
+<th>번호</th>
+<th>정의</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>N consecutive cylinders aggregated by FFS</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Reducing overhead by doing more work</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A contiguous chunk of blocks represented as one unit</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Postponing block allocation to page flush time</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A Unix tool that finds inconsistencies and repairs them before mount</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Writing a note to a log before overwriting the structures in place</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Writing the pending updates to their final locations</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The default ext3/4 mode: data first, then the metadata journal</td>
+</tr>
+<tr>
+<td>9</td>
+<td>It points to the location of inodes in LFS</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A fixed disk location with pointers to the latest inode map</td>
+</tr>
+<tr>
+<td>11</td>
+<td>It records the inode number and offset for each data block in a segment</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Rebuilding segments written after the last CR</td>
+</tr>
+</tbody>
+</table>
+<details class="answer"><summary>답과 해설 보기</summary><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>용어</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>cylinder group (block group)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>amortization</td>
+</tr>
+<tr>
+<td>3</td>
+<td>extent</td>
+</tr>
+<tr>
+<td>4</td>
+<td>delayed (block) allocation</td>
+</tr>
+<tr>
+<td>5</td>
+<td>fsck (file system checker)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>journaling (write-ahead logging)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>checkpoint</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ordered</td>
+</tr>
+<tr>
+<td>9</td>
+<td>inode map (imap)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>checkpoint region (CR)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>segment summary block (SS)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>roll forward</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="1분-점검">1분 점검</h2>
+<ol>
+<li><code>/a</code> 에 새 file 을 만들면 어느 group 에 놓나?</li>
+<li>inode 와 bitmap 만 남았다. consistent 인가? 읽으면 무엇이 나오나?</li>
+<li>data journaling 의 네 단계는?</li>
+<li>log 에 TxB, I, B, D 가 있고 TxE 가 없다. 어떻게 하나?</li>
+<li>LFS 에서 block 하나를 읽는 순서는?</li>
+<li>CR1 은 timestamp (30, 30), CR2 는 (60, 30) 이다. 무엇을 쓰나?</li>
+</ol>
+<details class="answer"><summary>답과 해설 보기</summary><ol>
+<li><code>/a</code> 와 같은 group.</li>
+<li>metadata 는 consistent. garbage 가 나온다.</li>
+<li>journal write → journal commit → checkpoint → free.</li>
+<li>건너뛴다.</li>
+<li>CR → imap → inode → data.</li>
+<li>CR1. CR2 는 쓰다가 만 것이다.</li>
+</ol>
+</details>
+<p>더 풀어 볼 시간이 있으면 <a href="../cram/22-1.html">문제 19</a> (crash 조합), <a href="../cram/22-2.html">문제 20</a> (journal 과 replay), <a href="../cram/23-2.html">문제 22</a> (LFS log), <a href="../cram/21-1.html">문제 17</a> (group 배치) 순서로 본다.</p>
+
+
+
+<div class="pager"><a data-pager="prev" href="../recap/index.html">← R 2시간 계획</a><a data-pager="next" href="../recap/check.html">RQ 마지막 점검 →</a></div>
+</main>
+
+
+
+</div>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/figures/_lib.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>
